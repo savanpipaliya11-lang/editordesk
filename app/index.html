@@ -2,11 +2,13 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Editor Desk</title>
-<meta name="claude:search" content="Installable offline version of Editor Desk that saves data on this computer. Editor Desk is a work and payment tracker for a freelance video editor. Add edit jobs per client, move them from To do to Done on a board, and see auto-priced monthly totals, payments received and money still pending per client. A simple kanban board plus billing ledger with copyable WhatsApp bills.">
+<meta name="claude:search" content="Editor Desk app with free accounts: log in with email and password, and your work and payment data syncs between phone and PC. Editor Desk is a work and payment tracker for a freelance video editor. Add edit jobs per client, move them from To do to Done on a board, and see auto-priced monthly totals, payments received and money still pending per client. A simple kanban board plus billing ledger with copyable WhatsApp bills.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1240e0">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -97,6 +99,22 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
 @media(min-width:1700px){body{zoom:1.35}}
 .scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}.stack td:empty{display:none}td.n{text-align:start}}
+#auth{position:fixed;inset:0;z-index:20;background:var(--co);display:grid;place-items:center;padding:16px;overflow:auto}
+.acard2{background:#fff;color:#0b0b0f;border-radius:18px;padding:28px;width:min(440px,100%);box-shadow:0 30px 60px #00103a66}
+.acard2 h2{font-size:30px;margin:18px 0 16px}
+.acard2 form{display:grid;gap:12px}
+.acard2 label{color:#555c6e}
+.acard2 input{background:#fff;color:#0b0b0f;border-color:#c9d1ea}
+.acard2 button.pri{min-height:50px;font-size:17px;margin-top:4px}
+.alogo{display:flex;align-items:center;gap:10px;font:700 22px "Space Grotesk",sans-serif;color:#1240e0}
+.alogo i{width:30px;height:30px;border-radius:8px;background:#1240e0;display:grid;place-items:center}
+.alogo i b{width:16px;height:4px;background:#ff9a5c;border-radius:2px;box-shadow:0 -6px 0 #fff,0 6px 0 #fff}
+#authMsg{min-height:1.4em;margin:12px 0 0;font-size:15px}
+.alinks{display:grid;gap:8px;margin:10px 0 0}
+.alinks a{color:#1240e0;font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+.ahint{font-size:13px;color:#555c6e;margin:8px 0 0}
+#acct{display:flex;align-items:center;gap:8px;font-size:14px}
+#acct button{background:transparent;color:#fff;border-color:#ffffff80;min-height:40px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -105,6 +123,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
   <h1>Editor Desk</h1>
   <div class="mon"><button id="mPrev" aria-label="Previous month">‹</button><b id="mLbl"></b><button id="mNext" aria-label="Next month">›</button></div>
   <button id="instBtn" hidden style="background:#ff9a5c;border-color:#ff9a5c;color:#1a1206">Install on this PC</button>
+  <span id="acct" hidden><span id="who"></span><button id="logout">Log out</button></span>
   <nav><a href="#work" data-v="work">Work</a><a href="#payments" data-v="payments">Payments</a><a href="#clients" data-v="clients">Clients</a></nav>
 </div></header>
 
@@ -147,7 +166,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
     <div class="grid2" id="clist"></div>
     <div class="bar"><button class="pri" id="addCli">Add client</button></div>
     <h2>Your data</h2>
-    <p style="color:var(--mut);margin-top:-4px">Everything is saved on this computer, in this browser. Make a backup every week, and use it to move your data to a new PC.</p>
+    <p style="color:var(--mut);margin-top:-4px">Everything is saved in your account and syncs to every phone and PC where you log in. You can also keep a backup file.</p>
     <div class="bar"><button id="bkBtn">Download backup</button><label class="chip" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:16px;font-weight:600;cursor:pointer">Restore backup<input id="rsFile" type="file" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0"></label></div>
   </section>
 </main>
@@ -173,34 +192,122 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
 
 <dialog id="rdlg"><form method="dialog"><h3>Restore this backup?</h3><p class="full" id="rsInfo"></p><p class="full" style="color:var(--due)">This replaces all data in Editor Desk on this PC.</p><div class="foot"><button type="button" id="rsNo">Cancel</button><button type="button" class="pri" id="rsYes">Replace my data</button></div></form></dialog>
 
+<div id="auth" hidden>
+  <div class="acard2">
+    <div class="alogo"><i><b></b></i>Editor Desk</div>
+    <h2 id="authTitle">Log in</h2>
+    <form id="authForm">
+      <label data-v="login signup forgot">Email<input id="aEmail" type="email" autocomplete="email" required></label>
+      <label data-v="login signup reset">Password<input id="aPass" type="password" autocomplete="current-password" minlength="8"></label>
+      <p data-v="signup reset" class="ahint">At least 8 characters.</p>
+      <button class="pri" id="authGo" type="submit"><span data-v="login">Log in</span><span data-v="signup">Create account</span><span data-v="forgot">Send reset link</span><span data-v="reset">Save new password</span></button>
+    </form>
+    <p id="authMsg" role="status"></p>
+    <p class="alinks">
+      <a href="#" data-go="signup" data-v="login">New here? Create a free account</a>
+      <a href="#" data-go="forgot" data-v="login">Forgot password?</a>
+      <a href="#" data-go="login" data-v="signup forgot">Already have an account? Log in</a>
+    </p>
+    <p class="ahint">Your data is saved in your own account. Only you can see it, on any phone or PC.</p>
+  </div>
+</div>
+<dialog id="idlg"><form method="dialog"><h3>Move your saved data into your account?</h3><p class="full" id="impInfo"></p><div class="foot"><button type="button" id="impNo">Not now</button><button type="button" class="pri" id="impYes">Move it to my account</button></div></form></dialog>
+
 <div id="toast" hidden><span id="tMsg"></span><button id="tUndo">Undo</button></div>
 
 <script>
-window.localDb=(()=>{
-const KEY='editordesk-v1';
-let store;
-try{store=JSON.parse(localStorage.getItem(KEY)||'null')}catch{store=null}
-if(!store||typeof store!=='object')store={};
-for(const c of ['clients','tasks','payments'])if(!store[c]||typeof store[c]!=='object')store[c]={};
-const subs={};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));return true}catch{return false}};
-const snap=c=>({docs:Object.entries(store[c]).map(([id,x])=>({id,data:()=>x})),metadata:{fromCache:false}});
-const fire=c=>(subs[c]||[]).forEach(f=>setTimeout(()=>f(snap(c)),0));
-const fail=()=>Promise.reject({code:'quota_exceeded'});
-const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const doc=p=>{const [c,id]=p.split('/');return{
-  update:async x=>{store[c][id]={...store[c][id],...x};if(!save())return fail();fire(c)},
-  set:async x=>{store[c][id]={...x};if(!save())return fail();fire(c)},
-  delete:async()=>{delete store[c][id];save();fire(c)}}};
-try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}
-return{
-  collection:c=>({onSnapshot:f=>{(subs[c]=subs[c]||[]).push(f);setTimeout(()=>f(snap(c)),20);return()=>{}},
-    add:async x=>{const id=nid();store[c][id]={...x};if(!save())return fail();fire(c);return doc(c+'/'+id)}}),
-  doc,
-  dump:()=>JSON.parse(JSON.stringify({app:'Editor Desk',version:1,saved:new Date().toISOString(),...store})),
-  replaceAll:o=>{for(const c of ['clients','tasks','payments'])store[c]=o[c]&&typeof o[c]==='object'?o[c]:{};save();['clients','tasks','payments'].forEach(fire)}
-};})();
+window.edReady=new Promise(r=>{window.__edResolve=r});
+{
+const $=s=>document.querySelector(s);
+const cfg=window.ED_CONFIG||{};
+const gate=$('#auth'),msg=$('#authMsg');
+const say=(t,bad)=>{msg.textContent=t;msg.style.color=bad?'#c2261b':'#0b7a3e'};
+const view=v=>{gate.dataset.view=v;for(const el of gate.querySelectorAll('[data-v]'))el.hidden=!el.dataset.v.split(' ').includes(v);msg.textContent='';
+  $('#authTitle').textContent={login:'Log in',signup:'Create your free account',forgot:'Reset your password',reset:'Set a new password'}[v]};
+gate.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();view(a.dataset.go)}});
+if(!cfg.url||!cfg.key||!window.supabase){
+  gate.hidden=false;view('login');$('#authForm').hidden=true;say('Editor Desk accounts are being set up. Please try again soon.',true);
+}else{
+const sb=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+let user=null,started=false,recovering=/type=recovery/.test(location.hash);
+const nice=e=>{const m=String(e&&e.message||e||'');
+  if(/invalid login/i.test(m))return'Email or password is wrong.';
+  if(/not confirmed/i.test(m))return'Please confirm your email first. Check your inbox (and spam).';
+  if(/already registered|already exists/i.test(m))return'This email already has an account. Log in instead.';
+  if(/password.*(at least|short)/i.test(m))return'Password must be at least 8 characters.';
+  if(/rate limit|too many/i.test(m))return'Too many tries. Please wait a few minutes.';
+  return m||'Something went wrong. Please try again.'};
+function makeDb(){
+  const cache={clients:{},tasks:{},payments:{}},subs={},loaded={};
+  const snap=c=>({docs:Object.entries(cache[c]).map(([id,x])=>({id,data:()=>x})),metadata:{fromCache:!loaded[c]}});
+  const fire=c=>(subs[c]||[]).forEach(f=>setTimeout(()=>f(snap(c)),0));
+  const err=e=>({code:/quota|limit|too large/i.test(e&&e.message||'')?'quota_exceeded':'unavailable',message:e&&e.message||'error'});
+  async function load(c){const out={};for(let from=0;;from+=1000){const {data,error}=await sb.from('ed_docs').select('id,data').eq('coll',c).range(from,from+999);if(error)throw error;for(const r of data)out[r.id]=r.data;if(data.length<1000)break}cache[c]=out;loaded[c]=true;fire(c)}
+  const put=async(c,id,data)=>{const {error}=await sb.from('ed_docs').upsert({user_id:user.id,coll:c,id,data,updated_at:new Date().toISOString()},{onConflict:'user_id,coll,id'});if(error)throw err(error)};
+  const del=async(c,id)=>{const {error}=await sb.from('ed_docs').delete().eq('coll',c).eq('id',id);if(error)throw err(error)};
+  const doc=p=>{const [c,id]=p.split('/');return{
+    update:async x=>{const prev=cache[c][id];const nx={...prev,...x};cache[c][id]=nx;fire(c);try{await put(c,id,nx)}catch(e){cache[c][id]=prev;fire(c);throw e}},
+    set:async x=>{const prev=cache[c][id];cache[c][id]={...x};fire(c);try{await put(c,id,{...x})}catch(e){if(prev)cache[c][id]=prev;else delete cache[c][id];fire(c);throw e}},
+    delete:async()=>{const prev=cache[c][id];delete cache[c][id];fire(c);try{await del(c,id)}catch(e){if(prev)cache[c][id]=prev;fire(c);throw e}}}};
+  sb.channel('ed-'+user.id).on('postgres_changes',{event:'*',schema:'public',table:'ed_docs',filter:'user_id=eq.'+user.id},p=>{
+    const r=p.eventType==='DELETE'?p.old:p.new;if(!r||!cache[r.coll])return;
+    if(p.eventType==='DELETE')delete cache[r.coll][r.id];else cache[r.coll][r.id]=p.new.data;fire(r.coll)}).subscribe();
+  addEventListener('focus',()=>{for(const c in subs)load(c).catch(()=>{})});
+  return{
+    collection:c=>({onSnapshot:(f,onErr)=>{(subs[c]=subs[c]||[]).push(f);load(c).catch(e=>onErr&&onErr(err(e)));return()=>{}},
+      add:async x=>{const id=crypto.randomUUID();await doc(c+'/'+id).set(x);return doc(c+'/'+id)}}),
+    doc,
+    dump:()=>JSON.parse(JSON.stringify({app:'Editor Desk',version:1,saved:new Date().toISOString(),...cache})),
+    replaceAll:async o=>{for(const c of ['clients','tasks','payments']){
+      const src=o[c]&&typeof o[c]==='object'?o[c]:{};
+      const rows=Object.entries(src).map(([id,data])=>({user_id:user.id,coll:c,id:String(id),data}));
+      for(let i=0;i<rows.length;i+=500){const {error}=await sb.from('ed_docs').upsert(rows.slice(i,i+500),{onConflict:'user_id,coll,id'});if(error)throw err(error)}
+      for(const id of Object.keys(cache[c]).filter(id=>!(id in src)))await del(c,id);
+      await load(c)}}
+  };
+}
+async function offerImport(d){
+  let local=null;try{local=JSON.parse(localStorage.getItem('editordesk-v1')||'null')}catch{}
+  if(!local||!local.clients||!Object.keys(local.clients).length)return;
+  const {count,error}=await sb.from('ed_docs').select('id',{count:'exact',head:true});
+  if(error||count)return;
+  $('#impInfo').textContent=`${Object.keys(local.clients).length} clients and ${Object.keys(local.tasks||{}).length} work items are saved on this PC from before you had an account.`;
+  $('#impYes').onclick=async()=>{$('#impYes').disabled=true;try{await d.replaceAll(local);localStorage.setItem('editordesk-v1-imported',new Date().toISOString())}catch{}$('#idlg').close()};
+  $('#impNo').onclick=()=>$('#idlg').close();
+  $('#idlg').showModal();
+}
+function start(u){
+  if(started||recovering)return;started=true;user=u;gate.hidden=true;
+  $('#who').textContent=u.email||'';$('#acct').hidden=false;
+  const d=makeDb();window.localDb=d;window.__edResolve(d);offerImport(d).catch(()=>{});
+}
+sb.auth.onAuthStateChange((ev,s)=>{
+  if(ev==='PASSWORD_RECOVERY'){recovering=true;gate.hidden=false;view('reset');return}
+  if(ev==='SIGNED_OUT'){location.reload();return}
+  if(s&&s.user)start(s.user);
+});
+sb.auth.getSession().then(({data})=>{if(recovering){gate.hidden=false;view('reset')}else if(data.session)start(data.session.user);else{gate.hidden=false;view(location.hash==='#signup'?'signup':'login')}});
+$('#authForm').onsubmit=async e=>{
+  e.preventDefault();const v=gate.dataset.view,em=$('#aEmail').value.trim(),pw=$('#aPass').value;
+  const btn=$('#authGo');btn.disabled=true;say('Please wait…');
+  try{
+    if(v==='login'){const {error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;msg.textContent=''}
+    else if(v==='signup'){
+      if(pw.length<8)throw new Error('Password must be at least 8 characters.');
+      const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw error;
+      if(!data.session)say('Almost done! We sent a confirmation link to '+em+'. Open it, then log in here.');}
+    else if(v==='forgot'){const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});if(error)throw error;say('If this email has an account, a reset link is on its way.')}
+    else if(v==='reset'){
+      if(pw.length<8)throw new Error('Password must be at least 8 characters.');
+      const {data,error}=await sb.auth.updateUser({password:pw});if(error)throw error;
+      recovering=false;history.replaceState(null,'',location.pathname);say('Password changed.');start(data.user);}
+  }catch(er){say(nice(er),true)}finally{btn.disabled=false}
+};
+$('#logout').onclick=()=>sb.auth.signOut();
+}
+}
 </script>
+
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -431,7 +538,7 @@ function listen(name,key){
   },e=>{clearTimeout(loadT);note.textContent='Data stopped loading ('+(e&&e.code||'error')+'). Reload the page to try again.'});
 }
 (async()=>{
-  db=window.localDb
+  db=await window.edReady;clearTimeout(loadT);note.textContent='Loading your data…';
   if(!db){clearTimeout(loadT);note.textContent='Saving needs Claude sign-in. Open this page from your Claude account.';return}
   listen('clients','clients');listen('tasks','tasks');listen('payments','pays');
 })();

@@ -6,8 +6,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0b0f,#e9ecf5);--mut:light-dark(#555c6e,#9ea7bc);--zone:light-dark(#eef2ff,#131a30);--line:light-dark(#d4dbf2,#27324f);--co:#1240e0;--card:light-dark(#ffffff,#0f1426);--ok:light-dark(#0b7a3e,#4cc982);--due:light-dark(#c2261b,#ff8174)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0b0f,#e9ecf5);--mut:light-dark(#555c6e,#9ea7bc);--zone:light-dark(#eef2ff,#131a30);--line:light-dark(#d4dbf2,#27324f);--co:#1240e0;--card:light-dark(#ffffff,#0f1426);--ok:light-dark(#0b7a3e,#4cc982);--due:light-dark(#c2261b,#ff8174)}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -54,7 +54,7 @@ main{max-width:2200px;margin:auto;padding-block:16px 70px}
 .col h3 small{font:500 13px Inter,sans-serif;color:var(--mut)}
 .card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 10px 8px;margin-bottom:8px}
 .card .tt{font-weight:600;overflow-wrap:anywhere}
-.meta{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:2px}
+.meta{font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:2px}
 .meta b{color:var(--ink);font-weight:600}
 .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .acts button{min-height:38px;font-size:14px;padding:0 10px}
@@ -89,6 +89,8 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:10px;display:flex;gap:12px;align-items:center;z-index:9;max-width:92vw}
 #toast button{min-height:36px}
 [hidden]{display:none!important}
+@media(min-width:1100px){body{zoom:1.2}}
+@media(min-width:1700px){body{zoom:1.35}}
 .scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}.stack td:empty{display:none}td.n{text-align:start}}
 </style>

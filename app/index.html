@@ -115,6 +115,10 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
 .ahint{font-size:13px;color:#555c6e;margin:8px 0 0}
 #acct{display:flex;align-items:center;gap:8px;font-size:14px}
 #acct button{background:transparent;color:#fff;border-color:#ffffff80;min-height:40px}
+.dlsteps{background:var(--zone);border-radius:12px;padding:12px 14px;font-size:15px}
+.dlsteps b{display:block;margin:8px 0 2px}.dlsteps b:first-child{margin-top:0}
+.dlsteps ol{margin:0;padding-left:20px}.dlsteps li{margin:2px 0}
+#dldlg{z-index:30}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -122,7 +126,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
 <header class="pad"><div class="hrow">
   <h1>Editor Desk</h1>
   <div class="mon"><button id="mPrev" aria-label="Previous month">‹</button><b id="mLbl"></b><button id="mNext" aria-label="Next month">›</button></div>
-  <button id="instBtn" hidden style="background:#ff9a5c;border-color:#ff9a5c;color:#1a1206">Install on this PC</button>
+  <button id="instBtn" style="background:#ff9a5c;border-color:#ff9a5c;color:#1a1206">Download app</button>
   <span id="acct" hidden><span id="who"></span><button id="logout">Log out</button></span>
   <nav><a href="#work" data-v="work">Work</a><a href="#payments" data-v="payments">Payments</a><a href="#clients" data-v="clients">Clients</a></nav>
 </div></header>
@@ -208,11 +212,17 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
       <a href="#" data-go="forgot" data-v="login">Forgot password?</a>
       <a href="#" data-go="login" data-v="signup forgot">Already have an account? Log in</a>
     </p>
+    <p class="alinks"><a href="#" id="authDl">Download the app for PC or phone</a></p>
     <p class="ahint">Your data is saved in your own account. Only you can see it, on any phone or PC.</p>
   </div>
 </div>
 <dialog id="idlg"><form method="dialog"><h3>Move your saved data into your account?</h3><p class="full" id="impInfo"></p><div class="foot"><button type="button" id="impNo">Not now</button><button type="button" class="pri" id="impYes">Move it to my account</button></div></form></dialog>
 
+<dialog id="dldlg"><form method="dialog"><h3>Download Editor Desk</h3>
+<p class="full" style="margin:0">It installs like a normal app: its own icon on your desktop or home screen, its own window, and it opens fast. Free, no store needed.</p>
+<button type="button" class="pri full" id="dlNow" hidden style="min-height:52px;font-size:17px">Install now</button>
+<div class="full dlsteps" id="dlSteps"></div>
+<div class="foot"><button value="x">Close</button></div></form></dialog>
 <div id="toast" hidden><span id="tMsg"></span><button id="tUndo">Undo</button></div>
 
 <script>
@@ -566,9 +576,23 @@ $('#rsFile').onchange=async e=>{
 $('#rsNo').onclick=()=>{pending=null;$('#rdlg').close()};
 $('#rsYes').onclick=()=>{if(pending)window.localDb.replaceAll(pending);pending=null;$('#rdlg').close();say('Backup restored.')};
 let ip=null;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('#instBtn').hidden=false});
-$('#instBtn').onclick=async()=>{if(!ip)return;ip.prompt();try{await ip.userChoice}catch{}ip=null;$('#instBtn').hidden=true};
-addEventListener('appinstalled',()=>{$('#instBtn').hidden=true;say('Editor Desk is installed. Find it on your desktop or Start menu.')});
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if(standalone())$('#instBtn').hidden=true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('#dlNow').hidden=false});
+function dlSteps(){
+  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),and=/Android/.test(ua);
+  const st=$('#dlSteps');
+  const pc='<b>On PC (Chrome or Edge)</b><ol><li>Look at the right end of the address bar for the install icon (a small screen with a down arrow) and click it.</li><li>Or open the menu (⋮) → <i>Cast, save and share</i> → <i>Install page as app</i>. In Edge: menu (…) → <i>Apps</i> → <i>Install this site as an app</i>.</li><li>Click <i>Install</i>. Editor Desk appears on your desktop and Start menu.</li></ol>';
+  const an='<b>On Android phone (Chrome)</b><ol><li>Tap the menu (⋮) at the top right.</li><li>Tap <i>Install app</i> or <i>Add to Home screen</i>.</li></ol>';
+  const io='<b>On iPhone (Safari)</b><ol><li>Open this page in Safari.</li><li>Tap the Share button (square with an arrow).</li><li>Tap <i>Add to Home Screen</i>, then <i>Add</i>.</li></ol>';
+  st.innerHTML=ios?io+an+pc:and?an+io+pc:pc+an+io;
+}
+function openDl(){if(standalone()){say('Editor Desk is already installed on this device.');return}dlSteps();$('#dldlg').showModal()}
+$('#instBtn').onclick=async()=>{if(ip){ip.prompt();try{await ip.userChoice}catch{}ip=null;$('#dlNow').hidden=true;return}openDl()};
+$('#dlNow').onclick=async()=>{if(!ip)return;ip.prompt();try{await ip.userChoice}catch{}ip=null;$('#dlNow').hidden=true;$('#dldlg').close()};
+$('#authDl').onclick=e=>{e.preventDefault();openDl()};
+addEventListener('appinstalled',()=>{$('#instBtn').hidden=true;try{$('#dldlg').close()}catch{}say('Editor Desk is installed. Find it on your desktop or home screen.')});
+if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>

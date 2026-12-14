@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editor Desk</title>
+<meta name="claude:search" content="Website for Editor Desk, a work and payment tracker for freelance video editors and designers. Explains the problem of paper lists and messy sheets, shows the work board, auto prices, pending payments and WhatsApp bills, with a link to a live demo and early-access pricing. A SaaS product landing page in cobalt blue with orange highlighter accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0b0f,#e9ecf5);--mut:light-dark(#4f5668,#a1a9bd);--zone:light-dark(#eef2ff,#121931);--line:light-dark(#d4dbf2,#27324f);--card:light-dark(#ffffff,#0f1426);--co:#1240e0;--hl:#ff9a5c;--paper:light-dark(#fbfbf7,#1a2038)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.05;margin:0;font-weight:700}
+h2{font-size:clamp(30px,4.2vw,48px);max-width:16em}
+h3{font-size:21px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(44px,7vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mut);max-width:36em;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid transparent;font-size:17px}
+.btn:focus-visible,a:focus-visible{outline:3px solid #9db2ff;outline-offset:3px}
+.hl{background:linear-gradient(transparent 55%,color-mix(in srgb,var(--hl) 70%,transparent) 55%);padding:0 .08em}
+
+/* nav */
+.top{position:sticky;top:0;z-index:5;background:var(--co);color:#fff;padding-block:10px;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.top .in{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 22px "Space Grotesk",sans-serif;text-decoration:none;margin-right:auto}
+.logo i{width:30px;height:30px;border-radius:8px;background:#fff;display:grid;place-items:center}
+.logo i b{width:16px;height:4px;background:var(--hl);border-radius:2px;box-shadow:0 -6px 0 var(--co),0 6px 0 var(--co)}
+.top nav{display:flex;gap:4px 18px;flex-wrap:wrap}
+.top nav a{text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+.top .btn{background:#fff;color:var(--co);min-height:44px;font-size:16px}
+@media(max-width:700px){.top nav{display:none}}
+
+/* hero */
+.hero{background:var(--co);color:#fff;padding-top:clamp(28px,5vw,64px);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:960px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(40px,5.6vw,68px);letter-spacing:-.01em}
+.hero .lead{color:#dfe6ff}
+.hero .hl{background:linear-gradient(transparent 58%,#ff9a5ccc 58%)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .b1{background:var(--hl);color:#1a1206}
+.hero .b2{border-color:#ffffff99;color:#fff}
+.small{font-size:14px;color:#c9d4ff;margin-top:14px}
+
+/* app mock */
+.app{background:#f6f8ff;color:#0b0b0f;border-radius:14px;box-shadow:0 30px 60px #00103a66,0 0 0 1px #ffffff30;overflow:hidden;font-size:13px;transform:rotate(-1deg)}
+.app .bar{background:#0d2fb0;color:#fff;display:flex;align-items:center;gap:8px;padding:9px 12px;font:600 14px "Space Grotesk",sans-serif}
+.app .bar s{width:9px;height:9px;border-radius:50%;background:#ffffff55;text-decoration:none}
+.app .bar span{margin-left:8px}
+.app .bar em{margin-left:auto;font:500 12px Inter,sans-serif;font-style:normal;background:#fff;color:#0d2fb0;padding:3px 9px;border-radius:6px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#d4dbf2;border-bottom:1px solid #d4dbf2}
+.figs div{background:#eef2ff;padding:8px 10px}
+.figs small{display:block;color:#5a6070;font-size:11px;line-height:1.2}
+.figs b{font:700 clamp(15px,1.8vw,22px) "Space Grotesk",sans-serif}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px}
+.cols h4{margin:0 0 6px;font:600 13px "Space Grotesk",sans-serif;display:flex;justify-content:space-between}
+.cols h4 small{color:#5a6070;font:500 11px Inter,sans-serif}
+.k{background:#fff;border:1px solid #dfe4f5;border-left:4px solid var(--c);border-radius:7px;padding:6px 8px;margin-bottom:6px}
+.k b{display:block;font-weight:600;line-height:1.3}
+.k span{color:#5a6070;font-size:11px}
+@media(max-width:520px){.figs{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr 1fr}.cols>div:last-child{display:none}}
+.under{color:#c9d4ff;font-size:13px;text-align:center;margin-top:12px}
+
+/* problem */
+.prob .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:860px){.prob .in{grid-template-columns:minmax(0,1fr)}}
+.pains{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.pains li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.pains li i{width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--hl) 28%,transparent);color:light-dark(#9a3d00,#ffb98c);display:grid;place-items:center;font:700 17px "Space Grotesk",sans-serif;font-style:normal}
+.pains b{display:block}
+.pains span{color:var(--mut)}
+svg.paper{width:100%;height:auto;display:block}
+
+/* steps */
+.steps{background:var(--zone)}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:36px;counter-reset:s}
+@media(max-width:760px){.st{grid-template-columns:minmax(0,1fr);gap:14px}}
+.st div{background:var(--card);padding:24px;border:1px solid var(--line);position:relative}
+.st div:first-child{border-radius:14px 0 0 14px}.st div:last-child{border-radius:0 14px 14px 0}
+@media(max-width:760px){.st div,.st div:first-child,.st div:last-child{border-radius:14px}}
+.st div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--co);color:#fff;font:700 20px "Space Grotesk",sans-serif;margin-bottom:16px}
+.st p{color:var(--mut);margin-top:8px}
+.pill{display:inline-block;margin-top:14px;padding:4px 10px;border-radius:99px;font-size:14px;font-weight:600;background:var(--zone)}
+
+/* features */
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,36px) clamp(20px,3vw,44px);margin-top:40px}
+@media(max-width:900px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.fg{grid-template-columns:minmax(0,1fr)}}
+.fg svg{width:44px;height:44px;margin-bottom:12px}
+.fg p{color:var(--mut);margin-top:8px}
+
+/* bill */
+.bill{background:#0d2fb0;color:#fff}
+.bill .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:860px){.bill .in{grid-template-columns:minmax(0,1fr)}}
+.bill .lead{color:#dfe6ff}
+.phone{background:#e9e2d6;border-radius:26px;padding:18px 14px;max-width:380px;margin:auto;box-shadow:0 24px 50px #0006;border:8px solid #10131c;width:100%}
+.msg{background:#dcf8c6;color:#111;border-radius:10px 2px 10px 10px;padding:10px 12px;font-size:14px;line-height:1.5;margin-left:auto;max-width:92%}
+.msg .r{display:flex;justify-content:space-between;gap:10px}
+.msg hr{border:0;border-top:1px dashed #9bb88a;margin:6px 0}
+.msg small{display:block;text-align:right;color:#5b6b58;font-size:11px;margin-top:4px}
+.chk{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.chk li::before{content:"";display:inline-block;width:10px;height:10px;background:var(--hl);border-radius:2px;margin-right:12px}
+
+/* pricing */
+.pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:36px;max-width:880px}
+@media(max-width:680px){.pr{grid-template-columns:minmax(0,1fr)}}
+.plan{border:1px solid var(--line);border-radius:16px;padding:28px;background:var(--card)}
+.plan.pro{border:2px solid var(--co);background:var(--zone)}
+.plan .amt{font:700 48px "Space Grotesk",sans-serif;margin:12px 0 2px}
+.plan .amt small{font:500 16px Inter,sans-serif;color:var(--mut)}
+.plan ul{padding-left:20px;margin:16px 0 22px;color:var(--mut)}
+.plan .btn{width:100%;background:var(--co);color:#fff}
+.plan:not(.pro) .btn{background:transparent;color:var(--ink);border-color:var(--line)}
+.note{color:var(--mut);font-size:14px;margin-top:14px}
+
+/* faq */
+.faq{background:var(--zone)}
+.qs{margin-top:30px;max-width:860px;display:grid;gap:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 20px}
+summary{cursor:pointer;font-weight:600;min-height:56px;display:flex;align-items:center;list-style:none}
+summary::after{content:"+";margin-left:auto;font:600 24px "Space Grotesk",sans-serif;color:var(--co)}
+details[open] summary::after{content:"–"}
+details p{padding-bottom:18px;color:var(--mut)}
+
+/* end */
+.end{background:var(--co);color:#fff;text-align:center}
+.end h2{margin:auto}
+.end .lead{color:#dfe6ff;margin-inline:auto}
+.end .cta{justify-content:center}
+.end .b1{background:var(--hl);color:#1a1206}
+footer{background:#08122f;color:#aeb8d6;font-size:14px;padding-block:22px;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+[hidden]{display:none!important}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="in">
+  <a class="logo" href="#top"><i><b></b></i>Editor Desk</a>
+  <nav><a href="#how">How it works</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+  <a class="btn" href="demo/">Try the demo</a>
+</div></header>
+
+<section class="hero band" id="top" style="padding-bottom:clamp(48px,6vw,88px)"><div class="in">
+  <div>
+    <h1>Track every edit, every client, <span class="hl">every rupee.</span></h1>
+    <p class="lead">Editor Desk is the work and payment book for freelance video editors. Your work list, your prices and the money clients still owe you, in one place on your phone and PC.</p>
+    <div class="cta">
+      <a class="btn b1" href="demo/">Try the free demo</a>
+      <a class="btn b2 wa" href="#" hidden>Get early access on WhatsApp</a>
+      <a class="btn b2" href="#how">See how it works</a>
+    </div>
+    <p class="small">No sign-up needed for the demo. Click around with sample clients.</p>
+  </div>
+  <div>
+    <div class="app" role="img" aria-label="Editor Desk work board with this month's earnings, pending payments and work cards in To do, Editing and Done columns">
+      <div class="bar"><s></s><s></s><s></s><span>Editor Desk</span><em>December</em></div>
+      <div class="figs">
+        <div><small>Earned this month</small><b>₹38,600</b></div>
+        <div><small>Received</small><b style="color:#0b7a3e">₹24,000</b></div>
+        <div><small>Pending payment</small><b style="color:#c2261b">₹14,600</b></div>
+        <div><small>Work not finished</small><b>6</b></div>
+      </div>
+      <div class="cols">
+        <div><h4>To do<small>3 · ₹2,100</small></h4>
+          <div class="k" style="--c:#e88b1a"><b>New year offer reel</b><span>FitLife Gym · Reel · ₹700</span></div>
+          <div class="k" style="--c:#0f6b5c"><b>Diet myths reel</b><span>Sunrise Clinic · Reel · ₹500</span></div>
+          <div class="k" style="--c:#6b4fd6"><b>Ring close-up</b><span>Shah Jewellers · Reel · ₹900</span></div></div>
+        <div><h4>Editing<small>2 · ₹3,100</small></h4>
+          <div class="k" style="--c:#e0569b"><b>Customer review reel</b><span>Bloom Cafe · Reel · ₹600</span></div>
+          <div class="k" style="--c:#0f6b5c"><b>Patient story podcast</b><span>Sunrise Clinic · Long · ₹2,500</span></div></div>
+        <div><h4>Done<small>38 this month</small></h4>
+          <div class="k" style="--c:#6b4fd6"><b>Bridal collection reel</b><span>Shah Jewellers · ₹900</span></div>
+          <div class="k" style="--c:#e88b1a"><b>Transformation reel</b><span>FitLife Gym · ₹700</span></div>
+          <div class="k" style="--c:#e0569b"><b>Menu launch reel</b><span>Bloom Cafe · ₹600</span></div></div>
+      </div>
+    </div>
+    <p class="under">Sample clients and numbers</p>
+  </div>
+</div></section>
+
+<section class="prob band"><div class="in">
+  <div>
+    <h2>Is your work still on paper and in a messy sheet?</h2>
+    <p class="lead">Most editors write the task list by hand, copy it into Google Sheets, and add up totals at month end. Things get missed.</p>
+    <ul class="pains">
+      <li><i>1</i><div><b>You write everything twice</b><span>Once in the notebook, again in the sheet.</span></div></li>
+      <li><i>2</i><div><b>"Done" does not mean "paid"</b><span>You can't see at a glance which client still owes you, and how much.</span></div></li>
+      <li><i>3</i><div><b>Prices live in your head</b><span>₹150 for one client, ₹900 for another. You type them again every time.</span></div></li>
+      <li><i>4</i><div><b>Totals by hand</b><span>Long scrolling sheets, and the maths at month end.</span></div></li>
+    </ul>
+  </div>
+  <svg class="paper" viewBox="0 0 560 460" role="img" aria-label="A handwritten task list with highlighter marks and crossed-out lines, next to a crowded spreadsheet">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef0f5"/></linearGradient></defs>
+    <g transform="rotate(-6 200 240)">
+      <rect x="54" y="48" width="300" height="390" rx="6" fill="#0002" transform="translate(10 12)"/>
+      <rect x="54" y="48" width="300" height="390" rx="6" fill="url(#g)" stroke="#c9cfdc"/>
+      <rect x="54" y="48" width="300" height="44" rx="6" fill="#1f5f3a"/>
+      <rect x="74" y="64" width="120" height="12" rx="3" fill="#ffffffcc"/>
+      <g stroke="#d9dde8"><line x1="54" y1="122" x2="354" y2="122"/><line x1="54" y1="156" x2="354" y2="156"/><line x1="54" y1="190" x2="354" y2="190"/><line x1="54" y1="224" x2="354" y2="224"/><line x1="54" y1="258" x2="354" y2="258"/><line x1="54" y1="292" x2="354" y2="292"/><line x1="54" y1="326" x2="354" y2="326"/><line x1="54" y1="360" x2="354" y2="360"/><line x1="54" y1="394" x2="354" y2="394"/><line x1="96" y1="92" x2="96" y2="438"/></g>
+      <g fill="#ff9a5c" opacity=".75"><rect x="104" y="98" width="190" height="20" rx="4"/><rect x="104" y="132" width="220" height="20" rx="4"/><rect x="104" y="166" width="160" height="20" rx="4"/><rect x="104" y="200" width="205" height="20" rx="4"/><rect x="104" y="268" width="180" height="20" rx="4"/><rect x="104" y="302" width="230" height="20" rx="4"/></g>
+      <g fill="none" stroke="#2a2f4a" stroke-width="3" stroke-linecap="round"><path d="M110 108c20-4 40 3 60-1s40 2 60-2 30 3 50 0"/><path d="M110 142c25-3 50 4 75-1s45 3 70-1 30 2 50 0"/><path d="M110 176c18-3 36 3 54-1s36 2 54-1 20 2 30 0"/><path d="M110 210c22-4 44 3 66-1s40 3 60-1 22 2 36 0"/><path d="M110 244c20-3 40 3 60 0s36 2 52-1"/><path d="M110 278c22-3 44 3 66 0s40 2 56-1"/><path d="M110 312c26-4 52 3 78-1s44 2 66 0 22 1 30 0"/><path d="M110 346c18-3 36 3 54 0s30 2 44-1"/><path d="M110 380c22-3 44 3 66 0"/></g>
+      <g stroke="#2a2f4a" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M104 176h170"/><path d="M104 312h200"/><path d="M66 108l6 6 10-14"/><path d="M66 142l6 6 10-14"/><path d="M66 210l6 6 10-14"/><path d="M66 278l6 6 10-14"/></g>
+    </g>
+    <g transform="translate(300 150) rotate(4)">
+      <rect x="6" y="8" width="240" height="250" rx="8" fill="#0002"/>
+      <rect width="240" height="250" rx="8" fill="#fff" stroke="#c9cfdc"/>
+      <rect width="240" height="30" rx="8" fill="#e8b830"/>
+      <g stroke="#e1e5ee">
+        <line x1="0" y1="56" x2="240" y2="56"/><line x1="0" y1="80" x2="240" y2="80"/><line x1="0" y1="104" x2="240" y2="104"/><line x1="0" y1="128" x2="240" y2="128"/><line x1="0" y1="152" x2="240" y2="152"/><line x1="0" y1="176" x2="240" y2="176"/><line x1="0" y1="200" x2="240" y2="200"/><line x1="0" y1="224" x2="240" y2="224"/>
+        <line x1="40" y1="30" x2="40" y2="250"/><line x1="150" y1="30" x2="150" y2="250"/><line x1="195" y1="30" x2="195" y2="250"/></g>
+      <g fill="#c5ccdb"><rect x="48" y="38" width="80" height="8" rx="3"/><rect x="48" y="62" width="92" height="8" rx="3"/><rect x="48" y="86" width="70" height="8" rx="3"/><rect x="48" y="110" width="88" height="8" rx="3"/><rect x="48" y="134" width="60" height="8" rx="3"/><rect x="48" y="158" width="84" height="8" rx="3"/><rect x="48" y="182" width="76" height="8" rx="3"/></g>
+      <g fill="#1f8a4c"><rect x="156" y="38" width="32" height="10" rx="5"/><rect x="156" y="62" width="32" height="10" rx="5"/><rect x="156" y="86" width="32" height="10" rx="5"/><rect x="156" y="110" width="32" height="10" rx="5"/><rect x="156" y="134" width="32" height="10" rx="5"/></g>
+      <circle cx="218" cy="236" r="26" fill="#c2261b"/>
+      <text x="218" y="246" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="30" fill="#fff">?</text>
+      <text x="120" y="244" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#5a6070">Paid or not?</text>
+    </g>
+  </svg>
+</div></section>
+
+<section class="steps band" id="how"><div class="in">
+  <h2>Three steps. That's the whole system.</h2>
+  <div class="st">
+    <div><h3>Add the work</h3><p>Pick the client, type the title, choose reel, long video or post. The price fills in from that client's rate card.</p><span class="pill">5 seconds</span></div>
+    <div><h3>Move it to Done</h3><p>One tap moves it from To do to Editing, Sent for review, and Done. Your whole day is on one board.</p><span class="pill">One tap</span></div>
+    <div><h3>Get paid</h3><p>See what each client owes this month and in total. Make a WhatsApp bill, and log the payment when it comes.</p><span class="pill">No maths</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="features"><div class="in">
+  <h2>Everything a freelance editor tracks, nothing more.</h2>
+  <div class="fg">
+    <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="6" width="11" height="32" rx="3" fill="#1240e0"/><rect x="16.5" y="6" width="11" height="22" rx="3" fill="#1240e0" opacity=".6"/><rect x="31" y="6" width="11" height="14" rx="3" fill="#ff9a5c"/></svg><h3>Work board</h3><p>To do, Editing, Sent for review and Done, for all clients together or one at a time.</p></div>
+    <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="8" width="36" height="28" rx="4" fill="none" stroke="#1240e0" stroke-width="3"/><path d="M12 18h20M12 26h12" stroke="#1240e0" stroke-width="3" stroke-linecap="round"/><circle cx="33" cy="27" r="6" fill="#ff9a5c"/></svg><h3>Rate card per client</h3><p>Set reel, long video and post prices once for each client. New work is priced for you.</p></div>
+    <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="#1240e0" stroke-width="4" opacity=".25"/><path d="M22 4a18 18 0 0 1 17 23" fill="none" stroke="#1240e0" stroke-width="4" stroke-linecap="round"/><path d="M39 27a18 18 0 0 1-9 11" fill="none" stroke="#ff9a5c" stroke-width="4" stroke-linecap="round"/></svg><h3>Pending payments</h3><p>Work done, money received and money pending, per client, per month and across all months.</p></div>
+    <div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 8h32v22H18l-8 7v-7H6z" fill="#1240e0"/><path d="M13 16h18M13 22h11" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><h3>WhatsApp bill</h3><p>One button writes a clean monthly bill: every item, total, received and pending. Copy and send.</p></div>
+    <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="8" width="28" height="20" rx="3" fill="none" stroke="#1240e0" stroke-width="3"/><path d="M10 34h12" stroke="#1240e0" stroke-width="3" stroke-linecap="round"/><rect x="28" y="14" width="14" height="24" rx="3" fill="#ff9a5c"/></svg><h3>Phone and PC</h3><p>Add work the moment a client messages you, and check totals later on your computer.</p></div>
+    <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="19" width="28" height="21" rx="4" fill="#1240e0"/><path d="M14 19v-5a8 8 0 0 1 16 0v5" fill="none" stroke="#1240e0" stroke-width="4"/><circle cx="22" cy="29" r="3.5" fill="#ff9a5c"/></svg><h3>Private to you</h3><p>Your clients, prices and payments are saved to your account and are not shared with anyone.</p></div>
+  </div>
+</div></section>
+
+<section class="bill band"><div class="in">
+  <div>
+    <h2>Send a clear bill in one tap.</h2>
+    <p class="lead">At month end, open the client and press Make bill. Editor Desk lists every item with its date and price, and shows what's already paid and what's pending.</p>
+    <ul class="chk"><li>No more adding up by hand</li><li>Clients see exactly what they're paying for</li><li>Fewer "how much do I owe?" calls</li></ul>
+  </div>
+  <div class="phone" role="img" aria-label="A monthly bill sent as a WhatsApp message">
+    <div class="msg">
+      <b>Bloom Cafe: December bill</b><hr>
+      <div class="r"><span>01-12 New menu launch reel</span><span>₹600</span></div>
+      <div class="r"><span>04-12 Coffee art slow-mo</span><span>₹600</span></div>
+      <div class="r"><span>06-12 Weekend offer post</span><span>₹200</span></div>
+      <div class="r"><span>09-12 Customer review reel</span><span>₹600</span></div><hr>
+      <div class="r"><b>Total</b><b>₹2,000</b></div>
+      <div class="r"><span>Received</span><span>₹1,000</span></div>
+      <div class="r"><b>Pending</b><b>₹1,000</b></div>
+      <small>Sample bill · 7:30 pm ✓✓</small>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="pricing"><div class="in">
+  <h2>Simple pricing.</h2>
+  <div class="pr">
+    <div class="plan"><h3>Starter</h3><div class="amt">Free</div><p style="color:var(--mut)">For trying it with your first client.</p>
+      <ul><li>1 client</li><li>Work board and rate card</li><li>Payments and bills</li></ul>
+      <a class="btn" href="demo/">Try the demo</a></div>
+    <div class="plan pro"><h3>Pro</h3><div class="amt">₹199<small> / month</small></div><p style="color:var(--mut)">For editors with many clients.</p>
+      <ul><li>Unlimited clients and work</li><li>All months, all payment history</li><li>WhatsApp bills for every client</li></ul>
+      <a class="btn" href="demo/">Start with the demo</a></div>
+  </div>
+  <p class="note">Early-access prices. They may change before the full launch.</p>
+</div></section>
+
+<section class="faq band" id="faq"><div class="in">
+  <h2>Questions</h2>
+  <div class="qs">
+    <details><summary>Who is Editor Desk for?</summary><p>Freelance video editors first, and anyone who does client work item by item: designers, photographers and social media managers.</p></details>
+    <details><summary>Do I need to install anything?</summary><p>No. It opens in the browser on your phone or PC. You can also add it to your computer like an app.</p></details>
+    <details><summary>Can I try it before paying?</summary><p>Yes. The demo is full of sample clients, and you can use every button. Nothing you change in the demo is saved.</p></details>
+    <details><summary>Can I bring my old Google Sheet data?</summary><p>Yes. Your past work and prices can be imported so you start with your real history.</p></details>
+    <details><summary>Who can see my data?</summary><p>Only you. Your clients, prices and payments are saved to your account, not shared.</p></details>
+  </div>
+</div></section>
+
+<section class="end band"><div class="in">
+  <h2>Close the notebook. Open Editor Desk.</h2>
+  <p class="lead">Built by a working video editor who was tired of paper lists and month-end maths.</p>
+  <div class="cta"><a class="btn b1" href="demo/">Try the free demo</a><a class="btn b2 wa" href="#" hidden style="border-color:#ffffff99;color:#fff">Get early access on WhatsApp</a></div>
+</div></section>
+
+<footer><div class="in"><span>Editor Desk</span><span>Work and payment book for freelance editors</span></div></footer>
+
+<script>
+{
+/* Set the WhatsApp number (country code + number, digits only) to show the early-access buttons. */
+const WA='917698929177';
+if(/^\d{10,15}$/.test(WA)){
+  for(const a of document.querySelectorAll('a.wa')){a.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hi, I want early access to Editor Desk');a.hidden=false}
+}
+}
+</script>
+</body></html>

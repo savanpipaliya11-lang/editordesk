@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editor Desk</title>
+<meta name="claude:search" content="Installable offline version of Editor Desk that saves data on this computer. Editor Desk is a work and payment tracker for a freelance video editor. Add edit jobs per client, move them from To do to Done on a board, and see auto-priced monthly totals, payments received and money still pending per client. A simple kanban board plus billing ledger with copyable WhatsApp bills.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1240e0">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0b0f,#e9ecf5);--mut:light-dark(#555c6e,#9ea7bc);--zone:light-dark(#eef2ff,#131a30);--line:light-dark(#d4dbf2,#27324f);--co:#1240e0;--card:light-dark(#ffffff,#0f1426);--ok:light-dark(#0b7a3e,#4cc982);--due:light-dark(#c2261b,#ff8174)}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+.pad{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+header{background:var(--co);color:#fff;padding-block:12px}
+.hrow{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;max-width:2200px;margin:auto}
+header h1{font-size:clamp(26px,4vw,36px);margin-right:auto}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:0 14px;border-radius:8px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{background:#fff;color:var(--co)}
+.mon{display:flex;align-items:center;gap:4px}
+.mon button{background:transparent;color:#fff;border:1px solid #ffffff70;width:44px;padding:0}
+.mon b{min-width:8.6em;text-align:center}
+button,select,input,textarea{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}
+button.pri{background:var(--co);border-color:var(--co);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #7f9cff;outline-offset:2px}
+input,select,textarea{min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+input[type=color]{padding:2px 4px}
+textarea{padding:10px;min-height:220px;font:14px/1.5 Inter,sans-serif}
+label{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:500}
+main{max-width:2200px;margin:auto;padding-block:16px 70px}
+#note{margin:0 0 12px;color:var(--mut);font-size:14px}
+#note:empty{display:none}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fig{background:var(--zone);padding:14px 16px}
+.fig span{font-size:13px;color:var(--mut)}
+.fig .big{font-size:clamp(26px,3.4vw,38px);margin-top:6px}
+.due{color:var(--due)}.ok{color:var(--ok)}
+.add{display:grid;grid-template-columns:1.1fr 2.4fr 1fr .9fr 1.1fr auto;gap:10px;align-items:end;margin-top:14px;padding:14px;background:var(--zone);border-radius:12px}
+@media(max-width:880px){.add{grid-template-columns:1fr 1fr}.add .t,.add button{grid-column:1/-1}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px;align-items:center}
+.chip{min-height:40px;padding:0 13px;border-radius:99px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle;background:var(--c)}
+.bar input{max-width:240px;margin-left:auto}
+@media(max-width:600px){.bar input{max-width:none;margin-left:0}}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:1000px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.board{grid-template-columns:minmax(0,1fr)}}
+.col{background:var(--zone);border-radius:12px;padding:10px;min-height:150px}
+.col h3{font-size:19px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:4px 4px 10px}
+.col h3 small{font:500 13px Inter,sans-serif;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 10px 8px;margin-bottom:8px}
+.card .tt{font-weight:600;overflow-wrap:anywhere}
+.meta{font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:2px}
+.meta b{color:var(--ink);font-weight:600}
+.acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.acts button{min-height:38px;font-size:14px;padding:0 10px}
+.acts .nx{flex:1}
+.empty{color:var(--mut);font-size:14px;padding:6px 4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+.pc{background:var(--zone);border-radius:12px;padding:16px;border-top:6px solid var(--c)}
+.pc h3{font-size:24px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+.row.tot{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:600}
+.meter{height:10px;background:var(--line);border-radius:99px;margin:10px 0 4px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok)}
+.pc .acts button{flex:1}
+h2{font-size:clamp(24px,3vw,32px);margin:30px 0 12px}
+.payf{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1.6fr auto;gap:10px;align-items:end;padding:14px;background:var(--zone);border-radius:12px}
+@media(max-width:880px){.payf{grid-template-columns:1fr 1fr}.payf .w,.payf button{grid-column:1/-1}}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mut);font-weight:500}
+td.n,th.n{text-align:right}
+td button{min-height:36px;font-size:14px}
+.rates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+@media(max-width:480px){.rates{grid-template-columns:1fr 1fr}}
+.two{display:grid;grid-template-columns:1fr 90px;gap:8px}
+dialog{border:0;border-radius:14px;padding:0;width:min(580px,94vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#000a}
+dialog form{padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+dialog h3{grid-column:1/-1;font-size:24px}
+dialog .full{grid-column:1/-1}
+dialog .foot{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+dialog .foot .del{margin-right:auto;color:var(--due)}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:10px;display:flex;gap:12px;align-items:center;z-index:9;max-width:92vw}
+#toast button{min-height:36px}
+[hidden]{display:none!important}
+@media(min-width:1100px){body{zoom:1.2}}
+@media(min-width:1700px){body{zoom:1.35}}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}.stack td:empty{display:none}td.n{text-align:start}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="pad"><div class="hrow">
+  <h1>Editor Desk</h1>
+  <div class="mon"><button id="mPrev" aria-label="Previous month">‹</button><b id="mLbl"></b><button id="mNext" aria-label="Next month">›</button></div>
+  <button id="instBtn" hidden style="background:#ff9a5c;border-color:#ff9a5c;color:#1a1206">Install on this PC</button>
+  <nav><a href="#work" data-v="work">Work</a><a href="#payments" data-v="payments">Payments</a><a href="#clients" data-v="clients">Clients</a></nav>
+</div></header>
+
+<main class="pad">
+  <p id="note">Loading your data…</p>
+  <section class="figs" id="figs"></section>
+
+  <section id="vWork">
+    <form class="add" id="addf">
+      <label>Client<select id="aClient"></select></label>
+      <label class="t">Work title<input id="aTitle" placeholder="e.g. 21 Testimonial reel" autocomplete="off" required></label>
+      <label>Type<select id="aType"></select></label>
+      <label>Price ₹<input id="aPrice" type="number" inputmode="numeric" min="0" step="1"></label>
+      <label>Date<input id="aDate" type="date"></label>
+      <button class="pri" type="submit">Add work</button>
+    </form>
+    <div class="bar" id="chips"></div>
+    <div class="board" id="board"></div>
+  </section>
+
+  <section id="vPay" hidden>
+    <h2 id="payH">Payments</h2>
+    <div class="grid2" id="pcards"></div>
+    <h2>Add a payment</h2>
+    <form class="payf" id="payf">
+      <label>Client<select id="pClient"></select></label>
+      <label>Amount ₹<input id="pAmt" type="number" inputmode="numeric" min="1" step="1" required></label>
+      <label>Received on<input id="pDate" type="date" required></label>
+      <label>For month<input id="pFor" type="month" required></label>
+      <label class="w">Note<input id="pNote" placeholder="e.g. GPay, cash" autocomplete="off"></label>
+      <button class="pri" type="submit">Save payment</button>
+    </form>
+    <h2 id="plH">Payments received</h2>
+    <div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Client</th><th>For month</th><th>Note</th><th class="n">Amount</th><th></th></tr></thead><tbody id="plist"></tbody></table></div>
+  </section>
+
+  <section id="vCli" hidden>
+    <h2>Clients and rate cards</h2>
+    <p style="color:var(--mut);margin-top:-4px">The rate fills the price automatically when you add work. You can still change the price on any item.</p>
+    <div class="grid2" id="clist"></div>
+    <div class="bar"><button class="pri" id="addCli">Add client</button></div>
+    <h2>Your data</h2>
+    <p style="color:var(--mut);margin-top:-4px">Everything is saved on this computer, in this browser. Make a backup every week, and use it to move your data to a new PC.</p>
+    <div class="bar"><button id="bkBtn">Download backup</button><label class="chip" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:16px;font-weight:600;cursor:pointer">Restore backup<input id="rsFile" type="file" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0"></label></div>
+  </section>
+</main>
+
+<dialog id="dlg"><form id="dform" method="dialog">
+  <h3>Edit work</h3>
+  <label class="full">Title<input id="dTitle" required autocomplete="off"></label>
+  <label>Client<select id="dClient"></select></label>
+  <label>Type<select id="dType"></select></label>
+  <label>Status<select id="dStatus"></select></label>
+  <label>Date<input id="dDate" type="date"></label>
+  <label>Price ₹<input id="dPrice" type="number" min="0" step="1"></label>
+  <label>Length (mm:ss)<input id="dDur" placeholder="e.g. 02:30" autocomplete="off"></label>
+  <label class="full">Note<input id="dNote" autocomplete="off"></label>
+  <div class="foot"><button type="button" class="del" id="dDel">Delete</button><button type="button" id="dCancel">Cancel</button><button class="pri" type="submit">Save</button></div>
+</form></dialog>
+
+<dialog id="bdlg"><form method="dialog">
+  <h3 id="bH">Bill</h3>
+  <label class="full">Copy and paste in WhatsApp<textarea id="bText" readonly></textarea></label>
+  <div class="foot"><button type="button" id="bClose">Close</button><button class="pri" type="button" id="bCopy">Copy bill</button></div>
+</form></dialog>
+
+<dialog id="rdlg"><form method="dialog"><h3>Restore this backup?</h3><p class="full" id="rsInfo"></p><p class="full" style="color:var(--due)">This replaces all data in Editor Desk on this PC.</p><div class="foot"><button type="button" id="rsNo">Cancel</button><button type="button" class="pri" id="rsYes">Replace my data</button></div></form></dialog>
+
+<div id="toast" hidden><span id="tMsg"></span><button id="tUndo">Undo</button></div>
+
+<script>
+window.localDb=(()=>{
+const KEY='editordesk-v1';
+let store;
+try{store=JSON.parse(localStorage.getItem(KEY)||'null')}catch{store=null}
+if(!store||typeof store!=='object')store={};
+for(const c of ['clients','tasks','payments'])if(!store[c]||typeof store[c]!=='object')store[c]={};
+const subs={};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));return true}catch{return false}};
+const snap=c=>({docs:Object.entries(store[c]).map(([id,x])=>({id,data:()=>x})),metadata:{fromCache:false}});
+const fire=c=>(subs[c]||[]).forEach(f=>setTimeout(()=>f(snap(c)),0));
+const fail=()=>Promise.reject({code:'quota_exceeded'});
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const doc=p=>{const [c,id]=p.split('/');return{
+  update:async x=>{store[c][id]={...store[c][id],...x};if(!save())return fail();fire(c)},
+  set:async x=>{store[c][id]={...x};if(!save())return fail();fire(c)},
+  delete:async()=>{delete store[c][id];save();fire(c)}}};
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}
+return{
+  collection:c=>({onSnapshot:f=>{(subs[c]=subs[c]||[]).push(f);setTimeout(()=>f(snap(c)),20);return()=>{}},
+    add:async x=>{const id=nid();store[c][id]={...x};if(!save())return fail();fire(c);return doc(c+'/'+id)}}),
+  doc,
+  dump:()=>JSON.parse(JSON.stringify({app:'Editor Desk',version:1,saved:new Date().toISOString(),...store})),
+  replaceAll:o=>{for(const c of ['clients','tasks','payments'])store[c]=o[c]&&typeof o[c]==='object'?o[c]:{};save();['clients','tasks','payments'].forEach(fire)}
+};})();
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const col=c=>/^#[0-9a-f]{3,8}$/i.test(c||'')?c:'#8a8f99';
+const TYPES=[['reel','Reel'],['long','Long video'],['post','Post'],['other','Other']];
+const TL=Object.fromEntries(TYPES);
+const ST=[['todo','To do'],['edit','Editing'],['review','Sent for review'],['done','Done']];
+const SL=Object.fromEntries(ST);
+const pad=n=>String(n).padStart(2,'0');
+const now=new Date();
+const today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+let month=today.slice(0,7);
+const S={clients:[],tasks:[],pays:[],cf:'all',q:''};
+let db=null,undoFn=null,tTimer=0,editId=null,touched=false,cliDrawn='';
+const rs=n=>'₹'+Math.round(+n||0).toLocaleString('en-IN');
+const rp=n=>n<0?rs(-n)+' advance':rs(n);
+const mName=m=>{const [y,mo]=m.split('-');return new Date(+y,+mo-1,1).toLocaleString('en-IN',{month:'long',year:'numeric'})};
+const dShort=d=>d?d.slice(8,10)+'-'+d.slice(5,7):'';
+const cl=id=>S.clients.find(c=>c.id===id)||{id,name:'Unknown client',color:'#8a8f99',rates:{}};
+const clients=()=>S.clients.slice().sort((a,b)=>(a.order??99)-(b.order??99)||String(a.name).localeCompare(b.name));
+const sum=(a,f)=>a.reduce((s,x)=>s+(+f(x)||0),0);
+const isDone=t=>t.status==='done';
+
+const opts=(list,val)=>list.map(([v,l])=>`<option value="${esc(v)}"${v===val?' selected':''}>${esc(l)}</option>`).join('');
+const cliOpts=val=>opts(clients().map(c=>[c.id,c.name]),val);
+
+function toast(msg,undo){
+  $('#tMsg').textContent=msg;undoFn=undo||null;$('#tUndo').hidden=!undo;$('#toast').hidden=false;
+  clearTimeout(tTimer);tTimer=setTimeout(()=>{$('#toast').hidden=true;undoFn=null},6000);
+}
+const fail=e=>toast('Could not save: '+(e&&e.code==='quota_exceeded'?'storage is full':'please try again'));
+
+/* ---------- figures ---------- */
+function drawFigs(){
+  const inM=S.tasks.filter(t=>isDone(t)&&String(t.date||'').startsWith(month));
+  const earned=sum(inM,t=>t.price);
+  const recv=sum(S.pays.filter(p=>p.forMonth===month),p=>p.amount);
+  const owed=sum(S.tasks.filter(isDone),t=>t.price)-sum(S.pays,p=>p.amount);
+  const left=S.tasks.filter(t=>!isDone(t)).length;
+  const F=[[`Earned in ${mName(month)}`,rs(earned),''],[`Received for ${mName(month)}`,rs(recv),'ok'],['Pending payment, all months',rp(owed),owed>0?'due':'ok'],['Work not finished',String(left),'']];
+  $('#figs').innerHTML=F.map(([l,v,c])=>`<div class="fig"><span>${esc(l)}</span><div class="big ${c}">${esc(v)}</div></div>`).join('');
+}
+
+/* ---------- work board ---------- */
+function drawWork(){
+  const cs=clients();
+  $('#chips').innerHTML=[['all','All clients','']].concat(cs.map(c=>[c.id,c.name,col(c.color)])).map(([id,n,c])=>
+    `<button class="chip" data-cf="${esc(id)}" aria-pressed="${S.cf===id}">${c?`<i class="dot" style="--c:${c}"></i>`:''}${esc(n)}</button>`).join('')+
+    `<input id="q" type="search" placeholder="Search work" aria-label="Search work" value="${esc(S.q)}">`;
+  drawBoard();
+}
+function drawBoard(){
+  const q=S.q.trim().toLowerCase();
+  const list=S.tasks.filter(t=>(S.cf==='all'||t.client===S.cf)&&(!q||String(t.title).toLowerCase().includes(q)));
+  $('#board').innerHTML=ST.map(([k,l],i)=>{
+    let items=list.filter(t=>(t.status||'todo')===k);
+    if(k==='done')items=items.filter(t=>String(t.date||'').startsWith(month)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+    else items.sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+    const nxt=ST[i+1];
+    const cards=items.map(t=>{const c=cl(t.client);return `<div class="card" style="--c:${col(c.color)}">
+      <div class="tt">${esc(t.title)}</div>
+      <div class="meta"><span>${esc(c.name)}</span><span>${esc(TL[t.type]||t.type)}</span><span>${esc(dShort(t.date))}</span>${t.dur?`<span>${esc(t.dur)}</span>`:''}<b>${esc(rs(t.price))}</b></div>
+      <div class="acts">${nxt?`<button class="nx" data-nx="${esc(t.id)}" data-to="${nxt[0]}">Move to ${esc(nxt[1])}</button>`:`<button class="nx" data-nx="${esc(t.id)}" data-to="todo">Reopen</button>`}<button data-ed="${esc(t.id)}">Edit</button></div></div>`}).join('');
+    const head=k==='done'?`${items.length} in ${esc(mName(month).split(' ')[0])}`:`${items.length} · ${esc(rs(sum(items,t=>t.price)))}`;
+    return `<div class="col"><h3>${esc(l)}<small>${head}</small></h3>${cards||`<div class="empty">${k==='todo'?'Nothing waiting. Add work above.':'Nothing here.'}</div>`}</div>`;
+  }).join('');
+}
+
+/* ---------- payments ---------- */
+function bill(c){
+  const items=S.tasks.filter(t=>t.client===c.id&&isDone(t)&&String(t.date||'').startsWith(month)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  const tot=sum(items,t=>t.price),rec=sum(S.pays.filter(p=>p.client===c.id&&p.forMonth===month),p=>p.amount);
+  return `*${c.name}: ${mName(month)} bill*\n\n`+items.map((t,i)=>`${i+1}. ${dShort(t.date)}  ${t.title} (${TL[t.type]||t.type})  ${rs(t.price)}`).join('\n')+
+    `\n\n*Total: ${rs(tot)}*\nReceived: ${rs(rec)}\n*Pending: ${rs(tot-rec)}*\n\nThank you!`;
+}
+function drawPay(){
+  $('#payH').textContent=`Payments for ${mName(month)}`;
+  $('#plH').textContent=`Payments received for ${mName(month)}`;
+  $('#pcards').innerHTML=clients().map(c=>{
+    const work=sum(S.tasks.filter(t=>t.client===c.id&&isDone(t)&&String(t.date||'').startsWith(month)),t=>t.price);
+    const rec=sum(S.pays.filter(p=>p.client===c.id&&p.forMonth===month),p=>p.amount);
+    const all=sum(S.tasks.filter(t=>t.client===c.id&&isDone(t)),t=>t.price)-sum(S.pays.filter(p=>p.client===c.id),p=>p.amount);
+    const pct=work>0?Math.min(100,rec/work*100):0;
+    return `<div class="pc" style="--c:${col(c.color)}"><h3>${esc(c.name)}</h3>
+      <div class="row"><span>Work done</span><b>${esc(rs(work))}</b></div>
+      <div class="row"><span>Received</span><b class="ok">${esc(rs(rec))}</b></div>
+      <div class="meter" aria-hidden="true"><i style="width:${pct.toFixed(1)}%"></i></div>
+      <div class="row"><span>Pending this month</span><b class="${work-rec>0?'due':''}">${esc(rp(work-rec))}</b></div>
+      <div class="row tot"><span>Pending, all months</span><span class="${all>0?'due':''}">${esc(rp(all))}</span></div>
+      <div class="acts"><button data-pay="${esc(c.id)}">Add payment</button><button data-bill="${esc(c.id)}">Make bill</button></div></div>`}).join('')||'<p class="empty">Add a client first.</p>';
+  const ps=S.pays.filter(p=>p.forMonth===month).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  $('#plist').innerHTML=ps.map(p=>`<tr><td>${esc(dShort(p.date))}</td><td>${esc(cl(p.client).name)}</td><td>${esc(p.forMonth?mName(p.forMonth):'')}</td><td>${esc(p.note)}</td><td class="n"><b>${esc(rs(p.amount))}</b></td><td class="n"><button data-pdel="${esc(p.id)}">Delete</button></td></tr>`).join('')||
+    `<tr><td colspan="6" class="empty">No payments saved for ${esc(mName(month))} yet.</td></tr>`;
+}
+
+/* ---------- clients ---------- */
+function drawCli(force){
+  const key=JSON.stringify(S.clients);
+  if(!force&&(key===cliDrawn||$('#clist').contains(document.activeElement)))return;
+  cliDrawn=key;
+  $('#clist').innerHTML=clients().map(c=>`<form class="pc" data-cid="${esc(c.id)}" style="--c:${col(c.color)}">
+    <div class="two"><label>Name<input name="name" value="${esc(c.name)}" required autocomplete="off"></label><label>Colour<input name="color" type="color" value="${esc(col(c.color))}"></label></div>
+    <div class="rates">${TYPES.map(([k,l])=>`<label>${esc(l)} ₹<input name="r_${k}" type="number" min="0" step="1" value="${esc((c.rates||{})[k]??'')}"></label>`).join('')}</div>
+    <div class="acts"><button class="pri" type="submit">Save</button></div></form>`).join('')||'<p class="empty">No clients yet.</p>';
+}
+
+/* ---------- selects ---------- */
+function fillSelects(){
+  for(const id of ['#aClient','#pClient','#dClient']){const el=$(id),v=el.value;el.innerHTML=cliOpts(v);if(v&&[...el.options].some(o=>o.value===v))el.value=v}
+}
+function autoPrice(){
+  if(touched)return;
+  const r=(cl($('#aClient').value).rates||{})[$('#aType').value];
+  $('#aPrice').value=r??'';
+}
+
+function drawAll(){
+  $('#mLbl').textContent=mName(month);
+  drawFigs();drawWork();drawPay();drawCli();
+}
+
+/* ---------- views ---------- */
+function route(){
+  const v=['work','payments','clients'].includes(location.hash.slice(1))?location.hash.slice(1):'work';
+  $('#vWork').hidden=v!=='work';$('#vPay').hidden=v!=='payments';$('#vCli').hidden=v!=='clients';
+  document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+}
+addEventListener('hashchange',route);
+
+/* ---------- events ---------- */
+$('#mPrev').onclick=()=>{const [y,m]=month.split('-').map(Number);const d=new Date(y,m-2,1);month=`${d.getFullYear()}-${pad(d.getMonth()+1)}`;drawAll()};
+$('#mNext').onclick=()=>{const [y,m]=month.split('-').map(Number);const d=new Date(y,m,1);month=`${d.getFullYear()}-${pad(d.getMonth()+1)}`;drawAll()};
+$('#tUndo').onclick=()=>{const f=undoFn;$('#toast').hidden=true;undoFn=null;if(f)f()};
+
+$('#aType').innerHTML=opts(TYPES,'reel');
+$('#dType').innerHTML=opts(TYPES);
+$('#dStatus').innerHTML=opts(ST);
+$('#aDate').value=today;$('#pDate').value=today;$('#pFor').value=month;
+$('#aClient').onchange=()=>{touched=false;autoPrice()};
+$('#aType').onchange=()=>{touched=false;autoPrice()};
+$('#aPrice').oninput=()=>{touched=true};
+
+$('#addf').onsubmit=async e=>{
+  e.preventDefault();if(!db)return toast('Sign in to Claude to save');
+  const t={client:$('#aClient').value,title:$('#aTitle').value.trim(),type:$('#aType').value,price:+$('#aPrice').value||0,date:$('#aDate').value||today,status:'todo',dur:'',note:'',created:Date.now()};
+  if(!t.client||!t.title)return;
+  $('#aTitle').value='';touched=false;autoPrice();$('#aTitle').focus();
+  try{await db.collection('tasks').add(t);toast('Added: '+t.title)}catch(err){fail(err)}
+};
+
+$('#vWork').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.cf){S.cf=b.dataset.cf;drawWork();return}
+  if(b.dataset.nx&&db){
+    const id=b.dataset.nx,t=S.tasks.find(x=>x.id===id);if(!t)return;
+    const prev=t.status||'todo',to=b.dataset.to;
+    try{await db.doc('tasks/'+id).update({status:to});toast(`${t.title}: ${SL[to]}`,()=>db.doc('tasks/'+id).update({status:prev}).catch(fail))}catch(err){fail(err)}
+  }
+  if(b.dataset.ed)openEdit(b.dataset.ed);
+});
+$('#vWork').addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;drawBoard()}});
+
+function openEdit(id){
+  const t=S.tasks.find(x=>x.id===id);if(!t)return;editId=id;
+  $('#dTitle').value=t.title||'';$('#dClient').value=t.client;$('#dType').value=t.type||'reel';$('#dStatus').value=t.status||'todo';
+  $('#dDate').value=t.date||'';$('#dPrice').value=t.price??'';$('#dDur').value=t.dur||'';$('#dNote').value=t.note||'';
+  $('#dlg').showModal();
+}
+$('#dCancel').onclick=()=>$('#dlg').close();
+$('#dform').onsubmit=async e=>{
+  e.preventDefault();if(!db||!editId)return;
+  const patch={title:$('#dTitle').value.trim(),client:$('#dClient').value,type:$('#dType').value,status:$('#dStatus').value,date:$('#dDate').value,price:+$('#dPrice').value||0,dur:$('#dDur').value.trim(),note:$('#dNote').value.trim()};
+  $('#dlg').close();
+  try{await db.doc('tasks/'+editId).update(patch);toast('Saved')}catch(err){fail(err)}
+};
+$('#dDel').onclick=async()=>{
+  const t=S.tasks.find(x=>x.id===editId);$('#dlg').close();if(!t||!db)return;
+  const {id,...data}=t;
+  try{await db.doc('tasks/'+id).delete();toast('Deleted: '+t.title,()=>db.doc('tasks/'+id).set(data).catch(fail))}catch(err){fail(err)}
+};
+
+$('#vPay').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pay){$('#pClient').value=b.dataset.pay;$('#pFor').value=month;$('#pAmt').focus();$('#payf').scrollIntoView({behavior:'smooth',block:'center'})}
+  if(b.dataset.bill){const c=cl(b.dataset.bill);$('#bH').textContent=`${c.name}: ${mName(month)}`;$('#bText').value=bill(c);$('#bdlg').showModal()}
+  if(b.dataset.pdel&&db){
+    const p=S.pays.find(x=>x.id===b.dataset.pdel);if(!p)return;const {id,...data}=p;
+    try{await db.doc('payments/'+id).delete();toast('Payment deleted',()=>db.doc('payments/'+id).set(data).catch(fail))}catch(err){fail(err)}
+  }
+});
+$('#payf').onsubmit=async e=>{
+  e.preventDefault();if(!db)return toast('Sign in to Claude to save');
+  const p={client:$('#pClient').value,amount:+$('#pAmt').value||0,date:$('#pDate').value||today,forMonth:$('#pFor').value||month,note:$('#pNote').value.trim(),created:Date.now()};
+  if(!p.client||p.amount<=0)return;
+  $('#pAmt').value='';$('#pNote').value='';
+  try{await db.collection('payments').add(p);toast(`Saved ${rs(p.amount)} from ${cl(p.client).name}`)}catch(err){fail(err)}
+};
+$('#bClose').onclick=()=>$('#bdlg').close();
+$('#bCopy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('#bText').value);toast('Bill copied. Paste it in WhatsApp.')}
+  catch{$('#bText').select();toast('Copy was blocked. The text is selected: press Ctrl+C.')}
+};
+
+$('#clist').addEventListener('submit',async e=>{
+  e.preventDefault();if(!db)return;
+  const f=e.target,id=f.dataset.cid,fd=new FormData(f);
+  const rates={};for(const [k] of TYPES){const v=fd.get('r_'+k);if(v!==''&&v!=null)rates[k]=+v}
+  const c=S.clients.find(x=>x.id===id)||{};
+  try{await db.doc('clients/'+id).set({name:String(fd.get('name')).trim()||'Client',color:col(fd.get('color')),rates,order:c.order??99});document.activeElement?.blur();toast('Client saved');drawCli(true)}catch(err){fail(err)}
+});
+$('#addCli').onclick=async()=>{
+  if(!db)return;
+  try{await db.collection('clients').add({name:'New client',color:'#6b5bd6',rates:{reel:500},order:S.clients.length});drawCli(true);toast('Client added. Set the name and rates, then Save.')}catch(err){fail(err)}
+};
+
+/* ---------- data ---------- */
+route();drawAll();
+const note=$('#note');
+const loadT=setTimeout(()=>{note.textContent='Your data cannot be reached yet. Check your internet; it will load by itself.'},10000);
+const got={clients:0,tasks:0,payments:0};
+function listen(name,key){
+  db.collection(name).onSnapshot(s=>{
+    S[key]=s.docs.map(d=>({id:d.id,...d.data()}));
+    if(!s.metadata.fromCache){got[name]=1;if(got.clients&&got.tasks&&got.payments){clearTimeout(loadT);note.textContent=S.clients.length?'':'Welcome! Start on the Clients screen: add your first client and their rates.'}}
+    if(key==='clients'){fillSelects();autoPrice()}
+    if(!$('#dlg').open||key!=='tasks')drawAll();else{drawFigs();drawPay()}
+  },e=>{clearTimeout(loadT);note.textContent='Data stopped loading ('+(e&&e.code||'error')+'). Reload the page to try again.'});
+}
+(async()=>{
+  db=window.localDb
+  if(!db){clearTimeout(loadT);note.textContent='Saving needs Claude sign-in. Open this page from your Claude account.';return}
+  listen('clients','clients');listen('tasks','tasks');listen('payments','pays');
+})();
+}
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const t=new Date(),stamp=`${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`;
+const say=m=>{$('#tMsg').textContent=m;$('#tUndo').hidden=true;$('#toast').hidden=false;setTimeout(()=>$('#toast').hidden=true,5000)};
+$('#bkBtn').onclick=()=>{
+  const blob=new Blob([JSON.stringify(window.localDb.dump(),null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`editordesk-backup-${stamp}.json`;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  say('Backup saved to your Downloads folder.');
+};
+let pending=null;
+$('#rsFile').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const o=JSON.parse(await f.text());if(!o||typeof o!=='object'||!o.clients||!o.tasks)throw 0;
+    pending=o;$('#rsInfo').textContent=`${Object.keys(o.clients).length} clients, ${Object.keys(o.tasks).length} work items, ${Object.keys(o.payments||{}).length} payments`;$('#rdlg').showModal();
+  }catch{say('This file is not an Editor Desk backup.')}
+};
+$('#rsNo').onclick=()=>{pending=null;$('#rdlg').close()};
+$('#rsYes').onclick=()=>{if(pending)window.localDb.replaceAll(pending);pending=null;$('#rdlg').close();say('Backup restored.')};
+let ip=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('#instBtn').hidden=false});
+$('#instBtn').onclick=async()=>{if(!ip)return;ip.prompt();try{await ip.userChoice}catch{}ip=null;$('#instBtn').hidden=true};
+addEventListener('appinstalled',()=>{$('#instBtn').hidden=true;say('Editor Desk is installed. Find it on your desktop or Start menu.')});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body></html>

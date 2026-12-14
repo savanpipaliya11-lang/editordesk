@@ -119,6 +119,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
 .dlsteps b{display:block;margin:8px 0 2px}.dlsteps b:first-child{margin-top:0}
 .dlsteps ol{margin:0;padding-left:20px}.dlsteps li{margin:2px 0}
 #dldlg{z-index:30}
+.already{display:grid;gap:10px}.already p{margin:0}.already button{min-height:48px;font-size:16px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -207,6 +208,12 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
       <button class="pri" id="authGo" type="submit"><span data-v="login">Log in</span><span data-v="signup">Create account</span><span data-v="forgot">Send reset link</span><span data-v="reset">Save new password</span></button>
     </form>
     <p id="authMsg" role="status"></p>
+    <div data-v="already" class="already">
+      <p>This browser is logged in as <b id="whoAuth"></b>.</p>
+      <button class="pri" type="button" id="goMine">Open my Editor Desk</button>
+      <button type="button" id="outNew">Log out and create a new account</button>
+      <p class="ahint">Someone else wants an account? Log out first, or open this link on their own phone or PC.</p>
+    </div>
     <p class="alinks">
       <a href="#" data-go="signup" data-v="login">New here? Create a free account</a>
       <a href="#" data-go="forgot" data-v="login">Forgot password?</a>
@@ -232,8 +239,8 @@ const $=s=>document.querySelector(s);
 const cfg=window.ED_CONFIG||{};
 const gate=$('#auth'),msg=$('#authMsg');
 const say=(t,bad)=>{msg.textContent=t;msg.style.color=bad?'#c2261b':'#0b7a3e'};
-const view=v=>{gate.dataset.view=v;for(const el of gate.querySelectorAll('[data-v]'))el.hidden=!el.dataset.v.split(' ').includes(v);msg.textContent='';
-  $('#authTitle').textContent={login:'Log in',signup:'Create your free account',forgot:'Reset your password',reset:'Set a new password'}[v]};
+const view=v=>{gate.dataset.view=v;$('#authForm').hidden=v==='already';for(const el of gate.querySelectorAll('[data-v]'))el.hidden=!el.dataset.v.split(' ').includes(v);msg.textContent='';
+  $('#authTitle').textContent={login:'Log in',signup:'Create your free account',forgot:'Reset your password',reset:'Set a new password',already:'You are already logged in'}[v]};
 gate.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();view(a.dataset.go)}});
 if(!cfg.url||!cfg.key||!window.supabase){
   gate.hidden=false;view('login');$('#authForm').hidden=true;say('Editor Desk accounts are being set up. Please try again soon.',true);
@@ -286,8 +293,10 @@ async function offerImport(d){
   $('#impNo').onclick=()=>$('#idlg').close();
   $('#idlg').showModal();
 }
+let held=null,okGo=false;
 function start(u){
-  if(started||recovering)return;started=true;user=u;gate.hidden=true;
+  if(started||recovering)return;
+  if(location.hash==='#signup'&&!okGo){if(!held){held=u;gate.hidden=false;view('already');$('#whoAuth').textContent=u.email||'your account'}return}started=true;user=u;gate.hidden=true;
   $('#who').textContent=u.email||'';$('#acct').hidden=false;
   const d=makeDb();window.localDb=d;window.__edResolve(d);offerImport(d).catch(()=>{});
 }
@@ -314,6 +323,8 @@ $('#authForm').onsubmit=async e=>{
   }catch(er){say(nice(er),true)}finally{btn.disabled=false}
 };
 $('#logout').onclick=()=>sb.auth.signOut();
+$('#goMine').onclick=()=>{okGo=true;history.replaceState(null,'',location.pathname);start(held)};
+$('#outNew').onclick=()=>{$('#outNew').disabled=true;sb.auth.signOut()};
 }
 }
 </script>

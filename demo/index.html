@@ -84,6 +84,10 @@ textarea{padding:10px;min-height:220px;font:14px/1.5 Inter,sans-serif}
 label{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:500}
 main{max-width:2200px;margin:auto;padding-block:16px 70px}
 #note{margin:0 0 12px;color:var(--mut);font-size:14px}
+.sync{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:0 0 12px;padding:10px 14px;border-radius:10px;background:#eef2ff;color:#1e2a5a;font-size:14px;border:1px solid #c7d2fe}
+.sync.warn{background:#fff7e6;color:#5c3b00;border-color:#f5c26b}
+.sync button{flex:none;min-height:36px}
+.sync[hidden]{display:none}
 #note:empty{display:none}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .fig{background:var(--zone);padding:14px 16px}
@@ -193,6 +197,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
 </div></header>
 
 <main class="pad">
+  <div id="syncBar" class="sync" role="status" hidden></div>
   <p id="note">Loading your data…</p>
   <section class="figs" id="figs"></section>
 
@@ -344,29 +349,59 @@ const nice=e=>{const m=String(e&&e.message||e||'');
 function makeDb(){
   const cache={clients:{},tasks:{},payments:{},settings:{}},subs={},loaded={};
   const snap=c=>({docs:Object.entries(cache[c]).map(([id,x])=>({id,data:()=>x})),metadata:{fromCache:!loaded[c]}});
-  const fire=c=>(subs[c]||[]).forEach(f=>setTimeout(()=>f(snap(c)),0));
-  const err=e=>({code:/quota|limit|too large/i.test(e&&e.message||'')?'quota_exceeded':'unavailable',message:e&&e.message||'error'});
+  const fire=c=>{(subs[c]||[]).forEach(f=>setTimeout(()=>f(snap(c)),0));if(typeof saveSnap==='function'&&loaded[c])saveSnap()};
+  const err=e=>e&&(e.code==='quota_exceeded'||e.code==='unavailable')?e:({code:/quota|limit|too large/i.test(e&&e.message||'')?'quota_exceeded':'unavailable',message:e&&e.message||'error'});
   const seen={},full={},ts=r=>Date.parse(r&&r.updated_at)||0;
+  /* SAFE SAVE: if the server can't be reached (no internet, Supabase maintenance), changes are kept on this
+     device in an outbox and uploaded by themselves later. A local copy also lets the app open while offline. */
+  const OBK='ed-outbox-'+user.id,SNK='ed-snap-'+user.id;let outbox=[],offline=false,flushing=false,snapT=0;
+  try{outbox=JSON.parse(localStorage.getItem(OBK)||'[]')||[]}catch{outbox=[]}
+  let snapData=null;try{snapData=JSON.parse(localStorage.getItem(SNK)||'null')}catch{}
+  const transient=e=>{const m=String(e&&e.message||''),c=String(e&&e.code||'');return !(/quota|limit|too large/i.test(m)||/^(42501|22|23)/.test(c))};
+  const saveOb=()=>{try{localStorage.setItem(OBK,JSON.stringify(outbox))}catch{}syncBar()};
+  const applyOb=c=>{for(const o of outbox)if(o.c===c){if(o.op==='put')cache[c][o.id]=o.data;else delete cache[c][o.id]}};
+  const saveSnap=()=>{if(user.id==='demo')return;clearTimeout(snapT);snapT=setTimeout(()=>{try{localStorage.setItem(SNK,JSON.stringify({at:Date.now(),...cache}))}catch{}},800)};
+  function syncBar(){let b=document.getElementById('syncBar');if(!b)return;const n=outbox.length;const nt=document.getElementById('note');if((n||offline)&&nt&&/^Loading/.test(nt.textContent))nt.textContent='';
+    if(n){b.className='sync warn';b.innerHTML='';const t=document.createElement('span');
+      t.textContent=`${n} change${n>1?'s':''} not uploaded to your account yet. ${n>1?'They are':'It is'} kept safe on this device and will upload by ${n>1?'themselves':'itself'} when the connection is back. Don't log out or clear browser data until then.`;
+      const go=document.createElement('button');go.type='button';go.textContent='Try now';go.onclick=()=>{go.disabled=true;go.textContent='Trying…';flush()};b.append(t,go);b.hidden=false}
+    else if(offline){b.className='sync';b.textContent='No connection to the server right now. Showing your last saved copy. Any changes you make are kept on this device.';b.hidden=false}
+    else b.hidden=true}
+  function queue(o){outbox=outbox.filter(x=>!(x.c===o.c&&x.id===o.id));outbox.push(o);saveOb()}
+  async function flush(){if(flushing)return;flushing=true;try{while(outbox.length){const o=outbox[0];
+      try{if(o.op==='put')await put(o.c,o.id,o.data);else await del(o.c,o.id);outbox.shift();offline=false;saveOb()}
+      catch(e){if(transient(e)){offline=true;break}outbox.shift();saveOb();if(typeof toast==='function')toast('One change could not be saved: '+(e.message||'error'))}}}
+    finally{flushing=false;syncBar()}}
+  async function write(o){if(outbox.length){queue(o);flush();return}
+    try{if(o.op==='put')await put(o.c,o.id,o.data);else await del(o.c,o.id);if(offline){offline=false;syncBar()}}
+    catch(e){if(!transient(e))throw e;offline=true;queue(o)}}
+  setInterval(()=>{if(outbox.length)flush()},20000);addEventListener('online',()=>{if(outbox.length)flush();for(const c in subs)if(!loaded[c])retry(c)});
+  const retryT={};function retry(c){clearTimeout(retryT[c]);retryT[c]=setTimeout(()=>load(c).then(()=>{offline=false;syncBar();if(outbox.length)flush()}).catch(()=>retry(c)),30000)}
+  setTimeout(syncBar,0);if(outbox.length)setTimeout(flush,1500);
   /* full load: on start, then at most every 30 min (also catches deletes made while offline) */
-  async function load(c){const out={};let mx=0;for(let from=0;;from+=1000){const {data,error}=await sb.from('ed_docs').select('id,data,updated_at').eq('coll',c).range(from,from+999);if(error)throw error;for(const r of data){out[r.id]=r.data;mx=Math.max(mx,ts(r))}if(data.length<1000)break}cache[c]=out;seen[c]=mx;full[c]=Date.now();loaded[c]=true;fire(c)}
+  async function load(c){const out={};let mx=0;for(let from=0;;from+=1000){const {data,error}=await sb.from('ed_docs').select('id,data,updated_at').eq('coll',c).range(from,from+999);if(error)throw error;for(const r of data){out[r.id]=r.data;mx=Math.max(mx,ts(r))}if(data.length<1000)break}cache[c]=out;applyOb(c);seen[c]=mx;full[c]=Date.now();loaded[c]=true;fire(c)}
   /* light load: only rows changed since the last one we saw (5 min margin for clock differences) */
   async function delta(c){if(!loaded[c])return load(c);const since=new Date(Math.max(0,(seen[c]||0)-300000)).toISOString();
     const {data,error}=await sb.from('ed_docs').select('id,data,updated_at').eq('coll',c).gt('updated_at',since).limit(1000);if(error)throw error;if(data.length>=1000)return load(c);
-    let ch=false;for(const r of data){if(JSON.stringify(cache[c][r.id])!==JSON.stringify(r.data)){cache[c][r.id]=r.data;ch=true}seen[c]=Math.max(seen[c]||0,ts(r))}if(ch)fire(c)}
-  const put=async(c,id,data)=>{const {error}=await sb.from('ed_docs').upsert({user_id:user.id,coll:c,id,data,updated_at:new Date().toISOString()},{onConflict:'user_id,coll,id'});if(error)throw err(error)};
-  const del=async(c,id)=>{const {error}=await sb.from('ed_docs').delete().eq('coll',c).eq('id',id);if(error)throw err(error)};
+    let ch=false;for(const r of data){if(!outbox.some(o=>o.c===c&&o.id===r.id)&&JSON.stringify(cache[c][r.id])!==JSON.stringify(r.data)){cache[c][r.id]=r.data;ch=true}seen[c]=Math.max(seen[c]||0,ts(r))}if(ch)fire(c)}
+  const put=async(c,id,data)=>{const {error}=await sb.from('ed_docs').upsert({user_id:user.id,coll:c,id,data,updated_at:new Date().toISOString()},{onConflict:'user_id,coll,id'});if(error)throw error};
+  const del=async(c,id)=>{const {error}=await sb.from('ed_docs').delete().eq('coll',c).eq('id',id);if(error)throw error};
   const doc=p=>{const [c,id]=p.split('/');return{
-    update:async x=>{const prev=cache[c][id];const nx={...prev,...x};cache[c][id]=nx;fire(c);try{await put(c,id,nx)}catch(e){cache[c][id]=prev;fire(c);throw e}},
-    set:async x=>{const prev=cache[c][id];cache[c][id]={...x};fire(c);try{await put(c,id,{...x})}catch(e){if(prev)cache[c][id]=prev;else delete cache[c][id];fire(c);throw e}},
-    delete:async()=>{const prev=cache[c][id];delete cache[c][id];fire(c);try{await del(c,id)}catch(e){if(prev)cache[c][id]=prev;fire(c);throw e}}}};
+    update:async x=>{const prev=cache[c][id];const nx={...prev,...x};cache[c][id]=nx;fire(c);try{await write({op:'put',c,id,data:nx})}catch(e){cache[c][id]=prev;fire(c);throw err(e)}},
+    set:async x=>{const prev=cache[c][id];cache[c][id]={...x};fire(c);try{await write({op:'put',c,id,data:{...x}})}catch(e){if(prev)cache[c][id]=prev;else delete cache[c][id];fire(c);throw err(e)}},
+    delete:async()=>{const prev=cache[c][id];delete cache[c][id];fire(c);try{await write({op:'del',c,id})}catch(e){if(prev)cache[c][id]=prev;fire(c);throw err(e)}}}};
   sb.channel('ed-'+user.id).on('postgres_changes',{event:'*',schema:'public',table:'ed_docs',filter:'user_id=eq.'+user.id},p=>{
-    const r=p.eventType==='DELETE'?p.old:p.new;if(!r||!cache[r.coll])return;
+    const r=p.eventType==='DELETE'?p.old:p.new;if(!r||!cache[r.coll]||outbox.some(o=>o.c===r.coll&&o.id===r.id))return;
     if(p.eventType==='DELETE')delete cache[r.coll][r.id];else{cache[r.coll][r.id]=p.new.data;seen[r.coll]=Math.max(seen[r.coll]||0,ts(p.new))}fire(r.coll)}).subscribe();
-  let lastFocus=0;addEventListener('focus',()=>{const now=Date.now();if(now-lastFocus<60000)return;lastFocus=now;for(const c in subs)(now-(full[c]||0)>1800000?load(c):delta(c)).catch(()=>{})});
+  let lastFocus=0;addEventListener('focus',()=>{const now=Date.now();if(now-lastFocus<60000)return;lastFocus=now;if(outbox.length)flush();for(const c in subs)(now-(full[c]||0)>1800000?load(c):delta(c)).catch(()=>{})});
   return{
-    collection:c=>({onSnapshot:(f,onErr)=>{(subs[c]=subs[c]||[]).push(f);load(c).catch(e=>onErr&&onErr(err(e)));return()=>{}},
+    collection:c=>({onSnapshot:(f,onErr)=>{(subs[c]=subs[c]||[]).push(f);
+      const had=!!(snapData&&snapData[c]);if(had&&!loaded[c]){cache[c]={...snapData[c]};applyOb(c);setTimeout(()=>f(snap(c)),0)}
+      load(c).catch(e=>{if(had||outbox.length){offline=true;syncBar();retry(c)}else onErr&&onErr(err(e))});return()=>{}},
       add:async x=>{const id=crypto.randomUUID();await doc(c+'/'+id).set(x);return doc(c+'/'+id)}}),
     doc,
+    pending:()=>outbox.length,
+    clearLocal:()=>{try{localStorage.removeItem(OBK);localStorage.removeItem(SNK)}catch{}},
     dump:()=>JSON.parse(JSON.stringify({app:'Editor Desk',version:1,saved:new Date().toISOString(),...cache})),
     replaceAll:async o=>{for(const c of ['clients','tasks','payments','settings']){
       const src=o[c]&&typeof o[c]==='object'?o[c]:{};
@@ -416,7 +451,9 @@ $('#authForm').onsubmit=async e=>{
   }catch(er){say(nice(er),true)}finally{btn.disabled=false}
 };
 /* log out on this device only. A global log out is refused (403) for accounts with a phone code, which left people logged in. */
-async function logOut(btn){if(btn)btn.disabled=true;let r={};try{r=await sb.auth.signOut({scope:'local'})||{}}catch(e){r={error:e}}
+async function logOut(btn){const d=window.localDb,n=d&&d.pending?d.pending():0;
+  if(n&&!confirm(n+' change'+(n>1?'s are':' is')+' not uploaded to your account yet (no connection). If you log out now '+(n>1?'they':'it')+' will be lost.\n\nLog out anyway?'))return;
+  if(d&&d.clearLocal)d.clearLocal();if(btn)btn.disabled=true;let r={};try{r=await sb.auth.signOut({scope:'local'})||{}}catch(e){r={error:e}}
   if(r.error&&!window.ED_DEMO){for(const k of Object.keys(localStorage))if(/^sb-.*-auth-token$/.test(k))localStorage.removeItem(k);location.reload()}}
 $('#logout').onclick=()=>logOut($('#logout'));
 $('#gBtn').onclick=async()=>{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)say(nice(error),true)};

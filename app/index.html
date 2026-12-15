@@ -300,7 +300,13 @@ function makeDb(){
   const snap=c=>({docs:Object.entries(cache[c]).map(([id,x])=>({id,data:()=>x})),metadata:{fromCache:!loaded[c]}});
   const fire=c=>(subs[c]||[]).forEach(f=>setTimeout(()=>f(snap(c)),0));
   const err=e=>({code:/quota|limit|too large/i.test(e&&e.message||'')?'quota_exceeded':'unavailable',message:e&&e.message||'error'});
-  async function load(c){const out={};for(let from=0;;from+=1000){const {data,error}=await sb.from('ed_docs').select('id,data').eq('coll',c).range(from,from+999);if(error)throw error;for(const r of data)out[r.id]=r.data;if(data.length<1000)break}cache[c]=out;loaded[c]=true;fire(c)}
+  const seen={},full={},ts=r=>Date.parse(r&&r.updated_at)||0;
+  /* full load: on start, then at most every 30 min (also catches deletes made while offline) */
+  async function load(c){const out={};let mx=0;for(let from=0;;from+=1000){const {data,error}=await sb.from('ed_docs').select('id,data,updated_at').eq('coll',c).range(from,from+999);if(error)throw error;for(const r of data){out[r.id]=r.data;mx=Math.max(mx,ts(r))}if(data.length<1000)break}cache[c]=out;seen[c]=mx;full[c]=Date.now();loaded[c]=true;fire(c)}
+  /* light load: only rows changed since the last one we saw (5 min margin for clock differences) */
+  async function delta(c){if(!loaded[c])return load(c);const since=new Date(Math.max(0,(seen[c]||0)-300000)).toISOString();
+    const {data,error}=await sb.from('ed_docs').select('id,data,updated_at').eq('coll',c).gt('updated_at',since).limit(1000);if(error)throw error;if(data.length>=1000)return load(c);
+    let ch=false;for(const r of data){if(JSON.stringify(cache[c][r.id])!==JSON.stringify(r.data)){cache[c][r.id]=r.data;ch=true}seen[c]=Math.max(seen[c]||0,ts(r))}if(ch)fire(c)}
   const put=async(c,id,data)=>{const {error}=await sb.from('ed_docs').upsert({user_id:user.id,coll:c,id,data,updated_at:new Date().toISOString()},{onConflict:'user_id,coll,id'});if(error)throw err(error)};
   const del=async(c,id)=>{const {error}=await sb.from('ed_docs').delete().eq('coll',c).eq('id',id);if(error)throw err(error)};
   const doc=p=>{const [c,id]=p.split('/');return{
@@ -309,8 +315,8 @@ function makeDb(){
     delete:async()=>{const prev=cache[c][id];delete cache[c][id];fire(c);try{await del(c,id)}catch(e){if(prev)cache[c][id]=prev;fire(c);throw e}}}};
   sb.channel('ed-'+user.id).on('postgres_changes',{event:'*',schema:'public',table:'ed_docs',filter:'user_id=eq.'+user.id},p=>{
     const r=p.eventType==='DELETE'?p.old:p.new;if(!r||!cache[r.coll])return;
-    if(p.eventType==='DELETE')delete cache[r.coll][r.id];else cache[r.coll][r.id]=p.new.data;fire(r.coll)}).subscribe();
-  addEventListener('focus',()=>{for(const c in subs)load(c).catch(()=>{})});
+    if(p.eventType==='DELETE')delete cache[r.coll][r.id];else{cache[r.coll][r.id]=p.new.data;seen[r.coll]=Math.max(seen[r.coll]||0,ts(p.new))}fire(r.coll)}).subscribe();
+  let lastFocus=0;addEventListener('focus',()=>{const now=Date.now();if(now-lastFocus<60000)return;lastFocus=now;for(const c in subs)(now-(full[c]||0)>1800000?load(c):delta(c)).catch(()=>{})});
   return{
     collection:c=>({onSnapshot:(f,onErr)=>{(subs[c]=subs[c]||[]).push(f);load(c).catch(e=>onErr&&onErr(err(e)));return()=>{}},
       add:async x=>{const id=crypto.randomUUID();await doc(c+'/'+id).set(x);return doc(c+'/'+id)}}),

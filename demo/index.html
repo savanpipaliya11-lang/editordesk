@@ -6,7 +6,11 @@
 
 <meta name="theme-color" content="#1240e0">
 <link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Editor Desk">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 
 <script>
 window.ED_CONFIG={url:'demo',key:'demo',google:false};
@@ -88,6 +92,7 @@ main{max-width:2200px;margin:auto;padding-block:16px 70px}
 .sync.warn{background:#fff7e6;color:#5c3b00;border-color:#f5c26b}
 .sync button{flex:none;min-height:36px}
 .sync[hidden]{display:none}
+#instBar{flex-wrap:wrap}#instBar>span:first-child{flex:1 1 240px}
 .quick{display:flex;gap:8px;align-items:flex-end;margin:0 0 12px;flex-wrap:wrap}
 .quick label{flex:1 1 320px}
 .badge{display:inline-block;width:max-content;background:#ffe8d6;color:#8a3b00;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;margin-left:6px;vertical-align:middle}
@@ -210,6 +215,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
 <main class="pad">
   <div id="syncBar" class="sync" role="status" hidden></div>
   <div id="planBar" class="sync" hidden></div>
+  <div id="instBar" class="sync" hidden><span id="instMsg"></span><span style="display:flex;gap:8px;flex:none"><button type="button" class="pri" id="instGo">Install</button><button type="button" id="instNo" aria-label="Hide for now">Not now</button></span></div>
   <p id="note">Loading your data…</p>
   <section class="figs" id="figs"></section>
 
@@ -935,20 +941,41 @@ $('#rsYes').onclick=()=>{if(pending)window.localDb.replaceAll(pending);pending=n
 let ip=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 if(standalone())$('#instBtn').hidden=true;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('#dlNow').hidden=false});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('#dlNow').hidden=false;instBar()});
+const UA=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isAnd=/Android/.test(UA);
+const inApp=/Instagram|FBAN|FBAV|FB_IAB|Line\/|Snapchat|; wv\)/.test(UA);
+const isPhone=isIOS||isAnd||matchMedia('(pointer:coarse) and (max-width:900px)').matches;
+function instBar(){
+  const b=$('#instBar');if(!b)return;
+  if(standalone()||!isPhone||(window.ED_CONFIG||{}).url==='demo'){b.hidden=true;return}
+  try{if(Date.now()<+(localStorage.getItem('ed-inst-hide')||0)){b.hidden=true;return}}catch{}
+  const m=$('#instMsg'),g=$('#instGo');
+  if(inApp){m.innerHTML='<b>Get the app:</b> open this page in '+(isIOS?'Safari':'Chrome')+' to install it. Tap ⋮ or ··· at the top, then <i>Open in browser</i>.';g.textContent='Copy link';g.hidden=false}
+  else if(isIOS){m.innerHTML='<b>Add Editor Desk to your Home Screen:</b> tap the Share button <span aria-hidden="true">⬆︎</span>, then <i>Add to Home Screen</i>.';g.textContent='Show me';g.hidden=false}
+  else if(ip){m.innerHTML='<b>Install Editor Desk on your phone.</b> It opens like a normal app, with its own icon, and works without internet.';g.textContent='Install';g.hidden=false}
+  else{m.innerHTML='<b>Install Editor Desk on your phone:</b> tap the menu ⋮, then <i>Install app</i> or <i>Add to Home screen</i>.';g.textContent='Show me';g.hidden=false}
+  b.hidden=false;
+}
+$('#instNo').onclick=()=>{try{localStorage.setItem('ed-inst-hide',String(Date.now()+14*864e5))}catch{}$('#instBar').hidden=true};
+$('#instGo').onclick=async()=>{
+  if(inApp){try{await navigator.clipboard.writeText(location.href.split('#')[0]);say('Link copied. Paste it in '+(isIOS?'Safari':'Chrome')+'.')}catch{say('Open this page in '+(isIOS?'Safari':'Chrome')+': '+location.origin+location.pathname)}return}
+  if(ip&&!isIOS){ip.prompt();let r;try{r=await ip.userChoice}catch{}ip=null;$('#dlNow').hidden=true;if(r&&r.outcome==='accepted')$('#instBar').hidden=true;else instBar();return}
+  openDl();
+};
+setTimeout(instBar,1500);
 function dlSteps(){
   const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),and=/Android/.test(ua);
   const st=$('#dlSteps');
   const pc='<b>On PC (Chrome or Edge)</b><ol><li>Look at the right end of the address bar for the install icon (a small screen with a down arrow) and click it.</li><li>Or open the menu (⋮) → <i>Cast, save and share</i> → <i>Install page as app</i>. In Edge: menu (…) → <i>Apps</i> → <i>Install this site as an app</i>.</li><li>Click <i>Install</i>. Editor Desk appears on your desktop and Start menu.</li></ol>';
   const an='<b>On Android phone (Chrome)</b><ol><li>Tap the menu (⋮) at the top right.</li><li>Tap <i>Install app</i> or <i>Add to Home screen</i>.</li></ol>';
   const io='<b>On iPhone (Safari)</b><ol><li>Open this page in Safari.</li><li>Tap the Share button (square with an arrow).</li><li>Tap <i>Add to Home Screen</i>, then <i>Add</i>.</li></ol>';
-  st.innerHTML=ios?io+an+pc:and?an+io+pc:pc+an+io;
+  st.innerHTML=(inApp?'<p><b>You are inside another app (like Instagram).</b> Apps can only be installed from '+(isIOS?'Safari':'Chrome')+'. Tap ⋮ or ··· at the top and choose <i>Open in browser</i>, then follow the steps below.</p>':'')+(ios?io+an+pc:and?an+io+pc:pc+an+io);
 }
 function openDl(){if(standalone()){say('Editor Desk is already installed on this device.');return}dlSteps();$('#dldlg').showModal()}
 $('#instBtn').onclick=async()=>{if(ip){ip.prompt();try{await ip.userChoice}catch{}ip=null;$('#dlNow').hidden=true;return}openDl()};
 $('#dlNow').onclick=async()=>{if(!ip)return;ip.prompt();try{await ip.userChoice}catch{}ip=null;$('#dlNow').hidden=true;$('#dldlg').close()};
 $('#authDl').onclick=e=>{e.preventDefault();openDl()};
-addEventListener('appinstalled',()=>{$('#instBtn').hidden=true;try{$('#dldlg').close()}catch{}say('Editor Desk is installed. Find it on your desktop or home screen.')});
+addEventListener('appinstalled',()=>{$('#instBtn').hidden=true;$('#instBar').hidden=true;try{$('#dldlg').close()}catch{}say('Editor Desk is installed. Find it on your desktop or home screen.')});
 if(location.hash==='#download')setTimeout(openDl,300);
 
 }

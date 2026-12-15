@@ -33,6 +33,10 @@ main{max-width:1400px;margin:auto;padding-block:18px 60px}
 .stat span{display:block;font-size:13px;color:var(--mut)}
 .stat b{font:600 clamp(24px,3vw,32px) "Space Grotesk",sans-serif}
 .stat i{display:block;font-style:normal;font-size:12px;color:var(--mut)}
+.tag.p{background:#e7f6ec;color:#0f6b34;border-color:#a8dcb9}
+td .mini{min-height:30px;padding:0 10px;font-size:13px;margin:2px 4px 2px 0}
+dialog{border:0;border-radius:14px;padding:0;width:min(460px,94vw)}dialog::backdrop{background:#000a}
+#mpf{padding:18px;display:grid;gap:10px}#mpf h3{margin:0}#mpf .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 section{margin-top:22px}
 section h2{font-size:20px;margin-bottom:10px}
 .chart{display:flex;align-items:flex-end;gap:3px;height:120px;border-bottom:1px solid var(--line);padding-top:16px}
@@ -123,6 +127,7 @@ code{background:var(--zone);padding:1px 6px;border-radius:4px;word-break:break-a
         <button class="chip" data-f="active">Active in 7 days</button>
         <button class="chip" data-f="using">Using it</button>
         <button class="chip" data-f="unconf">Email not confirmed</button>
+        <button class="chip" data-f="pro">Pro</button>
       </div>
       <button id="csv" style="margin-left:auto">Download CSV</button>
     </div>
@@ -130,12 +135,21 @@ code{background:var(--zone);padding:1px 6px;border-radius:4px;word-break:break-a
       <thead><tr>
         <th data-k="email">Email</th><th data-k="who">Name / business</th><th data-k="created_at" aria-sort="descending">Signed up</th>
         <th data-k="last_sign_in_at">Last login</th><th data-k="last_activity">Last used</th><th data-k="method">Login with</th>
-        <th data-k="clients" class="n">Clients</th><th data-k="tasks" class="n">Work items</th><th data-k="payments" class="n">Payments</th>
+        <th data-k="clients" class="n">Clients</th><th data-k="tasks" class="n">Work items</th><th data-k="payments" class="n">Payments</th><th data-k="pro_until">Plan</th>
       </tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
     <p class="note" id="count"></p>
-    <p class="note">Counts only: this page never shows a user's clients, work titles or money. Payments are not set up yet, so everyone is on the free plan.</p>
+    <p class="note">Counts only: this page never shows a user's clients, work titles or money. Everyone has every Pro feature free until 31 Jan 2027 (early access). When someone pays ₹199 by UPI and sends the screenshot on WhatsApp, press <b>Mark as Pro</b> on their row.</p>
+    <dialog id="mp"><form id="mpf" method="dialog">
+      <h3>Mark as Pro</h3>
+      <p id="mpWho" style="margin:0"></p>
+      <label>Add days of Pro<input id="mpDays" type="number" min="1" max="400" value="30" required></label>
+      <label>Amount received ₹<input id="mpPaid" type="number" min="0" value="199" required></label>
+      <label>Note (optional)<input id="mpNote" placeholder="e.g. UPI ref 4321, 15 Dec" autocomplete="off"></label>
+      <p id="mpMsg" class="note" style="margin:0"></p>
+      <div class="row"><button type="submit">Cancel</button><button type="button" class="pri" id="mpGo">Mark as Pro</button></div>
+    </form></dialog>
   </section>
 </main>
 
@@ -187,12 +201,24 @@ async function load(){
   $('#gate').hidden=true;$('#main').hidden=false;$('#refresh').hidden=false;$('#out').hidden=false;
   draw()}
 
+const isPro=u=>!!(u.pro_until&&Date.parse(u.pro_until)>Date.now());
+let mpId=null;
+$('#rows').onclick=async e=>{const a=e.target.closest('[data-mp]'),r=e.target.closest('[data-rm]');
+  if(a){mpId=a.dataset.mp;const u=U.find(x=>x.id===mpId);$('#mpWho').textContent=(u.email||'')+(isPro(u)?' · Pro till '+new Date(u.pro_until).toLocaleDateString('en-IN'):' · Free');$('#mpDays').value=30;$('#mpPaid').value=199;$('#mpNote').value='';$('#mpMsg').textContent='';$('#mp').showModal()}
+  if(r){const u=U.find(x=>x.id===r.dataset.rm);if(!confirm('Remove Pro from '+u.email+'? They go back to the Free plan now.'))return;
+    const {error}=await sb.rpc('ed_set_pro',{target:u.id,days:0,paid:0,note:null});if(error)return alert('Could not remove: '+error.message);load()}};
+$('#mpGo').onclick=async()=>{const days=+$('#mpDays').value,paid=+$('#mpPaid').value;if(!(days>0&&days<=400)||!(paid>=0)){$('#mpMsg').textContent='Check the days and amount.';return}
+  $('#mpGo').disabled=true;$('#mpMsg').textContent='Saving…';
+  const {error}=await sb.rpc('ed_set_pro',{target:mpId,days,paid,note:$('#mpNote').value.trim()||null});$('#mpGo').disabled=false;
+  if(error){$('#mpMsg').textContent=/code needed/i.test(error.message)?'Session expired: log in again.':'Could not save: '+error.message;return}
+  $('#mp').close();load()};
 function draw(){
   const N=now(),wk=N-7*DAY,mo=N-30*DAY;
   const total=U.length,newWk=U.filter(u=>t(u.created_at)>wk).length,newMo=U.filter(u=>t(u.created_at)>mo).length;
   const active=U.filter(u=>lastSeen(u)>wk).length,using=U.filter(u=>+u.tasks>0).length,unconf=U.filter(u=>!u.confirmed).length;
   const google=U.filter(u=>(u.providers||[]).includes('google')).length;
-  const st=[['Total users',total,''],['New this week',newWk,newMo+' in 30 days'],['Active in 7 days',active,total?Math.round(active/total*100)+'% of users':''],
+  const proU=U.filter(isPro),earned=U.reduce((a,u)=>a+(+u.paid_total||0),0);
+  const st=[['Total users',total,''],['Pro now',proU.length,'≈ ₹'+(proU.length*199).toLocaleString('en-IN')+' / month'],['Earned',`₹${earned.toLocaleString('en-IN')}`,'all time, from Mark as Pro'],['New this week',newWk,newMo+' in 30 days'],['Active in 7 days',active,total?Math.round(active/total*100)+'% of users':''],
     ['Using it',using,'added at least 1 work item'],['Email not confirmed',unconf,'cannot log in yet'],['Google login',google,total?Math.round(google/total*100)+'% of users':'']];
   $('#stats').innerHTML=st.map(([l,v,s])=>`<div class="stat"><span>${l}</span><b>${v}</b>${s?`<i>${s}</i>`:''}</div>`).join('');
   // chart
@@ -204,14 +230,16 @@ function draw(){
   // table
   const q=$('#q').value.trim().toLowerCase();
   let rows=U.filter(u=>(!q||(u.email||'').toLowerCase().includes(q)||u.who.toLowerCase().includes(q))&&
-    (filt==='all'||(filt==='active'&&lastSeen(u)>wk)||(filt==='using'&&+u.tasks>0)||(filt==='unconf'&&!u.confirmed)));
-  const num=['clients','tasks','payments'].includes(sortK),dt=['created_at','last_sign_in_at','last_activity'].includes(sortK);
+    (filt==='all'||(filt==='active'&&lastSeen(u)>wk)||(filt==='using'&&+u.tasks>0)||(filt==='unconf'&&!u.confirmed)||(filt==='pro'&&isPro(u))));
+  const num=['clients','tasks','payments'].includes(sortK),dt=['created_at','last_sign_in_at','last_activity','pro_until'].includes(sortK);
   rows.sort((a,b)=>{const x=a[sortK],y=b[sortK];return sortDir*(num?(+x)-(+y):dt?t(x)-t(y):String(x||'').localeCompare(String(y||'')))});
   $('#rows').innerHTML=rows.map(u=>`<tr>
     <td>${esc(u.email)} ${u.is_admin?'<span class="tag a">you</span>':''}${u.confirmed?'':'<span class="tag w">not confirmed</span>'}</td>
     <td>${u.who?esc(u.who):'<span class="mut">-</span>'}</td><td>${fmt(u.created_at)}</td><td>${fmt(u.last_sign_in_at)}</td><td>${fmt(u.last_activity)}</td>
     <td><span class="tag ${u.method.includes('Google')?'g':''}">${esc(u.method)}</span></td>
-    <td class="n">${+u.clients}</td><td class="n">${+u.tasks}</td><td class="n">${+u.payments}</td></tr>`).join('')||'<tr><td colspan="9" class="mut">No users match.</td></tr>';
+    <td class="n">${+u.clients}</td><td class="n">${+u.tasks}</td><td class="n">${+u.payments}</td>
+    <td>${isPro(u)?`<span class="tag p">Pro till ${esc(new Date(u.pro_until).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}))}</span><br><button class="mini" data-mp="${esc(u.id)}">+30 days</button><button class="mini" data-rm="${esc(u.id)}">Remove</button>`
+      :`<span class="mut">Free</span>${+u.paid_total?` <span class="mut">(paid before)</span>`:''}<br><button class="mini" data-mp="${esc(u.id)}">Mark as Pro</button>`}</td></tr>`).join('')||'<tr><td colspan="10" class="mut">No users match.</td></tr>';
   $('#count').textContent=`Showing ${rows.length} of ${total} users. Updated ${new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}.`;
   for(const th of document.querySelectorAll('th'))th.setAttribute('aria-sort',th.dataset.k===sortK?(sortDir>0?'ascending':'descending'):'none');
 }
@@ -230,9 +258,9 @@ $('#cf').onsubmit=async e=>{e.preventDefault();const code=$('#code').value.trim(
 let lastUse=Date.now();for(const ev of ['pointerdown','keydown','scroll','pointermove'])addEventListener(ev,()=>{lastUse=Date.now()},{passive:true});
 const idleCheck=async()=>{if(Date.now()-lastUse>15*60e3&&$('#gate').hidden){await sb.auth.signOut({scope:'local'});U=[];$('#rows').innerHTML='';$('#who').textContent='';showGate('Logged out after 15 minutes of no use. Log in again.')}};
 setInterval(idleCheck,30e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)idleCheck()});addEventListener('focus',idleCheck);
-$('#csv').onclick=()=>{const head=['email','name','business','signed_up','last_login','last_used','login_with','email_confirmed','clients','work_items','payments'];
+$('#csv').onclick=()=>{const head=['email','name','business','signed_up','last_login','last_used','login_with','email_confirmed','clients','work_items','payments','pro_until','paid_total'];
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const lines=[head.join(',')].concat(U.map(u=>[u.email,u.name,u.business,u.created_at,u.last_sign_in_at,u.last_activity,u.method,u.confirmed?'yes':'no',u.clients,u.tasks,u.payments].map(q).join(',')));
+  const lines=[head.join(',')].concat(U.map(u=>[u.email,u.name,u.business,u.created_at,u.last_sign_in_at,u.last_activity,u.method,u.confirmed?'yes':'no',u.clients,u.tasks,u.payments,u.pro_until||'',u.paid_total||0].map(q).join(',')));
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines.join('\n')],{type:'text/csv'}));a.download=`editordesk-users-${new Date().toISOString().slice(0,10)}.csv`;a.click()};
 $('#lf').onsubmit=async e=>{e.preventDefault();msg('Please wait…');const {error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});
   if(error){msg(/invalid/i.test(error.message)?'Email or password is wrong.':error.message,true);return}msg('')};

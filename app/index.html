@@ -83,8 +83,8 @@ th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);verti
 th{font-size:13px;color:var(--mut);font-weight:500}
 td.n,th.n{text-align:right}
 td button{min-height:36px;font-size:14px}
-.rates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
-@media(max-width:480px){.rates{grid-template-columns:1fr 1fr}}
+.rates{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.rates label{display:flex;flex-direction:column;justify-content:flex-end}
 .two{display:grid;grid-template-columns:1fr 90px;gap:8px}
 dialog{border:0;border-radius:14px;padding:0;width:min(580px,94vw);background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#000a}
@@ -454,7 +454,7 @@ function billData(c){
   return {items,tot,rec,due:tot-rec};
 }
 const me=()=>S.set.profile||{};
-const billNo=c=>{const n=(me().bills||{})[c.id+'|'+month];return n?`${me().prefix||'INV'}-${String(n).padStart(3,'0')}`:''};
+const billNo=c=>{const n=(me().bills||{})[c.id+'|'+month];return n?`${String(me().prefix||'').replace(/-+$/,'')||'INV'}-${String(n).padStart(3,'0')}`:''};
 async function ensureBillNo(c){
   const p=me(),k=c.id+'|'+month;if((p.bills||{})[k]||!db)return billNo(c);
   const n=(+p.next||1);const np={...p,bills:{...(p.bills||{}),[k]:n},next:n+1};
@@ -639,7 +639,7 @@ $('#addCli').onclick=async()=>{
 /* ---------- your details ---------- */
 let setDrawn='';
 function drawSet(){const p=me(),k=JSON.stringify(p);if(k===setDrawn||$('#setf').contains(document.activeElement))return;setDrawn=k;for(const n of ['name','business','phone','upi','prefix'])$('#setf').elements[n].value=p[n]||''}
-$('#setf').onsubmit=async e=>{e.preventDefault();if(!db)return;const f=e.target.elements,np={...me()};for(const n of ['name','business','phone','upi','prefix'])np[n]=f[n].value.trim();np.prefix=np.prefix.replace(/[^A-Za-z0-9-]/g,'').slice(0,8);
+$('#setf').onsubmit=async e=>{e.preventDefault();if(!db)return;const f=e.target.elements,np={...me()};for(const n of ['name','business','phone','upi','prefix'])np[n]=f[n].value.trim();np.prefix=np.prefix.replace(/[^A-Za-z0-9-]/g,'').replace(/-+$/,'').slice(0,8);
   try{await db.doc('settings/profile').set(np);document.activeElement?.blur();toast('Details saved')}catch(err){fail(err)}};
 /* ---------- welcome ---------- */
 let ws=1;

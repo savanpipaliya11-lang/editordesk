@@ -90,7 +90,7 @@ main{max-width:2200px;margin:auto;padding-block:16px 70px}
 .sync[hidden]{display:none}
 .quick{display:flex;gap:8px;align-items:flex-end;margin:0 0 12px;flex-wrap:wrap}
 .quick label{flex:1 1 320px}
-.badge{display:inline-block;background:#ffe8d6;color:#8a3b00;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;margin-left:6px;vertical-align:middle}
+.badge{display:inline-block;width:max-content;background:#ffe8d6;color:#8a3b00;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;margin-left:6px;vertical-align:middle}
 .plan{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px}
 .plan p{margin:0}
 .qtab{width:100%;border-collapse:collapse;font-size:14px}.qtab td,.qtab th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.qtab .n{text-align:right;white-space:nowrap}
@@ -215,7 +215,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
 
   <section id="vWork">
     <form class="quick" id="qf">
-      <label>Add by typing <span class="badge" id="qBadge">Pro</span><input id="qText" autocomplete="off" placeholder="e.g. 3 reels Nivam 400, 1 long video Detoxpathy 2500 due 20 dec"></label>
+      <label><span>Add by typing <span class="badge" id="qBadge">Pro</span></span><input id="qText" autocomplete="off" placeholder="e.g. 3 reels Nivam 400, 1 long video Detoxpathy 2500 due 20 dec"></label>
       <button type="submit">Read</button>
     </form>
     <form class="add" id="addf">

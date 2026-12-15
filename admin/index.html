@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Editor Desk admin</title>
+<link rel="icon" href="../app/icon-192.png">
+<script src="../app/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#0b0b0f;--mut:#555c6e;--zone:#eef2ff;--line:#d4dbf2;--co:#1240e0;--or:#ff9a5c;--ok:#0b7a3e;--bad:#c2261b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+h1,h2,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
+.pad{padding-inline:max(4vw,16px)}
+header{background:var(--co);color:#fff;padding-block:12px}
+.hrow{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;max-width:1400px;margin:auto}
+header h1{font-size:clamp(22px,3.4vw,30px);margin-right:auto}
+header h1 small{font:600 13px Inter,sans-serif;background:var(--or);color:#1a1206;border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+header .who{font-size:13px;opacity:.9}
+button,input{font:inherit}
+button{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:600}
+header button{background:transparent;color:#fff;border-color:#ffffff80}
+button.pri{background:var(--co);border-color:var(--co);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid #7f9cff;outline-offset:2px}
+input{min-height:40px;padding:0 10px;border-radius:8px;border:1px solid var(--line);width:100%}
+main{max-width:1400px;margin:auto;padding-block:18px 60px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stat{background:var(--zone);padding:12px 14px}
+.stat span{display:block;font-size:13px;color:var(--mut)}
+.stat b{font:600 clamp(24px,3vw,32px) "Space Grotesk",sans-serif}
+.stat i{display:block;font-style:normal;font-size:12px;color:var(--mut)}
+section{margin-top:22px}
+section h2{font-size:20px;margin-bottom:10px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:120px;border-bottom:1px solid var(--line);padding-top:16px}
+.chart div{flex:1;background:var(--co);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.chart div.z{background:var(--line)}
+.chart div[data-n]:hover::after{content:attr(data-n);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12px;padding:2px 6px;border-radius:4px;white-space:nowrap}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:4px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.tools input{max-width:320px}
+.tools .chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:34px;border-radius:999px;font-weight:500;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--zone);font-weight:600;cursor:pointer;user-select:none;position:sticky;top:0}
+th[aria-sort=ascending]::after{content:" ▲";font-size:10px}
+th[aria-sort=descending]::after{content:" ▼";font-size:10px}
+td.n,th.n{text-align:right}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:0 6px;background:var(--zone);margin-right:4px}
+.tag.g{background:#e8f5ee;color:var(--ok)}.tag.w{background:#fff1e6;color:#9a4a10}.tag.a{background:var(--co);color:#fff}
+.mut{color:var(--mut)}
+#gate{max-width:420px;margin:8vh auto;padding:24px;border:1px solid var(--line);border-radius:14px}
+#gate h2{margin-bottom:10px}
+#gate form{display:grid;gap:10px;margin-top:14px}
+#msg{min-height:1.4em;font-size:14px}
+.err{color:var(--bad)}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+</style>
+</head>
+<body>
+<header class="pad"><div class="hrow">
+  <h1>Editor Desk <small>Admin</small></h1>
+  <span class="who" id="who"></span>
+  <button id="refresh" hidden>Refresh</button>
+  <button id="out" hidden>Log out</button>
+</div></header>
+
+<div id="gate" class="pad" hidden>
+  <h2>Admin login</h2>
+  <p class="mut" style="margin:0">Only the Editor Desk owner can open this page.</p>
+  <form id="lf">
+    <label>Email<input id="em" type="email" autocomplete="username" required></label>
+    <label>Password<input id="pw" type="password" autocomplete="current-password" required></label>
+    <button class="pri" type="submit">Log in</button>
+    <button type="button" id="gl">Continue with Google</button>
+  </form>
+  <p id="msg"></p>
+</div>
+
+<main class="pad" id="main" hidden>
+  <div class="stats" id="stats"></div>
+
+  <section>
+    <h2>New sign-ups, last 30 days</h2>
+    <div class="chart" id="chart" role="img" aria-label="Sign-ups per day for the last 30 days"></div>
+    <div class="axis"><span id="ax0"></span><span>today</span></div>
+  </section>
+
+  <section>
+    <h2>Users</h2>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search email or name" aria-label="Search users">
+      <div class="chips" role="group" aria-label="Filter users">
+        <button class="chip" data-f="all" aria-pressed="true">All</button>
+        <button class="chip" data-f="active">Active in 7 days</button>
+        <button class="chip" data-f="using">Using it</button>
+        <button class="chip" data-f="unconf">Email not confirmed</button>
+      </div>
+      <button id="csv" style="margin-left:auto">Download CSV</button>
+    </div>
+    <div class="tw"><table>
+      <thead><tr>
+        <th data-k="email">Email</th><th data-k="who">Name / business</th><th data-k="created_at" aria-sort="descending">Signed up</th>
+        <th data-k="last_sign_in_at">Last login</th><th data-k="last_activity">Last used</th><th data-k="method">Login with</th>
+        <th data-k="clients" class="n">Clients</th><th data-k="tasks" class="n">Work items</th><th data-k="payments" class="n">Payments</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p class="note" id="count"></p>
+    <p class="note">Counts only: this page never shows a user's clients, work titles or money. Payments are not set up yet, so everyone is on the free plan.</p>
+  </section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cfg=window.ED_CONFIG||{};
+const msg=(t,bad)=>{$('#msg').textContent=t;$('#msg').className=bad?'err':''};
+if(!cfg.url||!window.supabase){document.body.innerHTML='<p style="padding:20px">Admin page could not load. Check your internet and refresh.</p>'}
+else{
+const sb=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+let U=[],sortK='created_at',sortDir=-1,filt='all';
+const DAY=864e5,now=()=>Date.now();
+const t=v=>v?Date.parse(v):0;
+const fmt=v=>{if(!v)return'<span class="mut">never</span>';const d=new Date(v),ago=Math.floor((now()-d)/DAY);
+  const s=d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});return `${s} <span class="mut">${ago<=0?'today':ago===1?'1 day ago':ago+' days ago'}</span>`};
+const method=u=>{const p=(u.providers||[]).filter(Boolean);return p.length?p.map(x=>x==='email'?'Email':x[0].toUpperCase()+x.slice(1)).join(' + '):'Email'};
+const lastSeen=u=>Math.max(t(u.last_sign_in_at),t(u.last_activity));
+
+function showGate(text,bad){$('#main').hidden=true;$('#gate').hidden=false;$('#refresh').hidden=true;$('#out').hidden=!text||!bad;if(text)msg(text,bad)}
+async function load(){
+  $('#refresh').disabled=true;
+  const {data,error}=await sb.rpc('ed_admin_overview');
+  $('#refresh').disabled=false;
+  if(error){
+    if(/not allowed|permission/i.test(error.message))showGate('This account is not an admin. Log out and log in with the owner account.',true);
+    else showGate('Could not load: '+error.message,true);
+    return}
+  U=(data||[]).map(u=>({...u,who:[u.name,u.business].filter(Boolean).join(' · '),method:method(u)}));
+  $('#gate').hidden=true;$('#main').hidden=false;$('#refresh').hidden=false;$('#out').hidden=false;
+  draw()}
+
+function draw(){
+  const N=now(),wk=N-7*DAY,mo=N-30*DAY;
+  const total=U.length,newWk=U.filter(u=>t(u.created_at)>wk).length,newMo=U.filter(u=>t(u.created_at)>mo).length;
+  const active=U.filter(u=>lastSeen(u)>wk).length,using=U.filter(u=>+u.tasks>0).length,unconf=U.filter(u=>!u.confirmed).length;
+  const google=U.filter(u=>(u.providers||[]).includes('google')).length;
+  const st=[['Total users',total,''],['New this week',newWk,newMo+' in 30 days'],['Active in 7 days',active,total?Math.round(active/total*100)+'% of users':''],
+    ['Using it',using,'added at least 1 work item'],['Email not confirmed',unconf,'cannot log in yet'],['Google login',google,total?Math.round(google/total*100)+'% of users':'']];
+  $('#stats').innerHTML=st.map(([l,v,s])=>`<div class="stat"><span>${l}</span><b>${v}</b>${s?`<i>${s}</i>`:''}</div>`).join('');
+  // chart
+  const days=[...Array(30)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-29+i);return d});
+  const cnt=days.map(d=>U.filter(u=>{const c=new Date(u.created_at);c.setHours(0,0,0,0);return +c===+d}).length);
+  const mx=Math.max(1,...cnt);
+  $('#chart').innerHTML=cnt.map((n,i)=>`<div class="${n?'':'z'}" style="height:${n?Math.max(6,n/mx*100):2}%" data-n="${days[i].toLocaleDateString('en-IN',{day:'2-digit',month:'short'})}: ${n}"></div>`).join('');
+  $('#ax0').textContent=days[0].toLocaleDateString('en-IN',{day:'2-digit',month:'short'});
+  // table
+  const q=$('#q').value.trim().toLowerCase();
+  let rows=U.filter(u=>(!q||(u.email||'').toLowerCase().includes(q)||u.who.toLowerCase().includes(q))&&
+    (filt==='all'||(filt==='active'&&lastSeen(u)>wk)||(filt==='using'&&+u.tasks>0)||(filt==='unconf'&&!u.confirmed)));
+  const num=['clients','tasks','payments'].includes(sortK),dt=['created_at','last_sign_in_at','last_activity'].includes(sortK);
+  rows.sort((a,b)=>{const x=a[sortK],y=b[sortK];return sortDir*(num?(+x)-(+y):dt?t(x)-t(y):String(x||'').localeCompare(String(y||'')))});
+  $('#rows').innerHTML=rows.map(u=>`<tr>
+    <td>${esc(u.email)} ${u.is_admin?'<span class="tag a">you</span>':''}${u.confirmed?'':'<span class="tag w">not confirmed</span>'}</td>
+    <td>${u.who?esc(u.who):'<span class="mut">-</span>'}</td><td>${fmt(u.created_at)}</td><td>${fmt(u.last_sign_in_at)}</td><td>${fmt(u.last_activity)}</td>
+    <td><span class="tag ${u.method.includes('Google')?'g':''}">${esc(u.method)}</span></td>
+    <td class="n">${+u.clients}</td><td class="n">${+u.tasks}</td><td class="n">${+u.payments}</td></tr>`).join('')||'<tr><td colspan="9" class="mut">No users match.</td></tr>';
+  $('#count').textContent=`Showing ${rows.length} of ${total} users. Updated ${new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}.`;
+  for(const th of document.querySelectorAll('th'))th.setAttribute('aria-sort',th.dataset.k===sortK?(sortDir>0?'ascending':'descending'):'none');
+}
+
+document.querySelector('thead').onclick=e=>{const th=e.target.closest('th');if(!th)return;const k=th.dataset.k;if(k===sortK)sortDir=-sortDir;else{sortK=k;sortDir=['email','who','method'].includes(k)?1:-1}draw()};
+$('#q').oninput=draw;
+document.querySelector('.chips').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;filt=b.dataset.f;for(const c of document.querySelectorAll('.chip'))c.setAttribute('aria-pressed',c===b);draw()};
+$('#refresh').onclick=load;
+$('#out').onclick=async()=>{await sb.auth.signOut();location.reload()};
+$('#csv').onclick=()=>{const head=['email','name','business','signed_up','last_login','last_used','login_with','email_confirmed','clients','work_items','payments'];
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const lines=[head.join(',')].concat(U.map(u=>[u.email,u.name,u.business,u.created_at,u.last_sign_in_at,u.last_activity,u.method,u.confirmed?'yes':'no',u.clients,u.tasks,u.payments].map(q).join(',')));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines.join('\n')],{type:'text/csv'}));a.download=`editordesk-users-${new Date().toISOString().slice(0,10)}.csv`;a.click()};
+$('#lf').onsubmit=async e=>{e.preventDefault();msg('Please wait…');const {error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});
+  if(error){msg(/invalid/i.test(error.message)?'Email or password is wrong.':error.message,true);return}msg('')};
+$('#gl').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+async function start(){const {data}=await sb.auth.getSession();const s=data.session;
+  if(!s){$('#who').textContent='';showGate();return}
+  $('#who').textContent=s.user.email||'';load()}
+sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN')start()});
+start();
+}
+}
+</script>
+</body></html>

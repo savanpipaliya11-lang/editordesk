@@ -5,6 +5,7 @@
 <meta name="claude:search" content="Editor Desk app with free accounts: log in with email and password, and your work and payment data syncs between phone and PC. Editor Desk is a work and payment tracker for a freelance video editor. Add edit jobs per client, move them from To do to Done on a board, and see auto-priced monthly totals, payments received and money still pending per client. A simple kanban board plus billing ledger with copyable WhatsApp bills.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1240e0">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ed-theme')||'light'}catch{document.documentElement.dataset.theme='light'}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32-v2.png"><link rel="icon" href="icon-192-v2.png">
 <link rel="apple-touch-icon" href="apple-touch-icon-v2.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0b0f,#e9ecf5);--mut:light-dark(#555c6e,#9ea7bc);--zone:light-dark(#eef2ff,#131a30);--line:light-dark(#d4dbf2,#27324f);--co:#1240e0;--card:light-dark(#ffffff,#0f1426);--ok:light-dark(#0b7a3e,#4cc982);--due:light-dark(#c2261b,#ff8174)}
-:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}:root[data-theme=auto]{color-scheme:light dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -44,14 +45,14 @@ textarea{padding:10px;min-height:220px;font:14px/1.5 Inter,sans-serif}
 label{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:500}
 main{max-width:2200px;margin:auto;padding-block:16px 70px}
 #note{margin:0 0 12px;color:var(--mut);font-size:14px}
-.sync{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:0 0 12px;padding:10px 14px;border-radius:10px;background:#eef2ff;color:#1e2a5a;font-size:14px;border:1px solid #c7d2fe}
-.sync.warn{background:#fff7e6;color:#5c3b00;border-color:#f5c26b}
+.sync{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:0 0 12px;padding:10px 14px;border-radius:10px;background:light-dark(#eef2ff,#16204a);color:light-dark(#1e2a5a,#dfe6ff);font-size:14px;border:1px solid light-dark(#c7d2fe,#2c3a78)}
+.sync.warn{background:light-dark(#fff7e6,#3a2a07);color:light-dark(#5c3b00,#ffd58a);border-color:light-dark(#f5c26b,#7a5a14)}
 .sync button{flex:none;min-height:36px}
 .sync[hidden]{display:none}
 #instBar{flex-wrap:wrap}#instBar>span:first-child{flex:1 1 240px}
 .quick{display:flex;gap:8px;align-items:flex-end;margin:0 0 12px;flex-wrap:wrap}
 .quick label{flex:1 1 320px}
-.badge{display:inline-block;width:max-content;background:#ffe8d6;color:#8a3b00;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;margin-left:6px;vertical-align:middle}
+.badge{display:inline-block;width:max-content;background:light-dark(#ffe8d6,#4a2a10);color:light-dark(#8a3b00,#ffc59a);border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;margin-left:6px;vertical-align:middle}
 .plan{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px}
 .plan p{margin:0}
 .qtab{width:100%;border-collapse:collapse;font-size:14px}.qtab td,.qtab th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.qtab .n{text-align:right;white-space:nowrap}
@@ -65,9 +66,13 @@ main{max-width:2200px;margin:auto;padding-block:16px 70px}
 .fig{background:var(--zone);padding:14px 16px}
 .fig span{font-size:13px;color:var(--mut)}
 .fig .big{font-size:clamp(26px,3.4vw,38px);margin-top:6px}
+.fig small{display:block;font-size:12px;color:var(--mut);margin-top:4px;line-height:1.35}
 .due{color:var(--due)}.ok{color:var(--ok)}
-.add{display:grid;grid-template-columns:1.1fr 2.4fr 1fr .9fr 1.1fr auto;gap:10px;align-items:end;margin-top:14px;padding:14px;background:var(--zone);border-radius:12px}
-@media(max-width:880px){.add{grid-template-columns:1fr 1fr}.add .t,.add button{grid-column:1/-1}}
+.add{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;margin-top:14px;padding:14px;background:var(--zone);border-radius:12px}
+.add .t,.add .lk{grid-column:span 2}
+@media(max-width:880px){.add{grid-template-columns:1fr 1fr}.add .t,.add .lk,.add button{grid-column:1/-1}}
+#addOpen{display:none}
+@media(max-width:880px){#addOpen{display:flex;width:100%;justify-content:center;align-items:center;min-height:50px;font-size:17px;margin:12px 0 0}#vWork.shut #qf,#vWork.shut #addf{display:none}}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px;align-items:center}
 .chip{min-height:40px;padding:0 13px;border-radius:99px;font-weight:500}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -82,6 +87,13 @@ main{max-width:2200px;margin:auto;padding-block:16px 70px}
 .col h3 small{font:500 13px Inter,sans-serif;color:var(--mut)}
 .card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 10px 8px;margin-bottom:8px}
 .card .tt{font-weight:600;overflow-wrap:anywhere}
+.card.sel{outline:3px solid var(--co);outline-offset:1px}
+.card .pick{display:none}.selon .card .pick{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--ink);margin-bottom:6px;min-height:30px}
+.card .pick input{width:22px;height:22px;min-height:22px}
+.selon .card .acts{display:none}
+#selBar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:8;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:94vw;box-shadow:0 10px 30px #0006}
+#selBar select{width:auto;min-height:40px}#selBar button{min-height:40px}
+#selBar b{padding:0 6px}
 .meta{font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:2px}
 .meta b{color:var(--ink);font-weight:600}
 .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
@@ -138,6 +150,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
 .alinks a{color:#1240e0;font-weight:600;min-height:32px;display:inline-flex;align-items:center}
 .ahint{font-size:13px;color:#555c6e;margin:8px 0 0}
 #acct{display:flex;align-items:center;gap:8px;font-size:14px}
+@media(max-width:560px){#acct{display:none!important}header .hrow{gap:8px 10px}#instBtn{min-height:38px;padding:0 10px;font-size:14px}}
 #acct button{background:transparent;color:#fff;border-color:#ffffff80;min-height:40px}
 .dlsteps{background:var(--zone);border-radius:12px;padding:12px 14px;font-size:15px}
 .dlsteps b{display:block;margin:8px 0 2px}.dlsteps b:first-child{margin-top:0}
@@ -190,7 +203,8 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
   <p id="note">Loading your data…</p>
   <section class="figs" id="figs"></section>
 
-  <section id="vWork">
+  <section id="vWork" class="shut">
+    <button type="button" class="pri" id="addOpen" aria-expanded="false">+ Add work</button>
     <form class="quick" id="qf">
       <label><span>Add by typing <span class="badge" id="qBadge">Pro</span></span><input id="qText" autocomplete="off" placeholder="e.g. 3 reels Nivam 400, 1 long video Detoxpathy 2500 due 20 dec"></label>
       <button type="submit">Read</button>
@@ -202,10 +216,12 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
       <label>Price ₹<input id="aPrice" type="number" inputmode="numeric" min="0" step="1"></label>
       <label>Date<input id="aDate" type="date"></label>
       <label>Deadline<input id="aDue" type="date"></label>
+      <label class="lk">Delivery link (optional)<input id="aLink" type="text" inputmode="url" placeholder="Drive or WeTransfer link" autocomplete="off"></label>
       <button class="pri" type="submit">Add work</button>
     </form>
     <div class="bar" id="chips"></div>
     <div class="board" id="board"></div>
+    <div id="selBar" hidden><b id="selN">0 selected</b><select id="selTo" aria-label="Move selected to"></select><button type="button" class="pri" id="selMove">Move</button><button type="button" id="selDel">Delete</button><button type="button" id="selCancel">Cancel</button></div>
   </section>
 
   <section id="vPay" hidden>
@@ -227,7 +243,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
   <section id="vMoney" hidden>
     <h2 id="monH" style="margin-top:6px">Money</h2>
     <section class="figs" id="mfigs"></section>
-    <p class="mhint">Editing income = client money you received this month (from the Payments screen). Only you can see this screen.</p>
+    <p class="mhint">Client money comes from the Payments screen by the date you received it, so it can differ from "Work done" on the Work screen. Only you can see this screen.</p>
     <h2>Add expense or income</h2>
     <form class="monf" id="monf">
       <div class="segs">
@@ -255,6 +271,8 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
     <p style="color:var(--mut);margin-top:-4px">The rate fills the price automatically when you add work. You can still change the price on any item.</p>
     <div class="grid2" id="clist"></div>
     <div class="bar"><button class="pri" id="addCli">Add client</button></div>
+    <h2>Display</h2>
+    <div class="plan"><p>Theme</p><div class="seg" role="group" aria-label="Theme"><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button><button type="button" data-th="auto">Auto</button></div></div>
     <h2>Your plan</h2>
     <div class="plan" id="planBox"></div>
     <h2>Your details (shown on bills)</h2>
@@ -266,6 +284,8 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
       <label>Bill number starts with<input name="prefix" autocomplete="off" placeholder="e.g. SE"></label>
       <div class="acts"><button class="pri" type="submit">Save details</button></div>
     </form>
+    <h2>Your account</h2>
+    <div class="plan"><p>Logged in as <b id="who2"></b></p><button type="button" id="logout2">Log out</button></div>
     <h2>Your data</h2>
     <p style="color:var(--mut);margin-top:-4px">Everything is saved in your account and syncs to every phone and PC where you log in. You can also keep a backup file.</p>
     <div class="bar"><button id="bkBtn">Download backup</button><label class="chip" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:16px;font-weight:600;cursor:pointer">Restore backup<input id="rsFile" type="file" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0"></label></div>
@@ -283,6 +303,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
   <label>Length (mm:ss)<input id="dDur" placeholder="e.g. 02:30" autocomplete="off"></label>
   <label>Deadline<input id="dDue" type="date"></label>
   <label>Changes done (revisions)<input id="dRev" type="number" min="0" step="1"></label>
+  <label class="full">Delivery link<input id="dLink" type="text" inputmode="url" placeholder="Drive or WeTransfer link" autocomplete="off"></label>
   <label class="full">Note<input id="dNote" autocomplete="off"></label>
   <div class="foot"><button type="button" class="del" id="dDel">Delete</button><button type="button" id="dCancel">Cancel</button><button class="pri" type="submit">Save</button></div>
 </form></dialog>
@@ -475,7 +496,7 @@ let held=null,okGo=false;
 function start(u){
   if(started||recovering)return;
   if(location.hash==='#signup'&&!okGo){if(!held){held=u;gate.hidden=false;view('already');$('#whoAuth').textContent=u.email||'your account'}return}started=true;user=u;gate.hidden=true;
-  $('#who').textContent=u.email||'';$('#acct').hidden=false;
+  $('#who').textContent=u.email||'';$('#who2').textContent=u.email||'';$('#acct').hidden=false;
   const d=makeDb();window.localDb=d;window.edPlan=loadPlan(u);window.edReloadPlan=()=>loadPlan(u);window.__edResolve(d);offerImport(d).catch(()=>{});
 }
 sb.auth.onAuthStateChange((ev,s)=>{
@@ -505,7 +526,7 @@ async function logOut(btn){const d=window.localDb,n=d&&d.pending?d.pending():0;
   if(n&&!confirm(n+' change'+(n>1?'s are':' is')+' not uploaded to your account yet (no connection). If you log out now '+(n>1?'they':'it')+' will be lost.\n\nLog out anyway?'))return;
   if(d&&d.clearLocal)d.clearLocal();if(btn)btn.disabled=true;let r={};try{r=await sb.auth.signOut({scope:'local'})||{}}catch(e){r={error:e}}
   if(r.error&&!window.ED_DEMO){for(const k of Object.keys(localStorage))if(/^sb-.*-auth-token$/.test(k))localStorage.removeItem(k);location.reload()}}
-$('#logout').onclick=()=>logOut($('#logout'));
+$('#logout').onclick=()=>logOut($('#logout'));$('#logout2').onclick=()=>logOut($('#logout2'));
 $('#gBtn').onclick=async()=>{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)say(nice(error),true)};
 $('#goMine').onclick=()=>{okGo=true;history.replaceState(null,'',location.pathname);start(held)};
 $('#outNew').onclick=()=>logOut($('#outNew'));
@@ -526,7 +547,7 @@ const pad=n=>String(n).padStart(2,'0');
 const now=new Date();
 const today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
 let month=today.slice(0,7);
-const S={clients:[],tasks:[],pays:[],money:[],set:{},cf:'all',q:'',mf:'all'};
+const S={clients:[],tasks:[],pays:[],money:[],set:{},cf:'all',q:'',mf:'all',sel:new Set(),selOn:false};
 let db=null,undoFn=null,tTimer=0,editId=null,touched=false,cliDrawn='';
 const rs=n=>'₹'+Math.round(+n||0).toLocaleString('en-IN');
 const rp=n=>n<0?rs(-n)+' advance':rs(n);
@@ -553,8 +574,9 @@ function drawFigs(){
   const recv=sum(S.pays.filter(p=>p.forMonth===month),p=>p.amount);
   const owed=sum(S.tasks.filter(isDone),t=>t.price)-sum(S.pays,p=>p.amount);
   const left=S.tasks.filter(t=>!isDone(t)).length;
-  const F=[[`Earned in ${mName(month)}`,rs(earned),''],[`Received for ${mName(month)}`,rs(recv),'ok'],['Pending payment, all months',rp(owed),owed>0?'due':'ok'],['Work not finished',String(left),'']];
-  $('#figs').innerHTML=F.map(([l,v,c])=>`<div class="fig"><span>${esc(l)}</span><div class="big ${c}">${esc(v)}</div></div>`).join('');
+  const mn=mName(month).split(' ')[0];
+  const F=[[`Work done in ${mName(month)}`,rs(earned),'',`Done work dated in ${mn}${S.clients.some(c=>c.pkgs)?', with monthly packages':''}`],[`Received for ${mn} work`,rs(recv),'ok',`Payments saved as "for ${mn}"`],['Pending payment, all months',rp(owed),owed>0?'due':'ok','All done work minus all payments'],['Work not finished',String(left),'','To do, Editing and Sent for review']];
+  $('#figs').innerHTML=F.map(([l,v,c,n])=>`<div class="fig"><span>${esc(l)}</span><div class="big ${c}">${esc(v)}</div><small>${esc(n)}</small></div>`).join('');
 }
 
 /* ---------- work board ---------- */
@@ -562,10 +584,11 @@ function drawWork(){
   const cs=clients();
   $('#chips').innerHTML=[['all','All clients','']].concat(cs.map(c=>[c.id,c.name,col(c.color)])).map(([id,n,c])=>
     `<button class="chip" data-cf="${esc(id)}" aria-pressed="${S.cf===id}">${c?`<i class="dot" style="--c:${c}"></i>`:''}${esc(n)}</button>`).join('')+
-    `<input id="q" type="search" placeholder="Search work" aria-label="Search work" value="${esc(S.q)}">`;
+    `<button class="chip" id="selBtn" aria-pressed="${S.selOn}">${S.selOn?'Done selecting':'Select'}</button><input id="q" type="search" placeholder="Search work" aria-label="Search work" value="${esc(S.q)}">`;
   drawBoard();
 }
 function drawBoard(){
+  $('#board').classList.toggle('selon',S.selOn);
   const q=S.q.trim().toLowerCase();
   const list=S.tasks.filter(t=>(S.cf==='all'||t.client===S.cf)&&(!q||String(t.title).toLowerCase().includes(q)));
   $('#board').innerHTML=ST.map(([k,l],i)=>{
@@ -574,10 +597,11 @@ function drawBoard(){
     else items.sort((a,b)=>String(a.due||'9999').localeCompare(String(b.due||'9999'))||String(a.date).localeCompare(String(b.date)));
     const nxt=ST[i+1];
     const cards=items.map(t=>{const c=cl(t.client);const late=!isDone(t)&&t.due&&t.due<today,dueTxt=t.due&&!isDone(t)?`<span class="${late||t.due===today?'due-tag':''}">${late?'Late! ':''}Due ${esc(t.due===today?'today':dShort(t.due))}</span>`:'';
-      const revTxt=+t.rev?`<span class="rev-tag">Changes ${+t.rev}</span>`:'';return `<div class="card${late?' late':''}" style="--c:${col(c.color)}">
+      const revTxt=+t.rev?`<span class="rev-tag">Changes ${+t.rev}</span>`:'';return `<div class="card${late?' late':''}${S.sel.has(t.id)?' sel':''}" data-card="${esc(t.id)}" style="--c:${col(c.color)}">
+      <label class="pick"><input type="checkbox" data-pick="${esc(t.id)}"${S.sel.has(t.id)?' checked':''}>Select</label>
       <div class="tt">${esc(t.title)}</div>
       <div class="meta"><span>${esc(c.name)}</span><span>${esc(TL[t.type]||t.type)}</span><span>${esc(dShort(t.date))}</span>${t.dur?`<span>${esc(t.dur)}</span>`:''}${dueTxt}${revTxt}<b>${esc(rs(t.price))}</b></div>
-      <div class="acts">${nxt?`<button class="nx" data-nx="${esc(t.id)}" data-to="${nxt[0]}">Move to ${esc(nxt[1])}</button>`:`<button class="nx" data-nx="${esc(t.id)}" data-to="todo">Reopen</button>`}${k==='review'?`<button data-rv="${esc(t.id)}">Changes asked</button>`:''}<button data-ed="${esc(t.id)}">Edit</button></div></div>`}).join('');
+      <div class="acts">${nxt?`<button class="nx" data-nx="${esc(t.id)}" data-to="${nxt[0]}">Move to ${esc(nxt[1])}</button>`:`<button class="nx" data-nx="${esc(t.id)}" data-to="todo">Reopen</button>`}${k==='review'?`<button data-rv="${esc(t.id)}">Changes asked</button>`:''}${t.link?`<button data-lk="${esc(t.id)}">Copy link</button>`:''}<button data-sa="${esc(t.id)}">Same again</button><button data-ed="${esc(t.id)}">Edit</button></div></div>`}).join('');
     const head=k==='done'?`${items.length} in ${esc(mName(month).split(' ')[0])}`:`${items.length} · ${esc(rs(sum(items,t=>t.price)))}`;
     return `<div class="col"><h3>${esc(l)}<small>${head}</small></h3>${cards||`<div class="empty">${k==='todo'?'Nothing waiting. Add work above.':'Nothing here.'}</div>`}</div>`;
   }).join('');
@@ -695,8 +719,9 @@ function drawMoney(){
   const per=sum(ms.filter(e=>grp(e)==='personal'),e=>e.amount);
   const prof=edit-off,saved=edit+oinc-off-per;
   $('#monH').textContent=`Money in ${mName(month)}`;
-  const F=[['Editing income received',rs(edit),'ok'],['Other income',rs(oinc),'ok'],['Office expenses',rs(off),''],['Personal expenses',rs(per),''],['Business profit (editing − office)',minus(prof),prof<0?'due':'ok'],['Saved this month',minus(saved),saved<0?'due':'ok']];
-  $('#mfigs').innerHTML=F.map(([l,v,c])=>`<div class="fig"><span>${esc(l)}</span><div class="big ${c}">${esc(v)}</div></div>`).join('');
+  const mn=mName(month).split(' ')[0];
+  const F=[[`Client money received in ${mn}`,rs(edit),'ok',`Payments with a received date in ${mn}`],['Other income',rs(oinc),'ok','Salary, YouTube, workshops and other income you added'],['Office expenses',rs(off),'','Business costs you added'],['Personal expenses',rs(per),'','Home and family costs you added'],['Business profit',minus(prof),prof<0?'due':'ok','Client money received − office expenses'],['Saved this month',minus(saved),saved<0?'due':'ok','All money in − all money out']];
+  $('#mfigs').innerHTML=F.map(([l,v,c,n])=>`<div class="fig"><span>${esc(l)}</span><div class="big ${c}">${esc(v)}</div><small>${esc(n)}</small></div>`).join('');
   const by=(list,extra)=>{const m=new Map(extra||[]);for(const e of list){const k=catLabel(e.cat);m.set(k,(m.get(k)||0)+(+e.amount||0))}return [...m].filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1])};
   const card=(title,color,items,empty)=>{const tot=sum(items,x=>x[1]);
     return `<div class="pc" style="--c:${color}"><h3>${esc(title)}</h3><div class="row tot" style="margin-top:0;border:0;padding-top:0"><span>Total</span><span>${esc(rs(tot))}</span></div>`+
@@ -704,7 +729,7 @@ function drawMoney(){
       `<p class="mbig">Biggest: <b>${esc(items[0][0])}</b> (${Math.round(items[0][1]/tot*100)}%)</p>`:`<p class="empty">${esc(empty)}</p>`)+'</div>'};
   $('#mcats').innerHTML=card('Office expenses','#1240e0',by(ms.filter(e=>grp(e)==='office')),'No office expenses this month.')+
     card('Personal expenses','#e0569b',by(ms.filter(e=>grp(e)==='personal')),'No personal expenses this month.')+
-    card('Income','#0b7a3e',by(ms.filter(e=>grp(e)==='inc'),edit>0?[['Editing (client payments)',edit]]:[]),'No income received this month yet.');
+    card('Income','#0b7a3e',by(ms.filter(e=>grp(e)==='inc'),edit>0?[['Client payments (editing)',edit]]:[]),'No income received this month yet.');
   const CH=[['all','All'],['office','Office'],['personal','Personal'],['inc','Income']];
   $('#mchips').innerHTML=CH.map(([k,l])=>`<button class="chip" data-mf="${k}" aria-pressed="${S.mf===k}">${esc(l)} ${k==='all'?ms.length:ms.filter(e=>grp(e)===k).length}</button>`).join('');
   $('#mlH').textContent=`Entries for ${mName(month)}`;
@@ -801,13 +826,33 @@ $('#aPrice').oninput=()=>{touched=true};
 $('#addf').onsubmit=async e=>{
   e.preventDefault();if(!db)return toast('Sign in to Claude to save');
   const t={client:$('#aClient').value,title:$('#aTitle').value.trim(),type:$('#aType').value,price:+$('#aPrice').value||0,date:$('#aDate').value||today,due:$('#aDue').value||'',rev:0,status:'todo',dur:'',note:'',created:Date.now()};
+  const lk=fixLink($('#aLink').value);if(lk)t.link=lk;
   if(!t.client||!t.title)return;
-  $('#aTitle').value='';$('#aDue').value='';touched=false;autoPrice();$('#aTitle').focus();
+  $('#aTitle').value='';$('#aDue').value='';$('#aLink').value='';touched=false;autoPrice();$('#aTitle').focus();
   try{await db.collection('tasks').add(t);toast('Added: '+t.title)}catch(err){fail(err)}
 };
 
+const fixLink=v=>{v=String(v||'').trim();if(!v)return '';if(!/^[a-z][a-z0-9+.-]*:/i.test(v))v='https://'+v;return /^https?:\/\//i.test(v)?v.slice(0,500):''};
+const nextTitle=t=>{const m=String(t).match(/^(.*?)(\d+)(\D*)$/);if(!m)return t;const n=String(+m[2]+1).padStart(m[2].length,'0');return m[1]+n+m[3]};
+$('#addOpen').onclick=()=>{const open=$('#vWork').classList.toggle('shut')===false;$('#addOpen').setAttribute('aria-expanded',String(open));$('#addOpen').textContent=open?'Close':'+ Add work';if(open)$('#aTitle').focus()};
+function selSync(){$('#selBar').hidden=!S.selOn;$('#selN').textContent=`${S.sel.size} selected`;$('#selMove').disabled=$('#selDel').disabled=!S.sel.size}
+$('#selTo').innerHTML=opts(ST,'done');
+$('#vWork').addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.pick;if(!id)return;if(e.target.checked)S.sel.add(id);else S.sel.delete(id);e.target.closest('.card').classList.toggle('sel',e.target.checked);selSync()});
+$('#selCancel').onclick=()=>{S.selOn=false;S.sel.clear();drawWork();selSync()};
+$('#selMove').onclick=async()=>{if(!db||!S.sel.size)return;const to=$('#selTo').value,ids=[...S.sel],prev=ids.map(id=>[id,(S.tasks.find(x=>x.id===id)||{}).status||'todo']);
+  S.selOn=false;S.sel.clear();selSync();
+  try{for(const id of ids)await db.doc('tasks/'+id).update({status:to});drawWork();toast(`${ids.length} moved to ${SL[to]}`,async()=>{for(const [id,st] of prev)await db.doc('tasks/'+id).update({status:st}).catch(fail)})}catch(err){fail(err)}};
+$('#selDel').onclick=async()=>{if(!db||!S.sel.size)return;const ids=[...S.sel];if(!confirm(`Delete ${ids.length} work item${ids.length>1?'s':''}?`))return;
+  const back=ids.map(id=>S.tasks.find(x=>x.id===id)).filter(Boolean).map(({id,...d})=>[id,d]);S.selOn=false;S.sel.clear();selSync();
+  try{for(const id of ids)await db.doc('tasks/'+id).delete();drawWork();toast(`${ids.length} deleted`,async()=>{for(const [id,d] of back)await db.doc('tasks/'+id).set(d).catch(fail)})}catch(err){fail(err)}};
 $('#vWork').addEventListener('click',async e=>{
+  if(S.selOn){const card=e.target.closest('[data-card]');if(card&&!e.target.closest('input,label')){const id=card.dataset.card,cb=card.querySelector('[data-pick]');cb.checked=!cb.checked;cb.dispatchEvent(new Event('change',{bubbles:true}));return}}
   const b=e.target.closest('button');if(!b)return;
+  if(b.id==='selBtn'){S.selOn=!S.selOn;S.sel.clear();drawWork();selSync();return}
+  if(b.dataset.lk){const t=S.tasks.find(x=>x.id===b.dataset.lk);if(t&&t.link){try{await navigator.clipboard.writeText(t.link);toast('Link copied. Paste it in WhatsApp.')}catch{prompt('Copy this link:',t.link)}}return}
+  if(b.dataset.sa&&db){const t=S.tasks.find(x=>x.id===b.dataset.sa);if(!t)return;
+    const x={client:t.client,title:nextTitle(t.title),type:t.type,price:t.price,date:today,due:'',rev:0,status:'todo',dur:'',note:'',created:Date.now()};
+    try{const r=await db.collection('tasks').add(x);toast('Added: '+x.title,()=>r.delete().catch(fail))}catch(err){fail(err)}return}
   if(b.dataset.cf){S.cf=b.dataset.cf;drawWork();return}
   if(b.dataset.nx&&db){
     const id=b.dataset.nx,t=S.tasks.find(x=>x.id===id);if(!t)return;
@@ -825,13 +870,13 @@ $('#vWork').addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.valu
 function openEdit(id){
   const t=S.tasks.find(x=>x.id===id);if(!t)return;editId=id;
   $('#dTitle').value=t.title||'';$('#dClient').value=t.client;$('#dType').value=t.type||'reel';$('#dStatus').value=t.status||'todo';
-  $('#dDate').value=t.date||'';$('#dPrice').value=t.price??'';$('#dDur').value=t.dur||'';$('#dNote').value=t.note||'';$('#dDue').value=t.due||'';$('#dRev').value=+t.rev||0;
+  $('#dDate').value=t.date||'';$('#dPrice').value=t.price??'';$('#dDur').value=t.dur||'';$('#dNote').value=t.note||'';$('#dLink').value=t.link||'';$('#dDue').value=t.due||'';$('#dRev').value=+t.rev||0;
   $('#dlg').showModal();
 }
 $('#dCancel').onclick=()=>$('#dlg').close();
 $('#dform').onsubmit=async e=>{
   e.preventDefault();if(!db||!editId)return;
-  const patch={title:$('#dTitle').value.trim(),client:$('#dClient').value,type:$('#dType').value,status:$('#dStatus').value,date:$('#dDate').value,price:+$('#dPrice').value||0,dur:$('#dDur').value.trim(),note:$('#dNote').value.trim(),due:$('#dDue').value||'',rev:Math.max(0,Math.round(+$('#dRev').value||0))};
+  const patch={title:$('#dTitle').value.trim(),client:$('#dClient').value,type:$('#dType').value,status:$('#dStatus').value,date:$('#dDate').value,price:+$('#dPrice').value||0,dur:$('#dDur').value.trim(),note:$('#dNote').value.trim(),due:$('#dDue').value||'',rev:Math.max(0,Math.round(+$('#dRev').value||0)),link:fixLink($('#dLink').value)};
   $('#dlg').close();
   try{await db.doc('tasks/'+editId).update(patch);toast('Saved')}catch(err){fail(err)}
 };
@@ -907,6 +952,8 @@ $('#eDel').onclick=async()=>{
   const e=S.money.find(x=>x.id===mEdit);$('#mdlg').close();if(!e||!db)return;const {id,...data}=e;
   try{await db.doc('money/'+id).delete();toast('Deleted: '+catLabel(e.cat)+' '+rs(e.amount),()=>db.doc('money/'+id).set(data).catch(fail))}catch(err){fail(err)}
 };
+function thDraw(){const t=document.documentElement.dataset.theme||'light';document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===t)))}
+document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{document.documentElement.dataset.theme=b.dataset.th;try{localStorage.setItem('ed-theme',b.dataset.th)}catch{}thDraw()});thDraw();
 $('#csvM').onclick=()=>moneyCsv(month+'-01',month+'-31',`editordesk-money-${month}.csv`,mName(month));
 $('#csvY').onclick=()=>{const [f,t,l]=fyOf(month);moneyCsv(f,t,`editordesk-money-${l}.csv`,'this financial year')};
 let billCli=null;

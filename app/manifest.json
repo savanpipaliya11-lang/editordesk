@@ -21,7 +21,7 @@
   "screenshots": [
     {"src": "shots/phone-work.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Work board with this month's earnings and pending payments"},
     {"src": "shots/phone-payments.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Payments per client with bill and reminder buttons"},
-    {"src": "shots/phone-clients.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Clients and rate cards"},
+    {"src": "shots/phone-money.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Your year: work, money received and expenses"},
     {"src": "shots/pc-work.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "Editor Desk on PC"}
   ],
   "shortcuts": [

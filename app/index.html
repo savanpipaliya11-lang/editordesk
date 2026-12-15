@@ -118,6 +118,7 @@ td.n,th.n{text-align:right}
 td button{min-height:36px;font-size:14px}
 .rates{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
 .rates label{display:flex;flex-direction:column;justify-content:flex-end}
+.pkg{border-top:1px solid var(--line);margin-top:6px;padding-top:8px}.pkgf{display:grid;gap:8px}.pkt{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}.pkt label{display:flex;flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:14px}.pkt input{width:20px;height:20px;min-height:20px}
 .two{display:grid;grid-template-columns:1fr 90px;gap:8px}
 dialog{border:0;border-radius:14px;padding:0;width:min(580px,94vw);background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#000a}
@@ -176,6 +177,19 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
 #mfigs{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:640px){#mfigs{grid-template-columns:1fr 1fr}}
 .mhint{color:var(--mut);font-size:14px;margin:8px 0 0}
 .cbar{margin:10px 0 0}.cbar .row{padding:0;font-size:15px}.cbar .meter{margin:4px 0 0;height:8px}.cbar .meter i{background:var(--c)}
+.viz{--s1:#257de0;--s2:#00b894;--s3:#f47230}
+:root[data-theme=dark] .viz{--s1:#338ced;--s2:#00a888;--s3:#e76624}
+@media(prefers-color-scheme:dark){:root[data-theme=auto] .viz{--s1:#338ced;--s2:#00a888;--s3:#e76624}}
+.ystats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.ystat{background:var(--zone);border-radius:10px;padding:10px 12px}.ystat span{font-size:12.5px;color:var(--mut)}.ystat b{display:block;font:600 20px "Space Grotesk",sans-serif;margin-top:2px;overflow-wrap:anywhere}
+.yrbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;position:relative}
+.ylg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-bottom:6px}.ylg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#yrChart svg{display:block;width:100%;touch-action:manipulation}
+#yrChart text{fill:var(--mut);font:12px Inter,sans-serif}
+.ytip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.55;white-space:nowrap;z-index:3}
+.ytip i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+@media(max-width:560px){.ystat b{font-size:17px}}
+.ytab{margin-top:10px}.ytab summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
 .mbig{font-size:14px;color:var(--mut);margin:8px 0 0}
 .minus{color:var(--ink)}
 #mtab td.n{white-space:nowrap}.msub{font-size:13px;color:var(--mut)}.mob{display:none}
@@ -220,6 +234,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
       <button class="pri" type="submit">Add work</button>
     </form>
     <div class="bar" id="chips"></div>
+    <div class="sync" id="pkgLine" hidden></div>
     <div class="board" id="board"></div>
     <div id="selBar" hidden><b id="selN">0 selected</b><select id="selTo" aria-label="Move selected to"></select><button type="button" class="pri" id="selMove">Move</button><button type="button" id="selDel">Delete</button><button type="button" id="selCancel">Cancel</button></div>
   </section>
@@ -260,6 +275,10 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
     </form>
     <h2>Where the money went</h2>
     <div class="grid2" id="mcats"></div>
+    <h2 id="yrH">Your year</h2>
+    <div class="ystats" id="yrStats"></div>
+    <div class="yrbox viz"><div class="ylg" id="yrLeg"></div><div id="yrChart"></div></div>
+    <details class="ytab"><summary>Month-by-month table</summary><div class="scroll"><table id="yrTab" class="stack"></table></div></details>
     <h2 id="mlH">Entries</h2>
     <div class="bar" id="mchips"></div>
     <div class="scroll"><table id="mtab"><thead><tr><th class="dsk">Date</th><th>What</th><th class="dsk">Note</th><th class="dsk">Paid by</th><th class="n">Amount</th><th></th></tr></thead><tbody id="mlist"></tbody></table></div>
@@ -318,6 +337,13 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
   <label>Note<input id="eNote" autocomplete="off"></label>
   <label class="chk full"><input type="checkbox" id="eRep">Repeats every month</label>
   <div class="foot"><button type="button" class="del" id="eDel">Delete</button><button type="button" id="eCancel">Cancel</button><button class="pri" type="submit">Save</button></div>
+</form></dialog>
+
+<dialog id="sdlg"><form method="dialog">
+  <h3 id="sH">Statement</h3>
+  <div class="full scroll"><table id="sTab"></table></div>
+  <p class="full" id="sTot" style="font-size:18px;margin:0"></p>
+  <div class="foot"><button type="button" id="sWa">Send on WhatsApp</button><button type="button" id="sPdf">Download PDF</button><button type="button" class="pri" id="sClose">Close</button></div>
 </form></dialog>
 
 <dialog id="bdlg"><form method="dialog">
@@ -557,6 +583,30 @@ const cl=id=>S.clients.find(c=>c.id===id)||{id,name:'Unknown client',color:'#8a8
 const clients=()=>S.clients.slice().sort((a,b)=>(a.order??99)-(b.order??99)||String(a.name).localeCompare(b.name));
 const sum=(a,f)=>a.reduce((s,x)=>s+(+f(x)||0),0);
 const isDone=t=>t.status==='done';
+/* monthly packages: client.pkgs = [{from:'YYYY-MM',on,amount,count,types}] - a change applies from its month on */
+const PL={reel:'reels',long:'long videos',post:'posts',other:'other items'};
+const ymAdd=(m,k)=>{const [y,mo]=m.split('-').map(Number);const d=new Date(y,mo-1+k,1);return `${d.getFullYear()}-${pad(d.getMonth()+1)}`};
+const pkgFor=(c,m)=>{let p=null;for(const x of ((c&&c.pkgs)||[]).slice().sort((a,b)=>a.from.localeCompare(b.from)))if(x.from<=m)p=x;return p&&p.on?p:null};
+const pkgTxt=p=>`${+p.count} ${(p.types&&p.types.length?p.types:['reel']).map(t=>PL[t]||t).join(' + ')}`;
+function cliMonth(c,m){
+  const items=S.tasks.filter(t=>t.client===c.id&&isDone(t)&&String(t.date||'').startsWith(m)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  const p=pkgFor(c,m);if(!p)return{items,p:null,inPkg:[],extra:[],other:items,value:sum(items,t=>t.price)};
+  const ty=p.types&&p.types.length?p.types:['reel'];const cnt=items.filter(t=>ty.includes(t.type||'reel'));
+  const inPkg=cnt.slice(0,+p.count||0),extra=cnt.slice(+p.count||0),other=items.filter(t=>!cnt.includes(t));
+  return{items,p,inPkg,extra,other,value:(+p.amount||0)+sum(extra,t=>t.price)+sum(other,t=>t.price)};
+}
+function cliMonths(c){
+  const set=new Set(S.tasks.filter(t=>t.client===c.id&&isDone(t)&&t.date).map(t=>String(t.date).slice(0,7)));
+  const ps=((c.pkgs)||[]).filter(x=>x.on).map(x=>x.from).sort();
+  if(ps.length){const end=today.slice(0,7);for(let m=ps[0],i=0;m<=end&&i<240;m=ymAdd(m,1),i++)if(pkgFor(c,m))set.add(m)}
+  return [...set].sort();
+}
+const inPkgT=t=>{const c=S.clients.find(x=>x.id===t.client),p=pkgFor(c,String(t.date||'').slice(0,7));return !!p&&(p.types&&p.types.length?p.types:['reel']).includes(t.type||'reel')};
+const cliTotal=c=>sum(cliMonths(c),m=>cliMonth(c,m).value);
+const orphanDone=()=>S.tasks.filter(t=>isDone(t)&&!S.clients.some(c=>c.id===t.client));
+const workMonth=m=>sum(S.clients,c=>cliMonth(c,m).value)+sum(orphanDone().filter(t=>String(t.date||'').startsWith(m)),t=>t.price);
+const owedAll=()=>sum(S.clients,cliTotal)+sum(orphanDone(),t=>t.price)-sum(S.pays,p=>p.amount);
+const cliOwed=c=>cliTotal(c)-sum(S.pays.filter(p=>p.client===c.id),p=>p.amount);
 
 const opts=(list,val)=>list.map(([v,l])=>`<option value="${esc(v)}"${v===val?' selected':''}>${esc(l)}</option>`).join('');
 const cliOpts=val=>opts(clients().map(c=>[c.id,c.name]),val);
@@ -569,10 +619,9 @@ const fail=e=>/free_limit/.test(e&&e.message||'')?openPro(`The Free plan has up 
 
 /* ---------- figures ---------- */
 function drawFigs(){
-  const inM=S.tasks.filter(t=>isDone(t)&&String(t.date||'').startsWith(month));
-  const earned=sum(inM,t=>t.price);
+  const earned=workMonth(month);
   const recv=sum(S.pays.filter(p=>p.forMonth===month),p=>p.amount);
-  const owed=sum(S.tasks.filter(isDone),t=>t.price)-sum(S.pays,p=>p.amount);
+  const owed=owedAll();
   const left=S.tasks.filter(t=>!isDone(t)).length;
   const mn=mName(month).split(' ')[0];
   const F=[[`Work done in ${mName(month)}`,rs(earned),'',`Done work dated in ${mn}${S.clients.some(c=>c.pkgs)?', with monthly packages':''}`],[`Received for ${mn} work`,rs(recv),'ok',`Payments saved as "for ${mn}"`],['Pending payment, all months',rp(owed),owed>0?'due':'ok','All done work minus all payments'],['Work not finished',String(left),'','To do, Editing and Sent for review']];
@@ -589,6 +638,8 @@ function drawWork(){
 }
 function drawBoard(){
   $('#board').classList.toggle('selon',S.selOn);
+  {const c=S.cf!=='all'&&S.clients.find(x=>x.id===S.cf),p=c&&pkgFor(c,month),el=$('#pkgLine');
+   if(p){const r=cliMonth(c,month),u=r.inPkg.length+r.extra.length,n=+p.count;el.innerHTML=`<b>${esc(c.name)}</b> package in ${esc(mName(month))}: <b>${u} of ${n}</b> ${esc(PL[(p.types||['reel'])[0]]||'items')} done · ${u>n?`<span class="due-tag">${u-n} extra</span>`:`${n-u} left`}`;el.hidden=false}else el.hidden=true}
   const q=S.q.trim().toLowerCase();
   const list=S.tasks.filter(t=>(S.cf==='all'||t.client===S.cf)&&(!q||String(t.title).toLowerCase().includes(q)));
   $('#board').innerHTML=ST.map(([k,l],i)=>{
@@ -600,18 +651,17 @@ function drawBoard(){
       const revTxt=+t.rev?`<span class="rev-tag">Changes ${+t.rev}</span>`:'';return `<div class="card${late?' late':''}${S.sel.has(t.id)?' sel':''}" data-card="${esc(t.id)}" style="--c:${col(c.color)}">
       <label class="pick"><input type="checkbox" data-pick="${esc(t.id)}"${S.sel.has(t.id)?' checked':''}>Select</label>
       <div class="tt">${esc(t.title)}</div>
-      <div class="meta"><span>${esc(c.name)}</span><span>${esc(TL[t.type]||t.type)}</span><span>${esc(dShort(t.date))}</span>${t.dur?`<span>${esc(t.dur)}</span>`:''}${dueTxt}${revTxt}<b>${esc(rs(t.price))}</b></div>
+      <div class="meta"><span>${esc(c.name)}</span><span>${esc(TL[t.type]||t.type)}</span><span>${esc(dShort(t.date))}</span>${t.dur?`<span>${esc(t.dur)}</span>`:''}${dueTxt}${revTxt}<b>${(()=>{const p=pkgFor(c,String(t.date||'').slice(0,7));return p&&(p.types&&p.types.length?p.types:['reel']).includes(t.type||'reel')?'Package':esc(rs(t.price))})()}</b></div>
       <div class="acts">${nxt?`<button class="nx" data-nx="${esc(t.id)}" data-to="${nxt[0]}">Move to ${esc(nxt[1])}</button>`:`<button class="nx" data-nx="${esc(t.id)}" data-to="todo">Reopen</button>`}${k==='review'?`<button data-rv="${esc(t.id)}">Changes asked</button>`:''}${t.link?`<button data-lk="${esc(t.id)}">Copy link</button>`:''}<button data-sa="${esc(t.id)}">Same again</button><button data-ed="${esc(t.id)}">Edit</button></div></div>`}).join('');
-    const head=k==='done'?`${items.length} in ${esc(mName(month).split(' ')[0])}`:`${items.length} · ${esc(rs(sum(items,t=>t.price)))}`;
+    const head=k==='done'?`${items.length} in ${esc(mName(month).split(' ')[0])}`:`${items.length} · ${esc(rs(sum(items,t=>inPkgT(t)?0:t.price)))}${items.some(inPkgT)?' + package':''}`;
     return `<div class="col"><h3>${esc(l)}<small>${head}</small></h3>${cards||`<div class="empty">${k==='todo'?'Nothing waiting. Add work above.':'Nothing here.'}</div>`}</div>`;
   }).join('');
 }
 
 /* ---------- payments ---------- */
 function billData(c){
-  const items=S.tasks.filter(t=>t.client===c.id&&isDone(t)&&String(t.date||'').startsWith(month)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
-  const tot=sum(items,t=>t.price),rec=sum(S.pays.filter(p=>p.client===c.id&&p.forMonth===month),p=>p.amount);
-  return {items,tot,rec,due:tot-rec};
+  const r=cliMonth(c,month),tot=r.value,rec=sum(S.pays.filter(p=>p.client===c.id&&p.forMonth===month),p=>p.amount);
+  return {...r,tot,rec,due:tot-rec};
 }
 const me=()=>S.set.profile||{};
 const billNo=c=>{const n=(me().bills||{})[c.id+'|'+month];return n?`${String(me().prefix||'').replace(/-+$/,'')||'INV'}-${String(n).padStart(3,'0')}`:''};
@@ -623,24 +673,33 @@ async function ensureBillNo(c){
 }
 const upiUrl=(amt,note)=>{const p=me();if(!p.upi)return '';return 'upi://pay?pa='+encodeURIComponent(p.upi)+'&pn='+encodeURIComponent(p.business||p.name||'Editor')+(amt>0?'&am='+amt:'')+'&cu=INR&tn='+encodeURIComponent(note||'')};
 function bill(c,no){
-  const {items,tot,rec,due}=billData(c),p=me();
-  return `*${c.name}: ${mName(month)} bill*${no?`\nBill no. ${no}`:''}\n\n`+items.map((t,i)=>`${i+1}. ${dShort(t.date)}  ${t.title} (${TL[t.type]||t.type})  ${rs(t.price)}`).join('\n')+
+  const {items,tot,rec,due,p:pk,inPkg,extra,other}=billData(c),p=me();
+  const line=(t,i,v)=>`${i+1}. ${dShort(t.date)}  ${t.title} (${TL[t.type]||t.type})  ${v}`;
+  const body=pk?[`*Monthly package (${pkgTxt(pk)}): ${rs(pk.amount)}*`,`Used: ${inPkg.length+extra.length} of ${+pk.count}`,...inPkg.map((t,i)=>line(t,i,'included')),
+      ...(extra.length?['',`*Extra ${PL[(pk.types||['reel'])[0]]||'items'} beyond the package*`,...extra.map((t,i)=>line(t,i,rs(t.price)))]:[]),
+      ...(other.length?['','*Other work*',...other.map((t,i)=>line(t,i,rs(t.price)))]:[])].join('\n')
+    :items.map((t,i)=>line(t,i,rs(t.price))).join('\n');
+  return `*${c.name}: ${mName(month)} bill*${no?`\nBill no. ${no}`:''}\n\n`+body+
     `\n\n*Total: ${rs(tot)}*\nReceived: ${rs(rec)}\n*Pending: ${rs(due)}*`+(p.upi&&due>0?`\n\nPay by UPI: *${p.upi}*`:'')+`\n\nThank you!${p.name||p.business?`\n${p.business||p.name}`:''}`;
 }
 function remindText(c){
-  const all=sum(S.tasks.filter(t=>t.client===c.id&&isDone(t)),t=>t.price)-sum(S.pays.filter(p=>p.client===c.id),p=>p.amount),p=me();
+  const all=cliOwed(c),p=me();
   return `Hello ${c.name} 🙏\n\nA friendly reminder: *${rs(all)}* is pending for the videos delivered so far.`+(p.upi?`\n\nYou can pay by UPI: *${p.upi}*`:'')+`\n\nPlease let me know once it is done. Thank you!${p.name||p.business?`\n${p.name||p.business}`:''}`;
 }
 const waNum=ph=>{let d=String(ph||'').replace(/\D/g,'');if(d.length===10)d='91'+d;if(d.length===11&&d[0]==='0')d='91'+d.slice(1);return d.length>=11?d:''};
 const openWa=(ph,text)=>{const n=waNum(ph);window.open(`https://wa.me/${n}?text=${encodeURIComponent(text)}`,'_blank','noopener')};
 function printBill(c,no){
-  const {items,tot,rec,due}=billData(c),p=me();
+  const {items,tot,rec,due,p:pk,inPkg,extra,other}=billData(c),p=me();
   let qr='';const u=upiUrl(due,no?`Bill ${no}`:`${c.name} ${mName(month)}`);
   if(u&&due>0&&window.qrcode){try{const q=qrcode(0,'M');q.addData(u);q.make();qr=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch{}}
   $('#printArea').innerHTML=`<div class="ph"><div><h1>${esc(p.business||p.name||'Bill')}</h1>${p.business&&p.name?`<div>${esc(p.name)}</div>`:''}${p.phone?`<div>WhatsApp: ${esc(p.phone)}</div>`:''}</div>
     <div style="text-align:right"><b style="font-size:18px">BILL</b>${no?`<div>No. ${esc(no)}</div>`:''}<div>Date: ${esc(today.split('-').reverse().join('-'))}</div><div>For: ${esc(mName(month))}</div></div></div>
     <p style="margin-top:18px">Billed to: <b>${esc(c.name)}</b>${c.phone?` · ${esc(c.phone)}`:''}</p>
-    <table><thead><tr><th>#</th><th>Date</th><th>Work</th><th>Type</th><th class="n">Amount</th></tr></thead><tbody>${items.map((t,i)=>`<tr><td>${i+1}</td><td>${esc(dShort(t.date))}</td><td>${esc(t.title)}</td><td>${esc(TL[t.type]||t.type)}</td><td class="n">${esc(rs(t.price))}</td></tr>`).join('')}
+    <table><thead><tr><th>#</th><th>Date</th><th>Work</th><th>Type</th><th class="n">Amount</th></tr></thead><tbody>${(()=>{const row=(t,i,v)=>`<tr><td>${i+1}</td><td>${esc(dShort(t.date))}</td><td>${esc(t.title)}</td><td>${esc(TL[t.type]||t.type)}</td><td class="n">${esc(v)}</td></tr>`;
+      if(!pk)return items.map((t,i)=>row(t,i,rs(t.price))).join('');
+      return `<tr><td colspan="4"><b>Monthly package (${esc(pkgTxt(pk))})</b> · used ${inPkg.length+extra.length} of ${+pk.count}</td><td class="n"><b>${esc(rs(pk.amount))}</b></td></tr>`+inPkg.map((t,i)=>row(t,i,'Included')).join('')+
+        (extra.length?`<tr><td colspan="5"><b>Extra beyond the package</b></td></tr>`+extra.map((t,i)=>row(t,i,rs(t.price))).join(''):'')+
+        (other.length?`<tr><td colspan="5"><b>Other work</b></td></tr>`+other.map((t,i)=>row(t,i,rs(t.price))).join(''):'')})()}
     <tr class="tot"><td colspan="4">Total</td><td class="n">${esc(rs(tot))}</td></tr><tr><td colspan="4">Received</td><td class="n">${esc(rs(rec))}</td></tr><tr class="tot"><td colspan="4">Pending</td><td class="n">${esc(rs(due))}</td></tr></tbody></table>
     ${p.upi&&due>0?`<div class="pay">${qr}<div><b>Scan to pay ${esc(rs(due))}</b><div>UPI ID: ${esc(p.upi)}</div><div style="color:#555">Any UPI app: GPay, PhonePe, Paytm</div></div></div>`:''}
     <p style="margin-top:22px;color:#555">Thank you for your work!</p>`;
@@ -650,17 +709,18 @@ function drawPay(){
   $('#payH').textContent=`Payments for ${mName(month)}`;
   $('#plH').textContent=`Payments received for ${mName(month)}`;
   $('#pcards').innerHTML=clients().map(c=>{
-    const work=sum(S.tasks.filter(t=>t.client===c.id&&isDone(t)&&String(t.date||'').startsWith(month)),t=>t.price);
+    const cm=cliMonth(c,month),work=cm.value;
     const rec=sum(S.pays.filter(p=>p.client===c.id&&p.forMonth===month),p=>p.amount);
-    const all=sum(S.tasks.filter(t=>t.client===c.id&&isDone(t)),t=>t.price)-sum(S.pays.filter(p=>p.client===c.id),p=>p.amount);
+    const all=cliOwed(c);
     const pct=work>0?Math.min(100,rec/work*100):0;
     return `<div class="pc" style="--c:${col(c.color)}"><h3>${esc(c.name)}</h3>
-      <div class="row"><span>Work done</span><b>${esc(rs(work))}</b></div>
+      ${cm.p?`<div class="row"><span>Package (${esc(pkgTxt(cm.p))})</span><b>${esc(rs(cm.p.amount))}</b></div><div class="row" style="font-size:14px;color:var(--mut)"><span>Used ${cm.inPkg.length+cm.extra.length} of ${+cm.p.count}</span><span>${cm.extra.length?`${cm.extra.length} extra`:`${+cm.p.count-cm.inPkg.length} left`}</span></div>`:''}
+      <div class="row"><span>Work done${cm.p?' (package + extras)':''}</span><b>${esc(rs(work))}</b></div>
       <div class="row"><span>Received</span><b class="ok">${esc(rs(rec))}</b></div>
       <div class="meter" aria-hidden="true"><i style="width:${pct.toFixed(1)}%"></i></div>
       <div class="row"><span>Pending this month</span><b class="${work-rec>0?'due':''}">${esc(rp(work-rec))}</b></div>
       <div class="row tot"><span>Pending, all months</span><span class="${all>0?'due':''}">${esc(rp(all))}</span></div>
-      <div class="acts"><button data-pay="${esc(c.id)}">Add payment</button><button data-bill="${esc(c.id)}">Make bill</button>${all>0?`<button data-rem="${esc(c.id)}">Send reminder</button>`:''}</div></div>`}).join('')||'<p class="empty">Add a client first.</p>';
+      <div class="acts"><button data-pay="${esc(c.id)}">Add payment</button><button data-bill="${esc(c.id)}">Make bill</button><button data-st="${esc(c.id)}">Statement</button>${all>0?`<button data-rem="${esc(c.id)}">Send reminder</button>`:''}</div></div>`}).join('')||'<p class="empty">Add a client first.</p>';
   const ps=S.pays.filter(p=>p.forMonth===month).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   $('#plist').innerHTML=ps.map(p=>`<tr><td>${esc(dShort(p.date))}</td><td>${esc(cl(p.client).name)}</td><td>${esc(p.forMonth?mName(p.forMonth):'')}</td><td>${esc(p.note)}</td><td class="n"><b>${esc(rs(p.amount))}</b></td><td class="n"><button data-pdel="${esc(p.id)}">Delete</button></td></tr>`).join('')||
     `<tr><td colspan="6" class="empty">No payments saved for ${esc(mName(month))} yet.</td></tr>`;
@@ -732,6 +792,7 @@ function drawMoney(){
     card('Income','#0b7a3e',by(ms.filter(e=>grp(e)==='inc'),edit>0?[['Client payments (editing)',edit]]:[]),'No income received this month yet.');
   const CH=[['all','All'],['office','Office'],['personal','Personal'],['inc','Income']];
   $('#mchips').innerHTML=CH.map(([k,l])=>`<button class="chip" data-mf="${k}" aria-pressed="${S.mf===k}">${esc(l)} ${k==='all'?ms.length:ms.filter(e=>grp(e)===k).length}</button>`).join('');
+  drawYear();
   $('#mlH').textContent=`Entries for ${mName(month)}`;
   const list=ms.filter(e=>S.mf==='all'||grp(e)===S.mf).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.created||0)-(a.created||0));
   $('#mlist').innerHTML=list.map(e=>{const g=grp(e);return `<tr><td class="dsk">${esc(dShort(e.date))}</td><td><b>${esc(catLabel(e.cat))}</b><div class="msub"><span class="mob">${esc(dShort(e.date))} · </span>${esc(GL[g])}${repOn(e)?' · ↻ monthly':''}<span class="mob">${e.how?' · '+esc(HOWL[e.how]||''):''}</span></div>${e.note?`<div class="msub mob">${esc(e.note)}</div>`:''}</td><td class="dsk">${esc(e.note)}</td><td class="dsk">${esc(HOWL[e.how]||'')}</td><td class="n"><b class="${g==='inc'?'ok':'minus'}">${g==='inc'?'+':'−'}${esc(rs(e.amount))}</b></td><td class="n"><button data-med="${esc(e.id)}">Edit</button></td></tr>`}).join('')||
@@ -775,6 +836,69 @@ function moneyCsv(from,to,name,what){
   toast(`Saved ${name} to your Downloads. It opens in Excel or Google Sheets.`);
 }
 
+/* ---------- your year: 12 months ending at the shown month ---------- */
+const YS=[['work','Work done','--s1'],['recv','Client money received','--s2'],['exp','Expenses','--s3']];
+const kfmt=v=>v>=100000?'₹'+(v/100000).toFixed(v>=1000000?0:1).replace(/\.0$/,'')+'L':v>=1000?'₹'+Math.round(v/1000)+'k':'₹'+Math.round(v);
+let yrData=[];
+function yearData(){const out=[];for(let i=11;i>=0;i--){const m=ymAdd(month,-i);const inM=d=>String(d||'').startsWith(m);
+  const ex=S.money.filter(e=>e.kind!=='inc'&&inM(e.date));
+  out.push({m,work:workMonth(m),recv:sum(S.pays.filter(p=>inM(p.date)),p=>p.amount),exp:sum(ex,e=>e.amount),office:sum(ex.filter(e=>e.side!=='personal'),e=>e.amount)})}return out}
+function drawYear(){
+  const D=yrData=yearData(),from=D[0].m,to=D[11].m;
+  $('#yrH').textContent=`Your year: ${mName(from).replace(' ','\u00a0')} to ${mName(to)}`;
+  const T=k=>sum(D,d=>d[k]);const best=D.reduce((a,d)=>d.work>a.work?d:a,D[0]);
+  const bc=S.clients.map(c=>[c,sum(D,d=>cliMonth(c,d.m).value)]).sort((a,b)=>b[1]-a[1])[0];
+  const reels=S.tasks.filter(t=>isDone(t)&&(t.type||'reel')==='reel'&&String(t.date||'').slice(0,7)>=from&&String(t.date||'').slice(0,7)<=to);
+  const prof=T('recv')-T('office');
+  const st=[['Work done',rs(T('work'))],['Client money received',rs(T('recv'))],['Expenses',rs(T('exp'))],['Business profit',minus(prof)],['Best month',best.work>0?`${mName(best.m)} · ${rs(best.work)}`:'—'],['Best client',bc&&bc[1]>0?`${bc[0].name} · ${rs(bc[1])}`:'—'],['Average per reel',reels.length?rs(sum(reels,t=>t.price)/reels.length):'—']];
+  $('#yrStats').innerHTML=st.map(([l,v])=>`<div class="ystat"><span>${esc(l)}</span><b class="${l==='Business profit'?(prof<0?'due':'ok'):''}">${esc(v)}</b></div>`).join('');
+  $('#yrLeg').innerHTML=YS.map(([,l,v])=>`<span><i style="background:var(${v})"></i>${esc(l)}</span>`).join('');
+  $('#yrTab').innerHTML=`<thead><tr><th>Month</th><th class="n">Work done</th><th class="n">Received</th><th class="n">Expenses</th><th class="n">Received − expenses</th></tr></thead><tbody>${D.slice().reverse().map(d=>`<tr><td>${esc(mName(d.m))}</td><td class="n">${esc(rs(d.work))}</td><td class="n">${esc(rs(d.recv))}</td><td class="n">${esc(rs(d.exp))}</td><td class="n ${d.recv-d.exp<0?'due':''}">${esc(minus(d.recv-d.exp))}</td></tr>`).join('')}</tbody>`;
+  yearChart();
+}
+function yearChart(){
+  const el=$('#yrChart');if(!el||$('#vMoney').hidden)return;const D=yrData;const W=Math.max(300,el.clientWidth||600),H=W<520?200:240,pl=44,pr=6,pt=8,pb=24;
+  const mx=Math.max(0,...D.flatMap(d=>[d.work,d.recv,d.exp]));
+  if(!mx){el.innerHTML='<p class="empty">Add work, payments and expenses to see your year here.</p>';return}
+  const step=(()=>{const r=mx/4,p=Math.pow(10,Math.floor(Math.log10(r))),n=r/p;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p})(),top=step*4;
+  const ih=H-pt-pb,iw=W-pl-pr,gw=iw/12,gap=2,bw=Math.max(2,Math.min(14,(gw-6-gap*2)/3));const y=v=>pt+ih-(v/top)*ih;
+  const bar=(x,v,c)=>{if(v<=0)return '';const h=Math.max(1.5,(v/top)*ih),r=Math.min(4,bw/2,h),y0=pt+ih,y1=y0-h;
+    return `<path d="M${x},${y0}V${y1+r}Q${x},${y1} ${x+r},${y1}H${x+bw-r}Q${x+bw},${y1} ${x+bw},${y1+r}V${y0}Z" fill="var(${c})"/>`};
+  let g='';for(let i=0;i<=4;i++){const v=step*i,yy=y(v);g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="var(--line)" stroke-width="1"${i?' stroke-dasharray="2 3"':''}/><text x="${pl-6}" y="${yy+4}" text-anchor="end">${kfmt(v)}</text>`}
+  const every=W<520?2:1;
+  D.forEach((d,i)=>{const gx=pl+i*gw,bx=gx+(gw-(bw*3+gap*2))/2;
+    g+=`<rect class="yh" data-i="${i}" x="${gx}" y="${pt}" width="${gw}" height="${ih}" fill="transparent"/>`;
+    YS.forEach(([k,,c],j)=>{g+=bar(bx+j*(bw+gap),d[k],c)});
+    if((11-i)%every===0)g+=`<text x="${gx+gw/2}" y="${H-6}" text-anchor="middle">${esc(new Date(+d.m.slice(0,4),+d.m.slice(5,7)-1,1).toLocaleString('en-IN',{month:'short'}))}</text>`});
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Bar chart of work done, client money received and expenses for the last 12 months. The same numbers are in the month-by-month table below.">${g}</svg><div class="ytip" hidden></div>`;
+  const tip=el.querySelector('.ytip'),svg=el.querySelector('svg');
+  const show=(i,cx)=>{const d=D[i];svg.querySelectorAll('.yh').forEach(r=>r.setAttribute('fill',+r.dataset.i===i?'var(--zone)':'transparent'));
+    tip.innerHTML=`<b>${esc(mName(d.m))}</b><br>`+YS.map(([k,l,c])=>`<i style="background:var(${c})"></i>${esc(l)}: <b>${esc(rs(d[k]))}</b>`).join('<br>');tip.hidden=false;
+    const bw2=el.clientWidth,tw=tip.offsetWidth;let left=cx+12;if(left+tw>bw2)left=Math.max(0,cx-tw-12);tip.style.left=left+'px';tip.style.top=(($('#yrLeg').offsetHeight||20)+20)+'px'};
+  const at=e=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)*(W/r.width);const i=Math.floor((x-pl)/gw);return i>=0&&i<12?[i,e.clientX-el.getBoundingClientRect().left]:null};
+  svg.addEventListener('pointermove',e=>{const a=at(e);if(a)show(a[0],a[1])});
+  svg.addEventListener('click',e=>{const a=at(e);if(a)show(a[0],a[1])});
+  svg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){tip.hidden=true;svg.querySelectorAll('.yh').forEach(r=>r.setAttribute('fill','transparent'))}});
+}
+let yrT=0;addEventListener('resize',()=>{clearTimeout(yrT);yrT=setTimeout(yearChart,150)});
+/* ---------- client statement ---------- */
+let stCli=null;
+function stmtRows(c){const pm=p=>p.forMonth||String(p.date||'').slice(0,7);const ps=S.pays.filter(p=>p.client===c.id);
+  const ms=[...new Set([...cliMonths(c),...ps.map(pm).filter(Boolean)])].sort();let bal=0;
+  return ms.map(m=>{const work=cliMonth(c,m).value,paid=sum(ps.filter(p=>pm(p)===m),p=>p.amount);bal+=work-paid;return{m,work,paid,bal}})}
+function openStmt(c){stCli=c;const R=stmtRows(c),bal=R.length?R[R.length-1].bal:0;
+  $('#sH').textContent=`${c.name}: statement`;
+  $('#sTab').innerHTML=`<thead><tr><th>Month</th><th class="n">Work done</th><th class="n">Paid</th><th class="n">Balance</th></tr></thead><tbody>${R.map(r=>`<tr><td>${esc(mName(r.m))}</td><td class="n">${esc(rs(r.work))}</td><td class="n">${esc(rs(r.paid))}</td><td class="n ${r.bal>0?'due':''}">${esc(rp(r.bal))}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No work or payments yet.</td></tr>'}</tbody>`;
+  $('#sTot').innerHTML=`Pending now: <b class="${bal>0?'due':'ok'}">${esc(rp(bal))}</b>`;$('#sdlg').showModal()}
+function stmtText(c){const R=stmtRows(c),bal=R.length?R[R.length-1].bal:0,p=me();
+  return `*${c.name}: account statement*\n\n`+R.map(r=>`${mName(r.m)}: work ${rs(r.work)}, paid ${rs(r.paid)}`).join('\n')+`\n\n*Pending now: ${rp(bal)}*`+(p.upi&&bal>0?`\n\nPay by UPI: *${p.upi}*`:'')+`\n\nThank you!${p.name||p.business?`\n${p.business||p.name}`:''}`}
+function printStmt(c){const R=stmtRows(c),bal=R.length?R[R.length-1].bal:0,p=me();
+  $('#printArea').innerHTML=`<div class="ph"><div><h1>${esc(p.business||p.name||'Statement')}</h1>${p.business&&p.name?`<div>${esc(p.name)}</div>`:''}${p.phone?`<div>WhatsApp: ${esc(p.phone)}</div>`:''}</div><div style="text-align:right"><b style="font-size:18px">ACCOUNT STATEMENT</b><div>Date: ${esc(today.split('-').reverse().join('-'))}</div></div></div>
+    <p style="margin-top:18px">Client: <b>${esc(c.name)}</b>${c.phone?` · ${esc(c.phone)}`:''}</p>
+    <table><thead><tr><th>Month</th><th class="n">Work done</th><th class="n">Paid</th><th class="n">Balance</th></tr></thead><tbody>${R.map(r=>`<tr><td>${esc(mName(r.m))}</td><td class="n">${esc(rs(r.work))}</td><td class="n">${esc(rs(r.paid))}</td><td class="n">${esc(rp(r.bal))}</td></tr>`).join('')}
+    <tr class="tot"><td colspan="3">Pending now</td><td class="n">${esc(rp(bal))}</td></tr></tbody></table>${p.upi&&bal>0?`<p>Pay by UPI: <b>${esc(p.upi)}</b></p>`:''}<p style="margin-top:22px;color:#555">Thank you!</p>`;
+  const t=document.title;document.title=`Statement ${c.name} ${today}`;window.print();document.title=t}
+
 /* ---------- clients ---------- */
 function drawCli(force){
   const key=JSON.stringify(S.clients);
@@ -784,6 +908,12 @@ function drawCli(force){
     <div class="two"><label>Name<input name="name" value="${esc(c.name)}" required autocomplete="off"></label><label>Colour<input name="color" type="color" value="${esc(col(c.color))}"></label></div>
     <label>WhatsApp number<input name="phone" type="tel" inputmode="tel" value="${esc(c.phone||'')}" placeholder="e.g. 98765 43210"></label>
     <div class="rates">${TYPES.map(([k,l])=>`<label>${esc(l)} ₹<input name="r_${k}" type="number" min="0" step="1" value="${esc((c.rates||{})[k]??'')}"></label>`).join('')}</div>
+    ${(()=>{const p=pkgFor(c,month),last=((c.pkgs)||[]).slice().sort((a,b)=>a.from.localeCompare(b.from)).pop(),v=p||(last&&last.on?last:null)||{amount:'',count:'',types:['reel']},ty=v.types&&v.types.length?v.types:['reel'];
+      return `<div class="pkg"><label class="chk"><input type="checkbox" name="pk_on"${p?' checked':''}>Monthly package</label>
+      <div class="pkgf"${p?'':' hidden'}><div class="rates"><label>Package amount ₹<input name="pk_amt" type="number" min="0" step="1" value="${esc(v.amount??'')}"></label><label>Items per month<input name="pk_cnt" type="number" min="1" step="1" value="${esc(v.count??'')}"></label></div>
+      <div class="pkt"><span style="color:var(--mut)">Counts:</span>${TYPES.map(([k,l])=>`<label><input type="checkbox" name="pk_t_${k}"${ty.includes(k)?' checked':''}>${esc(l)}</label>`).join('')}</div>
+      <label>Change starts from<input name="pk_from" type="month" value="${esc(month)}"></label>
+      <p class="msub" style="margin:0">The package amount is charged every month. Items beyond the limit are charged at the rates above.</p></div></div>`})()}
     <div class="acts"><button class="pri" type="submit">Save</button></div></form>`).join('')||'<p class="empty">No clients yet.</p>';
 }
 
@@ -805,7 +935,7 @@ function drawAll(){
 /* ---------- views ---------- */
 function route(){
   const v=['work','payments','money','clients'].includes(location.hash.slice(1))?location.hash.slice(1):'work';
-  $('#vWork').hidden=v!=='work';$('#vPay').hidden=v!=='payments';$('#vMoney').hidden=v!=='money';$('#vCli').hidden=v!=='clients';$('#figs').hidden=v==='money';
+  $('#vWork').hidden=v!=='work';$('#vPay').hidden=v!=='payments';$('#vMoney').hidden=v!=='money';$('#vCli').hidden=v!=='clients';$('#figs').hidden=v==='money';if(v==='money')setTimeout(yearChart,0);
   document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 }
 addEventListener('hashchange',route);
@@ -890,6 +1020,7 @@ $('#vPay').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.pay){$('#pClient').value=b.dataset.pay;$('#pFor').value=month;$('#pAmt').focus();$('#payf').scrollIntoView({behavior:'smooth',block:'center'})}
   if(b.dataset.bill){const c=cl(b.dataset.bill);billCli=c;$('#bH').textContent=`${c.name}: ${mName(month)}`;$('#bText').value=bill(c,billNo(c));$('#bNo').textContent=billNo(c)?'Bill no. '+billNo(c):'A bill number is given when you send or download it.';$('#bdlg').showModal()}
+  if(b.dataset.st){openStmt(cl(b.dataset.st));return}
   if(b.dataset.rem){const c=cl(b.dataset.rem);openWa(c.phone,remindText(c));if(!c.phone)toast('Tip: add this client\'s WhatsApp number on the Clients screen.')}
   if(b.dataset.pdel&&db){
     const p=S.pays.find(x=>x.id===b.dataset.pdel);if(!p)return;const {id,...data}=p;
@@ -904,6 +1035,9 @@ $('#payf').onsubmit=async e=>{
   try{await db.collection('payments').add(p);toast(`Saved ${rs(p.amount)} from ${cl(p.client).name}`)}catch(err){fail(err)}
 };
 $('#bClose').onclick=()=>$('#bdlg').close();
+$('#sClose').onclick=()=>$('#sdlg').close();
+$('#sWa').onclick=()=>{if(!stCli)return;openWa(stCli.phone,stmtText(stCli));if(!stCli.phone)toast('Tip: add this client\'s WhatsApp number on the Clients screen.')};
+$('#sPdf').onclick=()=>{if(stCli)printStmt(stCli)};
 
 $('#mHow').innerHTML=opts(HOW,'upi');$('#eHow').innerHTML=opts(HOW,'upi');setMK();
 $('#vMoney').addEventListener('click',e=>{
@@ -965,12 +1099,21 @@ $('#bCopy').onclick=async()=>{
   catch{$('#bText').select();toast('Copy was blocked. The text is selected: press Ctrl+C.')}
 };
 
+$('#clist').addEventListener('change',e=>{if(e.target.name==='pk_on'){const f=e.target.closest('form').querySelector('.pkgf');f.hidden=!e.target.checked}});
 $('#clist').addEventListener('submit',async e=>{
   e.preventDefault();if(!db)return;
   const f=e.target,id=f.dataset.cid,fd=new FormData(f);
   const rates={};for(const [k] of TYPES){const v=fd.get('r_'+k);if(v!==''&&v!=null)rates[k]=+v}
   const c=S.clients.find(x=>x.id===id)||{};
-  try{await db.doc('clients/'+id).set({name:String(fd.get('name')).trim()||'Client',color:col(fd.get('color')),phone:String(fd.get('phone')||'').trim(),rates,order:c.order??99});document.activeElement?.blur();toast('Client saved');drawCli(true)}catch(err){fail(err)}
+  let pkgs=(c.pkgs||[]).slice();
+  {const on=fd.get('pk_on')==='on',from=String(fd.get('pk_from')||month).slice(0,7)||month;
+   const ty=TYPES.map(([k])=>k).filter(k=>fd.get('pk_t_'+k)==='on');
+   const nw=on?{from,on:true,amount:Math.round(+fd.get('pk_amt')||0),count:Math.round(+fd.get('pk_cnt')||0),types:ty.length?ty:['reel']}:{from,on:false};
+   if(on&&(nw.amount<=0||nw.count<1))return toast('Enter the package amount and items per month.');
+   const cur=pkgFor(c,from),same=on?(cur&&+cur.amount===nw.amount&&+cur.count===nw.count&&String(cur.types||['reel'])===String(nw.types)):!cur;
+   if(!same){pkgs=pkgs.filter(x=>x.from!==from);pkgs.push(nw);pkgs.sort((a,b)=>a.from.localeCompare(b.from));if(!pkgs.some(x=>x.on))pkgs=[]}}
+  const data={name:String(fd.get('name')).trim()||'Client',color:col(fd.get('color')),phone:String(fd.get('phone')||'').trim(),rates,order:c.order??99};if(pkgs.length)data.pkgs=pkgs;
+  try{await db.doc('clients/'+id).set(data);document.activeElement?.blur();toast('Client saved');drawCli(true)}catch(err){fail(err)}
 });
 $('#addCli').onclick=async()=>{
   if(!db)return;

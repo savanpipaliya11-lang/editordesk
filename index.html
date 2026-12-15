@@ -28,8 +28,7 @@ a{color:inherit}
 .top{position:sticky;top:0;z-index:5;background:var(--co);color:#fff;padding-block:10px;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .top .in{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;font:700 22px "Space Grotesk",sans-serif;text-decoration:none;margin-right:auto}
-.logo i{width:30px;height:30px;border-radius:8px;background:#fff;display:grid;place-items:center}
-.logo i b{width:16px;height:4px;background:var(--hl);border-radius:2px;box-shadow:0 -6px 0 var(--co),0 6px 0 var(--co)}
+.logo .mk{flex:none;display:block}
 .top nav{display:flex;gap:4px 18px;flex-wrap:wrap}
 .top nav a{text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
 .top .btn{background:#fff;color:var(--co);min-height:44px;font-size:16px}
@@ -145,11 +144,14 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
 .dlc .btn{align-self:stretch;background:var(--co);color:#fff}
 .dlc:first-child .btn{background:var(--hl);color:#1a1206}
 </style>
+<link rel="icon" type="image/png" sizes="32x32" href="app/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="app/icon-192.png">
+<link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 </head>
 <body>
 
 <header class="top"><div class="in">
-  <a class="logo" href="#top"><i><b></b></i>Editor Desk</a>
+  <a class="logo" href="#top"><svg class="mk" width="32" height="32" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#fff"/><path d="M174 92H338Q362 92 362 116V384L335.5 412L309 384L282.5 412L256 384L229.5 412L203 384L176.5 412L150 384V116Q150 92 174 92Z" fill="#1240e0"/><path d="M230 140L310 186L230 232Z" fill="#ff9a5c" stroke="#ff9a5c" stroke-width="18" stroke-linejoin="round"/><rect x="190" y="272" width="132" height="22" rx="11" fill="#fff"/><rect x="190" y="316" width="88" height="22" rx="11" fill="#fff"/></svg>Editor Desk</a>
   <nav><a href="#how">How it works</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#download">Download</a><a href="app/">Log in</a></nav>
   <a class="btn" href="app/#signup">Sign up free</a>
 </div></header>

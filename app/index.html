@@ -369,10 +369,13 @@ $('#authForm').onsubmit=async e=>{
       recovering=false;history.replaceState(null,'',location.pathname);say('Password changed.');start(data.user);}
   }catch(er){say(nice(er),true)}finally{btn.disabled=false}
 };
-$('#logout').onclick=()=>sb.auth.signOut();
+/* log out on this device only. A global log out is refused (403) for accounts with a phone code, which left people logged in. */
+async function logOut(btn){if(btn)btn.disabled=true;let r={};try{r=await sb.auth.signOut({scope:'local'})||{}}catch(e){r={error:e}}
+  if(r.error&&!window.ED_DEMO){for(const k of Object.keys(localStorage))if(/^sb-.*-auth-token$/.test(k))localStorage.removeItem(k);location.reload()}}
+$('#logout').onclick=()=>logOut($('#logout'));
 $('#gBtn').onclick=async()=>{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)say(nice(error),true)};
 $('#goMine').onclick=()=>{okGo=true;history.replaceState(null,'',location.pathname);start(held)};
-$('#outNew').onclick=()=>{$('#outNew').disabled=true;sb.auth.signOut()};
+$('#outNew').onclick=()=>logOut($('#outNew'));
 }
 }
 </script>

@@ -58,6 +58,10 @@ tr:last-child td{border-bottom:0}
 #gate{max-width:420px;margin:8vh auto;padding:24px;border:1px solid var(--line);border-radius:14px}
 #gate h2{margin-bottom:10px}
 #gate form{display:grid;gap:10px;margin-top:14px}
+#qr{display:block;margin:8px auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.steps{padding-left:20px;margin:6px 0}
+code{background:var(--zone);padding:1px 6px;border-radius:4px;word-break:break-all}
+#code{font:600 22px Inter,sans-serif;letter-spacing:.3em;text-align:center}
 #msg{min-height:1.4em;font-size:14px}
 .err{color:var(--bad)}
 .note{font-size:13px;color:var(--mut);margin-top:8px}
@@ -80,7 +84,24 @@ tr:last-child td{border-bottom:0}
     <button class="pri" type="submit">Log in</button>
     <button type="button" id="gl">Continue with Google</button>
   </form>
+  <div id="enroll" hidden>
+    <p><b>One-time setup: lock this page with your phone.</b></p>
+    <ol class="steps">
+      <li>Install <b>Google Authenticator</b> on your phone (Play Store / App Store).</li>
+      <li>In the app, tap <b>+</b> &rarr; <b>Scan a QR code</b>, and scan this:</li>
+    </ol>
+    <img id="qr" alt="QR code to add Editor Desk admin to your authenticator app" width="200" height="200">
+    <p class="note">Can't scan? In the app choose "Enter a setup key" and type: <code id="sec"></code></p>
+    <p style="margin-bottom:0">3. Type the 6-digit code the app shows:</p>
+  </div>
+  <div id="codeAsk" hidden><p><b>Enter the 6-digit code</b> from Google Authenticator on your phone ("Editor Desk admin").</p></div>
+  <form id="cf" hidden>
+    <input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="123456" aria-label="6-digit code" required>
+    <button class="pri" type="submit">Confirm</button>
+    <button type="button" id="cOut">Cancel and log out</button>
+  </form>
   <p id="msg"></p>
+  <p class="note" id="gnote">For safety this login is separate from the app, ends when you close this tab, and logs out after 15 minutes of no use.</p>
 </div>
 
 <main class="pad" id="main" hidden>
@@ -125,7 +146,7 @@ const cfg=window.ED_CONFIG||{};
 const msg=(t,bad)=>{$('#msg').textContent=t;$('#msg').className=bad?'err':''};
 if(!cfg.url||!window.supabase){document.body.innerHTML='<p style="padding:20px">Admin page could not load. Check your internet and refresh.</p>'}
 else{
-const sb=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const sb=window.supabase.createClient(cfg.url,cfg.key,{auth:{storage:window.sessionStorage,storageKey:'ed-admin-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 let U=[],sortK='created_at',sortDir=-1,filt='all';
 const DAY=864e5,now=()=>Date.now();
 const t=v=>v?Date.parse(v):0;
@@ -134,12 +155,30 @@ const fmt=v=>{if(!v)return'<span class="mut">never</span>';const d=new Date(v),a
 const method=u=>{const p=(u.providers||[]).filter(Boolean);return p.length?p.map(x=>x==='email'?'Email':x[0].toUpperCase()+x.slice(1)).join(' + '):'Email'};
 const lastSeen=u=>Math.max(t(u.last_sign_in_at),t(u.last_activity));
 
-function showGate(text,bad){$('#main').hidden=true;$('#gate').hidden=false;$('#refresh').hidden=true;$('#out').hidden=!text||!bad;if(text)msg(text,bad)}
+function panel(v){for(const [id,on] of [['lf',v==='login'],['enroll',v==='enroll'],['codeAsk',v==='code'],['cf',v==='enroll'||v==='code']])$('#'+id).hidden=!on;
+  $('#main').hidden=true;$('#gate').hidden=false;$('#refresh').hidden=true;$('#out').hidden=v==='login';if(v!=='login')setTimeout(()=>$('#code').focus(),50)}
+function showGate(text,bad){panel('login');if(text)msg(text,bad);else msg('')}
+let factorId=null;
+async function secure(){
+  const {data:isA,error:e1}=await sb.rpc('ed_is_admin');
+  if(e1){showGate('Could not check your account: '+e1.message,true);return}
+  if(!isA){await sb.auth.signOut({scope:'local'});showGate('This account is not an admin. Log in with the owner account.',true);return}
+  const {data:al}=await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+  if(al&&al.currentLevel==='aal2'){load();return}
+  const {data:fl,error:e2}=await sb.auth.mfa.listFactors();
+  if(e2){showGate('Could not load 2-step: '+e2.message,true);return}
+  const ok=(fl.totp||[]).find(f=>f.status==='verified');
+  if(ok){factorId=ok.id;msg('');panel('code');return}
+  for(const f of (fl.all||[]))if(f.status!=='verified')await sb.auth.mfa.unenroll({factorId:f.id});
+  const {data:en,error:e3}=await sb.auth.mfa.enroll({factorType:'totp',friendlyName:'Editor Desk admin'});
+  if(e3){showGate('Could not start 2-step setup: '+e3.message,true);return}
+  factorId=en.id;$('#qr').src=en.totp.qr_code;$('#sec').textContent=en.totp.secret;msg('');panel('enroll')}
 async function load(){
   $('#refresh').disabled=true;
   const {data,error}=await sb.rpc('ed_admin_overview');
   $('#refresh').disabled=false;
   if(error){
+    if(/code needed/i.test(error.message)){secure();return}
     if(/not allowed|permission/i.test(error.message))showGate('This account is not an admin. Log out and log in with the owner account.',true);
     else showGate('Could not load: '+error.message,true);
     return}
@@ -180,7 +219,16 @@ document.querySelector('thead').onclick=e=>{const th=e.target.closest('th');if(!
 $('#q').oninput=draw;
 document.querySelector('.chips').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;filt=b.dataset.f;for(const c of document.querySelectorAll('.chip'))c.setAttribute('aria-pressed',c===b);draw()};
 $('#refresh').onclick=load;
-$('#out').onclick=async()=>{await sb.auth.signOut();location.reload()};
+$('#out').onclick=async()=>{await sb.auth.signOut({scope:'local'});location.reload()};
+$('#cOut').onclick=async()=>{await sb.auth.signOut({scope:'local'});location.reload()};
+$('#cf').onsubmit=async e=>{e.preventDefault();const code=$('#code').value.trim();if(!/^\d{6}$/.test(code)){msg('Type the 6 digits from the app.',true);return}
+  msg('Checking…');const {error}=await sb.auth.mfa.challengeAndVerify({factorId,code});$('#code').value='';
+  if(error){msg(/invalid|expired/i.test(error.message)?'Wrong or old code. Type the new code from the app.':error.message,true);return}
+  msg('');load()};
+/* auto log out after 15 minutes of no use */
+let lastUse=Date.now();for(const ev of ['pointerdown','keydown','scroll','pointermove'])addEventListener(ev,()=>{lastUse=Date.now()},{passive:true});
+const idleCheck=async()=>{if(Date.now()-lastUse>15*60e3&&$('#gate').hidden){await sb.auth.signOut({scope:'local'});U=[];$('#rows').innerHTML='';$('#who').textContent='';showGate('Logged out after 15 minutes of no use. Log in again.')}};
+setInterval(idleCheck,30e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)idleCheck()});addEventListener('focus',idleCheck);
 $('#csv').onclick=()=>{const head=['email','name','business','signed_up','last_login','last_used','login_with','email_confirmed','clients','work_items','payments'];
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   const lines=[head.join(',')].concat(U.map(u=>[u.email,u.name,u.business,u.created_at,u.last_sign_in_at,u.last_activity,u.method,u.confirmed?'yes':'no',u.clients,u.tasks,u.payments].map(q).join(',')));
@@ -190,7 +238,7 @@ $('#lf').onsubmit=async e=>{e.preventDefault();msg('Please wait…');const {erro
 $('#gl').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
 async function start(){const {data}=await sb.auth.getSession();const s=data.session;
   if(!s){$('#who').textContent='';showGate();return}
-  $('#who').textContent=s.user.email||'';load()}
+  $('#who').textContent=s.user.email||'';secure()}
 sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN')start()});
 start();
 }

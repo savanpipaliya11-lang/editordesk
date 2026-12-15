@@ -9,6 +9,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -111,6 +112,8 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
 .alogo i b{width:16px;height:4px;background:#ff9a5c;border-radius:2px;box-shadow:0 -6px 0 #fff,0 6px 0 #fff}
 #authMsg{min-height:1.4em;margin:12px 0 0;font-size:15px}
 .alinks{display:grid;gap:8px;margin:10px 0 0}
+.gor{display:flex;align-items:center;gap:10px;color:#555c6e;font-size:13px;margin:12px 0}.gor::before,.gor::after{content:"";flex:1;height:1px;background:#d4dbf2}
+.gbtn{width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#0b0b0f;border:1px solid #c9d1ea;font-size:16px}
 .alinks a{color:#1240e0;font-weight:600;min-height:32px;display:inline-flex;align-items:center}
 .ahint{font-size:13px;color:#555c6e;margin:8px 0 0}
 #acct{display:flex;align-items:center;gap:8px;font-size:14px}
@@ -120,6 +123,17 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
 .dlsteps ol{margin:0;padding-left:20px}.dlsteps li{margin:2px 0}
 #dldlg{z-index:30}
 .already{display:grid;gap:10px}.already p{margin:0}.already button{min-height:48px;font-size:16px}
+.due-tag{color:var(--due);font-weight:600}.rev-tag{background:var(--zone);border-radius:6px;padding:0 6px;color:var(--ink)}
+.card.late{border-color:var(--due);box-shadow:0 0 0 1px var(--due) inset}
+.bno{grid-column:1/-1;color:var(--mut);font-size:14px;margin-top:-6px}
+#wdlg form{grid-template-columns:1fr}#wdlg .steps{display:flex;gap:6px}#wdlg .steps i{flex:1;height:5px;border-radius:3px;background:var(--line)}#wdlg .steps i.on{background:var(--co)}
+#wdlg .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.setf{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.setf .acts{grid-column:1/-1}
+#printArea{display:none}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:block!important;color:#000;background:#fff;font:14px/1.5 Inter,sans-serif;padding:24px}
+#printArea h1{font:700 28px "Space Grotesk",sans-serif;color:#1240e0;margin:0}#printArea table{width:100%;border-collapse:collapse;margin:18px 0}#printArea th,#printArea td{border-bottom:1px solid #ccd;padding:7px 4px;text-align:left}#printArea .n{text-align:right}
+#printArea .ph{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}#printArea .tot td{font-weight:700;font-size:16px}#printArea .pay{display:flex;gap:18px;align-items:center;margin-top:16px;border:1px solid #ccd;border-radius:10px;padding:12px}#printArea .pay svg{width:130px;height:130px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -143,6 +157,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
       <label>Type<select id="aType"></select></label>
       <label>Price ₹<input id="aPrice" type="number" inputmode="numeric" min="0" step="1"></label>
       <label>Date<input id="aDate" type="date"></label>
+      <label>Deadline<input id="aDue" type="date"></label>
       <button class="pri" type="submit">Add work</button>
     </form>
     <div class="bar" id="chips"></div>
@@ -170,6 +185,15 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
     <p style="color:var(--mut);margin-top:-4px">The rate fills the price automatically when you add work. You can still change the price on any item.</p>
     <div class="grid2" id="clist"></div>
     <div class="bar"><button class="pri" id="addCli">Add client</button></div>
+    <h2>Your details (shown on bills)</h2>
+    <form class="setf" id="setf">
+      <label>Your name<input name="name" autocomplete="name" placeholder="e.g. Savan Pipaliya"></label>
+      <label>Business name<input name="business" autocomplete="organization" placeholder="e.g. Savan Edits"></label>
+      <label>Your WhatsApp number<input name="phone" type="tel" inputmode="tel" placeholder="e.g. 98765 43210"></label>
+      <label>UPI ID (for payment QR)<input name="upi" autocomplete="off" placeholder="e.g. savan@okaxis"></label>
+      <label>Bill number starts with<input name="prefix" autocomplete="off" placeholder="e.g. SE"></label>
+      <div class="acts"><button class="pri" type="submit">Save details</button></div>
+    </form>
     <h2>Your data</h2>
     <p style="color:var(--mut);margin-top:-4px">Everything is saved in your account and syncs to every phone and PC where you log in. You can also keep a backup file.</p>
     <div class="bar"><button id="bkBtn">Download backup</button><label class="chip" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:16px;font-weight:600;cursor:pointer">Restore backup<input id="rsFile" type="file" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0"></label></div>
@@ -185,15 +209,31 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
   <label>Date<input id="dDate" type="date"></label>
   <label>Price ₹<input id="dPrice" type="number" min="0" step="1"></label>
   <label>Length (mm:ss)<input id="dDur" placeholder="e.g. 02:30" autocomplete="off"></label>
+  <label>Deadline<input id="dDue" type="date"></label>
+  <label>Changes done (revisions)<input id="dRev" type="number" min="0" step="1"></label>
   <label class="full">Note<input id="dNote" autocomplete="off"></label>
   <div class="foot"><button type="button" class="del" id="dDel">Delete</button><button type="button" id="dCancel">Cancel</button><button class="pri" type="submit">Save</button></div>
 </form></dialog>
 
 <dialog id="bdlg"><form method="dialog">
   <h3 id="bH">Bill</h3>
-  <label class="full">Copy and paste in WhatsApp<textarea id="bText" readonly></textarea></label>
-  <div class="foot"><button type="button" id="bClose">Close</button><button class="pri" type="button" id="bCopy">Copy bill</button></div>
+  <p class="bno" id="bNo"></p>
+  <label class="full">Bill text<textarea id="bText"></textarea></label>
+  <div class="foot"><button type="button" id="bClose">Close</button><button type="button" id="bPdf">Download PDF</button><button type="button" id="bCopy">Copy</button><button class="pri" type="button" id="bWa">Send on WhatsApp</button></div>
 </form></dialog>
+
+<dialog id="wdlg"><form id="wform">
+  <div class="steps"><i class="on"></i><i></i><i></i></div>
+  <div data-ws="1"><h3>Welcome to Editor Desk 👋</h3><p style="color:var(--mut)">Step 1 of 3: your details. They appear on the bills you send.</p>
+    <div class="two"><label>Your name<input id="wName" autocomplete="name"></label><label>Business name (optional)<input id="wBiz" autocomplete="organization"></label>
+    <label>WhatsApp number<input id="wPhone" type="tel" inputmode="tel"></label><label>UPI ID (optional)<input id="wUpi" placeholder="name@bank" autocomplete="off"></label></div></div>
+  <div data-ws="2" hidden><h3>Your first client</h3><p style="color:var(--mut)">Step 2 of 3: add one client and your usual prices. The price fills itself when you add work.</p>
+    <div class="two"><label>Client name<input id="wCli"></label><label>Client WhatsApp (optional)<input id="wCliPh" type="tel" inputmode="tel"></label>
+    <label>Reel price ₹<input id="wReel" type="number" min="0" value="500"></label><label>Long video price ₹<input id="wLong" type="number" min="0" value="2000"></label></div></div>
+  <div data-ws="3" hidden><h3>You're ready! 🎉</h3><p>Here is how it works:</p><ol style="margin:0;padding-left:20px;line-height:1.7"><li><b>Add work</b> at the top of the Work screen.</li><li>Move it to <b>Done</b> when the client approves.</li><li>Open <b>Payments → Make bill</b> and send it on WhatsApp with your UPI QR.</li><li>Save each payment you receive. Pending money updates by itself.</li></ol></div>
+  <div class="foot"><button type="button" id="wSkip">Skip</button><button type="button" id="wBack" hidden>Back</button><button class="pri" type="button" id="wNext">Next</button></div>
+</form></dialog>
+<div id="printArea"></div>
 
 <dialog id="rdlg"><form method="dialog"><h3>Restore this backup?</h3><p class="full" id="rsInfo"></p><p class="full" style="color:var(--due)">This replaces all data in Editor Desk on this PC.</p><div class="foot"><button type="button" id="rsNo">Cancel</button><button type="button" class="pri" id="rsYes">Replace my data</button></div></form></dialog>
 
@@ -207,6 +247,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
       <p data-v="signup reset" class="ahint">At least 8 characters.</p>
       <button class="pri" id="authGo" type="submit"><span data-v="login">Log in</span><span data-v="signup">Create account</span><span data-v="forgot">Send reset link</span><span data-v="reset">Save new password</span></button>
     </form>
+    <div id="gWrap" data-v="login signup" hidden><div class="gor"><span>or</span></div><button type="button" id="gBtn" class="gbtn"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button></div>
     <p id="authMsg" role="status"></p>
     <div data-v="already" class="already">
       <p>This browser is logged in as <b id="whoAuth"></b>.</p>
@@ -239,7 +280,7 @@ const $=s=>document.querySelector(s);
 const cfg=window.ED_CONFIG||{};
 const gate=$('#auth'),msg=$('#authMsg');
 const say=(t,bad)=>{msg.textContent=t;msg.style.color=bad?'#c2261b':'#0b7a3e'};
-const view=v=>{gate.dataset.view=v;$('#authForm').hidden=v==='already';for(const el of gate.querySelectorAll('[data-v]'))el.hidden=!el.dataset.v.split(' ').includes(v);msg.textContent='';
+const view=v=>{gate.dataset.view=v;if(!cfg.google)$('#gWrap').dataset.v='none';$('#authForm').hidden=v==='already';for(const el of gate.querySelectorAll('[data-v]'))el.hidden=!el.dataset.v.split(' ').includes(v);msg.textContent='';
   $('#authTitle').textContent={login:'Log in',signup:'Create your free account',forgot:'Reset your password',reset:'Set a new password',already:'You are already logged in'}[v]};
 gate.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();view(a.dataset.go)}});
 if(!cfg.url||!cfg.key||!window.supabase){
@@ -255,7 +296,7 @@ const nice=e=>{const m=String(e&&e.message||e||'');
   if(/rate limit|too many/i.test(m))return'Too many tries. Please wait a few minutes.';
   return m||'Something went wrong. Please try again.'};
 function makeDb(){
-  const cache={clients:{},tasks:{},payments:{}},subs={},loaded={};
+  const cache={clients:{},tasks:{},payments:{},settings:{}},subs={},loaded={};
   const snap=c=>({docs:Object.entries(cache[c]).map(([id,x])=>({id,data:()=>x})),metadata:{fromCache:!loaded[c]}});
   const fire=c=>(subs[c]||[]).forEach(f=>setTimeout(()=>f(snap(c)),0));
   const err=e=>({code:/quota|limit|too large/i.test(e&&e.message||'')?'quota_exceeded':'unavailable',message:e&&e.message||'error'});
@@ -275,7 +316,7 @@ function makeDb(){
       add:async x=>{const id=crypto.randomUUID();await doc(c+'/'+id).set(x);return doc(c+'/'+id)}}),
     doc,
     dump:()=>JSON.parse(JSON.stringify({app:'Editor Desk',version:1,saved:new Date().toISOString(),...cache})),
-    replaceAll:async o=>{for(const c of ['clients','tasks','payments']){
+    replaceAll:async o=>{for(const c of ['clients','tasks','payments','settings']){
       const src=o[c]&&typeof o[c]==='object'?o[c]:{};
       const rows=Object.entries(src).map(([id,data])=>({user_id:user.id,coll:c,id:String(id),data}));
       for(let i=0;i<rows.length;i+=500){const {error}=await sb.from('ed_docs').upsert(rows.slice(i,i+500),{onConflict:'user_id,coll,id'});if(error)throw err(error)}
@@ -323,6 +364,7 @@ $('#authForm').onsubmit=async e=>{
   }catch(er){say(nice(er),true)}finally{btn.disabled=false}
 };
 $('#logout').onclick=()=>sb.auth.signOut();
+$('#gBtn').onclick=async()=>{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)say(nice(error),true)};
 $('#goMine').onclick=()=>{okGo=true;history.replaceState(null,'',location.pathname);start(held)};
 $('#outNew').onclick=()=>{$('#outNew').disabled=true;sb.auth.signOut()};
 }
@@ -342,7 +384,7 @@ const pad=n=>String(n).padStart(2,'0');
 const now=new Date();
 const today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
 let month=today.slice(0,7);
-const S={clients:[],tasks:[],pays:[],cf:'all',q:''};
+const S={clients:[],tasks:[],pays:[],set:{},cf:'all',q:''};
 let db=null,undoFn=null,tTimer=0,editId=null,touched=false,cliDrawn='';
 const rs=n=>'₹'+Math.round(+n||0).toLocaleString('en-IN');
 const rp=n=>n<0?rs(-n)+' advance':rs(n);
@@ -387,23 +429,56 @@ function drawBoard(){
   $('#board').innerHTML=ST.map(([k,l],i)=>{
     let items=list.filter(t=>(t.status||'todo')===k);
     if(k==='done')items=items.filter(t=>String(t.date||'').startsWith(month)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-    else items.sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+    else items.sort((a,b)=>String(a.due||'9999').localeCompare(String(b.due||'9999'))||String(a.date).localeCompare(String(b.date)));
     const nxt=ST[i+1];
-    const cards=items.map(t=>{const c=cl(t.client);return `<div class="card" style="--c:${col(c.color)}">
+    const cards=items.map(t=>{const c=cl(t.client);const late=!isDone(t)&&t.due&&t.due<today,dueTxt=t.due&&!isDone(t)?`<span class="${late||t.due===today?'due-tag':''}">${late?'Late! ':''}Due ${esc(t.due===today?'today':dShort(t.due))}</span>`:'';
+      const revTxt=+t.rev?`<span class="rev-tag">Changes ${+t.rev}</span>`:'';return `<div class="card${late?' late':''}" style="--c:${col(c.color)}">
       <div class="tt">${esc(t.title)}</div>
-      <div class="meta"><span>${esc(c.name)}</span><span>${esc(TL[t.type]||t.type)}</span><span>${esc(dShort(t.date))}</span>${t.dur?`<span>${esc(t.dur)}</span>`:''}<b>${esc(rs(t.price))}</b></div>
-      <div class="acts">${nxt?`<button class="nx" data-nx="${esc(t.id)}" data-to="${nxt[0]}">Move to ${esc(nxt[1])}</button>`:`<button class="nx" data-nx="${esc(t.id)}" data-to="todo">Reopen</button>`}<button data-ed="${esc(t.id)}">Edit</button></div></div>`}).join('');
+      <div class="meta"><span>${esc(c.name)}</span><span>${esc(TL[t.type]||t.type)}</span><span>${esc(dShort(t.date))}</span>${t.dur?`<span>${esc(t.dur)}</span>`:''}${dueTxt}${revTxt}<b>${esc(rs(t.price))}</b></div>
+      <div class="acts">${nxt?`<button class="nx" data-nx="${esc(t.id)}" data-to="${nxt[0]}">Move to ${esc(nxt[1])}</button>`:`<button class="nx" data-nx="${esc(t.id)}" data-to="todo">Reopen</button>`}${k==='review'?`<button data-rv="${esc(t.id)}">Changes asked</button>`:''}<button data-ed="${esc(t.id)}">Edit</button></div></div>`}).join('');
     const head=k==='done'?`${items.length} in ${esc(mName(month).split(' ')[0])}`:`${items.length} · ${esc(rs(sum(items,t=>t.price)))}`;
     return `<div class="col"><h3>${esc(l)}<small>${head}</small></h3>${cards||`<div class="empty">${k==='todo'?'Nothing waiting. Add work above.':'Nothing here.'}</div>`}</div>`;
   }).join('');
 }
 
 /* ---------- payments ---------- */
-function bill(c){
+function billData(c){
   const items=S.tasks.filter(t=>t.client===c.id&&isDone(t)&&String(t.date||'').startsWith(month)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
   const tot=sum(items,t=>t.price),rec=sum(S.pays.filter(p=>p.client===c.id&&p.forMonth===month),p=>p.amount);
-  return `*${c.name}: ${mName(month)} bill*\n\n`+items.map((t,i)=>`${i+1}. ${dShort(t.date)}  ${t.title} (${TL[t.type]||t.type})  ${rs(t.price)}`).join('\n')+
-    `\n\n*Total: ${rs(tot)}*\nReceived: ${rs(rec)}\n*Pending: ${rs(tot-rec)}*\n\nThank you!`;
+  return {items,tot,rec,due:tot-rec};
+}
+const me=()=>S.set.profile||{};
+const billNo=c=>{const n=(me().bills||{})[c.id+'|'+month];return n?`${me().prefix||'INV'}-${String(n).padStart(3,'0')}`:''};
+async function ensureBillNo(c){
+  const p=me(),k=c.id+'|'+month;if((p.bills||{})[k]||!db)return billNo(c);
+  const n=(+p.next||1);const np={...p,bills:{...(p.bills||{}),[k]:n},next:n+1};
+  try{await db.doc('settings/profile').set(np)}catch(e){fail(e)}
+  S.set.profile=np;return billNo(c);
+}
+const upiUrl=(amt,note)=>{const p=me();if(!p.upi)return '';return 'upi://pay?pa='+encodeURIComponent(p.upi)+'&pn='+encodeURIComponent(p.business||p.name||'Editor')+(amt>0?'&am='+amt:'')+'&cu=INR&tn='+encodeURIComponent(note||'')};
+function bill(c,no){
+  const {items,tot,rec,due}=billData(c),p=me();
+  return `*${c.name}: ${mName(month)} bill*${no?`\nBill no. ${no}`:''}\n\n`+items.map((t,i)=>`${i+1}. ${dShort(t.date)}  ${t.title} (${TL[t.type]||t.type})  ${rs(t.price)}`).join('\n')+
+    `\n\n*Total: ${rs(tot)}*\nReceived: ${rs(rec)}\n*Pending: ${rs(due)}*`+(p.upi&&due>0?`\n\nPay by UPI: *${p.upi}*`:'')+`\n\nThank you!${p.name||p.business?`\n${p.business||p.name}`:''}`;
+}
+function remindText(c){
+  const all=sum(S.tasks.filter(t=>t.client===c.id&&isDone(t)),t=>t.price)-sum(S.pays.filter(p=>p.client===c.id),p=>p.amount),p=me();
+  return `Hello ${c.name} 🙏\n\nA friendly reminder: *${rs(all)}* is pending for the videos delivered so far.`+(p.upi?`\n\nYou can pay by UPI: *${p.upi}*`:'')+`\n\nPlease let me know once it is done. Thank you!${p.name||p.business?`\n${p.name||p.business}`:''}`;
+}
+const waNum=ph=>{let d=String(ph||'').replace(/\D/g,'');if(d.length===10)d='91'+d;if(d.length===11&&d[0]==='0')d='91'+d.slice(1);return d.length>=11?d:''};
+const openWa=(ph,text)=>{const n=waNum(ph);window.open(`https://wa.me/${n}?text=${encodeURIComponent(text)}`,'_blank','noopener')};
+function printBill(c,no){
+  const {items,tot,rec,due}=billData(c),p=me();
+  let qr='';const u=upiUrl(due,no?`Bill ${no}`:`${c.name} ${mName(month)}`);
+  if(u&&due>0&&window.qrcode){try{const q=qrcode(0,'M');q.addData(u);q.make();qr=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch{}}
+  $('#printArea').innerHTML=`<div class="ph"><div><h1>${esc(p.business||p.name||'Bill')}</h1>${p.business&&p.name?`<div>${esc(p.name)}</div>`:''}${p.phone?`<div>WhatsApp: ${esc(p.phone)}</div>`:''}</div>
+    <div style="text-align:right"><b style="font-size:18px">BILL</b>${no?`<div>No. ${esc(no)}</div>`:''}<div>Date: ${esc(today.split('-').reverse().join('-'))}</div><div>For: ${esc(mName(month))}</div></div></div>
+    <p style="margin-top:18px">Billed to: <b>${esc(c.name)}</b>${c.phone?` · ${esc(c.phone)}`:''}</p>
+    <table><thead><tr><th>#</th><th>Date</th><th>Work</th><th>Type</th><th class="n">Amount</th></tr></thead><tbody>${items.map((t,i)=>`<tr><td>${i+1}</td><td>${esc(dShort(t.date))}</td><td>${esc(t.title)}</td><td>${esc(TL[t.type]||t.type)}</td><td class="n">${esc(rs(t.price))}</td></tr>`).join('')}
+    <tr class="tot"><td colspan="4">Total</td><td class="n">${esc(rs(tot))}</td></tr><tr><td colspan="4">Received</td><td class="n">${esc(rs(rec))}</td></tr><tr class="tot"><td colspan="4">Pending</td><td class="n">${esc(rs(due))}</td></tr></tbody></table>
+    ${p.upi&&due>0?`<div class="pay">${qr}<div><b>Scan to pay ${esc(rs(due))}</b><div>UPI ID: ${esc(p.upi)}</div><div style="color:#555">Any UPI app: GPay, PhonePe, Paytm</div></div></div>`:''}
+    <p style="margin-top:22px;color:#555">Thank you for your work!</p>`;
+  const t=document.title;document.title=`Bill ${no||''} ${c.name} ${mName(month)}`.trim();window.print();document.title=t;
 }
 function drawPay(){
   $('#payH').textContent=`Payments for ${mName(month)}`;
@@ -419,7 +494,7 @@ function drawPay(){
       <div class="meter" aria-hidden="true"><i style="width:${pct.toFixed(1)}%"></i></div>
       <div class="row"><span>Pending this month</span><b class="${work-rec>0?'due':''}">${esc(rp(work-rec))}</b></div>
       <div class="row tot"><span>Pending, all months</span><span class="${all>0?'due':''}">${esc(rp(all))}</span></div>
-      <div class="acts"><button data-pay="${esc(c.id)}">Add payment</button><button data-bill="${esc(c.id)}">Make bill</button></div></div>`}).join('')||'<p class="empty">Add a client first.</p>';
+      <div class="acts"><button data-pay="${esc(c.id)}">Add payment</button><button data-bill="${esc(c.id)}">Make bill</button>${all>0?`<button data-rem="${esc(c.id)}">Send reminder</button>`:''}</div></div>`}).join('')||'<p class="empty">Add a client first.</p>';
   const ps=S.pays.filter(p=>p.forMonth===month).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   $('#plist').innerHTML=ps.map(p=>`<tr><td>${esc(dShort(p.date))}</td><td>${esc(cl(p.client).name)}</td><td>${esc(p.forMonth?mName(p.forMonth):'')}</td><td>${esc(p.note)}</td><td class="n"><b>${esc(rs(p.amount))}</b></td><td class="n"><button data-pdel="${esc(p.id)}">Delete</button></td></tr>`).join('')||
     `<tr><td colspan="6" class="empty">No payments saved for ${esc(mName(month))} yet.</td></tr>`;
@@ -432,6 +507,7 @@ function drawCli(force){
   cliDrawn=key;
   $('#clist').innerHTML=clients().map(c=>`<form class="pc" data-cid="${esc(c.id)}" style="--c:${col(c.color)}">
     <div class="two"><label>Name<input name="name" value="${esc(c.name)}" required autocomplete="off"></label><label>Colour<input name="color" type="color" value="${esc(col(c.color))}"></label></div>
+    <label>WhatsApp number<input name="phone" type="tel" inputmode="tel" value="${esc(c.phone||'')}" placeholder="e.g. 98765 43210"></label>
     <div class="rates">${TYPES.map(([k,l])=>`<label>${esc(l)} ₹<input name="r_${k}" type="number" min="0" step="1" value="${esc((c.rates||{})[k]??'')}"></label>`).join('')}</div>
     <div class="acts"><button class="pri" type="submit">Save</button></div></form>`).join('')||'<p class="empty">No clients yet.</p>';
 }
@@ -474,9 +550,9 @@ $('#aPrice').oninput=()=>{touched=true};
 
 $('#addf').onsubmit=async e=>{
   e.preventDefault();if(!db)return toast('Sign in to Claude to save');
-  const t={client:$('#aClient').value,title:$('#aTitle').value.trim(),type:$('#aType').value,price:+$('#aPrice').value||0,date:$('#aDate').value||today,status:'todo',dur:'',note:'',created:Date.now()};
+  const t={client:$('#aClient').value,title:$('#aTitle').value.trim(),type:$('#aType').value,price:+$('#aPrice').value||0,date:$('#aDate').value||today,due:$('#aDue').value||'',rev:0,status:'todo',dur:'',note:'',created:Date.now()};
   if(!t.client||!t.title)return;
-  $('#aTitle').value='';touched=false;autoPrice();$('#aTitle').focus();
+  $('#aTitle').value='';$('#aDue').value='';touched=false;autoPrice();$('#aTitle').focus();
   try{await db.collection('tasks').add(t);toast('Added: '+t.title)}catch(err){fail(err)}
 };
 
@@ -489,19 +565,23 @@ $('#vWork').addEventListener('click',async e=>{
     try{await db.doc('tasks/'+id).update({status:to});toast(`${t.title}: ${SL[to]}`,()=>db.doc('tasks/'+id).update({status:prev}).catch(fail))}catch(err){fail(err)}
   }
   if(b.dataset.ed)openEdit(b.dataset.ed);
+  if(b.dataset.rv&&db){
+    const id=b.dataset.rv,t=S.tasks.find(x=>x.id===id);if(!t)return;const prev={status:t.status,rev:+t.rev||0};
+    try{await db.doc('tasks/'+id).update({status:'edit',rev:prev.rev+1});toast(`${t.title}: back to Editing (changes ${prev.rev+1})`,()=>db.doc('tasks/'+id).update(prev).catch(fail))}catch(err){fail(err)}
+  }
 });
 $('#vWork').addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;drawBoard()}});
 
 function openEdit(id){
   const t=S.tasks.find(x=>x.id===id);if(!t)return;editId=id;
   $('#dTitle').value=t.title||'';$('#dClient').value=t.client;$('#dType').value=t.type||'reel';$('#dStatus').value=t.status||'todo';
-  $('#dDate').value=t.date||'';$('#dPrice').value=t.price??'';$('#dDur').value=t.dur||'';$('#dNote').value=t.note||'';
+  $('#dDate').value=t.date||'';$('#dPrice').value=t.price??'';$('#dDur').value=t.dur||'';$('#dNote').value=t.note||'';$('#dDue').value=t.due||'';$('#dRev').value=+t.rev||0;
   $('#dlg').showModal();
 }
 $('#dCancel').onclick=()=>$('#dlg').close();
 $('#dform').onsubmit=async e=>{
   e.preventDefault();if(!db||!editId)return;
-  const patch={title:$('#dTitle').value.trim(),client:$('#dClient').value,type:$('#dType').value,status:$('#dStatus').value,date:$('#dDate').value,price:+$('#dPrice').value||0,dur:$('#dDur').value.trim(),note:$('#dNote').value.trim()};
+  const patch={title:$('#dTitle').value.trim(),client:$('#dClient').value,type:$('#dType').value,status:$('#dStatus').value,date:$('#dDate').value,price:+$('#dPrice').value||0,dur:$('#dDur').value.trim(),note:$('#dNote').value.trim(),due:$('#dDue').value||'',rev:Math.max(0,Math.round(+$('#dRev').value||0))};
   $('#dlg').close();
   try{await db.doc('tasks/'+editId).update(patch);toast('Saved')}catch(err){fail(err)}
 };
@@ -514,7 +594,8 @@ $('#dDel').onclick=async()=>{
 $('#vPay').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.pay){$('#pClient').value=b.dataset.pay;$('#pFor').value=month;$('#pAmt').focus();$('#payf').scrollIntoView({behavior:'smooth',block:'center'})}
-  if(b.dataset.bill){const c=cl(b.dataset.bill);$('#bH').textContent=`${c.name}: ${mName(month)}`;$('#bText').value=bill(c);$('#bdlg').showModal()}
+  if(b.dataset.bill){const c=cl(b.dataset.bill);billCli=c;$('#bH').textContent=`${c.name}: ${mName(month)}`;$('#bText').value=bill(c,billNo(c));$('#bNo').textContent=billNo(c)?'Bill no. '+billNo(c):'A bill number is given when you send or download it.';$('#bdlg').showModal()}
+  if(b.dataset.rem){const c=cl(b.dataset.rem);openWa(c.phone,remindText(c));if(!c.phone)toast('Tip: add this client\'s WhatsApp number on the Clients screen.')}
   if(b.dataset.pdel&&db){
     const p=S.pays.find(x=>x.id===b.dataset.pdel);if(!p)return;const {id,...data}=p;
     try{await db.doc('payments/'+id).delete();toast('Payment deleted',()=>db.doc('payments/'+id).set(data).catch(fail))}catch(err){fail(err)}
@@ -528,6 +609,10 @@ $('#payf').onsubmit=async e=>{
   try{await db.collection('payments').add(p);toast(`Saved ${rs(p.amount)} from ${cl(p.client).name}`)}catch(err){fail(err)}
 };
 $('#bClose').onclick=()=>$('#bdlg').close();
+let billCli=null;
+async function numberBill(){if(!billCli)return '';const had=billNo(billCli),no=await ensureBillNo(billCli);if(!had&&no){$('#bText').value=$('#bText').value.replace(/^(\*[^\n]*\*)\n/,`$1\nBill no. ${no}\n`);$('#bNo').textContent='Bill no. '+no}return no}
+$('#bWa').onclick=async()=>{const no=await numberBill();openWa(billCli.phone,$('#bText').value);if(!billCli.phone)toast('Tip: add this client\'s WhatsApp number on the Clients screen.')};
+$('#bPdf').onclick=async()=>{const no=await numberBill();printBill(billCli,no)};
 $('#bCopy').onclick=async()=>{
   try{await navigator.clipboard.writeText($('#bText').value);toast('Bill copied. Paste it in WhatsApp.')}
   catch{$('#bText').select();toast('Copy was blocked. The text is selected: press Ctrl+C.')}
@@ -538,13 +623,32 @@ $('#clist').addEventListener('submit',async e=>{
   const f=e.target,id=f.dataset.cid,fd=new FormData(f);
   const rates={};for(const [k] of TYPES){const v=fd.get('r_'+k);if(v!==''&&v!=null)rates[k]=+v}
   const c=S.clients.find(x=>x.id===id)||{};
-  try{await db.doc('clients/'+id).set({name:String(fd.get('name')).trim()||'Client',color:col(fd.get('color')),rates,order:c.order??99});document.activeElement?.blur();toast('Client saved');drawCli(true)}catch(err){fail(err)}
+  try{await db.doc('clients/'+id).set({name:String(fd.get('name')).trim()||'Client',color:col(fd.get('color')),phone:String(fd.get('phone')||'').trim(),rates,order:c.order??99});document.activeElement?.blur();toast('Client saved');drawCli(true)}catch(err){fail(err)}
 });
 $('#addCli').onclick=async()=>{
   if(!db)return;
   try{await db.collection('clients').add({name:'New client',color:'#6b5bd6',rates:{reel:500},order:S.clients.length});drawCli(true);toast('Client added. Set the name and rates, then Save.')}catch(err){fail(err)}
 };
 
+/* ---------- your details ---------- */
+let setDrawn='';
+function drawSet(){const p=me(),k=JSON.stringify(p);if(k===setDrawn||$('#setf').contains(document.activeElement))return;setDrawn=k;for(const n of ['name','business','phone','upi','prefix'])$('#setf').elements[n].value=p[n]||''}
+$('#setf').onsubmit=async e=>{e.preventDefault();if(!db)return;const f=e.target.elements,np={...me()};for(const n of ['name','business','phone','upi','prefix'])np[n]=f[n].value.trim();np.prefix=np.prefix.replace(/[^A-Za-z0-9-]/g,'').slice(0,8);
+  try{await db.doc('settings/profile').set(np);document.activeElement?.blur();toast('Details saved')}catch(err){fail(err)}};
+/* ---------- welcome ---------- */
+let ws=1;
+function wShow(){document.querySelectorAll('#wdlg [data-ws]').forEach(d=>d.hidden=+d.dataset.ws!==ws);document.querySelectorAll('#wdlg .steps i').forEach((i,n)=>i.classList.toggle('on',n<ws));$('#wBack').hidden=ws===1;$('#wSkip').hidden=ws===3;$('#wNext').textContent=ws===3?'Start':'Next'}
+function maybeWelcome(){if(me().welcomed||$('#wdlg').open)return;ws=1;$('#wName').value=me().name||'';if(S.clients.length){$('#wCli').value='';$('#wCli').placeholder='(you already have clients, leave empty)'}wShow();$('#wdlg').showModal()}
+async function wDone(){const np={...me(),welcomed:true};try{await db.doc('settings/profile').set(np)}catch{}S.set.profile=np;$('#wdlg').close()}
+$('#wform').onsubmit=e=>{e.preventDefault();$('#wNext').click()};
+$('#wSkip').onclick=wDone;$('#wBack').onclick=()=>{ws--;wShow()};
+$('#wNext').onclick=async()=>{
+  if(!db)return;
+  if(ws===1){const np={...me(),name:$('#wName').value.trim(),business:$('#wBiz').value.trim(),phone:$('#wPhone').value.trim(),upi:$('#wUpi').value.trim()};try{await db.doc('settings/profile').set(np);S.set.profile=np}catch(e){fail(e)}}
+  if(ws===2&&$('#wCli').value.trim()){try{await db.collection('clients').add({name:$('#wCli').value.trim(),color:'#1240e0',phone:$('#wCliPh').value.trim(),rates:{reel:+$('#wReel').value||0,long:+$('#wLong').value||0},order:S.clients.length})}catch(e){fail(e)}}
+  if(ws===3){await wDone();location.hash='#work';$('#aTitle').focus();return}
+  ws++;wShow();
+};
 /* ---------- data ---------- */
 route();drawAll();
 const note=$('#note');
@@ -562,6 +666,9 @@ function listen(name,key){
   db=await window.edReady;clearTimeout(loadT);note.textContent='Loading your data…';
   if(!db){clearTimeout(loadT);note.textContent='Saving needs Claude sign-in. Open this page from your Claude account.';return}
   listen('clients','clients');listen('tasks','tasks');listen('payments','pays');
+  let setFirst=true;
+  db.collection('settings').onSnapshot(s=>{S.set=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));drawSet();
+    if(setFirst&&!s.metadata.fromCache){setFirst=false;setTimeout(maybeWelcome,600)}},()=>{});
 })();
 }
 </script>

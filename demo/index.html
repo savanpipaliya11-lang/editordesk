@@ -242,7 +242,6 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
 .chk input{width:22px;height:22px;min-height:22px;flex:none}
 #mfigs{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:640px){#mfigs{grid-template-columns:1fr 1fr}}
 .mhint{color:var(--mut);font-size:14px;margin:8px 0 0}
-#figs.nopay .payfig{display:none}
 #mper{margin:2px 0 12px}
 .cbar{margin:10px 0 0}.cbar .row{padding:0;font-size:15px}.cbar .meter{margin:4px 0 0;height:8px}.cbar .meter i{background:var(--c)}
 .viz{--s1:#257de0;--s2:#00b894;--s3:#f47230}
@@ -1019,7 +1018,7 @@ function drawAll(){
 /* ---------- views ---------- */
 function route(){
   const v=['work','payments','money','clients'].includes(location.hash.slice(1))?location.hash.slice(1):'work';
-  $('#vWork').hidden=v!=='work';$('#vPay').hidden=v!=='payments';$('#vMoney').hidden=v!=='money';$('#vCli').hidden=v!=='clients';$('#figs').hidden=v==='money';$('#figs').classList.toggle('nopay',v==='work');if(v==='money')setTimeout(yearChart,0);
+  $('#vWork').hidden=v!=='work';$('#vPay').hidden=v!=='payments';$('#vMoney').hidden=v!=='money';$('#vCli').hidden=v!=='clients';$('#figs').hidden=v==='money'||v==='work';if(v==='money')setTimeout(yearChart,0);
   document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 }
 addEventListener('hashchange',route);

@@ -81,16 +81,24 @@ main{max-width:2200px;margin:auto;padding-block:16px 70px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle;background:var(--c)}
 .bar input{max-width:240px;margin-left:auto}
 @media(max-width:600px){.bar input{max-width:none;margin-left:0}}
-.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-@media(max-width:1000px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.board{grid-template-columns:minmax(0,1fr)}}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+@media(max-width:1600px){.board{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr}.board .col:nth-child(3){grid-column:2;grid-row:1/span 2}}
+@media(max-width:860px){.board{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.board .col:nth-child(3){grid-column:auto;grid-row:auto}}
 .col{background:var(--zone);border-radius:12px;padding:10px;min-height:150px}
 .col h3{font-size:19px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:4px 4px 10px}
 .col h3 small{font:500 13px Inter,sans-serif;color:var(--mut)}
-.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 10px 8px;margin-bottom:8px}
-.card .tt{font-weight:600;overflow-wrap:anywhere}
+.card{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:8px;padding:4px 5px 4px 9px;margin-bottom:5px;min-width:0;min-height:44px}
+.card .d{flex:none;font-size:13px;color:var(--mut);min-width:3.1em}.card .d.due-tag{color:var(--due)}
+.card .cn{flex:0 1 auto;min-width:0;font-size:13px;color:var(--mut);max-width:7.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .tt{flex:1 1 45%;min-width:5em;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .pr{flex:none;font-size:14px;font-weight:600}
+.card .acts{flex:none;margin:0;gap:4px;flex-wrap:nowrap}.card .acts button{min-height:34px;font-size:13px;padding:0 9px}.card .acts .nx{flex:none}.card .nxi{display:none}.card .acts .nx[data-to=edit],.card .acts .nx[data-to=done]{background:var(--co);border-color:var(--co);color:#fff}
+.more{width:100%;min-height:40px;font-size:14px;margin-top:2px}
+.col{container-type:inline-size}
+@container (max-width:500px){.card .nxl{display:none}.card .acts .nx{min-width:38px}}
+@container (max-width:380px){.card .pr{display:none}.card .cn{max-width:5em}.card .acts button{min-width:38px;padding:0 6px}.card .acts .nxl{display:none}.card .acts .nxi{display:inline}}
 .card.sel{outline:3px solid var(--co);outline-offset:1px}
-.card .pick{display:none}.selon .card .pick{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--ink);margin-bottom:6px;min-height:30px}
+.card .pick{display:none}.selon .card .pick{display:flex;align-items:center;flex:none;margin:0;min-height:0}
 .card .pick input{width:22px;height:22px;min-height:22px}
 .selon .card .acts{display:none}
 #selBar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:8;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:94vw;box-shadow:0 10px 30px #0006}
@@ -330,7 +338,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
   <label>Changes done (revisions)<input id="dRev" type="number" min="0" step="1"></label>
   <label class="full">Delivery link<input id="dLink" type="text" inputmode="url" placeholder="Drive or WeTransfer link" autocomplete="off"></label>
   <label class="full">Note<input id="dNote" autocomplete="off"></label>
-  <div class="foot"><button type="button" class="del" id="dDel">Delete</button><button type="button" id="dCancel">Cancel</button><button class="pri" type="submit">Save</button></div>
+  <div class="foot"><button type="button" class="del" id="dDel">Delete</button><button type="button" id="dSame">Same again</button><button type="button" id="dCopy">Copy link</button><button type="button" id="dCancel">Cancel</button><button class="pri" type="submit">Save</button></div>
 </form></dialog>
 
 <dialog id="mdlg"><form id="mform" method="dialog">
@@ -573,8 +581,9 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const col=c=>/^#[0-9a-f]{3,8}$/i.test(c||'')?c:'#8a8f99';
 const TYPES=[['reel','Reel'],['long','Long video'],['post','Post'],['other','Other']];
 const TL=Object.fromEntries(TYPES);
-const ST=[['todo','To do'],['edit','Editing'],['review','Sent for review'],['done','Done']];
-const SL=Object.fromEntries(ST);
+const ST=[['todo','To do'],['edit','Editing'],['done','Done']];
+const SL={...Object.fromEntries(ST),review:'Editing'};
+const stOf=t=>{const s=t.status||'todo';return s==='review'?'edit':s};
 const pad=n=>String(n).padStart(2,'0');
 const now=new Date();
 const today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
@@ -630,7 +639,7 @@ function drawFigs(){
   const owed=owedAll();
   const left=S.tasks.filter(t=>!isDone(t)).length;
   const mn=mName(month).split(' ')[0];
-  const F=[[`Work done in ${mName(month)}`,rs(earned),'',`Done work dated in ${mn}${S.clients.some(c=>c.pkgs)?', with monthly packages':''}`],[`Received for ${mn} work`,rs(recv),'ok',`Payments saved as "for ${mn}"`,1],['Pending payment, all months',rp(owed),owed>0?'due':'ok','All done work minus all payments',1],['Work not finished',String(left),'','To do, Editing and Sent for review']];
+  const F=[[`Work done in ${mName(month)}`,rs(earned),'',`Done work dated in ${mn}${S.clients.some(c=>c.pkgs)?', with monthly packages':''}`],[`Received for ${mn} work`,rs(recv),'ok',`Payments saved as "for ${mn}"`,1],['Pending payment, all months',rp(owed),owed>0?'due':'ok','All done work minus all payments',1],['Work not finished',String(left),'','To do and Editing']];
   $('#figs').innerHTML=F.map(([l,v,c,n,pay])=>`<div class="fig${pay?' payfig':''}"><span>${esc(l)}</span><div class="big ${c}">${esc(v)}</div><small>${esc(n)}</small></div>`).join('');
 }
 
@@ -648,19 +657,22 @@ function drawBoard(){
    if(p){const r=cliMonth(c,month),u=r.inPkg.length+r.extra.length,n=+p.count;el.innerHTML=`<b>${esc(c.name)}</b> package in ${esc(mName(month))}: <b>${u} of ${n}</b> ${esc(PL[(p.types||['reel'])[0]]||'items')} done · ${u>n?`<span class="due-tag">${u-n} extra</span>`:`${n-u} left`}`;el.hidden=false}else el.hidden=true}
   const q=S.q.trim().toLowerCase();
   const list=S.tasks.filter(t=>(S.cf==='all'||t.client===S.cf)&&(!q||String(t.title).toLowerCase().includes(q)));
+  const mk=month+'|'+S.cf+'|'+q;if(S.moreKey!==mk){S.moreKey=mk;S.more={}}
   $('#board').innerHTML=ST.map(([k,l],i)=>{
-    let items=list.filter(t=>(t.status||'todo')===k);
+    let items=list.filter(t=>stOf(t)===k);
     if(k==='done')items=items.filter(t=>String(t.date||'').startsWith(month)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
     else items.sort((a,b)=>String(a.due||'9999').localeCompare(String(b.due||'9999'))||String(a.date).localeCompare(String(b.date)));
-    const nxt=ST[i+1];
-    const cards=items.map(t=>{const c=cl(t.client);const late=!isDone(t)&&t.due&&t.due<today,dueTxt=t.due&&!isDone(t)?`<span class="${late||t.due===today?'due-tag':''}">${late?'Late! ':''}Due ${esc(t.due===today?'today':dShort(t.due))}</span>`:'';
-      const revTxt=+t.rev?`<span class="rev-tag">Changes ${+t.rev}</span>`:'';return `<div class="card${late?' late':''}${S.sel.has(t.id)?' sel':''}" data-card="${esc(t.id)}" style="--c:${col(c.color)}">
-      <label class="pick"><input type="checkbox" data-pick="${esc(t.id)}"${S.sel.has(t.id)?' checked':''}>Select</label>
-      <div class="tt">${esc(t.title)}</div>
-      <div class="meta"><span>${esc(c.name)}</span><span>${esc(TL[t.type]||t.type)}</span><span>${esc(dShort(t.date))}</span>${t.dur?`<span>${esc(t.dur)}</span>`:''}${dueTxt}${revTxt}<b>${(()=>{const p=pkgFor(c,String(t.date||'').slice(0,7));return p&&(p.types&&p.types.length?p.types:['reel']).includes(t.type||'reel')?'Package':esc(rs(t.price))})()}</b></div>
-      <div class="acts">${nxt?`<button class="nx" data-nx="${esc(t.id)}" data-to="${nxt[0]}">Move to ${esc(nxt[1])}</button>`:`<button class="nx" data-nx="${esc(t.id)}" data-to="todo">Reopen</button>`}${k==='review'?`<button data-rv="${esc(t.id)}">Changes asked</button>`:''}${t.link?`<button data-lk="${esc(t.id)}">Copy link</button>`:''}<button data-sa="${esc(t.id)}">Same again</button><button data-ed="${esc(t.id)}">Edit</button></div></div>`}).join('');
+    const nxt=ST[i+1],lim=S.more[k]||15,shown=items.slice(0,lim);
+    const rows=shown.map(t=>{const c=cl(t.client),late=!isDone(t)&&t.due&&t.due<today,dueT=!isDone(t)&&t.due===today;
+      const p=pkgFor(c,String(t.date||'').slice(0,7)),price=p&&(p.types&&p.types.length?p.types:['reel']).includes(t.type||'reel')?'Package':rs(t.price);
+      const tip=[t.title,c.name,TL[t.type]||t.type,'Date '+dShort(t.date),t.due&&!isDone(t)?'Due '+dShort(t.due):'',+t.rev?'Changes '+(+t.rev):'',t.dur,t.note].filter(Boolean).join(' · ');
+      return `<div class="card${late?' late':''}${S.sel.has(t.id)?' sel':''}" data-card="${esc(t.id)}" style="--c:${col(c.color)}" title="${esc(tip)}">
+      <label class="pick"><input type="checkbox" data-pick="${esc(t.id)}" aria-label="Select ${esc(t.title)}"${S.sel.has(t.id)?' checked':''}></label>
+      <span class="d${late||dueT?' due-tag':''}">${late?'Late':dueT?'Today':esc(dShort(t.date))}</span><span class="cn">${esc(c.name)}</span><span class="tt">${esc(t.title)}</span><b class="pr">${esc(price)}</b>
+      <span class="acts">${nxt?`<button class="nx" data-nx="${esc(t.id)}" data-to="${nxt[0]}" aria-label="Move to ${esc(nxt[1])}"><span class="nxl">${esc(nxt[1])} </span>→</button>`:`<button class="nx" data-nx="${esc(t.id)}" data-to="todo" aria-label="Reopen"><span class="nxl">Reopen</span><span class="nxi" aria-hidden="true">↺</span></button>`}<button data-ed="${esc(t.id)}" aria-label="Edit"><span class="nxl">Edit</span><span class="nxi" aria-hidden="true">✎</span></button></span></div>`}).join('');
+    const more=items.length>lim?`<button type="button" class="more" data-more="${k}">Show more (${items.length-lim} left)</button>`:'';
     const head=k==='done'?`${items.length} in ${esc(mName(month).split(' ')[0])}`:`${items.length} · ${esc(rs(sum(items,t=>inPkgT(t)?0:t.price)))}${items.some(inPkgT)?' + package':''}`;
-    return `<div class="col"><h3>${esc(l)}<small>${head}</small></h3>${cards||`<div class="empty">${k==='todo'?'Nothing waiting. Add work above.':'Nothing here.'}</div>`}</div>`;
+    return `<div class="col"><h3>${esc(l)}<small>${head}</small></h3>${rows||`<div class="empty">${k==='todo'?'Nothing waiting. Add work above.':'Nothing here.'}</div>`}${more}</div>`;
   }).join('');
 }
 
@@ -1004,6 +1016,7 @@ $('#vWork').addEventListener('click',async e=>{
     const x={client:t.client,title:nextTitle(t.title),type:t.type,price:t.price,date:today,due:'',rev:0,status:'todo',dur:'',note:'',created:Date.now()};
     try{const r=await db.collection('tasks').add(x);toast('Added: '+x.title,()=>r.delete().catch(fail))}catch(err){fail(err)}return}
   if(b.dataset.cf){S.cf=b.dataset.cf;drawWork();return}
+  if(b.dataset.more){S.more[b.dataset.more]=(S.more[b.dataset.more]||15)+15;drawBoard();return}
   if(b.dataset.nx&&db){
     const id=b.dataset.nx,t=S.tasks.find(x=>x.id===id);if(!t)return;
     const prev=t.status||'todo',to=b.dataset.to;
@@ -1019,11 +1032,15 @@ $('#vWork').addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.valu
 
 function openEdit(id){
   const t=S.tasks.find(x=>x.id===id);if(!t)return;editId=id;
-  $('#dTitle').value=t.title||'';$('#dClient').value=t.client;$('#dType').value=t.type||'reel';$('#dStatus').value=t.status||'todo';
+  $('#dTitle').value=t.title||'';$('#dClient').value=t.client;$('#dType').value=t.type||'reel';$('#dStatus').value=stOf(t);$('#dCopy').hidden=!t.link;
   $('#dDate').value=t.date||'';$('#dPrice').value=t.price??'';$('#dDur').value=t.dur||'';$('#dNote').value=t.note||'';$('#dLink').value=t.link||'';$('#dDue').value=t.due||'';$('#dRev').value=+t.rev||0;
   $('#dlg').showModal();
 }
 $('#dCancel').onclick=()=>$('#dlg').close();
+$('#dSame').onclick=async()=>{const t=S.tasks.find(x=>x.id===editId);$('#dlg').close();if(!t||!db)return;
+  const x={client:t.client,title:nextTitle(t.title),type:t.type,price:t.price,date:today,due:'',rev:0,status:'todo',dur:'',note:'',created:Date.now()};
+  try{const r=await db.collection('tasks').add(x);toast('Added: '+x.title,()=>r.delete().catch(fail))}catch(err){fail(err)}};
+$('#dCopy').onclick=async()=>{const t=S.tasks.find(x=>x.id===editId);if(!t||!t.link)return;try{await navigator.clipboard.writeText(t.link);toast('Link copied. Paste it in WhatsApp.')}catch{prompt('Copy this link:',t.link)}};
 $('#dform').onsubmit=async e=>{
   e.preventDefault();if(!db||!editId)return;
   const patch={title:$('#dTitle').value.trim(),client:$('#dClient').value,type:$('#dType').value,status:$('#dStatus').value,date:$('#dDate').value,price:+$('#dPrice').value||0,dur:$('#dDur').value.trim(),note:$('#dNote').value.trim(),due:$('#dDue').value||'',rev:Math.max(0,Math.round(+$('#dRev').value||0)),link:fixLink($('#dLink').value)};
@@ -1230,7 +1247,7 @@ function qParse(text){
     let fromRate=false;if(price==null){price=(cli.rates||{})[type];fromRate=true}
     if(price==null){price=0;notes.push(`No price for "${seg}" and no ${TL[type]} rate for ${cli.name}, so price is ₹0. You can edit it after adding.`)}
     let status='todo';m=rest.match(/(?:^|\s)(done|completed|delivered|editing|in edit|sent|for review|review)(?=\s|$)/i);
-    if(m){const w=m[1].toLowerCase();status=/done|complete|deliver/.test(w)?'done':/edit/.test(w)?'edit':'review';cut(m[0])}
+    if(m){const w=m[1].toLowerCase();status=/done|complete|deliver/.test(w)?'done':'edit';cut(m[0])}
     if(!title){title=rest.replace(/(?:^|\s)(?:for|of|each|per|ea|at|rs|inr|total|price|client|nos?|pcs?|x|the|ka|ki|ke|na|ni|nu|mate|new)(?=\s|$)/gi,' ').replace(/[₹@:|]+/g,' ').replace(/\s+/g,' ').trim();if(title.length<2)title=''}
     const base=title||TL[type];
     for(let i=1;i<=qty;i++)items.push({client:cli.id,cname:cli.name,title:qty>1?`${base} ${i}`:base,type,price:+price||0,due:dd?dd.due:'',status,fromRate});
@@ -1361,7 +1378,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=23;
+const APP_V=28;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

@@ -50,6 +50,8 @@ main{max-width:2200px;margin:auto;padding-block:16px 70px}
 .sync button{flex:none;min-height:36px}
 .sync[hidden]{display:none}
 #instBar{flex-wrap:wrap}#instBar>span:first-child{flex:1 1 240px}
+#updBar{flex-wrap:wrap}#updBar>span:first-child{flex:1 1 240px}#updBar b{display:block}
+#verMsg{display:block;font-size:13px;color:var(--mut)}
 .quick{display:flex;gap:8px;align-items:flex-end;margin:0 0 12px;flex-wrap:wrap}
 .quick label{flex:1 1 320px}
 .badge{display:inline-block;width:max-content;background:light-dark(#ffe8d6,#4a2a10);color:light-dark(#8a3b00,#ffc59a);border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;margin-left:6px;vertical-align:middle}
@@ -214,6 +216,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
 <main class="pad">
   <div id="syncBar" class="sync" role="status" hidden></div>
   <div id="planBar" class="sync" hidden></div>
+  <div id="updBar" class="sync" role="status" hidden><span><b>A new version of Editor Desk is ready</b><span id="updNote"></span></span><span style="display:flex;gap:8px;flex:none"><button type="button" class="pri" id="updGo">Update now</button><button type="button" id="updNo">Later</button></span></div>
   <div id="instBar" class="sync" hidden><span id="instMsg"></span><span style="display:flex;gap:8px;flex:none"><button type="button" class="pri" id="instGo">Install</button><button type="button" id="instNo" aria-label="Hide for now">Not now</button></span></div>
   <p id="note">Loading your data…</p>
   <section class="figs" id="figs"></section>
@@ -294,6 +297,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
     <div class="bar"><button class="pri" id="addCli">Add client</button></div>
     <h2>Display</h2>
     <div class="plan"><p>Theme</p><div class="seg" role="group" aria-label="Theme"><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button><button type="button" data-th="auto">Auto</button></div></div>
+    <div class="plan"><p><span id="verTxt">Editor Desk</span><small id="verMsg"></small></p><button type="button" id="verChk">Check for updates</button></div>
     <h2>Your plan</h2>
     <div class="plan" id="planBox"></div>
     <h2>Your details (shown on bills)</h2>
@@ -1355,6 +1359,36 @@ $('#authDl').onclick=e=>{e.preventDefault();openDl()};
 addEventListener('appinstalled',()=>{$('#instBtn').hidden=true;$('#instBar').hidden=true;try{$('#dldlg').close()}catch{}say('Editor Desk is installed. Find it on your desktop or home screen.')});
 if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
+const APP_V=23;
+let updLater=false,updAt=0;
+const verMsg=t=>{$('#verMsg').textContent=t};
+$('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';
+async function checkUpd(manual){
+  updAt=Date.now();let j=null;
+  try{j=await fetch('/app/version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null)}catch{}
+  if(!j||!j.v){if(manual)verMsg('Could not check right now. Check your internet and try again.');return}
+  if(j.v>APP_V){
+    let tried='';try{tried=sessionStorage.getItem('ed-upd-tried')}catch{}
+    $('#updNote').textContent=tried===String(j.v)?'The update is still on its way. Try again in a minute.':(j.note||'');
+    $('#updGo').dataset.v=j.v;
+    if(manual||!updLater)$('#updBar').hidden=false;
+    if(manual)verMsg(`Version ${j.v} is ready. Click Update now at the top of the page.`);
+  }else if(manual)verMsg("You're on the latest version.");
+}
+$('#updGo').onclick=async()=>{
+  const b=$('#updGo');b.disabled=true;b.textContent='Updating…';
+  try{sessionStorage.setItem('ed-upd-tried',b.dataset.v||'')}catch{}
+  try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch{}
+  try{await fetch(location.pathname,{cache:'reload'})}catch{}
+  location.reload();
+};
+$('#updNo').onclick=()=>{updLater=true;$('#updBar').hidden=true};
+$('#verChk').onclick=async()=>{const b=$('#verChk');b.disabled=true;verMsg('Checking…');await checkUpd(true);b.disabled=false};
+setTimeout(()=>checkUpd(),4000);
+setInterval(()=>checkUpd(),30*60e3);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-updAt>5*60e3)checkUpd()});
 }
 </script>
 </body></html>

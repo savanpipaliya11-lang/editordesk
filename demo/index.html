@@ -161,7 +161,7 @@ main{max-width:2200px;margin:auto;padding-block:16px 70px}
 .card .acts{flex:none;margin:0;gap:4px;flex-wrap:nowrap}.card .acts button{min-height:34px;font-size:13px;padding:0 9px}.card .acts .nx{flex:none}.card .nxi{display:none}.card .acts .nx[data-to=edit],.card .acts .nx[data-to=done]{background:var(--co);border-color:var(--co);color:#fff}
 .more{width:100%;min-height:40px;font-size:14px;margin-top:2px}
 .col{container-type:inline-size}
-@container (max-width:500px){.card .nxl{display:none}.card .acts .nx{min-width:38px}}
+@container (max-width:500px){.card .nx[data-to=edit] .nxl,.card .nx[data-to=done] .nxl{display:none}.card .acts .nx{min-width:38px}}
 @container (max-width:380px){.card .pr{display:none}.card .cn{max-width:5em}.card .acts button{min-width:38px;padding:0 6px}.card .acts .nxl{display:none}.card .acts .nxi{display:inline}}
 .card.sel{outline:3px solid var(--co);outline-offset:1px}
 .card .pick{display:none}.selon .card .pick{display:flex;align-items:center;flex:none;margin:0;min-height:0}
@@ -1445,7 +1445,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=28;
+const APP_V=29;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

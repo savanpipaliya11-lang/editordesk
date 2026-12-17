@@ -31,7 +31,10 @@ header h1{font-size:clamp(26px,4vw,36px);margin-right:auto}
 nav{display:flex;gap:4px;flex-wrap:wrap}
 nav a{color:#fff;text-decoration:none;padding:0 14px;border-radius:8px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 nav a[aria-current=page]{background:#fff;color:var(--co)}
-@media(max-width:560px){nav{width:100%;flex-wrap:nowrap;gap:2px}nav a{flex:1 1 0;justify-content:center;padding:0 4px;font-size:15px}}
+.gear{color:#fff;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid #ffffff80}
+.gear[aria-current=page]{background:#fff;color:var(--co);border-color:#fff}
+h2.sett{font-size:clamp(26px,4vw,34px);margin-top:4px}
+@media(max-width:560px){header h1{order:-2}.gear{order:-1}nav{width:100%;flex-wrap:nowrap;gap:2px}nav a{flex:1 1 0;justify-content:center;padding:0 4px;font-size:15px}}
 .mon{display:flex;align-items:center;gap:4px}
 .mon button{background:transparent;color:#fff;border:1px solid #ffffff70;width:44px;padding:0}
 .mon b{min-width:8.6em;text-align:center}
@@ -99,6 +102,13 @@ main{max-width:2200px;margin:auto;padding-block:16px 70px}
 @container (max-width:560px){.card{gap:6px}.card .d{flex-basis:3em}.card .cn{flex-basis:5em}}
 @container (max-width:440px){.card .cn{flex-basis:4.2em}}
 @container (max-width:380px){.card .pr{display:none}.card .cn{flex-basis:4em}.card .acts button{min-width:38px;padding:0 6px}.card .acts .nxl{display:none}.card .acts .nxi{display:inline}}
+@container (max-width:480px){
+  .card{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;grid-template-areas:"pk tt tt tt ac" "pk d cn pr ac";column-gap:6px;row-gap:1px;padding:6px 5px 6px 10px}
+  .card .pick{grid-area:pk}.card .tt{grid-area:tt;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3}
+  .card .d{grid-area:d;font-size:12.5px}.card .cn{grid-area:cn;font-size:12.5px}.card .cn::before{content:"· "}
+  .card .pr{grid-area:pr;display:block;font-size:13px}.card .acts{grid-area:ac;align-self:center}
+  .card .acts .nx .nxl{display:inline}.card .acts .nx .nxi{display:none}.card .acts .nx{padding:0 9px}
+  .card .acts [data-ed] .nxl{display:none}.card .acts [data-ed] .nxi{display:inline}}
 .card.sel{outline:3px solid var(--co);outline-offset:1px}
 .card .pick{display:none}.selon .card .pick{display:flex;align-items:center;flex:none;margin:0;min-height:0}
 .card .pick input{width:22px;height:22px;min-height:22px}
@@ -114,6 +124,14 @@ main{max-width:2200px;margin:auto;padding-block:16px 70px}
 .empty{color:var(--mut);font-size:14px;padding:6px 4px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
 .pc{background:var(--zone);border-radius:12px;padding:16px;border-top:6px solid var(--c)}
+.pcx{background:var(--zone);border-radius:12px;border-left:6px solid var(--c);align-self:start}
+.pcx summary{display:flex;align-items:center;gap:10px;padding:12px 14px;min-height:60px;cursor:pointer;list-style:none}
+.pcx summary::-webkit-details-marker{display:none}
+.pcx .cxn{flex:1;min-width:0;display:flex;flex-direction:column}.pcx .cxn b{font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcx .cxn small{color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcx .cxe{flex:none;font-size:14px;font-weight:600;color:var(--co);border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px}
+.pcx[open] .cxe{color:var(--mut)}.pcx[open] .cxe::after{content:" ▴"}
+.pcx .pc{border-top:1px solid var(--line);border-radius:0 0 12px 12px;background:transparent}
 .pc h3{font-size:24px;margin-bottom:10px}
 .row{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
 .row.tot{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:600}
@@ -246,7 +264,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
   <div class="mon"><button id="mPrev" aria-label="Previous month">‹</button><b id="mLbl"></b><button id="mNext" aria-label="Next month">›</button></div>
   <button id="instBtn" style="background:#ff9a5c;border-color:#ff9a5c;color:#1a1206">Download app</button>
   <span id="acct" hidden><span id="who"></span><button id="logout">Log out</button></span>
-  <nav><a href="#work" data-v="work">Work</a><a href="#payments" data-v="payments">Payments</a><a href="#money" data-v="money">Money</a><a href="#clients" data-v="clients">Clients</a><a href="#studio" data-v="studio">Studio</a></nav>
+  <nav><a href="#work" data-v="work">Work</a><a href="#payments" data-v="payments">Payments</a><a href="#money" data-v="money">Money</a><a href="#clients" data-v="clients">Clients</a><a href="#studio" data-v="studio">Studio</a></nav><a href="#settings" class="gear" data-v="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
 </div></header>
 
 <main class="pad">
@@ -328,6 +346,9 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
     <p style="color:var(--mut);margin-top:-4px">The rate fills the price automatically when you add work. You can still change the price on any item.</p>
     <div class="grid2" id="clist"></div>
     <div class="bar"><button class="pri" id="addCli">Add client</button></div>
+  </section>
+  <section id="vSet" hidden>
+    <h2 class="sett">Settings</h2>
     <h2>Display</h2>
     <div class="plan"><p>Theme</p><div class="seg" role="group" aria-label="Theme"><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button><button type="button" data-th="auto">Auto</button></div></div>
     <div class="plan"><p><span id="verTxt">Editor Desk</span><small id="verMsg"></small></p><button type="button" id="verChk">Check for updates</button></div>
@@ -446,7 +467,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
 <dialog id="prodlg"><form method="dialog">
   <h3>Editor Desk Pro · <span id="proPrice"></span> / month</h3>
   <p class="full" id="proWhy" style="margin:0;font-weight:600"></p>
-  <ul class="full prolist"><li><b>Unlimited clients</b> (Free plan: up to <span class="proFree"></span>)</li><li><b>Add work by typing</b>: "3 reels Nivam 400" adds all 3 at once</li><li>Every new Pro feature as it comes</li></ul>
+  <ul class="full prolist"><li><b>Unlimited clients</b> (Free plan: up to <span class="proFree"></span>)</li><li><b>Add work by typing</b>: "3 reels Sunrise Clinic 500" adds all 3 at once</li><li>Every new Pro feature as it comes</li></ul>
   <div class="full" id="proPay"></div>
   <div class="foot"><button type="submit">Close</button></div>
 </form></dialog>
@@ -454,7 +475,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
 <section id="chat" role="dialog" aria-modal="false" aria-labelledby="chatT" hidden>
   <div class="chd"><span class="cav" aria-hidden="true">✨</span><b id="chatT">Add by typing</b><span class="badge" id="qBadge">Pro</span><button type="button" id="chatX" aria-label="Close chat">✕</button></div>
   <div id="chatLog" aria-live="polite"></div>
-  <form id="qf" autocomplete="off"><input id="qText" placeholder="e.g. 3 reels Nivam 400" aria-label="Type your work"><button type="submit" class="pri" aria-label="Send">➤</button></form>
+  <form id="qf" autocomplete="off"><input id="qText" placeholder="e.g. 3 reels Sunrise Clinic 500" aria-label="Type your work"><button type="submit" class="pri" aria-label="Send">➤</button></form>
 </section>
 <div id="toast" hidden><span id="tMsg"></span><button id="tUndo">Undo</button></div>
 
@@ -962,11 +983,15 @@ function printStmt(c){const R=stmtRows(c),bal=R.length?R[R.length-1].bal:0,p=me(
   const t=document.title;document.title=`Statement ${c.name} ${today}`;window.print();document.title=t}
 
 /* ---------- clients ---------- */
+const cliOpen=new Set();let cliNew=null;
 function drawCli(force){
   const key=JSON.stringify(S.clients);
   if(!force&&(key===cliDrawn||$('#clist').contains(document.activeElement)))return;
   cliDrawn=key;
-  $('#clist').innerHTML=clients().map(c=>`<form class="pc" data-cid="${esc(c.id)}" style="--c:${col(c.color)}">
+  if(cliNew){for(const c of S.clients)if(!cliNew.has(c.id))cliOpen.add(c.id);if(S.clients.some(c=>!cliNew.has(c.id)))cliNew=null}
+  const sumTxt=c=>{const p=pkgFor(c,month),r=TYPES.filter(([k])=>(c.rates||{})[k]!=null&&(c.rates||{})[k]!=='').map(([k,l])=>`${l} ${rs(c.rates[k])}`);
+    return [p?`Package ${rs(p.amount)} for ${p.count}`:'',...r].filter(Boolean).join(' · ')||'No rates yet'};
+  $('#clist').innerHTML=clients().map(c=>`<details class="pcx" data-cx="${esc(c.id)}" style="--c:${col(c.color)}"${cliOpen.has(c.id)?' open':''}><summary><i class="dot" style="--c:${col(c.color)}"></i><span class="cxn"><b>${esc(c.name)}</b><small>${esc(sumTxt(c))}</small></span><span class="cxe">Edit</span></summary><form class="pc" data-cid="${esc(c.id)}" style="--c:${col(c.color)}">
     <div class="two"><label>Name<input name="name" value="${esc(c.name)}" required autocomplete="off"></label><label>Colour<input name="color" type="color" value="${esc(col(c.color))}"></label></div>
     <label>WhatsApp number<input name="phone" type="tel" inputmode="tel" value="${esc(c.phone||'')}" placeholder="e.g. 98765 43210"></label>
     <div class="rates">${TYPES.map(([k,l])=>`<label>${esc(l)} ₹<input name="r_${k}" type="number" min="0" step="1" value="${esc((c.rates||{})[k]??'')}"></label>`).join('')}</div>
@@ -976,7 +1001,7 @@ function drawCli(force){
       <div class="pkt"><span style="color:var(--mut)">Counts:</span>${TYPES.map(([k,l])=>`<label><input type="checkbox" name="pk_t_${k}"${ty.includes(k)?' checked':''}>${esc(l)}</label>`).join('')}</div>
       <label>Change starts from<input name="pk_from" type="month" value="${esc(month)}"></label>
       <p class="msub" style="margin:0">The package amount is charged every month. Items beyond the limit are charged at the rates above.</p></div></div>`})()}
-    <div class="acts"><button class="pri" type="submit">Save</button></div><button type="button" class="cdel" data-del="${esc(c.id)}">Delete client</button></form>`).join('')||'<p class="empty">No clients yet.</p>';
+    <div class="acts"><button class="pri" type="submit">Save</button></div><button type="button" class="cdel" data-del="${esc(c.id)}">Delete client</button></form></details>`).join('')||'<p class="empty">No clients yet.</p>';
 }
 
 /* ---------- selects ---------- */
@@ -997,11 +1022,11 @@ function drawAll(){
 
 /* ---------- views ---------- */
 function route(){
-  const v=['work','payments','money','clients','studio'].includes(location.hash.slice(1))?location.hash.slice(1):'work';
-  $('#vWork').hidden=v!=='work';$('#vPay').hidden=v!=='payments';$('#vMoney').hidden=v!=='money';$('#vCli').hidden=v!=='clients';$('#vStudio').hidden=v!=='studio';$('#figs').hidden=v==='money'||v==='work'||v==='studio';document.body.classList.toggle('onwork',v==='work');if(v!=='work'&&!$('#chat').hidden)chatOpen(false);
+  const v=['work','payments','money','clients','studio','settings'].includes(location.hash.slice(1))?location.hash.slice(1):'work';
+  $('#vWork').hidden=v!=='work';$('#vPay').hidden=v!=='payments';$('#vMoney').hidden=v!=='money';$('#vCli').hidden=v!=='clients';$('#vStudio').hidden=v!=='studio';$('#vSet').hidden=v!=='settings';$('#figs').hidden=v==='money'||v==='work'||v==='studio'||v==='settings';document.body.classList.toggle('onwork',v==='work');if(v!=='work'&&!$('#chat').hidden)chatOpen(false);
   if(v==='studio'){localStorage.setItem('edStudioOn','1');openStudio($('#vStudio'),'full')}else if(studio&&!(v==='work'&&studioRoot&&studioRoot.parentNode===$('#wsHost')&&wsSeen))studio.pause();
   wsSync();if(v==='work')studioWarm();if(v==='money')setTimeout(yearChart,0);
-  document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.querySelectorAll('nav a,a.gear').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 }
 addEventListener('hashchange',route);
 /* Studio (menu: Studio): a 3D office with one robot per client. Code in studio.js, loaded only when opened.
@@ -1205,6 +1230,7 @@ $('#bCopy').onclick=async()=>{
   catch{$('#bText').select();toast('Copy was blocked. The text is selected: press Ctrl+C.')}
 };
 
+$('#clist').addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.pcx')){if(d.open)cliOpen.add(d.dataset.cx);else cliOpen.delete(d.dataset.cx)}},true);
 $('#clist').addEventListener('change',e=>{if(e.target.name==='pk_on'){const f=e.target.closest('form').querySelector('.pkgf');f.hidden=!e.target.checked}});
 $('#clist').addEventListener('submit',async e=>{
   e.preventDefault();if(!db)return;
@@ -1219,7 +1245,7 @@ $('#clist').addEventListener('submit',async e=>{
    const cur=pkgFor(c,from),same=on?(cur&&+cur.amount===nw.amount&&+cur.count===nw.count&&String(cur.types||['reel'])===String(nw.types)):!cur;
    if(!same){pkgs=pkgs.filter(x=>x.from!==from);pkgs.push(nw);pkgs.sort((a,b)=>a.from.localeCompare(b.from));if(!pkgs.some(x=>x.on))pkgs=[]}}
   const data={name:String(fd.get('name')).trim()||'Client',color:col(fd.get('color')),phone:String(fd.get('phone')||'').trim(),rates,order:c.order??99};if(pkgs.length)data.pkgs=pkgs;
-  try{await db.doc('clients/'+id).set(data);document.activeElement?.blur();toast('Client saved');drawCli(true)}catch(err){fail(err)}
+  try{await db.doc('clients/'+id).set(data);document.activeElement?.blur();cliOpen.delete(id);toast('Client saved');drawCli(true)}catch(err){fail(err)}
 });
 /* delete a client: simple yes/no when it has no work or payments, else type the name; 10 s Undo puts everything back */
 let delCid=null;
@@ -1241,6 +1267,7 @@ $('#cdYes').onclick=async()=>{const id=delCid;delCid=null;$('#cdlg').close();if(
 $('#addCli').onclick=async()=>{
   if(!db)return;
   if(!hasPro()&&S.clients.length>=PRO.freeClients)return openPro(`The Free plan has up to ${PRO.freeClients} clients. You have ${S.clients.length}.`);
+  cliNew=new Set(S.clients.map(c=>c.id));
   try{await db.collection('clients').add({name:'New client',color:'#6b5bd6',rates:{reel:500},order:S.clients.length});drawCli(true);toast('Client added. Set the name and rates, then Save.')}catch(err){fail(err)}
 };
 
@@ -1342,8 +1369,9 @@ function qParse(text){
 const chatLog=$('#chatLog');let qSeq=0;const qCards={};
 function say2(html,cls='bot'){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;chatLog.append(d);chatLog.scrollTop=chatLog.scrollHeight;return d}
 function chatHello(){if(chatLog.childElementCount)return;
-  say2('Hi! Type your work and I will add it for you.<span class="ex">e.g. 3 reels Nivam 400, 1 long video Detoxpathy 2500 due 20 dec</span><span class="ex">Add "done" or "editing" to put it straight in that list.</span>')}
-function chatOpen(on){$('#chat').hidden=!on;$('#chatFab').setAttribute('aria-expanded',String(on));if(on){chatHello();setTimeout(()=>$('#qText').focus(),30)}else $('#chatFab').focus()}
+  const cs=clients().map(c=>c.name),a=cs[0]||'Sunrise Clinic',b=cs[1]||a;
+  say2(`Hi! Type your work and I will add it for you.<span class="ex">e.g. 3 reels ${esc(a)} 500, 1 long video ${esc(b)} 2500 due 20 dec</span>`+'<span class="ex">Add "done" or "editing" to put it straight in that list.</span>')}
+function chatOpen(on){$('#chat').hidden=!on;if(on){const n=(clients()[0]||{}).name;if(n)$('#qText').placeholder=`e.g. 3 reels ${n} 500`}$('#chatFab').setAttribute('aria-expanded',String(on));if(on){chatHello();setTimeout(()=>$('#qText').focus(),30)}else $('#chatFab').focus()}
 $('#chatFab').onclick=()=>chatOpen(true);$('#chatX').onclick=()=>chatOpen(false);
 $('#chat').addEventListener('keydown',e=>{if(e.key==='Escape')chatOpen(false)});
 function drawCard(id){const c=qCards[id],el=c.el;
@@ -1367,7 +1395,7 @@ $('#qf').onsubmit=e=>{
   if(!hasPro()){say2('Add by typing is a Pro feature.');return openPro('Add by typing is a Pro feature.')}
   if(!S.clients.length){say2('Add a client first on the <a href="#clients">Clients</a> screen, then type your work here.');return}
   const r=qParse(txt);
-  if(!r.items.length){say2('I could not find any work in that. Try like: <i>3 reels Nivam 400</i>');return}
+  if(!r.items.length){say2('I could not find any work in that. Try like: <i>3 reels '+esc((clients()[0]||{}).name||'Sunrise Clinic')+' 500</i>');return}
   const id='q'+(++qSeq);qCards[id]={items:r.items,notes:r.notes.join(' '),el:say2('','bot wide')};drawCard(id);
 };
 
@@ -1473,7 +1501,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=45;
+const APP_V=47;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

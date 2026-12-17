@@ -184,7 +184,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
 @media(max-width:880px){.monf{grid-template-columns:1fr 1fr}.monf .w,.monf .sv,.monf .chk{grid-column:1/-1}}
 .chk{display:flex!important;align-items:center;gap:10px;font-size:15px;color:var(--ink);min-height:44px}
 .chk input{width:22px;height:22px;min-height:22px;flex:none}
-#mfigs{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:640px){#mfigs{grid-template-columns:1fr 1fr}}
+#mfigs{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:640px){#mfigs{grid-template-columns:1fr 1fr}}
 .mhint{color:var(--mut);font-size:14px;margin:8px 0 0}
 #mper{margin:2px 0 12px}
 .cbar{margin:10px 0 0}.cbar .row{padding:0;font-size:15px}.cbar .meter{margin:4px 0 0;height:8px}.cbar .meter i{background:var(--c)}
@@ -271,7 +271,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
     <h2 id="monH" style="margin-top:6px">Money</h2>
     <div class="bar" id="mper" role="group" aria-label="Time period"></div>
     <section class="figs" id="mfigs"></section>
-    <p class="mhint">Client money comes from the Payments screen by the date you received it, so it can differ from "Work done" on the Work screen. Only you can see this screen.</p>
+    <p class="mhint">"Work done" counts work by its date, paid or not. "Client money received" counts payments by the date the money arrived. Profit and Saved use money received. Only you can see this screen.</p>
     <h2>Add expense or income</h2>
     <form class="monf" id="monf">
       <div class="segs">
@@ -808,9 +808,12 @@ function drawMoney(){
   const off=sum(ms.filter(e=>grp(e)==='office'),e=>e.amount);
   const per=sum(ms.filter(e=>grp(e)==='personal'),e=>e.amount);
   const prof=edit-off,saved=edit+oinc-off-per;
+  let wf=R.from,wt=R.to;if(S.mp==='l'){const ds=S.tasks.filter(isDone).map(x=>String(x.date||'').slice(0,7)).filter(d=>/^\d{4}-\d\d$/.test(d)).sort();wf=ds[0]||month;wt=ds.length&&ds[ds.length-1]>month?ds[ds.length-1]:month}
+  let earned=0;for(let m=wf,g=0;m<=wt&&g<600;m=ymAdd(m,1),g++)earned+=workMonth(m);
+  const owed=owedAll();
   $('#monH').textContent=S.mp==='l'?`Money, ${R.label}`:`Money in ${R.label}`;
   const mn=one?mName(month).split(' ')[0]:R.label,pe=one?'this month':'in this period';
-  const F=[[`Client money received ${one?'in '+mn:''}`.trim(),rs(edit),'ok',`Payments with a received date in ${mn}`],['Other income',rs(oinc),'ok','Salary, YouTube, workshops and other income you added'],['Office expenses',rs(off),'','Business costs you added'],['Personal expenses',rs(per),'','Home and family costs you added'],['Business profit',minus(prof),prof<0?'due':'ok','Client money received − office expenses'],[one?'Saved this month':'Saved in this period',minus(saved),saved<0?'due':'ok','All money in − all money out']];
+  const F=[[`Work done ${one?'in '+mn:''}`.trim(),rs(earned),'',`Done work dated in ${mn}, paid or not`],[`Client money received ${one?'in '+mn:''}`.trim(),rs(edit),'ok',`Payments with a received date in ${mn}`],['Pending payment, all months',rp(owed),owed>0?'due':'ok','Done work not paid yet, all months'],['Other income',rs(oinc),'ok','Salary, YouTube, workshops and other income you added'],['Office expenses',rs(off),'','Business costs you added'],['Personal expenses',rs(per),'','Home and family costs you added'],['Business profit',minus(prof),prof<0?'due':'ok','Client money received − office expenses'],[one?'Saved this month':'Saved in this period',minus(saved),saved<0?'due':'ok','All money in − all money out']];
   $('#mfigs').innerHTML=F.map(([l,v,c,n])=>`<div class="fig"><span>${esc(l)}</span><div class="big ${c}">${esc(v)}</div><small>${esc(n)}</small></div>`).join('');
   const by=(list,extra)=>{const m=new Map(extra||[]);for(const e of list){const k=catLabel(e.cat);m.set(k,(m.get(k)||0)+(+e.amount||0))}return [...m].filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1])};
   const card=(title,color,items,empty)=>{const tot=sum(items,x=>x[1]);
@@ -1378,7 +1381,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=29;
+const APP_V=31;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

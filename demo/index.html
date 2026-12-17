@@ -316,6 +316,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
     <div class="sync" id="pkgLine" hidden></div>
     <div class="board" id="board"></div>
     <div id="selBar" hidden><b id="selN">0 selected</b><select id="selTo" aria-label="Move selected to"></select><button type="button" class="pri" id="selMove">Move</button><button type="button" id="selDel">Delete</button><button type="button" id="selCancel">Cancel</button></div>
+    <section id="wsHost" hidden><h2>Your studio <small style="color:var(--mut);font-weight:500;font-size:14px">preview</small></h2></section>
   </section>
 
   <section id="vPay" hidden>
@@ -390,7 +391,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
     <p style="color:var(--mut);margin-top:-4px">Everything is saved in your account and syncs to every phone and PC where you log in. You can also keep a backup file.</p>
     <div class="bar"><button id="bkBtn">Download backup</button><label class="chip" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:16px;font-weight:600;cursor:pointer">Restore backup<input id="rsFile" type="file" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0"></label></div>
   </section>
-  <section id="vStudio" hidden><div id="studioRoot"></div></section>
+  <section id="vStudio" hidden></section>
 </main>
 
 <dialog id="dlg"><form id="dform" method="dialog">
@@ -1033,27 +1034,47 @@ function autoPrice(){
 function drawAll(){
   $('#mLbl').textContent=mName(month);
   drawFigs();drawWork();drawPay();drawMoney();drawCli();drawPlan();
-  if(studio&&!$('#vStudio').hidden)studio.refresh(studioData());
+  if(studio)studio.refresh(studioData());
 }
 
 /* ---------- views ---------- */
 function route(){
   const v=['work','payments','money','clients','studio'].includes(location.hash.slice(1))?location.hash.slice(1):'work';
   $('#vWork').hidden=v!=='work';$('#vPay').hidden=v!=='payments';$('#vMoney').hidden=v!=='money';$('#vCli').hidden=v!=='clients';$('#vStudio').hidden=v!=='studio';$('#figs').hidden=v==='money'||v==='work'||v==='studio';
-  if(v==='studio')openStudio();else if(studio)studio.pause();if(v==='money')setTimeout(yearChart,0);
+  if(v==='studio'){localStorage.setItem('edStudioOn','1');openStudio($('#vStudio'),'full')}else if(studio&&!(v==='work'&&studioRoot&&studioRoot.parentNode===$('#wsHost')&&wsSeen))studio.pause();
+  wsSync();if(v==='money')setTimeout(yearChart,0);
   document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 }
 addEventListener('hashchange',route);
-/* Studio (preview, not in the menu): a 3D office with one robot per client. Code in studio.js, loaded only when #studio opens. */
-let studio=null,studioLoading=false;
-function studioData(){return{month,mName:mName(month),rs,work:workMonth(month),owed:owedAll(),clients:clients().map(c=>({id:c.id,name:c.name})),tasks:S.tasks.map(t=>({id:t.id,client:t.client,title:t.title,status:stOf(t)}))}}
-async function openStudio(){
-  if(studio){studio.resume();studio.refresh(studioData());return}
-  if(studioLoading)return;studioLoading=true;
-  try{const m=await import('/app/studio.js');studio=m.mount($('#studioRoot'),{data:studioData,openEdit,goWork:()=>{location.hash='work'}})}
-  catch(e){console.error(e);$('#studioRoot').innerHTML='<p style="padding:30px">Could not load the 3D studio. Check your internet and reload.</p>'}
-  studioLoading=false;
+/* Studio (preview, not in the menu): a 3D office with one robot per client. Code in studio.js, loaded only when opened.
+   It opens full size at #studio, and on PC it also sits under the Work board for people who have opened #studio (Hide turns that off). */
+let studio=null,studioLoading=null,studioRoot=null,wsSeen=false;
+function studioData(){
+  const paid={};for(const p of S.pays)paid[p.client]=(paid[p.client]||0)+(+p.amount||0);
+  return{month,mName:mName(month),rs,work:workMonth(month),owed:owedAll(),
+    clients:clients().map(c=>({id:c.id,name:c.name,owed:cliTotal(c)-(paid[c.id]||0)})),
+    tasks:S.tasks.map(t=>({id:t.id,client:t.client,title:t.title,date:t.date,status:stOf(t)}))}
 }
+const studioUnder=()=>localStorage.getItem('edStudioOn')==='1'&&!matchMedia('(pointer:coarse)').matches&&innerWidth>=900;
+function wsSync(){const on=studioUnder();$('#wsHost').hidden=!on;if(!on&&studio&&studioRoot&&studioRoot.parentNode===$('#wsHost'))studio.pause()}
+async function openStudio(host,mode){
+  if(!studioRoot){studioRoot=document.createElement('div');studioRoot.id='studioRoot'}
+  if(studioRoot.parentNode!==host)host.appendChild(studioRoot);
+  if(!studio){
+    if(!studioLoading)studioLoading=import('/app/studio.js').then(m=>{studio=m.mount(studioRoot,{data:studioData,openEdit,
+      goWork:()=>{location.hash='work'},goFull:()=>{location.hash='studio'},goMoney:()=>{location.hash='money'},
+      openClient:id=>{S.cf=id;S.q='';if(location.hash.slice(1)!=='work')location.hash='work';drawWork();($('#chips')||$('#vWork')).scrollIntoView({behavior:'smooth',block:'start'})},
+      hide:()=>{localStorage.setItem('edStudioOn','0');wsSync()}})}).catch(e=>{console.error(e);studioRoot.innerHTML='<p style="padding:30px">Could not load the 3D studio. Check your internet and reload.</p>'});
+    await studioLoading;if(!studio)return;
+  }
+  if(studioRoot.parentNode!==host)host.appendChild(studioRoot);
+  studio.setMode(mode);studio.resume();studio.refresh(studioData());
+}
+// under the Work board: load only when scrolled near, pause when out of sight
+new IntersectionObserver(es=>{for(const e of es){wsSeen=e.isIntersecting;
+  if(e.isIntersecting&&studioUnder()&&!$('#vWork').hidden)openStudio($('#wsHost'),'embed');
+  else if(studio&&studioRoot&&studioRoot.parentNode===$('#wsHost'))studio.pause()}},{rootMargin:'250px'}).observe($('#wsHost'));
+addEventListener('resize',()=>{if(!$('#vWork').hidden)wsSync()});
 
 /* ---------- events ---------- */
 $('#mPrev').onclick=()=>{const [y,m]=month.split('-').map(Number);const d=new Date(y,m-2,1);month=`${d.getFullYear()}-${pad(d.getMonth()+1)}`;drawAll()};
@@ -1461,7 +1482,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=32;
+const APP_V=33;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

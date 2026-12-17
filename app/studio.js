@@ -1,5 +1,5 @@
 // Editor Desk Studio (preview): a 3D office with one robot per client.
-// Loaded only when someone opens #studio. Uses three.js from jsDelivr.
+// Loaded only when the studio is opened (#studio, or under the Work board). Uses three.js from jsDelivr.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/+esm';
 import {GLTFLoader} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js/+esm';
 import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js/+esm';
@@ -59,8 +59,33 @@ const CSS=`
 .stTop .sp{flex:1}
 .stNav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;padding:0;font-size:22px;pointer-events:auto}
 .stNav.l{left:12px}.stNav.r{right:12px}
-.stHint{position:absolute;left:50%;top:14px;transform:translateX(-50%);font-size:12px;color:#5a5249;background:rgba(255,255,255,.6);padding:4px 10px;border-radius:99px;pointer-events:none;transition:opacity 1s}
+.stHint{position:absolute;left:50%;top:58px;transform:translateX(-50%);font-size:12px;color:#5a5249;background:rgba(255,255,255,.6);padding:4px 10px;border-radius:99px;pointer-events:none;transition:opacity 1s}
 .stMsg{position:absolute;inset:0;display:grid;place-items:center;color:#5a5249;font-size:15px}
+.stWrap.emb{height:min(72vh,700px);min-height:480px}
+.stBar{cursor:pointer}.stBar:hover,.stBar:focus-visible{border-color:#fff;box-shadow:0 0 26px rgba(150,220,255,.6);outline:0}
+.stDone{text-align:center;font-size:13px;margin:-4px 0 9px;opacity:.95;text-shadow:0 1px 4px rgba(20,60,100,.4)}
+.stTip{position:absolute;z-index:6;left:0;top:0;pointer-events:none;background:rgba(255,255,255,.96);color:#1d1d1d;border-radius:12px;padding:9px 13px;font-size:13px;line-height:1.5;box-shadow:0 4px 18px rgba(0,0,0,.18);white-space:nowrap}
+.stTip b{display:block;font-size:15px}
+.stCard{position:absolute;z-index:5;right:14px;top:58px;width:320px;max-height:calc(100% - 150px);overflow:auto;background:rgba(255,255,255,.97);color:#1d1d1d;border-radius:16px;padding:14px 16px 16px;box-shadow:0 8px 30px rgba(0,0,0,.22);pointer-events:auto;text-align:left}
+.stCard h4{margin:0 34px 10px 0;font-size:19px;line-height:1.25}
+.stCard .x{position:absolute;right:10px;top:10px;width:32px;height:32px;border:0;border-radius:99px;background:#f0ebe4;color:#1d1d1d;font-size:20px;line-height:1;cursor:pointer}
+.stStats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.stStats div{background:#f4f0ea;border-radius:10px;padding:7px 10px;font-size:12px;color:#5a5249}
+.stStats b{display:block;font-size:17px;color:#1d1d1d}
+.stCard h5{margin:12px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#6b635a}
+.stCard .row{all:unset;box-sizing:border-box;display:flex;gap:9px;align-items:center;width:100%;padding:7px 9px;border-radius:9px;cursor:pointer;font-size:14px}
+.stCard .row:hover,.stCard .row:focus-visible{background:#f0ebe4}
+.stCard .row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stCard .row i{flex:none;width:16px;text-align:center;font-style:normal;color:#6b635a}
+.stCard .none{color:#6b635a;font-size:14px;margin:10px 0 0}
+.stCard .go{margin-top:12px;width:100%;border:0;border-radius:10px;background:#1240e0;color:#fff;font:inherit;font-size:14px;font-weight:600;padding:10px;cursor:pointer}
+.stCheer{position:absolute;left:50%;top:-50px;padding:6px 16px;border-radius:99px;background:#22b866;color:#fff;font-size:20px;font-weight:700;white-space:nowrap;box-shadow:0 0 20px rgba(40,220,120,.6);pointer-events:none;animation:stCheer 1.9s ease-out forwards}
+@keyframes stCheer{0%{opacity:0;transform:translate(-50%,14px) scale(.7)}15%{opacity:1;transform:translate(-50%,0) scale(1.06)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-34px)}}
+.stFlat{position:absolute;inset:0;overflow:auto;padding:62px 18px 96px;background:linear-gradient(#f3eee7,#e7dfd4)}
+.stFlatNote{margin:0 0 14px;text-align:center;color:#5a5249;font-size:14px}
+.stFlatGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;align-items:start}
+.stFlat .stHolo{position:relative;width:auto;transform:none!important;animation:none;background:linear-gradient(160deg,#5d9bc9,#4579b0)}
+@media (max-width:700px){.stCard{left:8px;right:8px;width:auto;top:auto;bottom:62px;max-height:58%}}
 @media (max-width:700px){.stBar{gap:7px;padding:8px 12px;font-size:13px;bottom:10px;max-width:calc(100% - 16px)}.stBar strong{font-size:15px}.stBar .sep{height:22px}.stBar .ok,.stBar .wait{display:none}.stHint{display:none}.stTag{display:none}.stTop{top:8px}.stTop button{padding:6px 10px;font-size:12px}}
 `;
 
@@ -306,7 +331,10 @@ function drawFace(g,w,h,mode,t,blink){
   g.fillStyle='#0c1311';const r=22;g.beginPath();g.roundRect(4,4,w-8,h-8,r);g.fill();
   g.save();g.shadowColor='#3dffaa';g.shadowBlur=18;g.fillStyle='#bfffe4';g.strokeStyle='#bfffe4';g.lineCap='round';
   const cx=w/2,cy=h/2;
-  if(mode==='rest'){
+  if(mode==='cheer'){
+    g.lineWidth=10;for(const s of[-1,1]){g.beginPath();g.arc(cx+s*62,cy+6,22,1.15*Math.PI,1.85*Math.PI);g.stroke()}
+    g.lineWidth=7;g.beginPath();g.arc(cx,cy+20,24,.15*Math.PI,.85*Math.PI);g.stroke();
+  }else if(mode==='rest'){
     g.lineWidth=9;for(const s of[-1,1]){g.beginPath();g.arc(cx+s*62,cy-6,24,.15*Math.PI,.85*Math.PI);g.stroke()}
     g.lineWidth=6;g.beginPath();g.arc(cx,cy+30,12,.2*Math.PI,.8*Math.PI);g.stroke();
   }else{
@@ -339,11 +367,11 @@ function makeRobot(R,M){
     :new THREE.MeshBasicMaterial({map:ft,transparent:true,toneMapped:false});
   const face=new THREE.Mesh(new THREE.PlaneGeometry(.405,.266),faceMat);
   face.position.set(-.1795,.314-.09,0);face.rotation.y=-Math.PI/2;head.add(face);
-  root.userData={hip,bodyPiv,head,armL,armR,fc,ft,phase:Math.random()*10,nextBlink:1+Math.random()*3,blinkUntil:0,lastFace:''};
+  root.userData={hip,bodyPiv,head,armL,armR,fc,ft,phase:Math.random()*10,nextBlink:1+Math.random()*3,blinkUntil:0,lastFace:'',nextLook:3+Math.random()*6,lookUntil:0,lookY:0};
   return root;
 }
-function poseRobot(r,mode,t,dt){
-  const u=r.userData,k=Math.min(1,dt*5),p=t+u.phase;
+function poseRobot(r,mode,t,dt,cheer=0){
+  const u=r.userData,k=Math.min(1,dt*(cheer>0?9:5)),p=t+u.phase;
   let hipZ=0,headZ=0,headY=0,headX=0,aLz=0,aLx=0,aRz=0,aRx=0,bob=0;
   if(mode==='edit'){
     aLz=-1.2+Math.sin(p*13)*.07;aRz=-1.2+Math.sin(p*13+Math.PI)*.07;aLx=.42;aRx=-.42;
@@ -354,6 +382,11 @@ function poseRobot(r,mode,t,dt){
   }else{
     hipZ=-.2;aLz=.12;aLx=.14;aRz=.12;aRx=-.14;headX=.22+Math.sin(p*.4)*.04;headZ=-.12;bob=Math.sin(p*1.0)*.006;
   }
+  // now and then an awake robot looks up and around for a moment
+  if(t>u.nextLook){u.lookUntil=t+1.3+Math.random()*1.2;u.lookY=(Math.random()<.5?-1:1)*(.3+Math.random()*.3);u.nextLook=t+6+Math.random()*8}
+  if(mode!=='rest'&&t<u.lookUntil){headY=u.lookY;headZ=mode==='edit'?.04:-.1}
+  // work just moved to Done: wave and hop
+  if(cheer>0){hipZ=0;aRz=-2.7;aRx=-.35+Math.sin(t*14)*.3;aLz=-.5;aLx=.2;headZ=-.18;headY=-.12+Math.sin(t*5)*.06;headX=0;bob=Math.abs(Math.sin(t*7))*.035}
   const L=(o,key,v)=>o[key]=lerp(o[key],v,k);
   L(u.hip.rotation,'z',hipZ);L(u.head.rotation,'z',headZ);L(u.head.rotation,'y',headY);L(u.head.rotation,'x',headX);
   L(u.armL.rotation,'z',aLz);L(u.armL.rotation,'x',aLx);L(u.armR.rotation,'z',aRz);L(u.armR.rotation,'x',aRx);
@@ -361,19 +394,22 @@ function poseRobot(r,mode,t,dt){
   // face
   let blink=false;if(t>u.nextBlink){u.blinkUntil=t+.13;u.nextBlink=t+2.5+Math.random()*3.5}
   if(t<u.blinkUntil)blink=true;
-  const key=mode+(blink?'b':'')+(mode==='rest'?'':Math.round(t*8));
-  if(key!==u.lastFace){drawFace(u.fc.getContext('2d'),u.fc.width,u.fc.height,mode,p,blink);u.ft.needsUpdate=true;u.lastFace=key}
+  const fm=cheer>0?'cheer':mode;
+  const key=fm+(blink?'b':'')+(fm==='rest'||fm==='cheer'?'':Math.round(t*8));
+  if(key!==u.lastFace){drawFace(u.fc.getContext('2d'),u.fc.width,u.fc.height,fm,p,blink&&fm!=='cheer');u.ft.needsUpdate=true;u.lastFace=key}
 }
 
 /* ---------- data ---------- */
 function deskData(d){
-  const byClient=new Map(d.clients.map(c=>[c.id,{...c,edit:[],todo:[]}]));
-  for(const t of d.tasks){const c=byClient.get(t.client);if(!c)continue;if(t.status==='edit')c.edit.push(t);else if(t.status==='todo')c.todo.push(t)}
+  const byClient=new Map(d.clients.map(c=>[c.id,{...c,edit:[],todo:[],done:[]}]));
+  for(const t of d.tasks){const c=byClient.get(t.client);if(!c)continue;
+    if(t.status==='edit')c.edit.push(t);else if(t.status==='todo')c.todo.push(t);else if(t.status==='done'&&String(t.date||'').startsWith(d.month))c.done.push(t)}
   const list=[...byClient.values()];
-  list.forEach(c=>{c.mode=c.edit.length?'edit':c.todo.length?'todo':'rest'});
+  list.forEach(c=>{c.mode=c.edit.length?'edit':c.todo.length?'todo':'rest';c.done.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))});
+  // each client keeps its own desk (client order); with more than MAX_DESKS clients the busiest ones get a desk
   const rank={edit:0,todo:1,rest:2};
-  list.sort((a,b)=>rank[a.mode]-rank[b.mode]||(b.edit.length+b.todo.length)-(a.edit.length+a.todo.length));
-  return{desks:list.slice(0,MAX_DESKS),hidden:Math.max(0,list.length-MAX_DESKS)};
+  const keep=new Set(list.slice().sort((a,b)=>rank[a.mode]-rank[b.mode]||(b.edit.length+b.todo.length)-(a.edit.length+a.todo.length)).slice(0,MAX_DESKS));
+  return{all:list,desks:list.filter(c=>keep.has(c)),hidden:Math.max(0,list.length-MAX_DESKS)};
 }
 const ICONS=['🎬','🌿','◈','✦','▣','◉'];
 const VIGNETTE={uniforms:{tDiffuse:{value:null},amt:{value:.3}},
@@ -382,76 +418,116 @@ const VIGNETTE={uniforms:{tDiffuse:{value:null},amt:{value:.3}},
 const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 
 /* ---------- mount ---------- */
+// api: data(), openEdit(id), goWork(), goFull(), goMoney(), openClient(id), hide()
 export function mount(root,api){
   if(!document.getElementById('stCss')){const st=document.createElement('style');st.id='stCss';st.textContent=CSS;document.head.appendChild(st)}
   root.innerHTML=`<div class="stWrap"><canvas aria-label="3D studio: one robot for each client"></canvas><div class="stLayer"></div>
-    <div class="stTop"><span class="stTag">Studio · preview</span><span class="sp"></span><button type="button" data-st="reset">Reset view</button><button type="button" data-st="work">Back to Work</button></div>
-    <div class="stHint">Drag to look around · Click a robot to zoom in · Click a task to edit it</div>
+    <div class="stTop"><span class="stTag">Studio · preview</span><span class="sp"></span><button type="button" data-st="view" hidden>Corner view</button><button type="button" data-st="reset">Reset view</button><button type="button" data-st="full" hidden>Full screen</button><button type="button" data-st="hide" hidden>Hide studio</button><button type="button" data-st="work">Back to Work</button></div>
+    <div class="stHint">Drag to look around · Point at a robot for a summary · Click a robot or a task</div>
     <button type="button" class="stNav l" data-st="prev" aria-label="Previous desk" hidden>‹</button><button type="button" class="stNav r" data-st="next" aria-label="Next desk" hidden>›</button>
-    <div class="stBar"></div><div class="stMsg">Loading the studio…</div></div>`;
-  const wrap=root.querySelector('.stWrap'),canvas=wrap.querySelector('canvas'),layer=wrap.querySelector('.stLayer'),bar=wrap.querySelector('.stBar'),msg=wrap.querySelector('.stMsg');
-  setTimeout(()=>{const h=wrap.querySelector('.stHint');if(h)h.style.opacity=0},7000);
+    <div class="stBar" role="button" tabindex="0" data-st="money"></div><div class="stTip" hidden></div><div class="stCard" hidden></div><div class="stMsg">Loading the studio…</div></div>`;
+  const wrap=root.querySelector('.stWrap'),canvas=wrap.querySelector('canvas'),layer=wrap.querySelector('.stLayer'),bar=wrap.querySelector('.stBar'),msg=wrap.querySelector('.stMsg'),
+    tip=wrap.querySelector('.stTip'),card=wrap.querySelector('.stCard'),hint=wrap.querySelector('.stHint');
+  const btn=k=>wrap.querySelector(`[data-st=${k}]`);
+  setTimeout(()=>{hint.style.opacity=0},7000);
 
   // phones get the light version; PCs get soft shadows in corners (AO), glow and a lens vignette
   const hi=!(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<820)&&!/[?&]lo\b/.test(location.search);
-  const renderer=new THREE.WebGLRenderer({canvas,antialias:!hi,powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,hi?1.5:1.75));
-  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-  renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=hi?1.0:1.05;renderer.outputColorSpace=THREE.SRGBColorSpace;
-  const scene=new THREE.Scene();scene.background=new THREE.Color(0xefe9e1);
-  const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=hi?.6:.55;
-  const camera=new THREE.PerspectiveCamera(36,1,.1,60);
-  const controls=new OrbitControls(camera,canvas);
-  controls.enableDamping=true;controls.dampingFactor=.08;controls.enablePan=false;
-  controls.minPolarAngle=1.05;controls.maxPolarAngle=1.53;controls.minAzimuthAngle=-.65;controls.maxAzimuthAngle=.65;controls.minDistance=2.2;
-  scene.add(new THREE.HemisphereLight(0xfffaf2,0xe2d6c6,hi?.8:1.25));
-  const sun=new THREE.DirectionalLight(0xfff1dd,hi?3.0:2.4);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;
-  scene.add(sun,sun.target);
-  const fillL=new THREE.DirectionalLight(0xe8f0ff,.5);fillL.position.set(4,4,6);scene.add(fillL);
+  let emb=false,flat=false,flatBox=null,corner=localStorage.getItem('edStudioCorner')==='1';
+  let renderer=null,scene=null,camera=null,controls=null,sun=null,composer=null,gtao=null,M=null,world=null;
+  let clock=null,R=null,desks=[],holos=[],dl=[],data=null,n=0,focus=null,fly=null,running=true,last=performance.now(),sig='',cardId=null,prevDone=null,prevMonth=null;
+  const t0=last,now=()=>(performance.now()-t0)/1000,fit={pos:new THREE.Vector3(),tgt:new THREE.Vector3()},cheer=new Map(),perf={n:0,sum:0,step:0};
+  const mon=()=>data?String(data.mName).split(' ')[0]:'';
 
-  const M=makeMats();M.hdr=hi;
-  if(hi){M.strip.color.multiplyScalar(2.2);M.cove.color.multiplyScalar(1.8);M.glow.color.multiplyScalar(3);M.bulb.color.multiplyScalar(5);
-    M.wall.emissiveIntensity=.07;M.ceil.emissiveIntensity=.3}
-  let composer=null,gtao=null;
-  if(hi){
-    composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,samples:4}));
-    composer.addPass(new RenderPass(scene,camera));
-    gtao=new GTAOPass(scene,camera,1,1);
-    gtao.updateGtaoMaterial({radius:.4,distanceExponent:1.5,thickness:1,scale:1.2,samples:16});
-    gtao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:6,rings:2,samples:16});
-    composer.addPass(gtao);
-    composer.addPass(new UnrealBloomPass(new THREE.Vector2(256,256),.3,.55,1.3));
-    composer.addPass(new ShaderPass(VIGNETTE));
-    composer.addPass(new OutputPass());
+  // can this device draw 3D? (?flat in the address forces the simple view, for testing)
+  let canGL=!/[?&]flat\b/.test(location.search);
+  if(canGL){try{const c=document.createElement('canvas');canGL=!!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){canGL=false}}
+  if(canGL){try{init3D()}catch(e){console.error(e);canGL=false}}
+
+  function init3D(){
+    renderer=new THREE.WebGLRenderer({canvas,antialias:!hi,powerPreference:'high-performance'});
+    renderer.setPixelRatio(Math.min(devicePixelRatio,hi?1.5:1.75));
+    renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+    renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=hi?1.0:1.05;renderer.outputColorSpace=THREE.SRGBColorSpace;
+    scene=new THREE.Scene();scene.background=new THREE.Color(0xefe9e1);
+    const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=hi?.6:.55;
+    camera=new THREE.PerspectiveCamera(36,1,.1,60);
+    controls=new OrbitControls(camera,canvas);
+    controls.enableDamping=true;controls.dampingFactor=.08;controls.enablePan=false;
+    controls.minPolarAngle=1.05;controls.maxPolarAngle=1.53;controls.minAzimuthAngle=-.65;controls.maxAzimuthAngle=.95;controls.minDistance=2.2;
+    controls.addEventListener('start',()=>{fly=null});
+    scene.add(new THREE.HemisphereLight(0xfffaf2,0xe2d6c6,hi?.8:1.25));
+    sun=new THREE.DirectionalLight(0xfff1dd,hi?3.0:2.4);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;
+    scene.add(sun,sun.target);
+    const fillL=new THREE.DirectionalLight(0xe8f0ff,.5);fillL.position.set(4,4,6);scene.add(fillL);
+    M=makeMats();M.hdr=hi;
+    if(hi){M.strip.color.multiplyScalar(2.2);M.cove.color.multiplyScalar(1.8);M.glow.color.multiplyScalar(3);M.bulb.color.multiplyScalar(5);
+      M.wall.emissiveIntensity=.07;M.ceil.emissiveIntensity=.3}
+    if(hi){
+      composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,samples:4}));
+      composer.addPass(new RenderPass(scene,camera));
+      gtao=new GTAOPass(scene,camera,1,1);
+      gtao.updateGtaoMaterial({radius:.4,distanceExponent:1.5,thickness:1,scale:1.2,samples:16});
+      gtao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:6,rings:2,samples:16});
+      composer.addPass(gtao);
+      composer.addPass(new UnrealBloomPass(new THREE.Vector2(256,256),.3,.55,1.3));
+      composer.addPass(new ShaderPass(VIGNETTE));
+      composer.addPass(new OutputPass());
+    }
+    canvas.dataset.fx=hi?'full':'basic';
+    world=new THREE.Group();scene.add(world);
   }
-  const perf={n:0,sum:0,step:0};canvas.dataset.fx=hi?'full':'basic';
-  const world=new THREE.Group();scene.add(world);
-  let clock=null,R=null,desks=[],data=null,n=0,focus=null,fit={pos:new THREE.Vector3(),tgt:new THREE.Vector3()},fly=null,running=true,last=performance.now(),t0=last,sig='';
 
-  function fitHeight(){const r=wrap.getBoundingClientRect(),z=(r.height/wrap.offsetHeight)||1;const h=Math.max(420,(innerHeight-(r.top+scrollY)-14)/z);if(Math.abs(wrap.clientHeight-h)>2)wrap.style.height=h+'px'}
+  // no 3D: show the same desks as simple cards
+  function goFlat(why){
+    if(flat)return;flat=true;console.warn('Studio: simple view ('+why+')');
+    if(renderer){renderer.setAnimationLoop(null);try{renderer.dispose()}catch(e){}}
+    canvas.hidden=true;layer.innerHTML='';desks=[];holos=[];tip.hidden=true;hint.hidden=true;
+    for(const k of['view','reset','prev','next'])btn(k).hidden=true;
+    flatBox=document.createElement('div');flatBox.className='stFlat';wrap.insertBefore(flatBox,layer);
+    msg.hidden=true;sig='';if(data)refresh(data);
+  }
+
+  function fitHeight(){
+    if(emb)return;
+    const r=wrap.getBoundingClientRect(),z=(r.height/wrap.offsetHeight)||1;const h=Math.max(420,(innerHeight-(r.top+scrollY)-14)/z);if(Math.abs(wrap.clientHeight-h)>2)wrap.style.height=h+'px';
+  }
   addEventListener('resize',fitHeight);
-  function layout(){
-    fitHeight();const w=wrap.clientWidth,h=wrap.clientHeight;renderer.setSize(w,h,false);if(composer)composer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();
+  const wide=()=>camera&&camera.aspect>=1;
+  const homeFocus=()=>camera&&camera.aspect<1&&n>1?0:null;
+  function layout(instant=true){
+    fitHeight();if(flat||!renderer)return;
+    const w=wrap.clientWidth,h=wrap.clientHeight;if(!w||!h)return;
+    renderer.setSize(w,h,false);if(composer)composer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();
     const rowW=Math.max(1,n)*GAP;const vf=THREE.MathUtils.degToRad(camera.fov)/2;const hf=Math.atan(Math.tan(vf)*camera.aspect);
     const showW=camera.aspect<1?GAP*1.05:rowW+.35;
     const d=Math.max(3.2,(showW/2)/Math.tan(hf));
-    fit.tgt.set(0,1.3,-.6);fit.pos.set(0,1.95,-.6+d);
-    controls.maxDistance=d*1.35;
-    const small=camera.aspect<1&&n>1;wrap.querySelector('[data-st=prev]').hidden=!small;wrap.querySelector('[data-st=next]').hidden=!small;
+    if(corner&&wide()){ // 3/4 view from the front-right corner
+      const az=.52,pol=1.12,D=d*1.1;fit.tgt.set(GAP*.12,1.25,-.6);
+      fit.pos.set(fit.tgt.x+D*Math.sin(pol)*Math.sin(az),fit.tgt.y+D*Math.cos(pol),fit.tgt.z+D*Math.sin(pol)*Math.cos(az));
+    }else{fit.tgt.set(0,1.3,-.6);fit.pos.set(0,1.95,-.6+d)}
+    controls.maxDistance=d*1.45;
+    const small=camera.aspect<1&&n>1;btn('prev').hidden=!small;btn('next').hidden=!small;
+    btn('view').hidden=!wide()||n<2;btn('view').textContent=corner?'Front view':'Corner view';
     if(small&&focus===null)focus=0;
-    goTo(focus,true);
+    goTo(focus,instant);
   }
   function goTo(i,instant){
+    if(flat||!camera)return;
     focus=i;let p,t;
     if(i===null){p=fit.pos.clone();t=fit.tgt.clone()}
-    else{const x=desks[i]?desks[i].x:0;const d=camera.aspect<1?4.9:3.5;t=new THREE.Vector3(x,camera.aspect<1?1.5:1.55,-.6);p=new THREE.Vector3(x,1.95,-.6+d)}
+    else if(camera.aspect<1){const x=desks[i]?desks[i].x:0;t=new THREE.Vector3(x,1.5,-.6);p=new THREE.Vector3(x,1.95,4.3)}
+    else{ // fit one desk in the window; on PC keep it left of the client card
+      const x0=desks[i]?desks[i].x:0,th=Math.tan(THREE.MathUtils.degToRad(camera.fov)/2)*camera.aspect,cf=wrap.clientWidth>760?Math.min(.45,345/wrap.clientWidth):0;
+      const d=Math.max(4.9,GAP*1.25/(1-cf)/(2*th)),x=x0+d*th*cf;t=new THREE.Vector3(x,1.72,-.6);p=new THREE.Vector3(x,2.1,-.6+d)}
     if(instant){camera.position.copy(p);controls.target.copy(t);controls.update();fly=null}
     else fly={p0:camera.position.clone(),t0:controls.target.clone(),p,t,s:0};
   }
 
-  function build(){
+  function newHolo(i,parent){const el=document.createElement('div');el.className='stHolo';el.style.animationDelay=(-i*1.3)+'s';parent.appendChild(el);return el}
+  function build(dd){
     world.clear();layer.innerHTML='';desks=[];
-    const dd=deskData(data);n=dd.desks.length;
+    n=dd.desks.length;
     const W=Math.max(10,n*GAP+4.4);
     world.add(makeRoom(M,W));
     const back=-1.9,rowLen=Math.max(2,n*GAP+.4);
@@ -478,74 +554,127 @@ export function mount(root,api){
       const charger=makeCharger(M);charger.position.set(.34,DESK_TOP,-.1);g.add(charger);
       const robot=makeRobot(R,M);robot.position.set(0,DESK_TOP+.16,-.66);g.add(robot);
       robot.traverse(o=>{if(o.isMesh)o.userData.desk=i});
-      const el=document.createElement('div');el.className='stHolo';el.style.animationDelay=(-i*1.3)+'s';layer.appendChild(el);
-      desks.push({c,x,g,robot,laptop,book,charger,scrL,el,anchor:new THREE.Vector3(x,1.84,-.7)});
+      desks.push({c,x,g,robot,laptop,book,charger,scrL,el:newHolo(i,layer),anchor:new THREE.Vector3(x,1.84,-.7)});
     });
+    holos=desks.map(D=>D.el);
     if(!n){msg.textContent='Add a client and some work to see your robots here.';msg.hidden=false}else msg.hidden=true;
     layout();
   }
-  function fill(){
-    const dd=deskData(data);
-    desks.forEach((D,i)=>{
-      const c=dd.desks[i]||D.c;D.c=c;
-      D.laptop.visible=c.mode==='edit';D.book.visible=c.mode==='todo';D.charger.visible=c.mode==='rest';
+  function buildFlat(dd){
+    n=dd.desks.length;
+    flatBox.innerHTML=`<p class="stFlatNote">3D can't run on this device, so here is the simple view.</p><div class="stFlatGrid"></div>`;
+    const grid=flatBox.querySelector('.stFlatGrid');holos=dd.desks.map((c,i)=>newHolo(i,grid));
+    if(!n)grid.outerHTML='<p class="stFlatNote">Add a client and some work to see them here.</p>';
+  }
+  function fill(dd){
+    dl=dd.desks;
+    dl.forEach((c,i)=>{
+      const el=holos[i];if(!el)return;const D=desks[i];
+      if(D){D.c=c;D.laptop.visible=c.mode==='edit';D.book.visible=c.mode==='todo';D.charger.visible=c.mode==='rest'}
       const pill=c.mode==='edit'?`EDITING ${c.edit.length}`:c.mode==='todo'?`TO DO ${c.todo.length}`:'NO WORK';
       const items=c.mode==='edit'?c.edit:c.todo;
       const rows=items.slice(0,3).map(t=>`<button type="button" data-edit="${esc(t.id)}" title="Edit: ${esc(t.title)}"><span class="${c.mode==='edit'?'pl':'bx'}"></span>${esc(t.title||'Untitled')}</button>`).join('')
-        +(items.length>3?`<button type="button" class="more" data-st="work">+${items.length-3} more on the Work page</button>`:'');
+        +(items.length>3?`<button type="button" class="more" data-card="${esc(c.id)}">+${items.length-3} more · see all</button>`:'');
       const body=c.mode==='rest'?`<div class="stBatt"><i><b></b><span class="bolt">⚡</span></i>Charging</div>`:`<div class="stList">${rows}</div>`;
-      D.el.innerHTML=`<h3 data-desk="${i}" title="Zoom to ${esc(c.name)}"><span class="ic">${ICONS[i%ICONS.length]}</span>${esc(c.name)}</h3><span class="stPill ${c.mode==='edit'?'edit':c.mode==='todo'?'todo':'rest'}">${pill}</span>${body}`;
+      el.innerHTML=`<h3 data-desk="${i}" title="Open ${esc(c.name)}"><span class="ic">${ICONS[i%ICONS.length]}</span>${esc(c.name)}</h3><span class="stPill ${c.mode}">${pill}</span><div class="stDone">✓ ${c.done.length} done in ${esc(mon())}</div>${body}`;
     });
     bar.innerHTML=`<span class="ok">✓</span><span>Work done</span><strong>${esc(data.rs(data.work))}</strong><span class="sep"></span><span class="wait">◷</span><span>Pending</span><strong>${esc(data.rs(data.owed))}</strong>`;
-    bar.title=`Work done in ${data.mName} · Pending payment, all months`+(dd.hidden?` · ${dd.hidden} more client${dd.hidden>1?'s':''} not shown`:'');
+    bar.title=`Work done in ${data.mName} · Pending payment, all months · Click to open Money`+(dd.hidden?` · ${dd.hidden} more client${dd.hidden>1?'s':''} not shown`:'');
+    drawCard(dd);
   }
   function refresh(d){
-    data=d;if(!R)return;
-    const s=deskData(d).desks.map(c=>c.id).join('|');
-    if(s!==sig){sig=s;build()}
-    fill();
+    data=d;const dd=deskData(d);
+    // a client's Done count went up (same month): that robot cheers
+    const dn=new Map(dd.all.map(c=>[c.id,c.done.length])),fresh=[];
+    if(prevDone&&prevMonth===d.month)for(const [id,k] of dn)if(k>(prevDone.get(id)||0)){cheer.set(id,now()+2.4);fresh.push(id)}
+    prevDone=dn;prevMonth=d.month;
+    if(!flat&&!R)return;
+    const s=dd.desks.map(c=>c.id).join('|');
+    if(s!==sig){sig=s;if(flat)buildFlat(dd);else build(dd)}
+    fill(dd);
+    for(const id of fresh){const i=dl.findIndex(c=>c.id===id);if(i<0||!holos[i])continue;
+      const b=document.createElement('div');b.className='stCheer';b.textContent='✓ Done!';holos[i].appendChild(b);setTimeout(()=>b.remove(),2000)}
   }
 
-  // clicks: robots zoom in, hologram tasks open the edit window
-  const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let down=null;
-  canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
-  canvas.addEventListener('pointerup',e=>{
-    if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
+  // client card: counts, pending money and every task of this month
+  function openCard(id){cardId=id||null;tip.hidden=true;drawCard(data?deskData(data):null)}
+  function closeCard(){cardId=null;card.hidden=true}
+  function drawCard(dd){
+    const c=cardId&&dd&&dd.all.find(x=>x.id===cardId);
+    if(!c){card.hidden=true;return}
+    const sec=(title,arr,ic)=>arr.length?`<h5>${esc(title)} · ${arr.length}</h5>`+arr.map(t=>`<button type="button" class="row" data-edit="${esc(t.id)}" title="Edit: ${esc(t.title)}"><i>${ic}</i><span>${esc(t.title||'Untitled')}</span></button>`).join(''):'';
+    card.innerHTML=`<button type="button" class="x" data-st="close" aria-label="Close">×</button><h4>${esc(c.name)}</h4>
+      <div class="stStats"><div><b>${c.edit.length}</b>Editing</div><div><b>${c.todo.length}</b>To do</div><div><b>${c.done.length}</b>Done in ${esc(mon())}</div><div><b>${esc(data.rs(c.owed||0))}</b>Pending, all months</div></div>
+      ${sec('Editing',c.edit,'▶')}${sec('To do',c.todo,'□')}${sec('Done in '+mon(),c.done,'✓')}${c.edit.length+c.todo.length+c.done.length?'':'<p class="none">No work this month yet.</p>'}
+      <button type="button" class="go" data-st="cli" data-id="${esc(c.id)}">Show ${esc(c.name)} on the Work page</button>`;
+    card.hidden=false;
+  }
+
+  // pointing and clicking
+  const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let down=null,hovT=0;
+  function pick(e){
+    if(flat||!camera||!desks.length)return null;
     const r=canvas.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
     ray.setFromCamera(mouse,camera);
     const hit=ray.intersectObjects(desks.map(d=>d.robot),true)[0];
-    if(hit&&hit.object.userData.desk!==undefined)goTo(hit.object.userData.desk);
+    return hit&&hit.object.userData.desk!==undefined?hit.object.userData.desk:null;
+  }
+  canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];tip.hidden=true});
+  canvas.addEventListener('pointerup',e=>{
+    if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
+    const i=pick(e);if(i!==null){goTo(i);openCard(dl[i]&&dl[i].id)}
   });
-  controls.addEventListener('start',()=>{fly=null});
+  canvas.addEventListener('pointermove',e=>{
+    if(e.buttons||e.pointerType==='touch'){tip.hidden=true;return}
+    const t=performance.now();if(t-hovT<60)return;hovT=t;
+    const i=pick(e);const c=i!==null&&dl[i];
+    if(!c){tip.hidden=true;canvas.style.cursor='';return}
+    canvas.style.cursor='pointer';
+    tip.innerHTML=`<b>${esc(c.name)}</b>Editing ${c.edit.length} · To do ${c.todo.length}<br>Done in ${esc(mon())}: ${c.done.length} · Pending ${esc(data.rs(c.owed||0))}`;tip.hidden=false;
+    const r=wrap.getBoundingClientRect(),z=(r.width/wrap.offsetWidth)||1;
+    const x=Math.min((e.clientX-r.left)/z+16,wrap.clientWidth-tip.offsetWidth-8),y=Math.min((e.clientY-r.top)/z+18,wrap.clientHeight-tip.offsetHeight-8);
+    tip.style.transform=`translate(${Math.max(8,x)}px,${Math.max(8,y)}px)`;
+  });
+  canvas.addEventListener('pointerleave',()=>{tip.hidden=true;canvas.style.cursor=''});
   wrap.addEventListener('click',e=>{
-    const b=e.target.closest('[data-edit],[data-st],[data-desk]');if(!b)return;
-    if(b.dataset.edit)api.openEdit(b.dataset.edit);
-    else if(b.dataset.desk!==undefined)goTo(+b.dataset.desk);
-    else if(b.dataset.st==='reset')goTo(camera.aspect<1&&n>1?0:null);
-    else if(b.dataset.st==='work')api.goWork();
-    else if(b.dataset.st==='prev')goTo(((focus??0)-1+n)%n);
-    else if(b.dataset.st==='next')goTo(((focus??0)+1)%n);
+    const b=e.target.closest('[data-edit],[data-card],[data-desk],[data-st]');if(!b)return;
+    if(b.dataset.edit){api.openEdit(b.dataset.edit);return}
+    if(b.dataset.card){openCard(b.dataset.card);return}
+    if(b.dataset.desk!==undefined){const i=+b.dataset.desk;goTo(i);openCard(dl[i]&&dl[i].id);return}
+    switch(b.dataset.st){
+      case 'reset':closeCard();goTo(homeFocus());break;
+      case 'close':closeCard();break;
+      case 'view':corner=!corner;localStorage.setItem('edStudioCorner',corner?'1':'0');closeCard();focus=null;layout(false);break;
+      case 'work':api.goWork();break;
+      case 'full':api.goFull&&api.goFull();break;
+      case 'hide':api.hide&&api.hide();break;
+      case 'money':api.goMoney&&api.goMoney();break;
+      case 'cli':api.openClient&&api.openClient(b.dataset.id);break;
+      case 'prev':goTo(((focus??0)-1+n)%n);break;
+      case 'next':goTo(((focus??0)+1)%n);break;
+    }
   });
+  bar.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();api.goMoney&&api.goMoney()}});
   const ro=new ResizeObserver(()=>layout());ro.observe(wrap);
 
   const v=new THREE.Vector3(),v2=new THREE.Vector3();
   function placeHolos(){
-    const w=wrap.clientWidth,h=wrap.clientHeight;
+    const w=wrap.clientWidth,h=wrap.clientHeight,lo=corner&&wide()?.52:.45,top=corner&&wide()?.95:1.05;
     for(const D of desks){
       v.copy(D.anchor).project(camera);
       if(v.z>1||v.x<-1.6||v.x>1.6){D.el.style.display='none';continue}
       v2.set(D.anchor.x+1,D.anchor.y,D.anchor.z).project(camera);
-      const pxPerM=Math.abs(v2.x-v.x)*w/2;const sc=Math.max(.45,Math.min(1.05,pxPerM*1.6/300));
+      const pxPerM=Math.hypot((v2.x-v.x)*w/2,(v2.y-v.y)*h/2);const sc=Math.max(lo,Math.min(top,pxPerM*1.6/300));
       D.el.style.display='';
       D.el.style.transform=`translate(${(v.x+1)/2*w-150}px,${(1-v.y)/2*h-D.el.offsetHeight}px) scale(${sc})`;
     }
   }
-  function frame(now){
+  function frame(nowMs){
     if(!running)return;
-    const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;const t=(now-t0)/1000;
+    const raw=(nowMs-last)/1000,dt=Math.min(.05,raw);last=nowMs;const t=(nowMs-t0)/1000;
     if(fly){fly.s=Math.min(1,fly.s+dt*1.4);const e=1-Math.pow(1-fly.s,3);camera.position.lerpVectors(fly.p0,fly.p,e);controls.target.lerpVectors(fly.t0,fly.t,e);if(fly.s>=1)fly=null}
     controls.update();
-    for(const D of desks){poseRobot(D.robot,D.c.mode,t,dt);if(D.c.mode==='rest'){D.charger.userData.ring.material.opacity=.5+.4*Math.sin(t*2.2)}
+    for(const D of desks){poseRobot(D.robot,D.c.mode,t,dt,(cheer.get(D.c.id)||0)-t);if(D.c.mode==='rest'){D.charger.userData.ring.material.opacity=.5+.4*Math.sin(t*2.2)}
       if(D.laptop.visible)D.laptop.userData.screen.material.color.setHSL(.6,.6,.72+.05*Math.sin(t*3));
       D.scrL.intensity=D.c.mode==='edit'?(hi?.16:.12)*(1+.12*Math.sin(t*3+D.x)):0}
     if(clock){const d=new Date(),s=d.getSeconds()+d.getMilliseconds()/1e3,m=d.getMinutes()+s/60,h=d.getHours()%12+m/60,u=clock.userData;
@@ -555,14 +684,17 @@ export function mount(root,api){
     if(composer&&raw<.2){perf.sum+=raw;if(++perf.n>=90){const avg=perf.sum/perf.n;perf.n=perf.sum=0;
       if(avg>.045){if(++perf.step===2){gtao.enabled=false;canvas.dataset.fx='noao'}else if(perf.step>=4){composer=null;canvas.dataset.fx='basic';renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));layout()}}}}
   }
-  renderer.setAnimationLoop(frame);
 
-  new GLTFLoader().load(ROBOT_URL,gltf=>{R=splitRobot(gltf,hi);if(data){sig='';refresh(data)}},undefined,err=>{msg.textContent='Could not load the robot. Check your internet and reload.';console.error(err)});
+  if(canGL){
+    renderer.setAnimationLoop(frame);
+    new GLTFLoader().load(ROBOT_URL,gltf=>{R=splitRobot(gltf,hi);if(data){sig='';refresh(data)}},undefined,err=>{console.error(err);goFlat('robot model did not load')});
+  }else goFlat('no WebGL');
   refresh(api.data());
 
   return{
     refresh,
-    pause(){running=false;renderer.setAnimationLoop(null)},
-    resume(){if(running)return;running=true;last=performance.now();renderer.setAnimationLoop(frame);layout()},
+    setMode(m){emb=m==='embed';wrap.classList.toggle('emb',emb);btn('full').hidden=!emb;btn('hide').hidden=!emb;btn('work').hidden=emb;wrap.style.height='';layout()},
+    pause(){if(!running)return;running=false;tip.hidden=true;if(renderer)renderer.setAnimationLoop(null)},
+    resume(){if(running)return;running=true;if(flat)return;last=performance.now();renderer.setAnimationLoop(frame);layout()},
   };
 }

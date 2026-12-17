@@ -223,8 +223,8 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:10px;display:flex;gap:12px;align-items:center;z-index:9;max-width:92vw}
 #toast button{min-height:36px}
 #chatFab{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:8px;min-height:54px;padding:0 20px 0 16px;border-radius:999px;border:0;background:var(--co);color:#fff;font-weight:700;font-size:15px;box-shadow:0 8px 24px #1240e055,0 2px 6px #0003;cursor:pointer}
-#chatFab .ci{font-size:20px}body.signed::after{content:"";display:block;height:84px}#chatFab[hidden],#chat[hidden]{display:none}
-#chatFab[aria-expanded=true]{display:none}
+#chatFab .ci{font-size:20px}body.signed.onwork::after{content:"";display:block;height:84px}#chatFab[hidden],#chat[hidden]{display:none}
+#chatFab[aria-expanded=true],body:not(.onwork) #chatFab{display:none}
 #chat{position:fixed;right:20px;bottom:20px;z-index:41;width:min(400px,calc(100vw - 24px));height:min(560px,calc(100dvh - 40px));display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px #0004;overflow:hidden}
 #chat .chd{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 14px;background:var(--co);color:#fff}
 #chat .chd b{font-size:16px}#chat .chd .badge{margin:0}
@@ -1079,7 +1079,7 @@ function drawAll(){
 /* ---------- views ---------- */
 function route(){
   const v=['work','payments','money','clients','studio'].includes(location.hash.slice(1))?location.hash.slice(1):'work';
-  $('#vWork').hidden=v!=='work';$('#vPay').hidden=v!=='payments';$('#vMoney').hidden=v!=='money';$('#vCli').hidden=v!=='clients';$('#vStudio').hidden=v!=='studio';$('#figs').hidden=v==='money'||v==='work'||v==='studio';
+  $('#vWork').hidden=v!=='work';$('#vPay').hidden=v!=='payments';$('#vMoney').hidden=v!=='money';$('#vCli').hidden=v!=='clients';$('#vStudio').hidden=v!=='studio';$('#figs').hidden=v==='money'||v==='work'||v==='studio';document.body.classList.toggle('onwork',v==='work');if(v!=='work'&&!$('#chat').hidden)chatOpen(false);
   if(v==='studio'){localStorage.setItem('edStudioOn','1');openStudio($('#vStudio'),'full')}else if(studio&&!(v==='work'&&studioRoot&&studioRoot.parentNode===$('#wsHost')&&wsSeen))studio.pause();
   wsSync();if(v==='work')studioWarm();if(v==='money')setTimeout(yearChart,0);
   document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -1554,7 +1554,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=44;
+const APP_V=45;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';
@@ -1585,7 +1585,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 }
 </script>
 <script>/* visitor count: page, date and the site you came from only. No cookies, no IP. */
-(()=>{try{const C=window.ED_CONFIG||{},U=C.url||'https://ykfuwwjjxpyawyiohiiz.supabase.co',K=C.key||'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlrZnV3d2pqeHB5YXd5aW9oaWl6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNTU2MjAsImV4cCI6MjExMjgzMTYyMH0.aTTdeemfJo5m5ZZolCQl10mMdBHPbYyCzbXQyGb-zUA';
+(()=>{try{const C0=window.ED_CONFIG||{},C=/^https:/.test(C0.url||'')?C0:{},U=C.url||'https://ykfuwwjjxpyawyiohiiz.supabase.co',K=C.key||'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlrZnV3d2pqeHB5YXd5aW9oaWl6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNTU2MjAsImV4cCI6MjExMjgzMTYyMH0.aTTdeemfJo5m5ZZolCQl10mMdBHPbYyCzbXQyGb-zUA';
 if(!/(^|\.)editordesk\.in$/.test(location.hostname)||navigator.webdriver||/[?&]shoot\b/.test(location.search)||localStorage.getItem('edNoCount'))return;
 const p=location.pathname,page=p.startsWith('/demo')?'demo':p.startsWith('/app')?'app':/privacy/.test(p)?'privacy':'home';
 const d=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}),k='edv-'+page;if(localStorage.getItem(k)===d)return;

@@ -1439,7 +1439,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=38;
+const APP_V=39;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

@@ -61,18 +61,18 @@ for(let b=1;b<=11;b++){const mon=fm(b),wd=k=>`${mon}-${P(k)}`;
   [`m2_${mon}`]:{kind:'exp',side:'office',cat:'net',amount:799,date:wd(3),how:'upi',note:'Jio Fiber',from:'m2',created:2100+b},
   [`m5_${mon}`]:{kind:'exp',side:'personal',cat:'home',amount:5500,date:wd(1),how:'bank',note:'House rent',from:'m5',created:2200+b},
   [`hf${b}`]:{kind:'exp',side:'personal',cat:'food',amount:2400+(b%4)*150,date:wd(9),how:'upi',note:'Groceries',created:2300+b}})}
-/* ?shoot : clean full-window studio for filming a video (6 made-up clients, 3 working, 3 asleep) */
+/* ?shoot : clean full-window studio for filming a video (6 made-up clients: 2 working, 3 all done, 1 asleep with no work) */
 if(/[?&]shoot\b/.test(location.search)){
  const C=[['Urban Cafe','#e0569b'],['Glow Salon','#0f6b5c'],['Peak Fitness','#e88b1a'],['Royal Jewels','#6b4fd6'],['Smile Dental','#1a8fd6'],['Green Bakery','#4a9a3a']];
  S.clients={};C.forEach(([name,color],i)=>{S.clients['c'+(i+1)]={name,color,rates:{reel:2500,long:10000,post:800,other:1500},order:i,phone:''}});
- const work={c1:['Menu launch reel','Latte art reel'],c3:['Transformation reel','Trainer intro video','New year offer reel'],c5:['Clinic tour reel']};
- const done={c1:4,c2:8,c3:5,c4:6,c5:3,c6:5};
- /* this month only: Work done Rs 85,650 and Pending Rs 5,000 (Urban Cafe and Smile Dental each owe 2,500) */
+ const work={c1:['Menu launch reel','Latte art reel'],c3:['Transformation reel','Trainer intro video','New year offer reel']};
+ const done={c1:4,c2:8,c3:5,c4:6,c6:8};
+ /* this month only: Work done Rs 85,650 and Pending Rs 5,000 (Urban Cafe and Green Bakery each owe 2,500) */
  S.tasks={};S.payments={};
  let k=0;for(const c in done)for(let j=0;j<done[c];j++){const film=c==='c3'&&j===done[c]-1;
   S.tasks[`s${c}_${j}`]={client:c,title:film?'Brand film':`Reel ${P(j+1)}`,type:film?'long':'reel',status:'done',date:d(1+j*2),price:film?10650:2500,dur:'',note:'',created:500+k++}}
  for(const c in work)work[c].forEach((ti,j)=>{const lng=/video/.test(ti);S.tasks[`w${c}_${j}`]={client:c,title:ti,type:lng?'long':'reel',status:'edit',date:d(t.getDate()),price:lng?10000:2500,dur:'',note:'',created:900+k++}});
- [['c1',7500],['c2',20000],['c3',20650],['c4',15000],['c5',5000],['c6',12500]].forEach(([c,a],i)=>{S.payments['s'+i]={client:c,amount:a,date:d(3+i),forMonth:fm(0),note:'UPI'}});
+ [['c1',7500],['c2',20000],['c3',20650],['c4',15000],['c6',17500]].forEach(([c,a],i)=>{S.payments['s'+i]={client:c,amount:a,date:d(3+i),forMonth:fm(0),note:'UPI'}});
  window.ED_SHOOT=true;
 }
 const now=new Date().toISOString(),R=[];
@@ -1520,7 +1520,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=38;
+const APP_V=39;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

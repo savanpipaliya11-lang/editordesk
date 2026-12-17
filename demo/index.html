@@ -154,7 +154,7 @@ main{max-width:2200px;margin:auto;padding-block:16px 70px}
 .add .t,.add .lk{grid-column:span 2}
 @media(max-width:880px){.add{grid-template-columns:1fr 1fr}.add .t,.add .lk,.add button{grid-column:1/-1}}
 #addOpen{display:none}
-@media(max-width:880px){#addOpen{display:flex;width:100%;justify-content:center;align-items:center;min-height:50px;font-size:17px;margin:12px 0 0}#vWork.shut #qf,#vWork.shut #addf{display:none}}
+@media(max-width:880px){#addOpen{display:flex;width:100%;justify-content:center;align-items:center;min-height:50px;font-size:17px;margin:12px 0 0}#vWork.shut #addf{display:none}}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px;align-items:center}
 .chip{min-height:40px;padding:0 13px;border-radius:99px;font-weight:500}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -222,6 +222,31 @@ dialog .foot{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex
 dialog .foot .del{margin-right:auto;color:var(--due)}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:10px;display:flex;gap:12px;align-items:center;z-index:9;max-width:92vw}
 #toast button{min-height:36px}
+#chatFab{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:8px;min-height:54px;padding:0 20px 0 16px;border-radius:999px;border:0;background:var(--co);color:#fff;font-weight:700;font-size:15px;box-shadow:0 8px 24px #1240e055,0 2px 6px #0003;cursor:pointer}
+#chatFab .ci{font-size:20px}body.signed::after{content:"";display:block;height:84px}#chatFab[hidden],#chat[hidden]{display:none}
+#chatFab[aria-expanded=true]{display:none}
+#chat{position:fixed;right:20px;bottom:20px;z-index:41;width:min(400px,calc(100vw - 24px));height:min(560px,calc(100dvh - 40px));display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px #0004;overflow:hidden}
+#chat .chd{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 14px;background:var(--co);color:#fff}
+#chat .chd b{font-size:16px}#chat .chd .badge{margin:0}
+#chat .cav{width:30px;height:30px;border-radius:50%;background:#ffffff26;display:grid;place-items:center;font-size:16px}
+#chatX{margin-left:auto;background:transparent;border:0;color:#fff;font-size:18px;min-height:36px;min-width:36px;cursor:pointer}
+#chatLog{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--zone)}
+.msg{max-width:88%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.msg.bot{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.me{align-self:flex-end;background:var(--co);color:#fff;border-bottom-right-radius:4px;white-space:pre-wrap}
+.msg.wide{max-width:100%;width:100%}
+.msg .ex{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+.qi{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line)}
+.qi:first-of-type{border-top:0}
+.qi div{flex:1;min-width:0}.qi b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qi small{color:var(--mut);font-size:12.5px}.qi .p{font-weight:700;white-space:nowrap}
+.qi button{min-height:30px;min-width:30px;padding:0;border-radius:8px;font-size:13px}
+.msg .qact{display:flex;gap:8px;margin-top:8px}.msg .qact button{flex:1;min-height:38px}
+.msg .qnote{color:var(--mut);font-size:12.5px;margin-top:6px}
+#qf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--bg)}
+#qf input{flex:1;min-height:44px}#qf button{min-width:48px;min-height:44px;font-size:18px;padding:0}
+@media(max-width:880px){#chatFab{right:14px;bottom:14px;width:56px;height:56px;padding:0;justify-content:center}#chatFab .cl{display:none}
+  #chat{right:0;bottom:0;width:100vw;height:min(88dvh,640px);border-radius:16px 16px 0 0}}
 [hidden]{display:none!important}
 @media(min-width:1100px){body{zoom:1.2}}
 @media(min-width:1700px){body{zoom:1.35}}
@@ -315,10 +340,6 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
 
   <section id="vWork" class="shut">
     <button type="button" class="pri" id="addOpen" aria-expanded="false">+ Add work</button>
-    <form class="quick" id="qf">
-      <label><span>Add by typing <span class="badge" id="qBadge">Pro</span></span><input id="qText" autocomplete="off" placeholder="e.g. 3 reels Nivam 400, 1 long video Detoxpathy 2500 due 20 dec"></label>
-      <button type="submit">Read</button>
-    </form>
     <form class="add" id="addf">
       <label>Client<select id="aClient"></select></label>
       <label class="t">Work title<input id="aTitle" placeholder="e.g. 21 Testimonial reel" autocomplete="off" required></label>
@@ -510,12 +531,12 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
   <div class="full" id="proPay"></div>
   <div class="foot"><button type="submit">Close</button></div>
 </form></dialog>
-<dialog id="qdlg"><form method="dialog">
-  <h3 id="qHead">Add these?</h3>
-  <div class="full" style="overflow-x:auto"><table class="qtab"><thead><tr><th>Client</th><th>Work title</th><th>Type</th><th class="n">Price</th><th>Deadline</th><th></th></tr></thead><tbody id="qList"></tbody></table></div>
-  <p class="full" id="qHint" style="margin:0;color:var(--mut);font-size:14px"></p>
-  <div class="foot"><button type="submit">Cancel</button><button type="button" class="pri" id="qAdd">Add</button></div>
-</form></dialog>
+<button type="button" id="chatFab" aria-label="Add work by typing" aria-expanded="false" aria-controls="chat" hidden><span class="ci" aria-hidden="true">✨</span><span class="cl">Add by typing</span></button>
+<section id="chat" role="dialog" aria-modal="false" aria-labelledby="chatT" hidden>
+  <div class="chd"><span class="cav" aria-hidden="true">✨</span><b id="chatT">Add by typing</b><span class="badge" id="qBadge">Pro</span><button type="button" id="chatX" aria-label="Close chat">✕</button></div>
+  <div id="chatLog" aria-live="polite"></div>
+  <form id="qf" autocomplete="off"><input id="qText" placeholder="e.g. 3 reels Nivam 400" aria-label="Type your work"><button type="submit" class="pri" aria-label="Send">➤</button></form>
+</section>
 <div id="toast" hidden><span id="tMsg"></span><button id="tUndo">Undo</button></div>
 
 <script>
@@ -623,7 +644,7 @@ let held=null,okGo=false;
 function start(u){
   if(started||recovering)return;
   if(location.hash==='#signup'&&!okGo){if(!held){held=u;gate.hidden=false;view('already');$('#whoAuth').textContent=u.email||'your account'}return}started=true;user=u;gate.hidden=true;
-  $('#who').textContent=u.email||'';$('#who2').textContent=u.email||'';$('#acct').hidden=false;
+  $('#who').textContent=u.email||'';$('#who2').textContent=u.email||'';$('#acct').hidden=false;$('#chatFab').hidden=false;document.body.classList.add('signed');
   const d=makeDb();window.localDb=d;window.edPlan=loadPlan(u);window.edReloadPlan=()=>loadPlan(u);window.__edResolve(d);offerImport(d).catch(()=>{});
 }
 sb.auth.onAuthStateChange((ev,s)=>{
@@ -749,7 +770,7 @@ function drawBoard(){
     let items=list.filter(t=>stOf(t)===k);
     if(k==='done')items=items.filter(t=>String(t.date||'').startsWith(month)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
     else items.sort((a,b)=>String(a.due||'9999').localeCompare(String(b.due||'9999'))||String(a.date).localeCompare(String(b.date)));
-    const nxt=ST[i+1],lim=S.more[k]||15,shown=items.slice(0,lim);
+    const nxt=ST[i+1],lim=S.more[k]||5,shown=items.slice(0,lim);
     const rows=shown.map(t=>{const c=cl(t.client),late=!isDone(t)&&t.due&&t.due<today,dueT=!isDone(t)&&t.due===today;
       const p=pkgFor(c,String(t.date||'').slice(0,7)),price=p&&(p.types&&p.types.length?p.types:['reel']).includes(t.type||'reel')?'Package':rs(t.price);
       const tip=[t.title,c.name,TL[t.type]||t.type,'Date '+dShort(t.date),t.due&&!isDone(t)?'Due '+dShort(t.due):'',+t.rev?'Changes '+(+t.rev):'',t.dur,t.note].filter(Boolean).join(' · ');
@@ -1143,7 +1164,7 @@ $('#vWork').addEventListener('click',async e=>{
     const x={client:t.client,title:nextTitle(t.title),type:t.type,price:t.price,date:today,due:'',rev:0,status:'todo',dur:'',note:'',created:Date.now()};
     try{const r=await db.collection('tasks').add(x);toast('Added: '+x.title,()=>r.delete().catch(fail))}catch(err){fail(err)}return}
   if(b.dataset.cf){S.cf=b.dataset.cf;drawWork();return}
-  if(b.dataset.more){S.more[b.dataset.more]=(S.more[b.dataset.more]||15)+15;drawBoard();return}
+  if(b.dataset.more){S.more[b.dataset.more]=(S.more[b.dataset.more]||5)+10;drawBoard();return}
   if(b.dataset.nx&&db){
     const id=b.dataset.nx,t=S.tasks.find(x=>x.id===id);if(!t)return;
     const prev=t.status||'todo',to=b.dataset.to;
@@ -1327,7 +1348,7 @@ function drawPlan(){
   else h=`<p><b>Free plan</b> · up to ${PRO.freeClients} clients (you have ${S.clients.length}).</p><button type="button" class="pri" data-pro="1">Upgrade to Pro ${esc(rs(PRO.price))}</button>`;
   if(box.dataset.h!==h){box.innerHTML=h;box.dataset.h=h}
   const hide=localStorage.getItem('ed-promo-hide')===PRO.promoEnd;
-  if(promoOn()&&!isPro()&&!hide){if(!bar.dataset.on){bar.innerHTML='';const t=document.createElement('span');t.textContent=`🎉 Early access: every Pro feature is free for everyone until ${promoTxt()}. Try "Add by typing" on the Work screen.`;
+  if(promoOn()&&!isPro()&&!hide){if(!bar.dataset.on){bar.innerHTML='';const t=document.createElement('span');t.textContent=`🎉 Early access: every Pro feature is free for everyone until ${promoTxt()}. Try "Add by typing": the ✨ button at the bottom right.`;
       const b=document.createElement('span');b.style.cssText='display:flex;gap:8px;flex:none';const m=document.createElement('button');m.type='button';m.textContent='See plans';m.onclick=()=>openPro('');
       const x=document.createElement('button');x.type='button';x.textContent='✕';x.setAttribute('aria-label','Hide');x.onclick=()=>{localStorage.setItem('ed-promo-hide',PRO.promoEnd);bar.hidden=true};b.append(m,x);bar.append(t,b);bar.dataset.on=1}bar.hidden=false}
   else bar.hidden=true;
@@ -1398,26 +1419,37 @@ function qParse(text){
   }
   return{items,notes};
 }
-let qItems=[];
-function drawQ(){
-  $('#qList').innerHTML=qItems.map((t,i)=>`<tr><td>${esc(t.cname)}</td><td>${esc(t.title)}${t.status!=='todo'?` <span style="color:var(--mut)">(${esc(SL[t.status])})</span>`:''}</td><td>${esc(TL[t.type])}</td><td class="n">${esc(rs(t.price))}${t.fromRate?'<br><span style="color:var(--mut);font-size:12px">rate card</span>':''}</td><td>${t.due?esc(dShort(t.due)):'–'}</td><td><button type="button" data-qdel="${i}" aria-label="Remove">✕</button></td></tr>`).join('');
-  $('#qHead').textContent=qItems.length?`Add ${qItems.length} item${qItems.length>1?'s':''}?`:'Nothing to add';
-  $('#qAdd').textContent=`Add ${qItems.length}`;$('#qAdd').disabled=!qItems.length;
-}
-$('#qList').onclick=e=>{const b=e.target.closest('[data-qdel]');if(b){qItems.splice(+b.dataset.qdel,1);drawQ()}};
+/* chat window */
+const chatLog=$('#chatLog');let qSeq=0;const qCards={};
+function say2(html,cls='bot'){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;chatLog.append(d);chatLog.scrollTop=chatLog.scrollHeight;return d}
+function chatHello(){if(chatLog.childElementCount)return;
+  say2('Hi! Type your work and I will add it for you.<span class="ex">e.g. 3 reels Nivam 400, 1 long video Detoxpathy 2500 due 20 dec</span><span class="ex">Add "done" or "editing" to put it straight in that list.</span>')}
+function chatOpen(on){$('#chat').hidden=!on;$('#chatFab').setAttribute('aria-expanded',String(on));if(on){chatHello();setTimeout(()=>$('#qText').focus(),30)}else $('#chatFab').focus()}
+$('#chatFab').onclick=()=>chatOpen(true);$('#chatX').onclick=()=>chatOpen(false);
+$('#chat').addEventListener('keydown',e=>{if(e.key==='Escape')chatOpen(false)});
+function drawCard(id){const c=qCards[id],el=c.el;
+  if(c.done){el.innerHTML=`✓ Added ${c.done} item${c.done>1?'s':''}. Type more any time.`;return}
+  if(c.cancel){el.innerHTML='Cancelled. Nothing added.';return}
+  if(!c.items.length){el.innerHTML='Nothing left to add.';return}
+  el.innerHTML=`<b>Add ${c.items.length} item${c.items.length>1?'s':''}?</b>`+c.items.map((t,i)=>`<div class="qi"><div><b>${esc(t.title)}</b><small>${esc(t.cname)} · ${esc(TL[t.type])}${t.due?' · due '+esc(dShort(t.due)):''}${t.status!=='todo'?' · '+esc(SL[t.status]):''}${t.fromRate?' · client rate':''}</small></div><span class="p">${esc(rs(t.price))}</span><button type="button" data-qdel="${id}:${i}" aria-label="Remove ${esc(t.title)}">✕</button></div>`).join('')
+    +(c.notes?`<div class="qnote">${esc(c.notes)}</div>`:'')
+    +`<div class="qact"><button type="button" data-qno="${id}">Cancel</button><button type="button" class="pri" data-qadd="${id}">Add ${c.items.length}</button></div>`;
+  chatLog.scrollTop=chatLog.scrollHeight}
+chatLog.onclick=async e=>{const del=e.target.closest('[data-qdel]'),no=e.target.closest('[data-qno]'),add=e.target.closest('[data-qadd]');
+  if(del){const [id,i]=del.dataset.qdel.split(':');qCards[id].items.splice(+i,1);drawCard(id);return}
+  if(no){qCards[no.dataset.qno].cancel=true;drawCard(no.dataset.qno);return}
+  if(add){const id=add.dataset.qadd,c=qCards[id];if(!db||!c.items.length)return;add.disabled=true;let n=0;
+    try{for(const t of c.items){await db.collection('tasks').add({client:t.client,title:t.title,type:t.type,price:t.price,date:today,due:t.due,rev:0,status:t.status,dur:'',note:'',created:Date.now()+n});n++}c.done=n;drawCard(id)}
+    catch(err){add.disabled=false;if(n){c.items.splice(0,n);drawCard(id)}fail(err)}
+    $('#qText').focus()}};
 $('#qf').onsubmit=e=>{
   e.preventDefault();const txt=$('#qText').value.trim();if(!txt)return $('#qText').focus();
-  if(!hasPro())return openPro('Add by typing is a Pro feature.');
-  if(!S.clients.length)return toast('Add a client first (Clients screen).');
-  const r=qParse(txt);qItems=r.items;
-  $('#qHint').textContent=(r.notes.join(' ')+' Tip: write each item like "3 reels Nivam 400" and separate items with a comma.').trim();
-  drawQ();$('#qdlg').showModal();
-};
-$('#qAdd').onclick=async()=>{
-  if(!db||!qItems.length)return;$('#qAdd').disabled=true;let n=0;
-  try{for(const t of qItems){await db.collection('tasks').add({client:t.client,title:t.title,type:t.type,price:t.price,date:today,due:t.due,rev:0,status:t.status,dur:'',note:'',created:Date.now()+n});n++}
-    $('#qdlg').close();$('#qText').value='';toast(`Added ${n} item${n>1?'s':''}`)}
-  catch(err){$('#qdlg').close();fail(err)}finally{$('#qAdd').disabled=false}
+  say2(esc(txt),'me');$('#qText').value='';
+  if(!hasPro()){say2('Add by typing is a Pro feature.');return openPro('Add by typing is a Pro feature.')}
+  if(!S.clients.length){say2('Add a client first on the <a href="#clients">Clients</a> screen, then type your work here.');return}
+  const r=qParse(txt);
+  if(!r.items.length){say2('I could not find any work in that. Try like: <i>3 reels Nivam 400</i>');return}
+  const id='q'+(++qSeq);qCards[id]={items:r.items,notes:r.notes.join(' '),el:say2('','bot wide')};drawCard(id);
 };
 
 /* ---------- welcome ---------- */
@@ -1522,7 +1554,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=42;
+const APP_V=44;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

@@ -3,7 +3,7 @@
 import * as THREE from './studio/three-lib.js';  // three.js 0.170 parts, bundled into one file (see studio-src/three-lib.entry.js)
 const {GLTFLoader,MeshoptDecoder,OrbitControls,RoomEnvironment,RoundedBoxGeometry,EffectComposer,RenderPass,GTAOPass,UnrealBloomPass,OutputPass,ShaderPass}=THREE;
 
-const ROBOT_URL='/app/studio/robot.glb';
+const ROBOT_URL='/app/studio/robot-v2.glb'; // compressed (meshopt); robot.glb stays for old cached pages
 const GAP=2.15;            // metres between desks
 const MAX_DESKS=6;
 const DESK_TOP=0.75;

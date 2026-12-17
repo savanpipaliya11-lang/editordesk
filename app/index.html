@@ -1011,7 +1011,7 @@ addEventListener('resize',()=>{if(!$('#vWork').hidden)wsSync()});
 // on PC, fetch the studio files quietly while you look at the Work page, so it opens fast when you scroll down
 let studioWarmed=false;
 function studioWarm(){if(studioWarmed||studio||!studioUnder())return;studioWarmed=true;
-  const go=()=>{import('/app/studio.js').catch(()=>{});fetch('/app/studio/robot.glb').catch(()=>{})};
+  const go=()=>{import('/app/studio.js').catch(()=>{});fetch('/app/studio/robot-v2.glb').catch(()=>{})};
   if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:3000});else setTimeout(go,1500)}
 
 /* ---------- events ---------- */
@@ -1420,7 +1420,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=34;
+const APP_V=35;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

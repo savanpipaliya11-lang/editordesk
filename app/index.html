@@ -218,7 +218,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
   <div class="mon"><button id="mPrev" aria-label="Previous month">‹</button><b id="mLbl"></b><button id="mNext" aria-label="Next month">›</button></div>
   <button id="instBtn" style="background:#ff9a5c;border-color:#ff9a5c;color:#1a1206">Download app</button>
   <span id="acct" hidden><span id="who"></span><button id="logout">Log out</button></span>
-  <nav><a href="#work" data-v="work">Work</a><a href="#payments" data-v="payments">Payments</a><a href="#money" data-v="money">Money</a><a href="#clients" data-v="clients">Clients</a></nav>
+  <nav><a href="#work" data-v="work">Work</a><a href="#payments" data-v="payments">Payments</a><a href="#money" data-v="money">Money</a><a href="#clients" data-v="clients">Clients</a><a href="#studio" data-v="studio">Studio</a></nav>
 </div></header>
 
 <main class="pad">
@@ -249,7 +249,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
     <div class="sync" id="pkgLine" hidden></div>
     <div class="board" id="board"></div>
     <div id="selBar" hidden><b id="selN">0 selected</b><select id="selTo" aria-label="Move selected to"></select><button type="button" class="pri" id="selMove">Move</button><button type="button" id="selDel">Delete</button><button type="button" id="selCancel">Cancel</button></div>
-    <section id="wsHost" hidden><h2>Your studio <small style="color:var(--mut);font-weight:500;font-size:14px">preview</small></h2></section>
+    <section id="wsHost" hidden><h2>Your studio</h2></section>
   </section>
 
   <section id="vPay" hidden>
@@ -979,8 +979,8 @@ function route(){
   document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 }
 addEventListener('hashchange',route);
-/* Studio (preview, not in the menu): a 3D office with one robot per client. Code in studio.js, loaded only when opened.
-   It opens full size at #studio, and on PC it also sits under the Work board for people who have opened #studio (Hide turns that off). */
+/* Studio (menu: Studio): a 3D office with one robot per client. Code in studio.js, loaded only when opened.
+   It opens full size at #studio, and on PC it also sits under the Work board for everyone (Hide studio turns that off; opening Studio turns it back on). */
 let studio=null,studioLoading=null,studioRoot=null,wsSeen=false;
 function studioData(){
   const paid={};for(const p of S.pays)paid[p.client]=(paid[p.client]||0)+(+p.amount||0);
@@ -988,7 +988,7 @@ function studioData(){
     clients:clients().map(c=>({id:c.id,name:c.name,owed:cliTotal(c)-(paid[c.id]||0)})),
     tasks:S.tasks.map(t=>({id:t.id,client:t.client,title:t.title,date:t.date,status:stOf(t)}))}
 }
-const studioUnder=()=>localStorage.getItem('edStudioOn')==='1'&&!matchMedia('(pointer:coarse)').matches&&innerWidth>=900;
+const studioUnder=()=>localStorage.getItem('edStudioOn')!=='0'&&!matchMedia('(pointer:coarse)').matches&&innerWidth>=900;
 function wsSync(){const on=studioUnder();$('#wsHost').hidden=!on;if(!on&&studio&&studioRoot&&studioRoot.parentNode===$('#wsHost'))studio.pause()}
 async function openStudio(host,mode){
   if(!studioRoot){studioRoot=document.createElement('div');studioRoot.id='studioRoot';studioRoot.innerHTML='<p style="padding:60px 20px;text-align:center;color:var(--mut)">Loading the studio…</p>'}
@@ -1420,7 +1420,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=36;
+const APP_V=37;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

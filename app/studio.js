@@ -1,4 +1,4 @@
-// Editor Desk Studio (preview): a 3D office with one robot per client.
+// Editor Desk Studio: a 3D office with one robot per client.
 // Loaded only when the studio is opened (#studio, or under the Work board). Uses three.js from jsDelivr.
 import * as THREE from './studio/three-lib.js';  // three.js 0.170 parts, bundled into one file (see studio-src/three-lib.entry.js)
 const {GLTFLoader,MeshoptDecoder,OrbitControls,RoomEnvironment,RoundedBoxGeometry,EffectComposer,RenderPass,GTAOPass,UnrealBloomPass,OutputPass,ShaderPass}=THREE;
@@ -419,7 +419,7 @@ const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
 export function mount(root,api){
   if(!document.getElementById('stCss')){const st=document.createElement('style');st.id='stCss';st.textContent=CSS;document.head.appendChild(st)}
   root.innerHTML=`<div class="stWrap"><canvas aria-label="3D studio: one robot for each client"></canvas><div class="stLayer"></div>
-    <div class="stTop"><span class="stTag">Studio · preview</span><span class="sp"></span><button type="button" data-st="view" hidden>Corner view</button><button type="button" data-st="reset">Reset view</button><button type="button" data-st="full" hidden>Full screen</button><button type="button" data-st="hide" hidden>Hide studio</button><button type="button" data-st="work">Back to Work</button></div>
+    <div class="stTop"><span class="stTag">Studio</span><span class="sp"></span><button type="button" data-st="view" hidden>Corner view</button><button type="button" data-st="reset">Reset view</button><button type="button" data-st="full" hidden>Full screen</button><button type="button" data-st="hide" hidden>Hide studio</button><button type="button" data-st="work">Back to Work</button></div>
     <div class="stHint">Drag to look around · Point at a robot for a summary · Click a robot or a task</div>
     <button type="button" class="stNav l" data-st="prev" aria-label="Previous desk" hidden>‹</button><button type="button" class="stNav r" data-st="next" aria-label="Next desk" hidden>›</button>
     <div class="stBar" role="button" tabindex="0" data-st="money"></div><div class="stTip" hidden></div><div class="stCard" hidden></div><div class="stMsg">Loading the studio…</div></div>`;

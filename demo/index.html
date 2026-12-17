@@ -61,6 +61,18 @@ for(let b=1;b<=11;b++){const mon=fm(b),wd=k=>`${mon}-${P(k)}`;
   [`m2_${mon}`]:{kind:'exp',side:'office',cat:'net',amount:799,date:wd(3),how:'upi',note:'Jio Fiber',from:'m2',created:2100+b},
   [`m5_${mon}`]:{kind:'exp',side:'personal',cat:'home',amount:5500,date:wd(1),how:'bank',note:'House rent',from:'m5',created:2200+b},
   [`hf${b}`]:{kind:'exp',side:'personal',cat:'food',amount:2400+(b%4)*150,date:wd(9),how:'upi',note:'Groceries',created:2300+b}})}
+/* ?shoot : clean full-window studio for filming a video (6 made-up clients, 3 working, 3 asleep) */
+if(/[?&]shoot\b/.test(location.search)){
+ const C=[['Urban Cafe','#e0569b'],['Glow Salon','#0f6b5c'],['Peak Fitness','#e88b1a'],['Royal Jewels','#6b4fd6'],['Smile Dental','#1a8fd6'],['Green Bakery','#4a9a3a']];
+ S.clients={};C.forEach(([name,color],i)=>{S.clients['c'+(i+1)]={name,color,rates:{reel:600,long:2500,post:200,other:400},order:i,phone:''}});
+ const work={c1:['Menu launch reel','Latte art reel'],c3:['Transformation reel','Trainer intro video','New year offer reel'],c5:['Clinic tour reel']};
+ const done={c1:4,c2:8,c3:5,c4:6,c5:3,c6:5};
+ for(const id in S.tasks)if(S.tasks[id].date>=fm(0))delete S.tasks[id];
+ let k=0;for(const c in done)for(let j=0;j<done[c];j++)S.tasks[`s${c}_${j}`]={client:c,title:`Reel ${P(j+1)}`,type:'reel',status:'done',date:d(1+j*2),price:600,dur:'',note:'',created:500+k++};
+ for(const c in work)work[c].forEach((ti,j)=>{S.tasks[`w${c}_${j}`]={client:c,title:ti,type:/video/.test(ti)?'long':'reel',status:'edit',date:d(t.getDate()),price:/video/.test(ti)?2500:600,dur:'',note:'',created:900+k++}});
+ delete S.payments.e;Object.assign(S.payments,{sa:{client:'c2',amount:3000,date:d(5),forMonth:fm(0),note:'UPI'},sb:{client:'c4',amount:2400,date:d(6),forMonth:fm(0),note:'UPI'},sc:{client:'c6',amount:1800,date:d(7),forMonth:fm(0),note:'UPI'}});
+ window.ED_SHOOT=true;
+}
 const now=new Date().toISOString(),R=[];
 for(const c in S)for(const id in S[c])R.push({coll:c,id,data:S[c][id],updated_at:now});
 const user={id:'demo',email:'Demo account'};
@@ -279,7 +291,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<div style="background:#ff9a5c;color:#1a1206;padding:8px 12px;font-weight:600;font-size:14px;text-align:center">Demo with sample clients. Try anything: changes are not saved and reset when you reload. <a href="../app/#signup" style="color:#1a1206;text-decoration:underline">Create your free account</a></div>
+<div id="demoBanner" style="background:#ff9a5c;color:#1a1206;padding:8px 12px;font-weight:600;font-size:14px;text-align:center">Demo with sample clients. Try anything: changes are not saved and reset when you reload. <a href="../app/#signup" style="color:#1a1206;text-decoration:underline">Create your free account</a></div>
 <header class="pad"><div class="hrow">
   <h1>Editor Desk</h1>
   <div class="mon"><button id="mPrev" aria-label="Previous month">‹</button><b id="mLbl"></b><button id="mNext" aria-label="Next month">›</button></div>
@@ -1516,5 +1528,18 @@ setTimeout(()=>checkUpd(),4000);
 setInterval(()=>checkUpd(),30*60e3);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-updAt>5*60e3)checkUpd()});
 }
+</script>
+<style>
+html.shoot #demoBanner,html.shoot header,html.shoot #note,html.shoot .sync,html.shoot .stTop,html.shoot .stHint{display:none!important}
+html.shoot main{padding:0!important;max-width:none!important}html.shoot body{overflow:hidden}html.shoot .stWrap{border-radius:0!important}
+</style><script>
+if(window.ED_SHOOT){document.documentElement.classList.add('shoot');if(location.hash!=='#studio')location.hash='studio';
+ /* keys while filming: D = a working robot finishes a video (waves, sleeps when it has none left), W = give work to a sleeping robot, R = start over */
+ addEventListener('keydown',e=>{const db=window.localDb;if(!db||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();
+  if(k==='r')return location.reload();
+  const all=db.dump(),T=all.tasks||{},by={};for(const id in T){const x=T[id];if(x.status==='edit')(by[x.client]=by[x.client]||[]).push(id)}
+  if(k==='d'){const c=Object.keys(by).sort((a,b)=>by[a].length-by[b].length)[0];if(!c)return;const id=by[c][0];db.doc('tasks/'+id).set({...T[id],status:'done',date:new Date().toISOString().slice(0,10)})}
+  if(k==='w'){const c=Object.keys(all.clients||{}).find(c=>!by[c]);if(!c)return;db.doc('tasks/new'+Date.now()).set({client:c,title:'New reel',type:'reel',status:'edit',date:new Date().toISOString().slice(0,10),price:600,dur:'',note:'',created:Date.now()})}
+ })}
 </script>
 </body></html>

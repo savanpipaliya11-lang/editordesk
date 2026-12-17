@@ -1,16 +1,7 @@
 // Editor Desk Studio (preview): a 3D office with one robot per client.
 // Loaded only when the studio is opened (#studio, or under the Work board). Uses three.js from jsDelivr.
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/+esm';
-import {GLTFLoader} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js/+esm';
-import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js/+esm';
-import {RoomEnvironment} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js/+esm';
-import {RoundedBoxGeometry} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/RoundedBoxGeometry.js/+esm';
-import {EffectComposer} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/EffectComposer.js/+esm';
-import {RenderPass} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/RenderPass.js/+esm';
-import {GTAOPass} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/GTAOPass.js/+esm';
-import {UnrealBloomPass} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/UnrealBloomPass.js/+esm';
-import {OutputPass} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/OutputPass.js/+esm';
-import {ShaderPass} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/ShaderPass.js/+esm';
+import * as THREE from './studio/three-lib.js';  // three.js 0.170 parts, bundled into one file (see studio-src/three-lib.entry.js)
+const {GLTFLoader,MeshoptDecoder,OrbitControls,RoomEnvironment,RoundedBoxGeometry,EffectComposer,RenderPass,GTAOPass,UnrealBloomPass,OutputPass,ShaderPass}=THREE;
 
 const ROBOT_URL='/app/studio/robot.glb';
 const GAP=2.15;            // metres between desks
@@ -312,6 +303,10 @@ function makeRoom(M,W){
 // The model is one mesh. We split it into head, arms and body by position so each part can move.
 function splitRobot(gltf,hi){
   let mesh=null;gltf.scene.traverse(o=>{if(o.isMesh&&!mesh)mesh=o});
+  // the file is compressed (whole numbers + a scale on the node): turn it back into plain metres
+  for(const n in mesh.geometry.attributes){const at=mesh.geometry.attributes[n];if(at.array instanceof Float32Array&&!at.isInterleavedBufferAttribute)continue;
+    const f=new Float32Array(at.count*at.itemSize);for(let i=0;i<at.count;i++)for(let k=0;k<at.itemSize;k++)f[i*at.itemSize+k]=at.getComponent(i,k);mesh.geometry.setAttribute(n,new THREE.BufferAttribute(f,at.itemSize))}
+  gltf.scene.updateMatrixWorld(true);mesh.geometry.applyMatrix4(mesh.matrixWorld);
   const geo=mesh.geometry,pos=geo.attributes.position,idx=geo.index.array;
   const B={head:[],armL:[],armR:[],body:[]};
   for(let i=0;i<idx.length;i+=3){
@@ -435,7 +430,7 @@ export function mount(root,api){
   const hi=!(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<820)&&!/[?&]lo\b/.test(location.search);
   let emb=false,flat=false,flatBox=null,corner=localStorage.getItem('edStudioCorner')==='1';
   let renderer=null,scene=null,camera=null,controls=null,sun=null,composer=null,gtao=null,M=null,world=null;
-  let clock=null,R=null,desks=[],holos=[],dl=[],data=null,n=0,focus=null,fly=null,running=true,last=performance.now(),sig='',cardId=null,prevDone=null,prevMonth=null;
+  let warming=false,clock=null,R=null,desks=[],holos=[],dl=[],data=null,n=0,focus=null,fly=null,running=true,last=performance.now(),sig='',cardId=null,prevDone=null,prevMonth=null;
   const t0=last,now=()=>(performance.now()-t0)/1000,fit={pos:new THREE.Vector3(),tgt:new THREE.Vector3()},cheer=new Map(),perf={n:0,sum:0,step:0};
   const mon=()=>data?String(data.mName).split(' ')[0]:'';
 
@@ -559,6 +554,9 @@ export function mount(root,api){
     holos=desks.map(D=>D.el);
     if(!n){msg.textContent='Add a client and some work to see your robots here.';msg.hidden=false}else msg.hidden=true;
     layout();
+    // prepare the GPU programs in the background, so the page does not freeze on the first picture
+    if(n&&renderer.compileAsync){warming=true;layer.style.visibility='hidden';msg.textContent='Getting the office ready…';msg.hidden=false;
+      renderer.compileAsync(scene,camera).catch(()=>{}).then(()=>{warming=false;layer.style.visibility='';msg.hidden=true})}
   }
   function buildFlat(dd){
     n=dd.desks.length;
@@ -671,6 +669,7 @@ export function mount(root,api){
   }
   function frame(nowMs){
     if(!running)return;
+    if(warming){last=nowMs;return}
     const raw=(nowMs-last)/1000,dt=Math.min(.05,raw);last=nowMs;const t=(nowMs-t0)/1000;
     if(fly){fly.s=Math.min(1,fly.s+dt*1.4);const e=1-Math.pow(1-fly.s,3);camera.position.lerpVectors(fly.p0,fly.p,e);controls.target.lerpVectors(fly.t0,fly.t,e);if(fly.s>=1)fly=null}
     controls.update();
@@ -687,7 +686,8 @@ export function mount(root,api){
 
   if(canGL){
     renderer.setAnimationLoop(frame);
-    new GLTFLoader().load(ROBOT_URL,gltf=>{R=splitRobot(gltf,hi);if(data){sig='';refresh(data)}},undefined,err=>{console.error(err);goFlat('robot model did not load')});
+    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(ROBOT_URL,gltf=>{R=splitRobot(gltf,hi);if(data){sig='';refresh(data)}},
+      e=>{if(e.total&&!R)msg.textContent=`Loading the studio… ${Math.round(e.loaded/e.total*100)}%`},err=>{console.error(err);goFlat('robot model did not load')});
   }else goFlat('no WebGL');
   refresh(api.data());
 

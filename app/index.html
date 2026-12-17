@@ -975,7 +975,7 @@ function route(){
   const v=['work','payments','money','clients','studio'].includes(location.hash.slice(1))?location.hash.slice(1):'work';
   $('#vWork').hidden=v!=='work';$('#vPay').hidden=v!=='payments';$('#vMoney').hidden=v!=='money';$('#vCli').hidden=v!=='clients';$('#vStudio').hidden=v!=='studio';$('#figs').hidden=v==='money'||v==='work'||v==='studio';
   if(v==='studio'){localStorage.setItem('edStudioOn','1');openStudio($('#vStudio'),'full')}else if(studio&&!(v==='work'&&studioRoot&&studioRoot.parentNode===$('#wsHost')&&wsSeen))studio.pause();
-  wsSync();if(v==='money')setTimeout(yearChart,0);
+  wsSync();if(v==='work')studioWarm();if(v==='money')setTimeout(yearChart,0);
   document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 }
 addEventListener('hashchange',route);
@@ -991,7 +991,7 @@ function studioData(){
 const studioUnder=()=>localStorage.getItem('edStudioOn')==='1'&&!matchMedia('(pointer:coarse)').matches&&innerWidth>=900;
 function wsSync(){const on=studioUnder();$('#wsHost').hidden=!on;if(!on&&studio&&studioRoot&&studioRoot.parentNode===$('#wsHost'))studio.pause()}
 async function openStudio(host,mode){
-  if(!studioRoot){studioRoot=document.createElement('div');studioRoot.id='studioRoot'}
+  if(!studioRoot){studioRoot=document.createElement('div');studioRoot.id='studioRoot';studioRoot.innerHTML='<p style="padding:60px 20px;text-align:center;color:var(--mut)">Loading the studio…</p>'}
   if(studioRoot.parentNode!==host)host.appendChild(studioRoot);
   if(!studio){
     if(!studioLoading)studioLoading=import('/app/studio.js').then(m=>{studio=m.mount(studioRoot,{data:studioData,openEdit,
@@ -1006,8 +1006,13 @@ async function openStudio(host,mode){
 // under the Work board: load only when scrolled near, pause when out of sight
 new IntersectionObserver(es=>{for(const e of es){wsSeen=e.isIntersecting;
   if(e.isIntersecting&&studioUnder()&&!$('#vWork').hidden)openStudio($('#wsHost'),'embed');
-  else if(studio&&studioRoot&&studioRoot.parentNode===$('#wsHost'))studio.pause()}},{rootMargin:'250px'}).observe($('#wsHost'));
+  else if(studio&&studioRoot&&studioRoot.parentNode===$('#wsHost'))studio.pause()}},{rootMargin:'600px'}).observe($('#wsHost'));
 addEventListener('resize',()=>{if(!$('#vWork').hidden)wsSync()});
+// on PC, fetch the studio files quietly while you look at the Work page, so it opens fast when you scroll down
+let studioWarmed=false;
+function studioWarm(){if(studioWarmed||studio||!studioUnder())return;studioWarmed=true;
+  const go=()=>{import('/app/studio.js').catch(()=>{});fetch('/app/studio/robot.glb').catch(()=>{})};
+  if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:3000});else setTimeout(go,1500)}
 
 /* ---------- events ---------- */
 $('#mPrev').onclick=()=>{const [y,m]=month.split('-').map(Number);const d=new Date(y,m-2,1);month=`${d.getFullYear()}-${pad(d.getMonth()+1)}`;drawAll()};
@@ -1415,7 +1420,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=33;
+const APP_V=34;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

@@ -52,6 +52,8 @@ const CSS=`
 .stNav.l{left:12px}.stNav.r{right:12px}
 .stHint{position:absolute;left:50%;top:58px;transform:translateX(-50%);font-size:12px;color:#5a5249;background:rgba(255,255,255,.6);padding:4px 10px;border-radius:99px;pointer-events:none;transition:opacity 1s}
 .stMsg{position:absolute;inset:0;display:grid;place-items:center;color:#5a5249;font-size:15px}
+.stEmpty{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:min(360px,86%);text-align:center;background:rgba(255,255,255,.93);color:#1d1d1d;padding:18px 22px;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.15);font-size:16px;line-height:1.4}
+.stEmpty a{background:#1240e0;color:#fff;text-decoration:none;font-weight:600;padding:9px 18px;border-radius:10px}
 .stWrap.emb{height:min(72vh,700px);min-height:480px}
 .stBar{cursor:pointer}.stBar:hover,.stBar:focus-visible{border-color:#fff;box-shadow:0 0 26px rgba(150,220,255,.6);outline:0}
 .stDone{text-align:center;font-size:13px;margin:-4px 0 9px;opacity:.95;text-shadow:0 1px 4px rgba(20,60,100,.4)}
@@ -430,7 +432,7 @@ export function mount(root,api){
   const hi=!(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<820)&&!/[?&]lo\b/.test(location.search);
   let emb=false,flat=false,flatBox=null,corner=localStorage.getItem('edStudioCorner')==='1';
   let renderer=null,scene=null,camera=null,controls=null,sun=null,composer=null,gtao=null,M=null,world=null;
-  let warming=false,clock=null,R=null,desks=[],holos=[],dl=[],data=null,n=0,focus=null,fly=null,running=true,last=performance.now(),sig='',cardId=null,prevDone=null,prevMonth=null;
+  let warming=false,clock=null,R=null,desks=[],holos=[],dl=[],data=null,n=0,focus=null,fly=null,running=true,last=performance.now(),sig=null,cardId=null,prevDone=null,prevMonth=null;
   const t0=last,now=()=>(performance.now()-t0)/1000,fit={pos:new THREE.Vector3(),tgt:new THREE.Vector3()},cheer=new Map(),perf={n:0,sum:0,step:0};
   const mon=()=>data?String(data.mName).split(' ')[0]:'';
 
@@ -480,7 +482,7 @@ export function mount(root,api){
     canvas.hidden=true;layer.innerHTML='';desks=[];holos=[];tip.hidden=true;hint.hidden=true;
     for(const k of['view','reset','prev','next'])btn(k).hidden=true;
     flatBox=document.createElement('div');flatBox.className='stFlat';wrap.insertBefore(flatBox,layer);
-    msg.hidden=true;sig='';if(data)refresh(data);
+    msg.hidden=true;sig=null;if(data)refresh(data);
   }
 
   function fitHeight(){
@@ -496,11 +498,11 @@ export function mount(root,api){
     renderer.setSize(w,h,false);if(composer)composer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();
     const rowW=Math.max(1,n)*GAP;const vf=THREE.MathUtils.degToRad(camera.fov)/2;const hf=Math.atan(Math.tan(vf)*camera.aspect);
     const showW=camera.aspect<1?GAP*1.05:rowW+.35;
-    const d=Math.max(3.2,(showW/2)/Math.tan(hf));
+    const few=n<=2&&camera.aspect>=1,d=Math.max(few?4.6:3.2,(showW/2)/Math.tan(hf)); // 1-2 clients: step back so the panels fit
     if(corner&&wide()){ // 3/4 view from the front-right corner
       const az=.52,pol=1.12,D=d*1.1;fit.tgt.set(GAP*.12,1.25,-.6);
       fit.pos.set(fit.tgt.x+D*Math.sin(pol)*Math.sin(az),fit.tgt.y+D*Math.cos(pol),fit.tgt.z+D*Math.sin(pol)*Math.cos(az));
-    }else{fit.tgt.set(0,1.3,-.6);fit.pos.set(0,1.95,-.6+d)}
+    }else{fit.tgt.set(0,few?1.55:1.3,-.6);fit.pos.set(0,few?2.15:1.95,-.6+d)}
     controls.maxDistance=d*1.45;
     const small=camera.aspect<1&&n>1;btn('prev').hidden=!small;btn('next').hidden=!small;
     btn('view').hidden=!wide()||n<2;btn('view').textContent=corner?'Front view':'Corner view';
@@ -552,7 +554,7 @@ export function mount(root,api){
       desks.push({c,x,g,robot,laptop,book,charger,scrL,el:newHolo(i,layer),anchor:new THREE.Vector3(x,1.84,-.7)});
     });
     holos=desks.map(D=>D.el);
-    if(!n){msg.textContent='Add a client and some work to see your robots here.';msg.hidden=false}else msg.hidden=true;
+    if(!n){msg.innerHTML='<span class="stEmpty">Add your first client, and a robot will sit at a desk here.<a href="#clients">Go to Clients</a></span>';msg.hidden=false}else msg.hidden=true;
     layout();
     // prepare the GPU programs in the background, so the page does not freeze on the first picture
     if(n&&renderer.compileAsync){warming=true;layer.style.visibility='hidden';msg.textContent='Getting the office ready…';msg.hidden=false;
@@ -686,8 +688,8 @@ export function mount(root,api){
 
   if(canGL){
     renderer.setAnimationLoop(frame);
-    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(ROBOT_URL,gltf=>{R=splitRobot(gltf,hi);if(data){sig='';refresh(data)}},
-      e=>{if(e.total&&!R)msg.textContent=`Loading the studio… ${Math.round(e.loaded/e.total*100)}%`},err=>{console.error(err);goFlat('robot model did not load')});
+    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(ROBOT_URL,gltf=>{R=splitRobot(gltf,hi);if(data){sig=null;refresh(data)}},
+      e=>{if(e.total&&!R)msg.textContent=`Loading the studio… ${Math.min(99,Math.round(e.loaded/e.total*100))}%`},err=>{console.error(err);goFlat('robot model did not load')});
   }else goFlat('no WebGL');
   refresh(api.data());
 

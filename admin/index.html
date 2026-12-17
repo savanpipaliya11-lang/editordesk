@@ -71,6 +71,7 @@ code{background:var(--zone);padding:1px 6px;border-radius:4px;word-break:break-a
 .err{color:var(--bad)}
 .note{font-size:13px;color:var(--mut);margin-top:8px}
 #vis{margin-top:0;margin-bottom:22px}#vis .chart div{background:var(--or)}#vis .chart div.z{background:var(--line)}
+#errs{margin-bottom:22px}.ewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin-top:10px}.ewrap th{cursor:default}.ewrap td.m{white-space:normal;min-width:260px;max-width:460px}.ewrap td.w{font-size:12px;color:var(--mut);white-space:normal;max-width:220px;word-break:break-all}
 .refs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.refs span{font-size:13px;background:var(--zone);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
 </style>
 </head>
@@ -119,6 +120,13 @@ code{background:var(--zone);padding:1px 6px;border-radius:4px;word-break:break-a
     <div class="axis"><span id="vax0"></span><span>today</span></div>
     <div class="refs" id="vrefs"></div>
     <p class="note" id="vnote">Each browser counts once a day per page (website, app, demo). India time. No cookies, no IP. Your own visits from this browser are not counted.</p>
+  </section>
+
+  <section id="errs">
+    <h2>App errors</h2>
+    <div class="stats" id="estats"></div>
+    <div class="ewrap"><table><thead><tr><th>Last seen</th><th>Error</th><th>Where</th><th>Times</th><th>People</th><th>Latest account</th><th>Version</th></tr></thead><tbody id="elist"></tbody></table></div>
+    <p class="note" id="enote"></p>
   </section>
 
   <h2 style="margin-bottom:10px">Accounts</h2>
@@ -210,7 +218,7 @@ async function load(){
     else showGate('Could not load: '+error.message,true);
     return}
   try{localStorage.setItem('edNoCount','1')}catch{}
-  loadVisits();
+  loadVisits();loadErrors();
   U=(data||[]).map(u=>({...u,who:[u.name,u.business].filter(Boolean).join(' · '),method:method(u)}));
   $('#gate').hidden=true;$('#main').hidden=false;$('#refresh').hidden=false;$('#out').hidden=false;
   draw()}
@@ -246,6 +254,14 @@ async function loadVisits(){
   const refs=data.refs||[];
   $('#vrefs').innerHTML=refs.length?'<span style="background:none;border:0;padding-left:0"><b>Came from (30 days):</b></span>'+refs.map(r=>`<span>${esc(r.ref)} · ${+r.n}</span>`).join(''):'';
   $('#vnote').textContent='Each browser counts once a day per page (website, app, demo). India time. No cookies, no IP. Your own visits from this browser are not counted.'}
+async function loadErrors(){
+  const {data,error}=await sb.rpc('ed_admin_errors');
+  if(error){$('#estats').innerHTML='';$('#elist').innerHTML='';
+    $('#enote').textContent=/does not exist|not find|schema cache/i.test(error.message)?'Error log is not set up yet: run health-setup.sql in Supabase.':'Could not load errors: '+error.message;return}
+  $('#estats').innerHTML=[['Errors today',data.today],['Last 7 days',data.week],['People affected (7 days)',data.users]].map(([l,v])=>`<div class="stat"><span>${l}</span><b>${+v||0}</b></div>`).join('');
+  const L=data.list||[],when=x=>new Date(x).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+  $('#elist').innerHTML=L.length?L.map(r=>`<tr><td>${esc(when(r.last_at))}</td><td class="m">${esc(r.msg)}</td><td class="w">${esc(r.page)}${r.src?' · '+esc(r.src):''}</td><td>${+r.n}</td><td>${+r.people}</td><td>${esc(r.email||'—')}</td><td>${r.ver==null?'—':+r.ver}</td></tr>`).join(''):'<tr><td colspan="7">No errors in the last 7 days. 🎉</td></tr>';
+  $('#enote').textContent='Errors the app hit on users\' phones and PCs (last 7 days, newest first). Each visit sends at most 5. Kept 30 days.'}
 function draw(){
   const N=now(),wk=N-7*DAY,mo=N-30*DAY;
   const total=U.length,newWk=U.filter(u=>t(u.created_at)>wk).length,newMo=U.filter(u=>t(u.created_at)>mo).length;

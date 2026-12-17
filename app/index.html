@@ -21,7 +21,7 @@ const tok=()=>{try{for(const k of Object.keys(localStorage))if(/^sb-.*-auth-toke
 window.edReport=(msg,src)=>{try{msg=String(msg||'').replace(/\s+/g,' ').trim().slice(0,300);src=src?String(src).replace(location.origin,'').slice(0,200):null;
   if(!on||!msg||n>=5||/ResizeObserver loop|^Script error\.?$|extension:\/\/|Load failed|NetworkError|Failed to fetch|AbortError/i.test(msg+' '+(src||'')))return;
   const key=msg+'|'+src;if(seen.has(key))return;seen.add(key);n++;
-  const ver=typeof APP_V!=='undefined'?APP_V:null,ua=navigator.userAgent.replace(/Mozilla\/5\.0 |\(KHTML, like Gecko\) /g,'').slice(0,160);
+  const ver=window.ED_APP_V||null,ua=navigator.userAgent.replace(/Mozilla\/5\.0 |\(KHTML, like Gecko\) /g,'').slice(0,160);
   fetch(U+'/rest/v1/ed_errors',{method:'POST',keepalive:true,headers:{apikey:K,Authorization:'Bearer '+tok(),'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({page,msg,src,ver,ua})}).catch(()=>{})}catch{}};
 addEventListener('error',e=>{if(e.filename&&!/editordesk\.in|^\/|^$/.test(e.filename.replace(location.origin,'')))return;edReport(e.message||(e.error&&e.error.message),e.filename?`${e.filename}:${e.lineno}:${e.colno}`:null)});
 addEventListener('unhandledrejection',e=>{const r=e.reason;edReport('Unhandled: '+(r&&(r.message||r.code)||r),r&&r.stack?String(r.stack).split('\n').find(l=>/editordesk\.in|\/app\/|\/demo\//.test(l))||null:null)});
@@ -1514,7 +1514,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=48;
+const APP_V=49;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

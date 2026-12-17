@@ -64,13 +64,15 @@ for(let b=1;b<=11;b++){const mon=fm(b),wd=k=>`${mon}-${P(k)}`;
 /* ?shoot : clean full-window studio for filming a video (6 made-up clients, 3 working, 3 asleep) */
 if(/[?&]shoot\b/.test(location.search)){
  const C=[['Urban Cafe','#e0569b'],['Glow Salon','#0f6b5c'],['Peak Fitness','#e88b1a'],['Royal Jewels','#6b4fd6'],['Smile Dental','#1a8fd6'],['Green Bakery','#4a9a3a']];
- S.clients={};C.forEach(([name,color],i)=>{S.clients['c'+(i+1)]={name,color,rates:{reel:600,long:2500,post:200,other:400},order:i,phone:''}});
+ S.clients={};C.forEach(([name,color],i)=>{S.clients['c'+(i+1)]={name,color,rates:{reel:2500,long:10000,post:800,other:1500},order:i,phone:''}});
  const work={c1:['Menu launch reel','Latte art reel'],c3:['Transformation reel','Trainer intro video','New year offer reel'],c5:['Clinic tour reel']};
  const done={c1:4,c2:8,c3:5,c4:6,c5:3,c6:5};
- for(const id in S.tasks)if(S.tasks[id].date>=fm(0))delete S.tasks[id];
- let k=0;for(const c in done)for(let j=0;j<done[c];j++)S.tasks[`s${c}_${j}`]={client:c,title:`Reel ${P(j+1)}`,type:'reel',status:'done',date:d(1+j*2),price:600,dur:'',note:'',created:500+k++};
- for(const c in work)work[c].forEach((ti,j)=>{S.tasks[`w${c}_${j}`]={client:c,title:ti,type:/video/.test(ti)?'long':'reel',status:'edit',date:d(t.getDate()),price:/video/.test(ti)?2500:600,dur:'',note:'',created:900+k++}});
- delete S.payments.e;Object.assign(S.payments,{sa:{client:'c2',amount:3000,date:d(5),forMonth:fm(0),note:'UPI'},sb:{client:'c4',amount:2400,date:d(6),forMonth:fm(0),note:'UPI'},sc:{client:'c6',amount:1800,date:d(7),forMonth:fm(0),note:'UPI'}});
+ /* this month only: Work done Rs 85,650 and Pending Rs 5,000 (Urban Cafe and Smile Dental each owe 2,500) */
+ S.tasks={};S.payments={};
+ let k=0;for(const c in done)for(let j=0;j<done[c];j++){const film=c==='c3'&&j===done[c]-1;
+  S.tasks[`s${c}_${j}`]={client:c,title:film?'Brand film':`Reel ${P(j+1)}`,type:film?'long':'reel',status:'done',date:d(1+j*2),price:film?10650:2500,dur:'',note:'',created:500+k++}}
+ for(const c in work)work[c].forEach((ti,j)=>{const lng=/video/.test(ti);S.tasks[`w${c}_${j}`]={client:c,title:ti,type:lng?'long':'reel',status:'edit',date:d(t.getDate()),price:lng?10000:2500,dur:'',note:'',created:900+k++}});
+ [['c1',7500],['c2',20000],['c3',20650],['c4',15000],['c5',5000],['c6',12500]].forEach(([c,a],i)=>{S.payments['s'+i]={client:c,amount:a,date:d(3+i),forMonth:fm(0),note:'UPI'}});
  window.ED_SHOOT=true;
 }
 const now=new Date().toISOString(),R=[];
@@ -196,6 +198,7 @@ main{max-width:2200px;margin:auto;padding-block:16px 70px}
 .meter{height:10px;background:var(--line);border-radius:99px;margin:10px 0 4px;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--ok)}
 .pc .acts button{flex:1}
+.cdel{display:block;margin:12px auto 0;background:none;border:0;color:var(--due);font-size:14px;text-decoration:underline;min-height:32px;cursor:pointer}
 h2{font-size:clamp(24px,3vw,32px);margin:30px 0 12px}
 .payf{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1.6fr auto;gap:10px;align-items:end;padding:14px;background:var(--zone);border-radius:12px}
 @media(max-width:880px){.payf{grid-template-columns:1fr 1fr}.payf .w,.payf button{grid-column:1/-1}}
@@ -461,6 +464,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
 </form></dialog>
 <div id="printArea"></div>
 
+<dialog id="cdlg"><form method="dialog"><h3 id="cdT"></h3><p class="full" id="cdInfo"></p><label class="full" id="cdTypeL" hidden>Type the client's name to confirm<input id="cdType" autocomplete="off"></label><div class="foot"><button type="button" id="cdNo">Cancel</button><button type="button" class="pri" id="cdYes" style="background:var(--due);border-color:var(--due)">Delete</button></div></form></dialog>
 <dialog id="rdlg"><form method="dialog"><h3>Restore this backup?</h3><p class="full" id="rsInfo"></p><p class="full" style="color:var(--due)">This replaces all data in Editor Desk on this PC.</p><div class="foot"><button type="button" id="rsNo">Cancel</button><button type="button" class="pri" id="rsYes">Replace my data</button></div></form></dialog>
 
 <div id="auth" hidden>
@@ -707,9 +711,9 @@ const cliOwed=c=>cliTotal(c)-sum(S.pays.filter(p=>p.client===c.id),p=>p.amount);
 const opts=(list,val)=>list.map(([v,l])=>`<option value="${esc(v)}"${v===val?' selected':''}>${esc(l)}</option>`).join('');
 const cliOpts=val=>opts(clients().map(c=>[c.id,c.name]),val);
 
-function toast(msg,undo){
+function toast(msg,undo,ms){
   $('#tMsg').textContent=msg;undoFn=undo||null;$('#tUndo').hidden=!undo;$('#toast').hidden=false;
-  clearTimeout(tTimer);tTimer=setTimeout(()=>{$('#toast').hidden=true;undoFn=null},6000);
+  clearTimeout(tTimer);tTimer=setTimeout(()=>{$('#toast').hidden=true;undoFn=null},ms||6000);
 }
 const fail=e=>/free_limit/.test(e&&e.message||'')?openPro(`The Free plan has up to ${PRO.freeClients} clients.`):toast('Could not save: '+(e&&e.code==='quota_exceeded'?'storage is full':'please try again'));
 
@@ -1030,7 +1034,7 @@ function drawCli(force){
       <div class="pkt"><span style="color:var(--mut)">Counts:</span>${TYPES.map(([k,l])=>`<label><input type="checkbox" name="pk_t_${k}"${ty.includes(k)?' checked':''}>${esc(l)}</label>`).join('')}</div>
       <label>Change starts from<input name="pk_from" type="month" value="${esc(month)}"></label>
       <p class="msub" style="margin:0">The package amount is charged every month. Items beyond the limit are charged at the rates above.</p></div></div>`})()}
-    <div class="acts"><button class="pri" type="submit">Save</button></div></form>`).join('')||'<p class="empty">No clients yet.</p>';
+    <div class="acts"><button class="pri" type="submit">Save</button></div><button type="button" class="cdel" data-del="${esc(c.id)}">Delete client</button></form>`).join('')||'<p class="empty">No clients yet.</p>';
 }
 
 /* ---------- selects ---------- */
@@ -1065,7 +1069,7 @@ function studioData(){
   const paid={};for(const p of S.pays)paid[p.client]=(paid[p.client]||0)+(+p.amount||0);
   return{month,mName:mName(month),rs,work:workMonth(month),owed:owedAll(),
     clients:clients().map(c=>({id:c.id,name:c.name,owed:cliTotal(c)-(paid[c.id]||0)})),
-    tasks:S.tasks.map(t=>({id:t.id,client:t.client,title:t.title,date:t.date,status:stOf(t)}))}
+    tasks:S.tasks.map(t=>({id:t.id,client:t.client,title:t.title,date:t.date,due:t.due||'',status:stOf(t)}))}
 }
 const studioUnder=()=>localStorage.getItem('edStudioOn')!=='0'&&!matchMedia('(pointer:coarse)').matches&&innerWidth>=900;
 function wsSync(){const on=studioUnder();$('#wsHost').hidden=!on;if(!on&&studio&&studioRoot&&studioRoot.parentNode===$('#wsHost'))studio.pause()}
@@ -1275,6 +1279,23 @@ $('#clist').addEventListener('submit',async e=>{
   const data={name:String(fd.get('name')).trim()||'Client',color:col(fd.get('color')),phone:String(fd.get('phone')||'').trim(),rates,order:c.order??99};if(pkgs.length)data.pkgs=pkgs;
   try{await db.doc('clients/'+id).set(data);document.activeElement?.blur();toast('Client saved');drawCli(true)}catch(err){fail(err)}
 });
+/* delete a client: simple yes/no when it has no work or payments, else type the name; 10 s Undo puts everything back */
+let delCid=null;
+$('#clist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;e.preventDefault();
+  const id=b.dataset.del,c=S.clients.find(x=>x.id===id);if(!c)return;delCid=id;
+  const nt=S.tasks.filter(t=>t.client===id).length,np=S.pays.filter(p=>p.client===id).length,big=nt+np>0;
+  $('#cdT').textContent=`Delete ${c.name}?`;
+  $('#cdInfo').textContent=big?`${c.name} has ${nt} work item${nt===1?'':'s'} and ${np} payment${np===1?'':'s'}. Deleting removes all of it, also from your past months and totals.`:'This client has no work or payments yet.';
+  $('#cdTypeL').hidden=!big;$('#cdType').value='';$('#cdType').dataset.want=big?String(c.name).trim().toLowerCase():'';
+  $('#cdYes').disabled=big;$('#cdlg').showModal();if(big)$('#cdType').focus()});
+$('#cdType').oninput=e=>{$('#cdYes').disabled=e.target.value.trim().toLowerCase()!==e.target.dataset.want};
+$('#cdNo').onclick=()=>{delCid=null;$('#cdlg').close()};
+$('#cdYes').onclick=async()=>{const id=delCid;delCid=null;$('#cdlg').close();if(!id||!db)return;
+  const all=db.dump(),back=[['clients',id,all.clients[id]]];
+  for(const coll of ['tasks','payments'])for(const x in all[coll]||{})if(all[coll][x].client===id)back.push([coll,x,all[coll][x]]);
+  const name=(all.clients[id]||{}).name||'Client';
+  try{for(const [c,x] of back.slice().reverse())await db.doc(c+'/'+x).delete();drawCli(true);
+    toast(`Deleted: ${name}`,async()=>{for(const [c,x,d] of back)await db.doc(c+'/'+x).set(d).catch(fail);drawCli(true)},10000)}catch(err){fail(err)}};
 $('#addCli').onclick=async()=>{
   if(!db)return;
   if(!hasPro()&&S.clients.length>=PRO.freeClients)return openPro(`The Free plan has up to ${PRO.freeClients} clients. You have ${S.clients.length}.`);
@@ -1499,7 +1520,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=37;
+const APP_V=38;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';
@@ -1539,7 +1560,7 @@ if(window.ED_SHOOT){document.documentElement.classList.add('shoot');if(location.
   if(k==='r')return location.reload();
   const all=db.dump(),T=all.tasks||{},by={};for(const id in T){const x=T[id];if(x.status==='edit')(by[x.client]=by[x.client]||[]).push(id)}
   if(k==='d'){const c=Object.keys(by).sort((a,b)=>by[a].length-by[b].length)[0];if(!c)return;const id=by[c][0];db.doc('tasks/'+id).set({...T[id],status:'done',date:new Date().toISOString().slice(0,10)})}
-  if(k==='w'){const c=Object.keys(all.clients||{}).find(c=>!by[c]);if(!c)return;db.doc('tasks/new'+Date.now()).set({client:c,title:'New reel',type:'reel',status:'edit',date:new Date().toISOString().slice(0,10),price:600,dur:'',note:'',created:Date.now()})}
+  if(k==='w'){const c=Object.keys(all.clients||{}).find(c=>!by[c]);if(!c)return;db.doc('tasks/new'+Date.now()).set({client:c,title:'New reel',type:'reel',status:'edit',date:new Date().toISOString().slice(0,10),price:2500,dur:'',note:'',created:Date.now()})}
  })}
 </script>
 </body></html>

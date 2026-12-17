@@ -23,7 +23,17 @@ const CSS=`
   text-shadow:0 1px 8px rgba(20,60,100,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stHolo h3 .ic{flex:none;width:30px;height:30px;border-radius:8px;border:2px solid rgba(255,255,255,.9);display:grid;place-items:center;font-size:15px}
 .stPill{display:block;width:max-content;margin:8px auto 10px;padding:4px 18px;border-radius:99px;font-weight:700;font-size:14px;letter-spacing:.04em;color:#10233a}
-.stPill.edit{background:#a8dcff}.stPill.todo{background:#d2b8ff}.stPill.rest{background:#9ff0d2}
+.stPill.edit{background:#a8dcff}.stPill.todo{background:#ffdc9e;color:#4a2a00}.stPill.rest{background:#9ff0d2}.stPill.late,.stPill.due{background:#fff;color:#c4161c}
+/* urgency colours: red = late or due today (blinks), orange = to do, blue = editing (moving shine), green = done / no work (calm) */
+.stHolo.u-todo{background:linear-gradient(160deg,rgba(240,168,60,.7),rgba(214,122,28,.58));border-color:rgba(255,232,190,.95);box-shadow:0 0 24px rgba(255,170,60,.5),inset 0 0 18px rgba(255,255,255,.25)}
+.stHolo.u-rest{background:linear-gradient(160deg,rgba(72,184,138,.64),rgba(38,146,108,.54));border-color:rgba(205,255,232,.9);box-shadow:0 0 20px rgba(90,220,160,.4),inset 0 0 18px rgba(255,255,255,.22)}
+.stHolo.u-late,.stHolo.u-due{background:linear-gradient(160deg,rgba(236,72,72,.76),rgba(186,32,44,.66));border-color:rgba(255,210,210,.95);animation:stFloat 5s ease-in-out infinite,stAlarm 1.4s ease-in-out infinite}
+@keyframes stAlarm{50%{box-shadow:0 0 42px rgba(255,60,60,.9),inset 0 0 22px rgba(255,255,255,.35);border-color:#fff}}
+.stHolo.u-edit{overflow:hidden}
+.stHolo.u-edit::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-100%);animation:stShine 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes stShine{60%,100%{transform:translateX(100%)}}
+.stList em{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;background:#fff;color:#c4161c;border-radius:6px;padding:1px 6px;flex:none}
+.stHolo.u-rest .stDone{font-size:16px;font-weight:700;margin:2px 0 8px}
 .stList{display:flex;flex-direction:column;gap:6px}
 .stList button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:10px;cursor:pointer;
   background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);font-size:15px;text-shadow:0 1px 4px rgba(20,60,100,.4);
@@ -78,6 +88,7 @@ const CSS=`
 .stFlatNote{margin:0 0 14px;text-align:center;color:#5a5249;font-size:14px}
 .stFlatGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;align-items:start}
 .stFlat .stHolo{position:relative;width:auto;transform:none!important;animation:none;background:linear-gradient(160deg,#5d9bc9,#4579b0)}
+.stFlat .stHolo.u-todo{background:linear-gradient(160deg,#e9a446,#d27a22)}.stFlat .stHolo.u-rest{background:linear-gradient(160deg,#3fae82,#2a8f6a)}.stFlat .stHolo.u-late,.stFlat .stHolo.u-due{background:linear-gradient(160deg,#e04848,#b4202c);animation:stAlarm 1.4s ease-in-out infinite}
 @media (max-width:700px){.stCard{left:8px;right:8px;width:auto;top:auto;bottom:62px;max-height:58%}}
 @media (max-width:700px){.stBar{gap:7px;padding:8px 12px;font-size:13px;bottom:10px;max-width:calc(100% - 16px)}.stBar strong{font-size:15px}.stBar .sep{height:22px}.stBar .ok,.stBar .wait{display:none}.stHint{display:none}.stTag{display:none}.stTop{top:8px}.stTop button{padding:6px 10px;font-size:12px}}
 `;
@@ -338,10 +349,13 @@ function drawFace(g,w,h,mode,t,blink){
     let ox=0,oy=0,eh=56;
     if(mode==='edit'){oy=10;ox=Math.sin(t*.9)*8}
     if(mode==='todo'){oy=-10;ox=18+Math.sin(t*.6)*10}
+    if(mode==='worry'){oy=2;ox=Math.sin(t*3.2)*14;g.shadowColor='#ff5a4a';g.fillStyle=g.strokeStyle='#ffd4cc';eh=Math.max(eh,48);
+      g.lineWidth=6;for(const s of[-1,1]){g.beginPath();g.moveTo(cx+s*40+ox,cy-58);g.lineTo(cx+s*82+ox,cy-44);g.stroke()}}
     if(blink)eh=6;
     for(const s of[-1,1]){const ex=cx+s*62+ox,ey=cy-8+oy;g.beginPath();g.roundRect(ex-15,ey-eh/2,30,eh,15);g.fill()}
     g.lineWidth=6;g.beginPath();
-    if(mode==='todo'){g.moveTo(cx-10+ox*.4,cy+40);g.lineTo(cx+10+ox*.4,cy+40)}else g.arc(cx+ox*.4,cy+28,14,.2*Math.PI,.8*Math.PI);
+    if(mode==='worry'){const mx=cx+ox*.4;g.moveTo(mx-18,cy+42);g.quadraticCurveTo(mx-9,cy+34,mx,cy+42);g.quadraticCurveTo(mx+9,cy+50,mx+18,cy+42)}
+    else if(mode==='todo'){g.moveTo(cx-10+ox*.4,cy+40);g.lineTo(cx+10+ox*.4,cy+40)}else g.arc(cx+ox*.4,cy+28,14,.2*Math.PI,.8*Math.PI);
     g.stroke();
   }
   g.restore();
@@ -367,7 +381,7 @@ function makeRobot(R,M){
   root.userData={hip,bodyPiv,head,armL,armR,fc,ft,phase:Math.random()*10,nextBlink:1+Math.random()*3,blinkUntil:0,lastFace:'',nextLook:3+Math.random()*6,lookUntil:0,lookY:0};
   return root;
 }
-function poseRobot(r,mode,t,dt,cheer=0){
+function poseRobot(r,mode,t,dt,cheer=0,worry=false){
   const u=r.userData,k=Math.min(1,dt*(cheer>0?9:5)),p=t+u.phase;
   let hipZ=0,headZ=0,headY=0,headX=0,aLz=0,aLx=0,aRz=0,aRx=0,bob=0;
   if(mode==='edit'){
@@ -382,6 +396,7 @@ function poseRobot(r,mode,t,dt,cheer=0){
   // now and then an awake robot looks up and around for a moment
   if(t>u.nextLook){u.lookUntil=t+1.3+Math.random()*1.2;u.lookY=(Math.random()<.5?-1:1)*(.3+Math.random()*.3);u.nextLook=t+6+Math.random()*8}
   if(mode!=='rest'&&t<u.lookUntil){headY=u.lookY;headZ=mode==='edit'?.04:-.1}
+  if(worry&&mode!=='rest'){headY+=Math.sin(p*3.2)*.12;bob+=Math.abs(Math.sin(p*6))*.004}
   // work just moved to Done: wave and hop
   if(cheer>0){hipZ=0;aRz=-2.7;aRx=-.35+Math.sin(t*14)*.3;aLz=-.5;aLx=.2;headZ=-.18;headY=-.12+Math.sin(t*5)*.06;headX=0;bob=Math.abs(Math.sin(t*7))*.035}
   const L=(o,key,v)=>o[key]=lerp(o[key],v,k);
@@ -391,7 +406,7 @@ function poseRobot(r,mode,t,dt,cheer=0){
   // face
   let blink=false;if(t>u.nextBlink){u.blinkUntil=t+.13;u.nextBlink=t+2.5+Math.random()*3.5}
   if(t<u.blinkUntil)blink=true;
-  const fm=cheer>0?'cheer':mode;
+  const fm=cheer>0?'cheer':worry&&mode!=='rest'?'worry':mode;
   const key=fm+(blink?'b':'')+(fm==='rest'||fm==='cheer'?'':Math.round(t*8));
   if(key!==u.lastFace){drawFace(u.fc.getContext('2d'),u.fc.width,u.fc.height,fm,p,blink&&fm!=='cheer');u.ft.needsUpdate=true;u.lastFace=key}
 }
@@ -402,7 +417,10 @@ function deskData(d){
   for(const t of d.tasks){const c=byClient.get(t.client);if(!c)continue;
     if(t.status==='edit')c.edit.push(t);else if(t.status==='todo')c.todo.push(t);else if(t.status==='done'&&String(t.date||'').startsWith(d.month))c.done.push(t)}
   const list=[...byClient.values()];
-  list.forEach(c=>{c.mode=c.edit.length?'edit':c.todo.length?'todo':'rest';c.done.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))});
+  const today=(x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`)(new Date());
+  list.forEach(c=>{const open=[...c.edit,...c.todo];c.late=open.filter(t=>t.due&&t.due<today);c.dueToday=open.filter(t=>t.due===today);
+    const hot=t=>t.due&&t.due<=today?0:1;c.edit.sort((a,b)=>hot(a)-hot(b));c.todo.sort((a,b)=>hot(a)-hot(b));});
+  list.forEach(c=>{c.mode=c.edit.length?'edit':c.todo.length?'todo':'rest';c.urg=c.late.length?'late':c.dueToday.length?'due':c.mode;c.done.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))});
   // each client keeps its own desk (client order); with more than MAX_DESKS clients the busiest ones get a desk
   const rank={edit:0,todo:1,rest:2};
   const keep=new Set(list.slice().sort((a,b)=>rank[a.mode]-rank[b.mode]||(b.edit.length+b.todo.length)-(a.edit.length+a.todo.length)).slice(0,MAX_DESKS));
@@ -571,12 +589,14 @@ export function mount(root,api){
     dl.forEach((c,i)=>{
       const el=holos[i];if(!el)return;const D=desks[i];
       if(D){D.c=c;D.laptop.visible=c.mode==='edit';D.book.visible=c.mode==='todo';D.charger.visible=c.mode==='rest'}
-      const pill=c.mode==='edit'?`EDITING ${c.edit.length}`:c.mode==='todo'?`TO DO ${c.todo.length}`:'NO WORK';
-      const items=c.mode==='edit'?c.edit:c.todo;
-      const rows=items.slice(0,3).map(t=>`<button type="button" data-edit="${esc(t.id)}" title="Edit: ${esc(t.title)}"><span class="${c.mode==='edit'?'pl':'bx'}"></span>${esc(t.title||'Untitled')}</button>`).join('')
+      const pill=c.urg==='late'?`⚠ LATE ${c.late.length}`:c.urg==='due'?`⏰ DUE TODAY ${c.dueToday.length}`:c.mode==='edit'?`EDITING ${c.edit.length}`:c.mode==='todo'?`TO DO ${c.todo.length}`:'ALL DONE';
+      const lateIds=new Set(c.late.map(t=>t.id)),todayIds=new Set(c.dueToday.map(t=>t.id));
+      const base=c.mode==='edit'?c.edit:c.todo,hotL=[...c.late,...c.dueToday],items=c.urg==='late'||c.urg==='due'?[...hotL,...base.filter(t=>!hotL.includes(t))]:base;
+      const rows=items.slice(0,3).map(t=>`<button type="button" data-edit="${esc(t.id)}" title="Edit: ${esc(t.title)}"><span class="${c.mode==='edit'?'pl':'bx'}"></span>${esc(t.title||'Untitled')}${lateIds.has(t.id)?'<em>LATE</em>':todayIds.has(t.id)?'<em>TODAY</em>':''}</button>`).join('')
         +(items.length>3?`<button type="button" class="more" data-card="${esc(c.id)}">+${items.length-3} more · see all</button>`:'');
       const body=c.mode==='rest'?`<div class="stBatt"><i><b></b><span class="bolt">⚡</span></i>Charging</div>`:`<div class="stList">${rows}</div>`;
-      el.innerHTML=`<h3 data-desk="${i}" title="Open ${esc(c.name)}"><span class="ic">${ICONS[i%ICONS.length]}</span>${esc(c.name)}</h3><span class="stPill ${c.mode}">${pill}</span><div class="stDone">✓ ${c.done.length} done in ${esc(mon())}</div>${body}`;
+      el.className='stHolo u-'+c.urg;
+      el.innerHTML=`<h3 data-desk="${i}" title="Open ${esc(c.name)}"><span class="ic">${ICONS[i%ICONS.length]}</span>${esc(c.name)}</h3><span class="stPill ${c.urg}">${pill}</span><div class="stDone">✓ ${c.done.length} done in ${esc(mon())}</div>${body}`;
     });
     bar.innerHTML=`<span class="ok">✓</span><span>Work done</span><strong>${esc(data.rs(data.work))}</strong><span class="sep"></span><span class="wait">◷</span><span>Pending</span><strong>${esc(data.rs(data.owed))}</strong>`;
     bar.title=`Work done in ${data.mName} · Pending payment, all months · Click to open Money`+(dd.hidden?` · ${dd.hidden} more client${dd.hidden>1?'s':''} not shown`:'');
@@ -675,7 +695,7 @@ export function mount(root,api){
     const raw=(nowMs-last)/1000,dt=Math.min(.05,raw);last=nowMs;const t=(nowMs-t0)/1000;
     if(fly){fly.s=Math.min(1,fly.s+dt*1.4);const e=1-Math.pow(1-fly.s,3);camera.position.lerpVectors(fly.p0,fly.p,e);controls.target.lerpVectors(fly.t0,fly.t,e);if(fly.s>=1)fly=null}
     controls.update();
-    for(const D of desks){poseRobot(D.robot,D.c.mode,t,dt,(cheer.get(D.c.id)||0)-t);if(D.c.mode==='rest'){D.charger.userData.ring.material.opacity=.5+.4*Math.sin(t*2.2)}
+    for(const D of desks){poseRobot(D.robot,D.c.mode,t,dt,(cheer.get(D.c.id)||0)-t,D.c.urg==='late'||D.c.urg==='due');if(D.c.mode==='rest'){D.charger.userData.ring.material.opacity=.5+.4*Math.sin(t*2.2)}
       if(D.laptop.visible)D.laptop.userData.screen.material.color.setHSL(.6,.6,.72+.05*Math.sin(t*3));
       D.scrL.intensity=D.c.mode==='edit'?(hi?.16:.12)*(1+.12*Math.sin(t*3+D.x)):0}
     if(clock){const d=new Date(),s=d.getSeconds()+d.getMilliseconds()/1e3,m=d.getMinutes()+s/60,h=d.getHours()%12+m/60,u=clock.userData;

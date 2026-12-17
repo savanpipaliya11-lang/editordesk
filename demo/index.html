@@ -168,15 +168,17 @@ main{max-width:2200px;margin:auto;padding-block:16px 70px}
 .col h3{font-size:19px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:4px 4px 10px}
 .col h3 small{font:500 13px Inter,sans-serif;color:var(--mut)}
 .card{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:8px;padding:4px 5px 4px 9px;margin-bottom:5px;min-width:0;min-height:44px}
-.card .d{flex:none;font-size:13px;color:var(--mut);min-width:3.1em}.card .d.due-tag{color:var(--due)}
-.card .cn{flex:0 1 auto;min-width:0;font-size:13px;color:var(--mut);max-width:7.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.card .tt{flex:1 1 45%;min-width:5em;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.card .pr{flex:none;font-size:14px;font-weight:600}
+.card .d{flex:0 0 3.3em;font-size:13px;color:var(--mut);white-space:nowrap}.card .d.due-tag{color:var(--due)}
+.card .cn{flex:0 0 6.6em;min-width:0;font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .tt{flex:1 1 auto;min-width:3em;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .pr{flex:none;text-align:right;font-size:14px;font-weight:600;white-space:nowrap}
 .card .acts{flex:none;margin:0;gap:4px;flex-wrap:nowrap}.card .acts button{min-height:34px;font-size:13px;padding:0 9px}.card .acts .nx{flex:none}.card .nxi{display:none}.card .acts .nx[data-to=edit],.card .acts .nx[data-to=done]{background:var(--co);border-color:var(--co);color:#fff}
 .more{width:100%;min-height:40px;font-size:14px;margin-top:2px}
 .col{container-type:inline-size}
 @container (max-width:500px){.card .nx[data-to=edit] .nxl,.card .nx[data-to=done] .nxl{display:none}.card .acts .nx{min-width:38px}}
-@container (max-width:380px){.card .pr{display:none}.card .cn{max-width:5em}.card .acts button{min-width:38px;padding:0 6px}.card .acts .nxl{display:none}.card .acts .nxi{display:inline}}
+@container (max-width:560px){.card{gap:6px}.card .d{flex-basis:3em}.card .cn{flex-basis:5em}}
+@container (max-width:440px){.card .cn{flex-basis:4.2em}}
+@container (max-width:380px){.card .pr{display:none}.card .cn{flex-basis:4em}.card .acts button{min-width:38px;padding:0 6px}.card .acts .nxl{display:none}.card .acts .nxi{display:inline}}
 .card.sel{outline:3px solid var(--co);outline-offset:1px}
 .card .pick{display:none}.selon .card .pick{display:flex;align-items:center;flex:none;margin:0;min-height:0}
 .card .pick input{width:22px;height:22px;min-height:22px}
@@ -197,7 +199,7 @@ main{max-width:2200px;margin:auto;padding-block:16px 70px}
 .row.tot{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:600}
 .meter{height:10px;background:var(--line);border-radius:99px;margin:10px 0 4px;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--ok)}
-.pc .acts button{flex:1}
+.pc .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.pc .acts button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px;min-height:40px}.pc .acts button:last-child:nth-child(odd){grid-column:1/-1}
 .cdel{display:block;margin:12px auto 0;background:none;border:0;color:var(--due);font-size:14px;text-decoration:underline;min-height:32px;cursor:pointer}
 h2{font-size:clamp(24px,3vw,32px);margin:30px 0 12px}
 .payf{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1.6fr auto;gap:10px;align-items:end;padding:14px;background:var(--zone);border-radius:12px}
@@ -1520,7 +1522,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=40;
+const APP_V=42;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

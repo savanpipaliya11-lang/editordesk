@@ -1439,7 +1439,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=39;
+const APP_V=40;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';
@@ -1469,4 +1469,13 @@ setInterval(()=>checkUpd(),30*60e3);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-updAt>5*60e3)checkUpd()});
 }
 </script>
+<script>/* visitor count: page, date and the site you came from only. No cookies, no IP. */
+(()=>{try{const C=window.ED_CONFIG||{},U=C.url||'https://ykfuwwjjxpyawyiohiiz.supabase.co',K=C.key||'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlrZnV3d2pqeHB5YXd5aW9oaWl6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNTU2MjAsImV4cCI6MjExMjgzMTYyMH0.aTTdeemfJo5m5ZZolCQl10mMdBHPbYyCzbXQyGb-zUA';
+if(!/(^|\.)editordesk\.in$/.test(location.hostname)||navigator.webdriver||/[?&]shoot\b/.test(location.search)||localStorage.getItem('edNoCount'))return;
+const p=location.pathname,page=p.startsWith('/demo')?'demo':p.startsWith('/app')?'app':/privacy/.test(p)?'privacy':'home';
+const d=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}),k='edv-'+page;if(localStorage.getItem(k)===d)return;
+const q=new URLSearchParams(location.search);let r=q.get('ref')||q.get('utm_source');
+if(!r)try{const h=new URL(document.referrer).hostname.replace(/^(www|l|lm|m|mobile)\./,'');if(h&&!/editordesk\.in$/.test(h))r=h}catch{}
+r=r?String(r).toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,60)||null:null;
+fetch(U+'/rest/v1/ed_visits',{method:'POST',keepalive:true,headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({page,ref:r})}).then(x=>{if(x.ok)localStorage.setItem(k,d)}).catch(()=>{})}catch{}})()</script>
 </body></html>

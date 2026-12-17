@@ -31,6 +31,7 @@ ul{padding-left:22px}
 <ul>
 <li><b>Your account:</b> your email address, and your name and profile picture if you log in with Google.</li>
 <li><b>What you type in the app:</b> your clients, their WhatsApp numbers, your prices, work items, payments, your business name, WhatsApp number and UPI ID.</li>
+<li><b>Visitor count:</b> when you open this website, the app or the demo, we save only the page name, the date and the website you came from (for example instagram.com). No cookies, no IP address, nothing that tells us who you are.</li>
 </ul>
 
 <h2>Why we store it</h2>
@@ -51,5 +52,14 @@ ul{padding-left:22px}
 <h2>Contact</h2>
 <p>WhatsApp: <a href="https://wa.me/917698929177">+91 76989 29177</a></p>
 </main>
+<script>/* visitor count: page, date and the site you came from only. No cookies, no IP. */
+(()=>{try{const C=window.ED_CONFIG||{},U=C.url||'https://ykfuwwjjxpyawyiohiiz.supabase.co',K=C.key||'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlrZnV3d2pqeHB5YXd5aW9oaWl6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNTU2MjAsImV4cCI6MjExMjgzMTYyMH0.aTTdeemfJo5m5ZZolCQl10mMdBHPbYyCzbXQyGb-zUA';
+if(!/(^|\.)editordesk\.in$/.test(location.hostname)||navigator.webdriver||/[?&]shoot\b/.test(location.search)||localStorage.getItem('edNoCount'))return;
+const p=location.pathname,page=p.startsWith('/demo')?'demo':p.startsWith('/app')?'app':/privacy/.test(p)?'privacy':'home';
+const d=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}),k='edv-'+page;if(localStorage.getItem(k)===d)return;
+const q=new URLSearchParams(location.search);let r=q.get('ref')||q.get('utm_source');
+if(!r)try{const h=new URL(document.referrer).hostname.replace(/^(www|l|lm|m|mobile)\./,'');if(h&&!/editordesk\.in$/.test(h))r=h}catch{}
+r=r?String(r).toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,60)||null:null;
+fetch(U+'/rest/v1/ed_visits',{method:'POST',keepalive:true,headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({page,ref:r})}).then(x=>{if(x.ok)localStorage.setItem(k,d)}).catch(()=>{})}catch{}})()</script>
 </body>
 </html>

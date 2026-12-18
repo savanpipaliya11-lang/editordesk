@@ -207,6 +207,20 @@ select{text-overflow:ellipsis}
 @media(max-width:560px){nav{overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{flex:1 0 auto;padding:0 7px;font-size:14.5px}}
 @media(min-width:561px) and (max-width:1099px){nav{order:10;flex:1 1 calc(100% - 62px)}.gear{order:11}}
 #vSet{max-width:880px}
+.perl{display:inline-flex;align-items:center;gap:8px;font-weight:600}.perl select{width:auto;min-width:12em;font-weight:600}
+.pcus{display:inline-flex;gap:8px;flex-wrap:wrap}.pcus label,.wfd label,.srng label{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mut)}.pcus input,.wfd input,.srng input,.srng select{width:auto}
+#wfBtn[aria-expanded=true]{border-color:var(--co);color:var(--co)}#wfBtn.on{background:var(--co);border-color:var(--co);color:#fff}
+.wfp{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px;margin:0 0 14px;display:grid;gap:14px}
+.wfg>b{display:block;font-size:14px;margin-bottom:6px}.wfg>div{display:flex;flex-wrap:wrap;gap:8px}.wfg small{display:block;color:var(--mut);font-size:13px;margin-top:6px}
+.wfd{margin-top:8px}.wff{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.wfsum{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--mut);margin:-4px 0 12px}.wfsum b{color:var(--ink)}.wfsum button{min-height:36px;padding:0 12px}
+@media(min-width:861px){.board[data-n="1"]{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.board[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}}
+.wcsv{margin-top:14px}
+.mon .mlbl{width:auto;min-width:8.6em;border-color:transparent;font-weight:700;padding:0 8px}.mon .mlbl::after{content:" ▾";font-size:12px;opacity:.8}.mon .mlbl:hover{border-color:#ffffff70}
+.mjh{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}.mjh b{font-size:22px}.mjh button{width:44px;padding:0}
+.mjg{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mjg button[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}.mjg button.now{border-color:var(--co)}
+.srng{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}#sCus{display:inline-flex;gap:8px;flex-wrap:wrap}#sCus[hidden]{display:none}
+@media(max-width:560px){.perl{width:100%}.perl select{flex:1}.pcus{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}.pcus label{flex-direction:column;align-items:stretch;gap:2px}.pcus input{width:100%;min-width:0;padding:0 6px;font-size:15px}}
 #vSet h2:not(.sett){font-size:21px;margin:26px 0 10px}
 @media(min-width:881px){body.scrolled #chatFab{width:56px;height:56px;padding:0;justify-content:center}body.scrolled #chatFab .cl{display:none}}
 .scroll{overflow-x:auto}
@@ -282,7 +296,7 @@ select{text-overflow:ellipsis}
 <body>
 <header class="pad"><div class="hrow">
   <h1>Editor Desk</h1>
-  <div class="mon"><button id="mPrev" aria-label="Previous month">‹</button><b id="mLbl"></b><button id="mNext" aria-label="Next month">›</button></div>
+  <div class="mon"><button id="mPrev" aria-label="Previous month">‹</button><button type="button" id="mLbl" class="mlbl" aria-haspopup="dialog" title="Pick any month"></button><button id="mNext" aria-label="Next month">›</button></div>
   <button id="instBtn" style="background:#ff9a5c;border-color:#ff9a5c;color:#1a1206">Download app</button>
   <span id="acct" hidden><span id="who"></span><button id="logout">Log out</button></span>
   <nav><a href="#work" data-v="work">Work</a><a href="#payments" data-v="payments">Payments</a><a href="#money" data-v="money">Money</a><a href="#clients" data-v="clients">Clients</a><a href="#studio" data-v="studio">Studio</a></nav><a href="#settings" class="gear" data-v="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
@@ -294,6 +308,7 @@ select{text-overflow:ellipsis}
   <div id="updBar" class="sync" role="status" hidden><span><b>A new version of Editor Desk is ready</b><span id="updNote"></span></span><span style="display:flex;gap:8px;flex:none"><button type="button" class="pri" id="updGo">Update now</button><button type="button" id="updNo">Later</button></span></div>
   <div id="instBar" class="sync" hidden><span id="instMsg"></span><span style="display:flex;gap:8px;flex:none"><button type="button" class="pri" id="instGo">Install</button><button type="button" id="instNo" aria-label="Hide for now">Not now</button></span></div>
   <p id="note">Loading your data…</p>
+  <div class="bar" id="pper" role="group" aria-label="Time period" hidden></div>
   <section class="figs" id="figs"></section>
 
   <section id="vWork" class="shut">
@@ -309,8 +324,11 @@ select{text-overflow:ellipsis}
       <button class="pri" type="submit">Add work</button>
     </form>
     <div class="bar" id="chips"></div>
+    <div class="wfp" id="wfp" hidden></div>
+    <div class="wfsum" id="wfSum" hidden></div>
     <div class="sync" id="pkgLine" hidden></div>
     <div class="board" id="board"></div>
+    <div class="bar wcsv"><button type="button" id="csvW">Download this list for Excel</button></div>
     <div id="selBar" hidden><b id="selN">0 selected</b><select id="selTo" aria-label="Move selected to"></select><button type="button" class="pri" id="selMove">Move</button><button type="button" id="selDel">Delete</button><button type="button" id="selCancel">Cancel</button></div>
     <section id="wsHost" hidden><h2>Your studio</h2></section>
   </section>
@@ -421,8 +439,15 @@ select{text-overflow:ellipsis}
   <div class="foot"><button type="button" class="del" id="eDel">Delete</button><button type="button" id="eCancel">Cancel</button><button class="pri" type="submit">Save</button></div>
 </form></dialog>
 
+<dialog id="mjdlg" aria-label="Pick a month"><form method="dialog">
+  <div class="mjh"><button type="button" id="mjPrev" aria-label="Previous year">‹</button><b id="mjY"></b><button type="button" id="mjNext" aria-label="Next year">›</button></div>
+  <div class="mjg" id="mjG"></div>
+  <div class="foot"><button type="button" id="mjNow">This month</button><button type="submit" class="pri">Close</button></div>
+</form></dialog>
+
 <dialog id="sdlg"><form method="dialog">
   <h3 id="sH">Statement</h3>
+  <div class="full srng"><label>Period<select id="sPer"><option value="all">All time</option><option value="fy">This financial year</option><option value="lfy">Last financial year</option><option value="3">Last 3 months</option><option value="6">Last 6 months</option><option value="c">Pick months</option></select></label><span id="sCus" hidden><label>From<input type="month" id="sFrom"></label><label>To<input type="month" id="sTo"></label></span></div>
   <div class="full scroll"><table id="sTab"></table></div>
   <p class="full" id="sTot" style="font-size:18px;margin:0"></p>
   <div class="foot"><button type="button" id="sWa">Send on WhatsApp</button><button type="button" id="sPdf">Download PDF</button><button type="button" class="pri" id="sClose">Close</button></div>
@@ -703,33 +728,66 @@ const fail=e=>(!/free_limit/.test(e&&e.message||'')&&e&&window.edReport&&edRepor
 
 /* ---------- figures ---------- */
 function drawFigs(){
-  const earned=workMonth(month);
-  const recv=sum(S.pays.filter(p=>p.forMonth===month),p=>p.amount);
+  const R=location.hash.slice(1)==='payments'?mRange():{from:month,to:month,label:mName(month),one:true,all:false};
+  const earned=workIn(R);
+  const recv=sum(S.pays.filter(p=>inPer(R,p.forMonth)),p=>p.amount);
   const owed=owedAll();
   const left=S.tasks.filter(t=>!isDone(t)).length;
-  const mn=mName(month).split(' ')[0];
-  const F=[[`Work done in ${mName(month)}`,rs(earned),'',`Done work dated in ${mn}${S.clients.some(c=>c.pkgs)?', with monthly packages':''}`],[`Received for ${mn} work`,rs(recv),'ok',`Payments saved as "for ${mn}"`,1],['Pending payment, all months',rp(owed),owed>0?'due':'ok','All done work minus all payments',1],['Work not finished',String(left),'','To do and Editing']];
+  const mn=R.one?mName(R.from).split(' ')[0]:R.short||R.label,pk=S.clients.some(c=>c.pkgs)?', with monthly packages':'';
+  const F=[[R.all?'Work done, all time':`Work done in ${R.one?mName(R.from):R.short}`,rs(earned),'',R.all?`All done work${pk}`:`Done work dated in ${mn}${pk}`],[R.all?'Received, all time':`Received for ${mn} work`,rs(recv),'ok',R.all?'All payments saved':R.one?`Payments saved as "for ${mn}"`:`Payments saved for a month in ${mn}`,1],['Pending payment, all months',rp(owed),owed>0?'due':'ok','All done work minus all payments',1],['Work not finished',String(left),'','To do and Editing']];
   $('#figs').innerHTML=F.map(([l,v,c,n,pay])=>`<div class="fig${pay?' payfig':''}"><span>${esc(l)}</span><div class="big ${c}">${esc(v)}</div><small>${esc(n)}</small></div>`).join('');
 }
 
 /* ---------- work board ---------- */
+const WF0=()=>({st:[],ty:[],pay:'',late:false,dm:'m',df:'',dto:''});
+S.wf=(()=>{try{const v=Object.assign(WF0(),JSON.parse(localStorage.getItem('ed-wf')||'{}'));if(!Array.isArray(v.st)||!Array.isArray(v.ty))return WF0();return v}catch{return WF0()}})();S.wfOpen=false;
+const wfN=()=>{const W=S.wf;return (W.st.length?1:0)+(W.ty.length?1:0)+(W.pay?1:0)+(W.late?1:0)+(W.dm!=='m'?1:0)};
+const wfSave=()=>{try{localStorage.setItem('ed-wf',JSON.stringify(S.wf))}catch{}};
+/* paid = that client's bill for the work's month is fully paid */
+const monthPaid=(cid,m)=>{const c=S.clients.find(x=>x.id===cid);if(!c)return false;const v=cliMonth(c,m).value;return v>0&&sum(S.pays.filter(p=>p.client===cid&&p.forMonth===m),p=>p.amount)>=v};
+const dLbl=d=>d?d.split('-').reverse().join('-'):'';
+/* the work list as filtered on screen: client, search and the Filters panel; k = one column */
+function wItems(k){const W=S.wf,q=S.q.trim().toLowerCase();
+  return S.tasks.filter(t=>{const d=String(t.date||'');
+    if(k&&stOf(t)!==k)return false;
+    if(W.st.length&&!W.st.includes(stOf(t)))return false;
+    if(S.cf!=='all'&&t.client!==S.cf)return false;
+    if(q&&!String(t.title).toLowerCase().includes(q))return false;
+    if(W.ty.length&&!W.ty.includes(t.type||'reel'))return false;
+    if(W.late&&!(!isDone(t)&&t.due&&t.due<today))return false;
+    if(W.pay&&!(isDone(t)&&monthPaid(t.client,d.slice(0,7))===(W.pay==='paid')))return false;
+    if(W.dm==='c'&&((W.df&&d<W.df)||(W.dto&&d>W.dto)))return false;
+    if(W.dm==='m'&&isDone(t)&&!d.startsWith(month))return false;
+    return true})}
+function drawWfp(){const W=S.wf,p=$('#wfp'),sm=$('#wfSum'),n=wfN();p.hidden=!S.wfOpen;
+  const ch=(a,v,on,l)=>`<button type="button" class="chip" data-${a}="${esc(v)}" aria-pressed="${on}">${esc(l)}</button>`;
+  if(S.wfOpen)p.innerHTML=`<div class="wfg"><b>Status</b><div>${ST.map(([k,l])=>ch('wst',k,W.st.includes(k),l)).join('')}</div></div>
+    <div class="wfg"><b>Type</b><div>${TYPES.map(([k,l])=>ch('wty',k,W.ty.includes(k),l)).join('')}</div></div>
+    <div class="wfg"><b>Payment</b><div>${[['any','Any'],['paid','Paid'],['unpaid','Not paid yet']].map(([k,l])=>ch('wpay',k,(W.pay||'any')===k,l)).join('')}</div><small>Shows done work only. Paid means the client paid that month's bill in full.</small></div>
+    <div class="wfg"><b>Deadline</b><div>${ch('wlate','1',W.late,'Late only')}</div></div>
+    <div class="wfg"><b>Date</b><div>${[['m','Shown month'],['all','All dates'],['c','Pick dates']].map(([k,l])=>ch('wdm',k,W.dm===k,l)).join('')}</div>${W.dm==='c'?`<div class="wfd pcus"><label>From<input type="date" data-wd="df" value="${esc(W.df)}" aria-label="From date"></label><label>To<input type="date" data-wd="dto" value="${esc(W.dto)}" aria-label="To date"></label></div>`:''}<small>${W.dm==='m'?`Done shows ${esc(mName(month))}. To do and Editing show everything.`:W.dm==='all'?'All work, any date, in every column.':'Work dated between these days, in every column.'}</small></div>
+    <div class="wff"><button type="button" data-wclr>Clear all</button><button type="button" class="pri" data-wdone>Show ${wItems().length} item${wItems().length===1?'':'s'}</button></div>`;
+  const parts=[];if(W.st.length)parts.push(W.st.map(k=>SL[k]).join(', '));if(W.ty.length)parts.push(W.ty.map(k=>TL[k]).join(', '));if(W.pay)parts.push(W.pay==='paid'?'Paid':'Not paid yet');if(W.late)parts.push('Late only');
+  if(W.dm==='all')parts.push('All dates');if(W.dm==='c')parts.push(W.df||W.dto?`${dLbl(W.df)||'start'} to ${dLbl(W.dto)||'today'}`:'Pick dates');
+  sm.hidden=S.wfOpen||!n;if(!sm.hidden)sm.innerHTML=`<span>Filtered: <b>${esc(parts.join(' · '))}</b></span><button type="button" data-wclr>Clear filters</button>`;
+}
 function drawWork(){
   const cs=clients();
   $('#chips').innerHTML=[['all','All clients','']].concat(cs.map(c=>[c.id,c.name,col(c.color)])).map(([id,n,c])=>
     `<button class="chip" data-cf="${esc(id)}" aria-pressed="${S.cf===id}">${c?`<i class="dot" style="--c:${c}"></i>`:''}${esc(n)}</button>`).join('')+
-    `<button class="chip" id="selBtn" aria-pressed="${S.selOn}">${S.selOn?'Done selecting':'Select'}</button><input id="q" type="search" placeholder="Search work" aria-label="Search work" value="${esc(S.q)}">`;
-  drawBoard();
+    `<button class="chip${wfN()?' on':''}" id="wfBtn" aria-expanded="${S.wfOpen}" aria-controls="wfp">Filters${wfN()?` · ${wfN()}`:''}</button><button class="chip" id="selBtn" aria-pressed="${S.selOn}">${S.selOn?'Done selecting':'Select'}</button><input id="q" type="search" placeholder="Search work" aria-label="Search work" value="${esc(S.q)}">`;
+  drawWfp();drawBoard();
 }
 function drawBoard(){
   $('#board').classList.toggle('selon',S.selOn);
   {const c=S.cf!=='all'&&S.clients.find(x=>x.id===S.cf),p=c&&pkgFor(c,month),el=$('#pkgLine');
    if(p){const r=cliMonth(c,month),u=r.inPkg.length+r.extra.length,n=+p.count;el.innerHTML=`<b>${esc(c.name)}</b> package in ${esc(mName(month))}: <b>${u} of ${n}</b> ${esc(PL[(p.types||['reel'])[0]]||'items')} done · ${u>n?`<span class="due-tag">${u-n} extra</span>`:`${n-u} left`}`;el.hidden=false}else el.hidden=true}
-  const q=S.q.trim().toLowerCase();
-  const list=S.tasks.filter(t=>(S.cf==='all'||t.client===S.cf)&&(!q||String(t.title).toLowerCase().includes(q)));
-  const mk=month+'|'+S.cf+'|'+q;if(S.moreKey!==mk){S.moreKey=mk;S.more={}}
+  const W=S.wf,mk=month+'|'+S.cf+'|'+S.q.trim().toLowerCase()+'|'+JSON.stringify(W);if(S.moreKey!==mk){S.moreKey=mk;S.more={}}
+  const shownCols=ST.filter(([k])=>!W.st.length||W.st.includes(k)).length;$('#board').dataset.n=shownCols;
   $('#board').innerHTML=ST.map(([k,l],i)=>{
-    let items=list.filter(t=>stOf(t)===k);
-    if(k==='done')items=items.filter(t=>String(t.date||'').startsWith(month)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+    if(W.st.length&&!W.st.includes(k))return '';
+    let items=wItems(k);
+    if(k==='done')items=items.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
     else items.sort((a,b)=>String(a.due||'9999').localeCompare(String(b.due||'9999'))||String(a.date).localeCompare(String(b.date)));
     const nxt=ST[i+1],lim=S.more[k]||5,shown=items.slice(0,lim);
     const rows=shown.map(t=>{const c=cl(t.client),late=!isDone(t)&&t.due&&t.due<today,dueT=!isDone(t)&&t.due===today;
@@ -740,8 +798,8 @@ function drawBoard(){
       <span class="d${late||dueT?' due-tag':''}">${late?'Late':dueT?'Today':esc(dShort(t.date))}</span><span class="cn">${esc(c.name)}</span><span class="tt">${esc(t.title)}</span><b class="pr">${esc(price)}</b>
       <span class="acts">${nxt?`<button class="nx" data-nx="${esc(t.id)}" data-to="${nxt[0]}" aria-label="Move to ${esc(nxt[1])}"><span class="nxl">${esc(nxt[1])} </span>→</button>`:`<button class="nx" data-nx="${esc(t.id)}" data-to="todo" aria-label="Reopen"><span class="nxl">Reopen</span><span class="nxi" aria-hidden="true">↺</span></button>`}<button data-ed="${esc(t.id)}" aria-label="Edit"><span class="nxl">Edit</span><span class="nxi" aria-hidden="true">✎</span></button></span></div>`}).join('');
     const more=items.length>lim?`<button type="button" class="more" data-more="${k}">Show more (${items.length-lim} left)</button>`:'';
-    const head=k==='done'?`${items.length} in ${esc(mName(month).split(' ')[0])}`:`${items.length} · ${esc(rs(sum(items,t=>inPkgT(t)?0:t.price)))}${items.some(inPkgT)?' + package':''}`;
-    return `<div class="col"><h3>${esc(l)}<small>${head}</small></h3>${rows||`<div class="empty">${k==='todo'?'Nothing waiting. Add work above.':'Nothing here.'}</div>`}${more}</div>`;
+    const head=k==='done'?(W.dm==='m'?`${items.length} in ${esc(mName(month).split(' ')[0])}`:`${items.length} done`):`${items.length} · ${esc(rs(sum(items,t=>inPkgT(t)?0:t.price)))}${items.some(inPkgT)?' + package':''}`;
+    return `<div class="col"><h3>${esc(l)}<small>${head}</small></h3>${rows||`<div class="empty">${wfN()?'Nothing matches the filters.':k==='todo'?'Nothing waiting. Add work above.':'Nothing here.'}</div>`}${more}</div>`;
   }).join('');
 }
 
@@ -793,11 +851,14 @@ function printBill(c,no){
   const t=document.title;document.title=`Bill ${no||''} ${c.name} ${mName(month)}`.trim();window.print();document.title=t;
 }
 function drawPay(){
-  $('#payH').textContent=`Payments for ${mName(month)}`;
-  $('#plH').textContent=`Payments received for ${mName(month)}`;
+  const R=mRange(),one=R.one,P=R.all?'all time':one?mName(R.from):R.label;
+  setHtml($('#pper'),perUI());
+  $('#payH').textContent=R.all?'Payments, all time':`Payments for ${P}`;
+  $('#plH').textContent=R.all?'Payments received, all time':`Payments received for ${P}`;
+  const pendL=one&&R.from===month?'Pending this month':one?`Pending in ${mName(R.from).split(' ')[0]}`:'Pending in this period';
   $('#pcards').innerHTML=clients().map(c=>{
-    const cm=cliMonth(c,month),work=cm.value;
-    const rec=sum(S.pays.filter(p=>p.client===c.id&&p.forMonth===month),p=>p.amount);
+    const cm=one?cliMonth(c,R.from):{p:null},work=one?cm.value:workIn(R,c);
+    const rec=sum(S.pays.filter(p=>p.client===c.id&&inPer(R,p.forMonth)),p=>p.amount);
     const all=cliOwed(c);
     const pct=work>0?Math.min(100,rec/work*100):0;
     return `<div class="pc" style="--c:${col(c.color)}"><h3>${esc(c.name)}</h3>
@@ -805,12 +866,12 @@ function drawPay(){
       <div class="row"><span>Work done${cm.p?' (package + extras)':''}</span><b>${esc(rs(work))}</b></div>
       <div class="row"><span>Received</span><b class="ok">${esc(rs(rec))}</b></div>
       <div class="meter" aria-hidden="true"><i style="width:${pct.toFixed(1)}%"></i></div>
-      <div class="row"><span>Pending this month</span><b class="${work-rec>0?'due':''}">${esc(rp(work-rec))}</b></div>
+      <div class="row"><span>${esc(pendL)}</span><b class="${work-rec>0?'due':''}">${esc(rp(work-rec))}</b></div>
       <div class="row tot"><span>Pending, all months</span><span class="${all>0?'due':''}">${esc(rp(all))}</span></div>
       <div class="acts"><button data-pay="${esc(c.id)}">Add payment</button><button data-bill="${esc(c.id)}">Make bill</button><button data-st="${esc(c.id)}">Statement</button>${all>0?`<button data-rem="${esc(c.id)}">Send reminder</button>`:''}</div></div>`}).join('')||'<p class="empty">Add a client first.</p>';
-  const ps=S.pays.filter(p=>p.forMonth===month).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const ps=S.pays.filter(p=>inPer(R,p.forMonth)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   $('#plist').innerHTML=ps.map(p=>`<tr><td>${esc(dShort(p.date))}</td><td>${esc(cl(p.client).name)}</td><td>${esc(p.forMonth?mName(p.forMonth):'')}</td><td>${esc(p.note)}</td><td class="n"><b>${esc(rs(p.amount))}</b></td><td class="n"><button data-pdel="${esc(p.id)}">Delete</button></td></tr>`).join('')||
-    `<tr><td colspan="6" class="empty">No payments saved for ${esc(mName(month))} yet.</td></tr>`;
+    `<tr><td colspan="6" class="empty">No payments saved for ${esc(P)} yet.</td></tr>`;
 }
 
 
@@ -857,32 +918,57 @@ function setMK(){
   $('#mCat').innerHTML=catOpts(mGroup());$('#mCat').selectedIndex=0;
 }
 /* money period: this month, last 3 / 6 / 12 months ending at the shown month, or lifetime */
-const MPER=[['m','This month'],['3','Last 3 months'],['6','Last 6 months'],['y','1 year'],['l','Lifetime']];
+const MPER=[['m','This month'],['lm','Last month'],['q','This quarter'],['3','Last 3 months'],['6','Last 6 months'],['fy','This financial year'],['lfy','Last financial year'],['y','Last 12 months'],['l','Lifetime'],['c','Pick months']];
 S.mp=(()=>{try{const v=localStorage.getItem('ed-mper');return MPER.some(([k])=>k===v)?v:'m'}catch{return 'm'}})();
+S.mc=(()=>{try{const v=JSON.parse(localStorage.getItem('ed-mcus')||'{}');return /^\d{4}-\d\d$/.test(v.from)&&/^\d{4}-\d\d$/.test(v.to)?v:{}}catch{return {}}})();
+const fyS=m=>{const y=+m.slice(0,4);return (+m.slice(5,7)>=4?y:y-1)+'-04'};
+const fyLbl=f=>{const y=+f.slice(0,4);return `FY ${y}-${String(y+1).slice(2)} (Apr ${y} – Mar ${y+1})`};
 function mRange(){
-  const k=S.mp,n={m:1,'3':3,'6':6,y:12}[k];
+  const k=S.mp;
   if(k==='l'){const ds=[...S.pays.map(p=>p.date),...S.money.map(e=>e.date)].map(d=>String(d||'').slice(0,7)).filter(d=>/^\d{4}-\d\d$/.test(d)).sort();
-    const lbl=ds.length?`all time (${spanLbl(ds[0],ds[ds.length-1])})`:'all time';return {from:'0000-00',to:'9999-99',label:lbl}}
-  const from=ymAdd(month,1-n);return {from,to:month,label:n===1?mName(month):spanLbl(from,month)};
+    const lbl=ds.length?`all time (${spanLbl(ds[0],ds[ds.length-1])})`:'all time';return {from:'0000-00',to:'9999-99',label:lbl,short:'all time',one:false,all:true}}
+  let from=month,to=month,label='',short='';
+  if(k==='lm')from=to=ymAdd(month,-1);
+  else if(k==='q'){from=ymAdd(month,-((+month.slice(5,7)-1)%3));to=ymAdd(from,2)}
+  else if(k==='3'||k==='6'||k==='y')from=ymAdd(month,1-{'3':3,'6':6,y:12}[k]);
+  else if(k==='fy'||k==='lfy'){from=fyS(month);if(k==='lfy')from=ymAdd(from,-12);to=ymAdd(from,11);label=fyLbl(from);short=label.split(' (')[0]}
+  else if(k==='c'){from=S.mc.from||month;to=S.mc.to||month;if(from>to)[from,to]=[to,from]}
+  label=label||(from===to?mName(from):spanLbl(from,to));
+  return {from,to,label,short:short||label,one:from===to,all:false};
 }
+/* work value over a period: whole months, never past this month (packages are not counted for future months) */
+function workIn(R,c){if(R.all)return c?cliTotal(c):sum(S.clients,cliTotal)+sum(orphanDone(),t=>t.price);
+  const cap=today.slice(0,7)>month?today.slice(0,7):month;let v=0;
+  for(let m=R.from,g=0;m<=R.to&&g<600;m=ymAdd(m,1),g++){if(m>cap&&m!==R.from)break;v+=c?cliMonth(c,m).value:workMonth(m)}return v}
+const inPer=(R,m)=>!!m&&m>=R.from&&m<=R.to;
+function perUI(){const R=mRange();
+  return `<label class="perl"><span>Period</span><select data-per aria-label="Time period">${opts(MPER,S.mp)}</select></label>`+
+    (S.mp==='c'?`<span class="pcus"><label>From<input type="month" data-pc="from" value="${esc(R.from)}" aria-label="From month"></label><label>To<input type="month" data-pc="to" value="${esc(R.to)}" aria-label="To month"></label></span>`:'');
+}
+const setHtml=(el,h)=>{if(el&&el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}};
+function perRedraw(){try{localStorage.setItem('ed-mper',S.mp);localStorage.setItem('ed-mcus',JSON.stringify(S.mc))}catch{}drawFigs();drawPay();drawMoney()}
+document.addEventListener('change',e=>{const t=e.target;if(!t.matches)return;
+  if(t.matches('[data-per]')){S.mp=t.value;if(S.mp==='c'&&!(S.mc.from&&S.mc.to))S.mc={from:ymAdd(month,-2),to:month};perRedraw();
+    if(S.mp==='c'){const box=t.closest('.bar'),i=box&&box.querySelector('[data-pc=from]');if(i)i.focus()}}
+  else if(t.matches('[data-pc]')&&/^\d{4}-\d\d$/.test(t.value)){S.mc={...S.mc,[t.dataset.pc]:t.value};const k=t.dataset.pc,box=t.closest('.bar');perRedraw();const i=box&&box.querySelector(`[data-pc=${k}]`);if(i)i.focus()}
+});
 function spanLbl(a,b){const s=m=>new Date(+m.slice(0,4),+m.slice(5,7)-1,1).toLocaleString('en-IN',{month:'short'});
   if(a===b)return mName(a);return a.slice(0,4)===b.slice(0,4)?`${s(a)}–${s(b)} ${b.slice(0,4)}`:`${s(a)} ${a.slice(0,4)}–${s(b)} ${b.slice(0,4)}`}
 function drawMoney(){
   if(mShown!==month){mShown=month;$('#mDate').value=month===today.slice(0,7)?today:month+'-01'}
-  const R=mRange(),one=S.mp==='m',inMon=d=>{const m=String(d||'').slice(0,7);return m>=R.from&&m<=R.to};
-  $('#mper').innerHTML=MPER.map(([k,l])=>`<button class="chip" data-mp="${k}" aria-pressed="${S.mp===k}">${esc(l)}</button>`).join('');
+  const R=mRange(),one=R.one,inMon=d=>{const m=String(d||'').slice(0,7);return m>=R.from&&m<=R.to};
+  setHtml($('#mper'),perUI());
   const ms=S.money.filter(e=>inMon(e.date));
   const edit=sum(S.pays.filter(p=>inMon(p.date)),p=>p.amount);
   const oinc=sum(ms.filter(e=>grp(e)==='inc'),e=>e.amount);
   const off=sum(ms.filter(e=>grp(e)==='office'),e=>e.amount);
   const per=sum(ms.filter(e=>grp(e)==='personal'),e=>e.amount);
   const prof=edit-off,saved=edit+oinc-off-per;
-  let wf=R.from,wt=R.to;if(S.mp==='l'){const ds=S.tasks.filter(isDone).map(x=>String(x.date||'').slice(0,7)).filter(d=>/^\d{4}-\d\d$/.test(d)).sort();wf=ds[0]||month;wt=ds.length&&ds[ds.length-1]>month?ds[ds.length-1]:month}
-  let earned=0;for(let m=wf,g=0;m<=wt&&g<600;m=ymAdd(m,1),g++)earned+=workMonth(m);
+  const earned=workIn(R);
   const owed=owedAll();
   $('#monH').textContent=S.mp==='l'?`Money, ${R.label}`:`Money in ${R.label}`;
-  const mn=one?mName(month).split(' ')[0]:R.label,pe=one?'this month':'in this period';
-  const F=[[`Work done ${one?'in '+mn:''}`.trim(),rs(earned),'',`Done work dated in ${mn}, paid or not`],[`Client money received ${one?'in '+mn:''}`.trim(),rs(edit),'ok',`Payments with a received date in ${mn}`],['Pending payment, all months',rp(owed),owed>0?'due':'ok','Done work not paid yet, all months'],['Other income',rs(oinc),'ok','Salary, YouTube, workshops and other income you added'],['Office expenses',rs(off),'','Business costs you added'],['Personal expenses',rs(per),'','Home and family costs you added'],['Business profit',minus(prof),prof<0?'due':'ok','Client money received − office expenses'],[one?'Saved this month':'Saved in this period',minus(saved),saved<0?'due':'ok','All money in − all money out']];
+  const mn=one?mName(R.from).split(' ')[0]:R.label,pe=one&&R.from===month?'this month':'in this period';
+  const F=[[`Work done ${one?'in '+mn:''}`.trim(),rs(earned),'',`Done work dated in ${mn}, paid or not`],[`Client money received ${one?'in '+mn:''}`.trim(),rs(edit),'ok',`Payments with a received date in ${mn}`],['Pending payment, all months',rp(owed),owed>0?'due':'ok','Done work not paid yet, all months'],['Other income',rs(oinc),'ok','Salary, YouTube, workshops and other income you added'],['Office expenses',rs(off),'','Business costs you added'],['Personal expenses',rs(per),'','Home and family costs you added'],['Business profit',minus(prof),prof<0?'due':'ok','Client money received − office expenses'],[pe==='this month'?'Saved this month':'Saved in this period',minus(saved),saved<0?'due':'ok','All money in − all money out']];
   $('#mfigs').innerHTML=F.map(([l,v,c,n])=>`<div class="fig"><span>${esc(l)}</span><div class="big ${c}">${esc(v)}</div><small>${esc(n)}</small></div>`).join('');
   const by=(list,extra)=>{const m=new Map(extra||[]);for(const e of list){const k=catLabel(e.cat);m.set(k,(m.get(k)||0)+(+e.amount||0))}return [...m].filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1])};
   const card=(title,color,items,empty)=>{const tot=sum(items,x=>x[1]);
@@ -896,7 +982,7 @@ function drawMoney(){
   $('#mchips').innerHTML=CH.map(([k,l])=>`<button class="chip" data-mf="${k}" aria-pressed="${S.mf===k}">${esc(l)} ${k==='all'?ms.length:ms.filter(e=>grp(e)===k).length}</button>`).join('');
   drawYear();
   $('#mlH').textContent=S.mp==='l'?`Entries, ${R.label}`:`Entries for ${R.label}`;
-  $('#csvM').textContent=one?'Download month for Excel':S.mp==='l'?'Download all for Excel':`Download ${R.label} for Excel`;
+  $('#csvM').textContent=R.all?'Download all for Excel':`Download ${R.one?mName(R.from):R.short} for Excel`;
   const dShort=d=>!d?'':one?d.slice(8,10)+'-'+d.slice(5,7):d.slice(8,10)+'-'+d.slice(5,7)+'-'+d.slice(2,4);
   const list=ms.filter(e=>S.mf==='all'||grp(e)===S.mf).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.created||0)-(a.created||0));
   $('#mlist').innerHTML=list.map(e=>{const g=grp(e);return `<tr><td class="dsk">${esc(dShort(e.date))}</td><td><b>${esc(catLabel(e.cat))}</b><div class="msub"><span class="mob">${esc(dShort(e.date))} · </span>${esc(GL[g])}${repOn(e)?' · ↻ monthly':''}<span class="mob">${e.how?' · '+esc(HOWL[e.how]||''):''}</span></div>${e.note?`<div class="msub mob">${esc(e.note)}</div>`:''}</td><td class="dsk">${esc(e.note)}</td><td class="dsk">${esc(HOWL[e.how]||'')}</td><td class="n"><b class="${g==='inc'?'ok':'minus'}">${g==='inc'?'+':'−'}${esc(rs(e.amount))}</b></td><td class="n"><button data-med="${esc(e.id)}">Edit</button></td></tr>`}).join('')||
@@ -990,17 +1076,28 @@ let stCli=null;
 function stmtRows(c){const pm=p=>p.forMonth||String(p.date||'').slice(0,7);const ps=S.pays.filter(p=>p.client===c.id);
   const ms=[...new Set([...cliMonths(c),...ps.map(pm).filter(Boolean)])].sort();let bal=0;
   return ms.map(m=>{const work=cliMonth(c,m).value,paid=sum(ps.filter(p=>pm(p)===m),p=>p.amount);bal+=work-paid;return{m,work,paid,bal}})}
-function openStmt(c){stCli=c;const R=stmtRows(c),bal=R.length?R[R.length-1].bal:0;
+/* statement for a period: rows inside it, with the balance brought forward from before it */
+function stmtView(c){const all=stmtRows(c),now=all.length?all[all.length-1].bal:0,k=$('#sPer').value,cur=today.slice(0,7);
+  let f='0000-00',t='9999-99',lbl='';
+  if(k==='fy'||k==='lfy'){f=fyS(cur);if(k==='lfy')f=ymAdd(f,-12);t=ymAdd(f,11);lbl=fyLbl(f)}
+  else if(k==='3'||k==='6'){f=ymAdd(cur,1-+k);t=cur;lbl=spanLbl(f,t)}
+  else if(k==='c'){f=$('#sFrom').value||cur;t=$('#sTo').value||cur;if(f>t)[f,t]=[t,f];lbl=spanLbl(f,t)}
+  const before=all.filter(r=>r.m<f),open=before.length?before[before.length-1].bal:0,R=all.filter(r=>r.m>=f&&r.m<=t);
+  return {R,open,close:R.length?R[R.length-1].bal:open,now,lbl,f,part:k!=='all',work:sum(R,r=>r.work),paid:sum(R,r=>r.paid)}}
+function stmtDraw(){const c=stCli;if(!c)return;const V=stmtView(c),bf=V.part&&V.open?`<tr><td>Brought forward (before ${esc(mName(V.f))})</td><td class="n"></td><td class="n"></td><td class="n ${V.open>0?'due':''}">${esc(rp(V.open))}</td></tr>`:'';
   $('#sH').textContent=`${c.name}: statement`;
-  $('#sTab').innerHTML=`<thead><tr><th>Month</th><th class="n">Work done</th><th class="n">Paid</th><th class="n">Balance</th></tr></thead><tbody>${R.map(r=>`<tr><td>${esc(mName(r.m))}</td><td class="n">${esc(rs(r.work))}</td><td class="n">${esc(rs(r.paid))}</td><td class="n ${r.bal>0?'due':''}">${esc(rp(r.bal))}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No work or payments yet.</td></tr>'}</tbody>`;
-  $('#sTot').innerHTML=`Pending now: <b class="${bal>0?'due':'ok'}">${esc(rp(bal))}</b>`;$('#sdlg').showModal()}
-function stmtText(c){const R=stmtRows(c),bal=R.length?R[R.length-1].bal:0,p=me();
-  return `*${c.name}: account statement*\n\n`+R.map(r=>`${mName(r.m)}: work ${rs(r.work)}, paid ${rs(r.paid)}`).join('\n')+`\n\n*Pending now: ${rp(bal)}*`+(p.upi&&bal>0?`\n\nPay by UPI: *${p.upi}*`:'')+`\n\nThank you!${p.name||p.business?`\n${p.business||p.name}`:''}`}
-function printStmt(c){const R=stmtRows(c),bal=R.length?R[R.length-1].bal:0,p=me();
+  $('#sTab').innerHTML=`<thead><tr><th>Month</th><th class="n">Work done</th><th class="n">Paid</th><th class="n">Balance</th></tr></thead><tbody>${bf}${V.R.map(r=>`<tr><td>${esc(mName(r.m))}</td><td class="n">${esc(rs(r.work))}</td><td class="n">${esc(rs(r.paid))}</td><td class="n ${r.bal>0?'due':''}">${esc(rp(r.bal))}</td></tr>`).join('')||`<tr><td colspan="4" class="empty">${V.part?'No work or payments in this period.':'No work or payments yet.'}</td></tr>`}</tbody>`;
+  $('#sTot').innerHTML=(V.part?`<span style="font-size:15px;color:var(--mut)">${esc(V.lbl)}: work ${esc(rs(V.work))}, paid ${esc(rs(V.paid))}, balance at the end <b>${esc(rp(V.close))}</b></span><br>`:'')+`Pending now: <b class="${V.now>0?'due':'ok'}">${esc(rp(V.now))}</b>`}
+function openStmt(c){stCli=c;stmtDraw();$('#sdlg').showModal()}
+$('#sPer').onchange=()=>{const c=$('#sPer').value==='c',cur=today.slice(0,7);$('#sCus').hidden=!c;if(c&&!$('#sFrom').value){$('#sFrom').value=ymAdd(cur,-2);$('#sTo').value=cur}stmtDraw();if(c)$('#sFrom').focus()};
+$('#sFrom').onchange=$('#sTo').onchange=stmtDraw;
+function stmtText(c){const V=stmtView(c),R=V.R,bal=V.now,p=me();
+  return `*${c.name}: account statement*${V.part?`\n${V.lbl}`:''}\n\n`+(V.part&&V.open?`Brought forward: ${rp(V.open)}\n`:'')+R.map(r=>`${mName(r.m)}: work ${rs(r.work)}, paid ${rs(r.paid)}`).join('\n')+(V.part?`\n\nBalance at the end of this period: ${rp(V.close)}`:'')+`\n\n*Pending now: ${rp(bal)}*`+(p.upi&&bal>0?`\n\nPay by UPI: *${p.upi}*`:'')+`\n\nThank you!${p.name||p.business?`\n${p.business||p.name}`:''}`}
+function printStmt(c){const V=stmtView(c),R=V.R,bal=V.now,p=me();
   $('#printArea').innerHTML=`<div class="ph"><div><h1>${esc(p.business||p.name||'Statement')}</h1>${p.business&&p.name?`<div>${esc(p.name)}</div>`:''}${p.phone?`<div>WhatsApp: ${esc(p.phone)}</div>`:''}</div><div style="text-align:right"><b style="font-size:18px">ACCOUNT STATEMENT</b><div>Date: ${esc(today.split('-').reverse().join('-'))}</div></div></div>
-    <p style="margin-top:18px">Client: <b>${esc(c.name)}</b>${c.phone?` · ${esc(c.phone)}`:''}</p>
-    <table><thead><tr><th>Month</th><th class="n">Work done</th><th class="n">Paid</th><th class="n">Balance</th></tr></thead><tbody>${R.map(r=>`<tr><td>${esc(mName(r.m))}</td><td class="n">${esc(rs(r.work))}</td><td class="n">${esc(rs(r.paid))}</td><td class="n">${esc(rp(r.bal))}</td></tr>`).join('')}
-    <tr class="tot"><td colspan="3">Pending now</td><td class="n">${esc(rp(bal))}</td></tr></tbody></table>${p.upi&&bal>0?`<p>Pay by UPI: <b>${esc(p.upi)}</b></p>`:''}<p style="margin-top:22px;color:#555">Thank you!</p>`;
+    <p style="margin-top:18px">Client: <b>${esc(c.name)}</b>${c.phone?` · ${esc(c.phone)}`:''}${V.part?`<br>Period: <b>${esc(V.lbl)}</b>`:''}</p>
+    <table><thead><tr><th>Month</th><th class="n">Work done</th><th class="n">Paid</th><th class="n">Balance</th></tr></thead><tbody>${V.part&&V.open?`<tr><td>Brought forward (before ${esc(mName(V.f))})</td><td class="n"></td><td class="n"></td><td class="n">${esc(rp(V.open))}</td></tr>`:''}${R.map(r=>`<tr><td>${esc(mName(r.m))}</td><td class="n">${esc(rs(r.work))}</td><td class="n">${esc(rs(r.paid))}</td><td class="n">${esc(rp(r.bal))}</td></tr>`).join('')}
+    ${V.part?`<tr><td colspan="3">Balance at the end of this period</td><td class="n">${esc(rp(V.close))}</td></tr>`:''}<tr class="tot"><td colspan="3">Pending now</td><td class="n">${esc(rp(bal))}</td></tr></tbody></table>${p.upi&&bal>0?`<p>Pay by UPI: <b>${esc(p.upi)}</b></p>`:''}<p style="margin-top:22px;color:#555">Thank you!</p>`;
   const t=document.title;document.title=`Statement ${c.name} ${today}`;window.print();document.title=t}
 
 /* ---------- clients ---------- */
@@ -1044,7 +1141,7 @@ function drawAll(){
 /* ---------- views ---------- */
 function route(){
   const v=['work','payments','money','clients','studio','settings'].includes(location.hash.slice(1))?location.hash.slice(1):'work';
-  $('#vWork').hidden=v!=='work';$('#vPay').hidden=v!=='payments';$('#vMoney').hidden=v!=='money';$('#vCli').hidden=v!=='clients';$('#vStudio').hidden=v!=='studio';$('#vSet').hidden=v!=='settings';$('#figs').hidden=v==='money'||v==='work'||v==='studio'||v==='settings';document.body.classList.toggle('onwork',v==='work');if(v!=='work'&&!$('#chat').hidden)chatOpen(false);
+  $('#vWork').hidden=v!=='work';$('#vPay').hidden=v!=='payments';$('#vMoney').hidden=v!=='money';$('#vCli').hidden=v!=='clients';$('#vStudio').hidden=v!=='studio';$('#vSet').hidden=v!=='settings';$('#figs').hidden=v==='money'||v==='work'||v==='studio'||v==='settings';$('#pper').hidden=v!=='payments';drawFigs();document.body.classList.toggle('onwork',v==='work');if(v!=='work'&&!$('#chat').hidden)chatOpen(false);
   if(v==='studio'){localStorage.setItem('edStudioOn','1');openStudio($('#vStudio'),'full')}else if(studio&&!(v==='work'&&studioRoot&&studioRoot.parentNode===$('#wsHost')&&wsSeen))studio.pause();
   wsSync();if(v==='work')studioWarm();if(v==='money')setTimeout(yearChart,0);
   document.querySelectorAll('nav a,a.gear').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -1142,6 +1239,35 @@ $('#vWork').addEventListener('click',async e=>{
   }
 });
 $('#vWork').addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;drawBoard()}});
+$('#vWork').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const W=S.wf,tog=(a,k)=>a.includes(k)?a.filter(x=>x!==k):[...a,k];let key=null;
+  if(b.id==='wfBtn'){S.wfOpen=!S.wfOpen;key='#wfBtn'}
+  else if(b.dataset.wst){W.st=tog(W.st,b.dataset.wst);if(W.st.length===ST.length)W.st=[];key=`[data-wst="${b.dataset.wst}"]`}
+  else if(b.dataset.wty){W.ty=tog(W.ty,b.dataset.wty);if(W.ty.length===TYPES.length)W.ty=[];key=`[data-wty="${b.dataset.wty}"]`}
+  else if(b.dataset.wpay){W.pay=b.dataset.wpay==='any'?'':b.dataset.wpay;key=`[data-wpay="${b.dataset.wpay}"]`}
+  else if(b.dataset.wlate){W.late=!W.late;key='[data-wlate]'}
+  else if(b.dataset.wdm){W.dm=b.dataset.wdm;if(W.dm==='c'&&!W.df&&!W.dto){W.df=month+'-01';W.dto=month===today.slice(0,7)?today:month+'-'+pad(new Date(+month.slice(0,4),+month.slice(5,7),0).getDate())}key=W.dm==='c'?'[data-wd=df]':`[data-wdm="${b.dataset.wdm}"]`}
+  else if('wclr' in b.dataset){S.wf=WF0();key=S.wfOpen?'[data-wdone]':'#wfBtn'}
+  else if('wdone' in b.dataset){S.wfOpen=false;key='#wfBtn'}
+  else return;
+  wfSave();drawWork();const f=key&&$(key);if(f)f.focus()});
+$('#vWork').addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.wd;if(!k)return;S.wf[k]=e.target.value;wfSave();drawBoard();const d=$('[data-wdone]');if(d){const n=wItems().length;d.textContent=`Show ${n} item${n===1?'':'s'}`}});
+$('#csvW').onclick=()=>{const W=S.wf,items=wItems().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  if(!items.length)return toast('Nothing to download. Change the filters first.');
+  const rows=items.map(t=>{const c=cl(t.client),pk=inPkgT(t);return [dLbl(t.date),c.name,t.title,TL[t.type]||t.type||'',SL[stOf(t)],pk?'':(+t.price||0),pk?'Yes':'',dLbl(t.due),isDone(t)?(monthPaid(t.client,String(t.date||'').slice(0,7))?'Paid':'Not paid yet'):'',t.note||'']});
+  const out=[['Date','Client','Work','Type','Status','Price (Rs)','In package','Deadline','Payment','Note'],...rows,[],['','','Total (not counting package work)','','',sum(rows,r=>r[5])]];
+  const cell=v=>{if(typeof v==='number')return String(v);let x=String(v??'');if(/^[=+\-@\t\r]/.test(x))x="'"+x;return /[",\n\r]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x};
+  const name=`editordesk-work-${W.dm==='c'?(W.df||'start')+'-to-'+(W.dto||'today'):W.dm==='all'?'all':month}.csv`;
+  const blob=new Blob(['\ufeff'+out.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast(`Saved ${name} (${items.length} item${items.length===1?'':'s'}) to your Downloads.`)};
+/* jump to any month */
+let mjY=0;
+function mjDraw(){$('#mjY').textContent=mjY;const cur=today.slice(0,7);
+  $('#mjG').innerHTML=Array.from({length:12},(_,i)=>{const m=`${mjY}-${pad(i+1)}`;return `<button type="button" data-mj="${m}" aria-pressed="${m===month}"${m===cur?' class="now"':''} aria-label="${esc(mName(m))}">${new Date(mjY,i,1).toLocaleString('en-IN',{month:'short'})}</button>`}).join('')}
+$('#mLbl').onclick=()=>{mjY=+month.slice(0,4);mjDraw();$('#mjdlg').showModal();const b=$(`[data-mj="${month}"]`);if(b)b.focus()};
+$('#mjPrev').onclick=()=>{mjY--;mjDraw()};$('#mjNext').onclick=()=>{mjY++;mjDraw()};
+$('#mjG').onclick=e=>{const b=e.target.closest('[data-mj]');if(!b)return;month=b.dataset.mj;$('#mjdlg').close();drawAll()};
+$('#mjNow').onclick=()=>{month=today.slice(0,7);$('#mjdlg').close();drawAll()};
 
 function openEdit(id){
   const t=S.tasks.find(x=>x.id===id);if(!t)return;editId=id;
@@ -1239,8 +1365,7 @@ $('#eDel').onclick=async()=>{
 };
 function thDraw(){const t=document.documentElement.dataset.theme||'light';document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===t)))}
 document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{document.documentElement.dataset.theme=b.dataset.th;try{localStorage.setItem('ed-theme',b.dataset.th)}catch{}thDraw()});thDraw();
-$('#csvM').onclick=()=>{const R=mRange();if(S.mp==='m')return moneyCsv(month+'-01',month+'-31',`editordesk-money-${month}.csv`,mName(month));
-  moneyCsv(R.from+'-01',R.to+'-31',S.mp==='l'?'editordesk-money-all.csv':`editordesk-money-${R.from}-to-${R.to}.csv`,R.label)};
+$('#csvM').onclick=()=>{const R=mRange();moneyCsv(R.from+'-01',R.to+'-31',R.all?'editordesk-money-all.csv':R.one?`editordesk-money-${R.from}.csv`:`editordesk-money-${R.from}-to-${R.to}.csv`,R.label)};
 $('#csvY').onclick=()=>{const [f,t,l]=fyOf(month);moneyCsv(f,t,`editordesk-money-${l}.csv`,'this financial year')};
 let billCli=null;
 async function numberBill(){if(!billCli)return '';const had=billNo(billCli),no=await ensureBillNo(billCli);if(!had&&no){$('#bText').value=$('#bText').value.replace(/^(\*[^\n]*\*)\n/,`$1\nBill no. ${no}\n`);$('#bNo').textContent='Bill no. '+no}return no}
@@ -1522,7 +1647,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=50;window.ED_APP_V=APP_V;
+const APP_V=52;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

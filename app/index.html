@@ -134,6 +134,27 @@ main{max-width:2200px;margin:auto;padding-block:16px 70px}
 .card .acts{flex:none;margin:0;gap:4px;flex-wrap:nowrap}.card .acts button{min-height:34px;font-size:13px;padding:0 9px}.card .acts .nx{flex:none}.card .nxi{display:none}.card .acts .nx[data-to=edit],.card .acts .nx[data-to=done]{background:var(--co);border-color:var(--co);color:#fff}
 .more{width:100%;min-height:40px;font-size:14px;margin-top:2px}
 .col{container-type:inline-size}
+/* v71 stage look: To do amber, Editing blue, Done green */
+.st-todo{--sc:#ba7517;--st:#faeeda;--sk:#633806}.st-edit{--sc:#185fa5;--st:#e6f1fb;--sk:#0c447c}.st-done{--sc:#3b6d11;--st:#eaf3de;--sk:#27500a}
+:root[data-theme=dark] .st-todo{--sc:#ef9f27;--st:#3a2408;--sk:#fac775}:root[data-theme=dark] .st-edit{--sc:#85b7eb;--st:#0b2744;--sk:#b5d4f4}:root[data-theme=dark] .st-done{--sc:#97c459;--st:#16300a;--sk:#c0dd97}
+@media(prefers-color-scheme:dark){:root[data-theme=auto] .st-todo{--sc:#ef9f27;--st:#3a2408;--sk:#fac775}:root[data-theme=auto] .st-edit{--sc:#85b7eb;--st:#0b2744;--sk:#b5d4f4}:root[data-theme=auto] .st-done{--sc:#97c459;--st:#16300a;--sk:#c0dd97}}
+.col[class*=st-]{background:color-mix(in srgb,var(--st) 55%,var(--zone));border-top:4px solid var(--sc)}
+.col h3{justify-content:flex-start;align-items:center;padding:4px 4px 0}.col h3 small{margin-left:auto}
+.sic{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--st);color:var(--sc);flex:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 30%,transparent)}
+.stt{display:inline-flex;align-items:center;gap:6px}
+.ssub{margin:0 4px 10px 42px;font-size:13px;color:var(--mut)}
+.ldot{width:8px;height:8px;border-radius:50%;background:var(--sc);display:inline-block;animation:ldot 1.6s ease-in-out infinite}
+@keyframes ldot{50%{opacity:.25;transform:scale(.8)}}
+@media(prefers-reduced-motion:reduce){.ldot{animation:none}}
+.card .acts .nx[data-to=edit]{background:#185fa5;border-color:#185fa5;color:#fff}.card .acts .nx[data-to=done]{background:#3b6d11;border-color:#3b6d11;color:#fff}
+.card .acts .nx[data-to=edit]:hover{background:#0c447c}.card .acts .nx[data-to=done]:hover{background:#27500a}
+.card.isdone .tt::before{content:"✓";color:var(--ok,#3b6d11);font-weight:800;margin-right:6px}:root[data-theme=dark] .card.isdone .tt::before{color:#97c459}
+.card.isdone .tt{color:color-mix(in srgb,var(--ink) 78%,var(--mut))}
+.nsh{display:none}@media(max-width:600px){.nlg{display:none}.nsh{display:inline}}
+.flow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.fl{min-height:34px;padding:0 14px;border-radius:99px;background:var(--st);color:var(--sk);border:1px solid color-mix(in srgb,var(--sc) 35%,transparent);font-size:14px;font-weight:600}
+.fl b{font-weight:800;margin-right:2px}.fa{color:var(--mut)}
+@media(min-width:861px){.flow{display:none}}
 @container (max-width:500px){.card .nx[data-to=edit] .nxl,.card .nx[data-to=done] .nxl{display:none}.card .acts .nx{min-width:38px}}
 @container (max-width:560px){.card{gap:6px}.card .d{flex-basis:3em}.card .cn{flex-basis:5em}}
 @container (max-width:440px){.card .cn{flex-basis:4.2em}}
@@ -407,6 +428,7 @@ nav a svg{display:none}
     <div class="wfp" id="wfp" hidden></div>
     <div class="wfsum" id="wfSum" hidden></div>
     <div class="sync" id="pkgLine" hidden></div>
+    <div class="flow" id="flow"></div>
     <div class="board" id="board"></div>
     <div class="bar wcsv"><button type="button" id="csvW">Download this list for Excel</button></div>
     <div id="selBar" hidden><b id="selN">0 selected</b><select id="selTo" aria-label="Move selected to"></select><button type="button" class="pri" id="selMove">Move</button><button type="button" id="selDel">Delete</button><button type="button" id="selCancel">Cancel</button></div>
@@ -757,6 +779,8 @@ const col=c=>/^#[0-9a-f]{3,8}$/i.test(c||'')?c:'#8a8f99';
 const TYPES=[['reel','Reel'],['long','Long video'],['post','Post'],['other','Other']];
 const TL=Object.fromEntries(TYPES);
 const ST=[['todo','To do'],['edit','Editing'],['done','Done']];
+const STI={todo: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>', edit: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg>', done: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 10"/></svg>'};
+const SSUB={todo:'Not started yet',edit:'Working on it now'};
 const SL={...Object.fromEntries(ST),review:'Editing'};
 const stOf=t=>{const s=t.status||'todo';return s==='review'?'edit':s};
 const pad=n=>String(n).padStart(2,'0');
@@ -896,14 +920,17 @@ function drawBoard(){
     const rows=shown.map(t=>{const c=cl(t.client),late=!isDone(t)&&t.due&&t.due<today,dueT=!isDone(t)&&t.due===today;
       const p=pkgFor(c,String(t.date||'').slice(0,7)),price=p&&(p.types&&p.types.length?p.types:['reel']).includes(t.type||'reel')?'Package':rs(t.price);
       const tip=[t.title,c.name,TL[t.type]||t.type,'Date '+dShort(t.date),t.due&&!isDone(t)?'Due '+dShort(t.due):'',+t.rev?'Changes '+(+t.rev):'',t.dur,t.note].filter(Boolean).join(' · ');
-      return `<div class="card${late?' late':''}${S.sel.has(t.id)?' sel':''}" data-card="${esc(t.id)}" style="--c:${col(c.color)}" title="${esc(tip)}">
+      return `<div class="card${late?' late':''}${isDone(t)?' isdone':''}${S.sel.has(t.id)?' sel':''}" data-card="${esc(t.id)}" style="--c:${col(c.color)}" title="${esc(tip)}">
       <label class="pick"><input type="checkbox" data-pick="${esc(t.id)}" aria-label="Select ${esc(t.title)}"${S.sel.has(t.id)?' checked':''}></label>
       <span class="d${late||dueT?' due-tag':''}">${late?'Late':dueT?'Today':esc(dShort(t.date))}</span><span class="cn">${esc(c.name)}</span><span class="tt">${esc(t.title)}</span><b class="pr">${esc(price)}</b>
-      <span class="acts">${nxt?`<button class="nx" data-nx="${esc(t.id)}" data-to="${nxt[0]}" aria-label="Move to ${esc(nxt[1])}"><span class="nxl">${esc(nxt[1])} </span>→</button>`:`<button class="nx" data-nx="${esc(t.id)}" data-to="todo" aria-label="Reopen"><span class="nxl">Reopen</span><span class="nxi" aria-hidden="true">↺</span></button>`}<button data-ed="${esc(t.id)}" aria-label="Edit"><span class="nxl">Edit</span><span class="nxi" aria-hidden="true">✎</span></button></span></div>`}).join('');
+      <span class="acts">${nxt?`<button class="nx" data-nx="${esc(t.id)}" data-to="${nxt[0]}" aria-label="Move to ${esc(nxt[1])}">${nxt[0]==='done'?'<span class="nxl"><span class="nlg">Mark done</span><span class="nsh">Done</span> </span>✓':'<span class="nxl"><span class="nlg">Start editing</span><span class="nsh">Start</span> </span>→'}</button>`:`<button class="nx" data-nx="${esc(t.id)}" data-to="todo" aria-label="Reopen"><span class="nxl">Reopen</span><span class="nxi" aria-hidden="true">↺</span></button>`}<button data-ed="${esc(t.id)}" aria-label="Edit"><span class="nxl">Edit</span><span class="nxi" aria-hidden="true">✎</span></button></span></div>`}).join('');
     const more=items.length>lim?`<button type="button" class="more" data-more="${k}">Show more (${items.length-lim} left)</button>`:'';
     const head=k==='done'?(W.dm==='m'?`${items.length} in ${esc(mName(month).split(' ')[0])}`:`${items.length} done`):`${items.length} · ${esc(rs(sum(items,t=>inPkgT(t)?0:t.price)))}${items.some(inPkgT)?' + package':''}`;
-    return `<div class="col"><h3>${esc(l)}<small>${head}</small></h3>${rows||`<div class="empty">${wfN()?'Nothing matches the filters.':k==='todo'?'Nothing waiting. Add work above.':'Nothing here.'}</div>`}${more}</div>`;
+    const sub=k==='done'?(W.dm==='m'?`Delivered in ${mName(month).split(' ')[0]}`:'Delivered'):SSUB[k];
+    const empty=wfN()?'Nothing matches the filters.':k==='todo'?'Nothing waiting. Add work above.':k==='edit'?'Nothing in editing. Tap Start editing on a To do item.':`Nothing delivered yet${W.dm==='m'?' in '+esc(mName(month).split(' ')[0]):''}.`;
+    return `<div class="col st-${k}" data-col="${k}"><h3><span class="sic">${STI[k]}</span><span class="stt">${esc(l)}${k==='edit'&&items.length?'<i class="ldot" aria-hidden="true"></i>':''}</span><small>${head}</small></h3><p class="ssub">${esc(sub)}</p>${rows||`<div class="empty">${empty}</div>`}${more}</div>`;
   }).join('');
+  $('#flow').innerHTML=ST.filter(([k])=>!W.st.length||W.st.includes(k)).map(([k,l])=>`<button type="button" class="fl st-${k}" data-flow="${k}"><b>${wItems(k).length}</b> ${esc(l.toLowerCase())}</button>`).join('<span class="fa" aria-hidden="true">→</span>');
 }
 
 /* ---------- payments ---------- */
@@ -1343,6 +1370,7 @@ $('#vWork').addEventListener('click',async e=>{
     const x={client:t.client,title:nextTitle(t.title),type:t.type,price:t.price,date:today,due:'',rev:0,status:'todo',dur:'',note:'',created:Date.now()};
     try{const r=await db.collection('tasks').add(x);toast('Added: '+x.title,()=>r.delete().catch(fail))}catch(err){fail(err)}return}
   if('chmore' in b.dataset){S.chMore=!S.chMore;drawWork();return}
+  if(b.dataset.flow){const c=document.querySelector(`#board [data-col="${b.dataset.flow}"]`);if(c)c.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(b.dataset.cf){S.cf=b.dataset.cf;drawWork();return}
   if(b.dataset.more){S.more[b.dataset.more]=(S.more[b.dataset.more]||5)+10;drawBoard();return}
   if(b.dataset.nx&&db){
@@ -1782,7 +1810,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=70;window.ED_APP_V=APP_V;
+const APP_V=72;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

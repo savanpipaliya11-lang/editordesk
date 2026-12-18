@@ -86,9 +86,14 @@ main{max-width:2200px;margin:auto;padding-block:16px 70px}
 .fig .big{font-size:clamp(26px,3.4vw,38px);margin-top:6px}
 .fig small{display:block;font-size:12px;color:var(--mut);margin-top:4px;line-height:1.35}
 .due{color:var(--due)}.ok{color:var(--ok)}
-.add{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;margin-top:14px;padding:14px;background:var(--zone);border-radius:12px}
-.add .t,.add .lk{grid-column:span 2}
-@media(max-width:880px){.add{grid-template-columns:1fr 1fr}.add .t,.add .lk,.add button{grid-column:1/-1}}
+.add{position:relative;display:grid;grid-template-columns:minmax(8.6em,.8fr) minmax(9em,1.3fr) minmax(9em,2fr) minmax(6em,.8fr) minmax(4.6em,.6fr) minmax(6.5em,1.3fr) auto;gap:10px;align-items:end;margin-top:22px;padding:20px 14px 12px;background:var(--zone);border:2px solid var(--co);border-radius:14px;box-shadow:0 6px 22px #1240e022}
+.add::before{content:"Add new work";position:absolute;top:-12px;left:14px;background:var(--co);color:#fff;font-size:13px;font-weight:700;padding:3px 12px;border-radius:99px}
+.add .sv{padding:0 20px;white-space:nowrap}
+.add .amore{grid-column:1/-1;justify-self:start;min-height:34px;border:0;background:none;color:var(--co);padding:0 2px;font-size:14px;font-weight:600}
+:root[data-theme=dark] .add .amore{color:#8fa8ff}
+.add .aextra{grid-column:1/-1;display:grid;grid-template-columns:minmax(8.6em,.9fr) minmax(0,4fr);gap:10px}.add .aextra[hidden]{display:none}
+@media(min-width:881px) and (max-width:1099px){.add{grid-template-columns:repeat(4,minmax(0,1fr))}.add .t{grid-column:span 2}}
+@media(max-width:880px){.add{grid-template-columns:1fr 1fr}.add .t,.add .nt,.add .sv{grid-column:1/-1}.add .sv{order:5}.add .aextra{grid-template-columns:1fr}}
 #addOpen{display:none}
 @media(max-width:880px){#addOpen{display:flex;width:100%;justify-content:center;align-items:center;min-height:50px;font-size:17px;margin:12px 0 0}#vWork.shut #addf{display:none}}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px;align-items:center}
@@ -314,14 +319,15 @@ select{text-overflow:ellipsis}
   <section id="vWork" class="shut">
     <button type="button" class="pri" id="addOpen" aria-expanded="false">+ Add work</button>
     <form class="add" id="addf">
+      <label>Date<input id="aDate" type="date"></label>
       <label>Client<select id="aClient"></select></label>
       <label class="t">Work title<input id="aTitle" placeholder="e.g. 21 Testimonial reel" autocomplete="off" required></label>
       <label>Type<select id="aType"></select></label>
       <label>Price ₹<input id="aPrice" type="number" inputmode="numeric" min="0" step="1"></label>
-      <label>Date<input id="aDate" type="date"></label>
-      <label>Deadline<input id="aDue" type="date"></label>
-      <label class="lk">Delivery link (optional)<input id="aLink" type="text" inputmode="url" placeholder="Drive or WeTransfer link" autocomplete="off"></label>
-      <button class="pri" type="submit">Add work</button>
+      <label class="nt">Note<input id="aNote" placeholder="Optional" autocomplete="off" maxlength="300"></label>
+      <button class="pri sv" type="submit">Add work</button>
+      <button type="button" class="amore" id="aMore" aria-expanded="false" aria-controls="aExtra">+ Deadline and delivery link</button>
+      <div class="aextra" id="aExtra" hidden><label>Deadline<input id="aDue" type="date"></label><label class="lk">Delivery link (optional)<input id="aLink" type="text" inputmode="url" placeholder="Drive or WeTransfer link" autocomplete="off"></label></div>
     </form>
     <div class="bar" id="chips"></div>
     <div class="wfp" id="wfp" hidden></div>
@@ -1197,15 +1203,18 @@ $('#aPrice').oninput=()=>{touched=true};
 
 $('#addf').onsubmit=async e=>{
   e.preventDefault();if(!db)return toast('Sign in to Claude to save');
-  const t={client:$('#aClient').value,title:$('#aTitle').value.trim(),type:$('#aType').value,price:+$('#aPrice').value||0,date:$('#aDate').value||today,due:$('#aDue').value||'',rev:0,status:'todo',dur:'',note:'',created:Date.now()};
+  const t={client:$('#aClient').value,title:$('#aTitle').value.trim(),type:$('#aType').value,price:+$('#aPrice').value||0,date:$('#aDate').value||today,due:$('#aDue').value||'',rev:0,status:'todo',dur:'',note:$('#aNote').value.trim(),created:Date.now()};
   const lk=fixLink($('#aLink').value);if(lk)t.link=lk;
   if(!t.client||!t.title)return;
-  $('#aTitle').value='';$('#aDue').value='';$('#aLink').value='';touched=false;autoPrice();$('#aTitle').focus();
+  $('#aTitle').value='';$('#aNote').value='';$('#aDue').value='';$('#aLink').value='';touched=false;autoPrice();$('#aTitle').focus();
   try{await db.collection('tasks').add(t);toast('Added: '+t.title)}catch(err){fail(err)}
 };
 
 const fixLink=v=>{v=String(v||'').trim();if(!v)return '';if(!/^[a-z][a-z0-9+.-]*:/i.test(v))v='https://'+v;return /^https?:\/\//i.test(v)?v.slice(0,500):''};
 const nextTitle=t=>{const m=String(t).match(/^(.*?)(\d+)(\D*)$/);if(!m)return t;const n=String(+m[2]+1).padStart(m[2].length,'0');return m[1]+n+m[3]};
+function aMoreSet(on){$('#aExtra').hidden=!on;$('#aMore').setAttribute('aria-expanded',String(on));$('#aMore').textContent=on?'− Hide deadline and delivery link':'+ Deadline and delivery link'}
+aMoreSet((()=>{try{return localStorage.getItem('ed-amore')==='1'}catch{return false}})());
+$('#aMore').onclick=()=>{const on=$('#aExtra').hidden;aMoreSet(on);try{localStorage.setItem('ed-amore',on?'1':'0')}catch{}if(on)$('#aDue').focus()};
 $('#addOpen').onclick=()=>{const open=$('#vWork').classList.toggle('shut')===false;$('#addOpen').setAttribute('aria-expanded',String(open));$('#addOpen').textContent=open?'Close':'+ Add work';if(open)$('#aTitle').focus()};
 function selSync(){$('#selBar').hidden=!S.selOn;$('#selN').textContent=`${S.sel.size} selected`;$('#selMove').disabled=$('#selDel').disabled=!S.sel.size}
 $('#selTo').innerHTML=opts(ST,'done');
@@ -1647,7 +1656,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=52;window.ED_APP_V=APP_V;
+const APP_V=54;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

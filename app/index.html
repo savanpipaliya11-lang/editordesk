@@ -212,6 +212,30 @@ select{text-overflow:ellipsis}
 @media(max-width:560px){nav{overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{flex:1 0 auto;padding:0 7px;font-size:14.5px}}
 @media(min-width:561px) and (max-width:1099px){nav{order:10;flex:1 1 calc(100% - 62px)}.gear{order:11}}
 #vSet{max-width:880px}
+/* v62 header extras: other-month warning, tab badges, month hidden where unused, saved sign, theme switch */
+header.othm .mon .mlbl{background:#ff9a5c;color:#1a1206;border-color:#ff9a5c}
+#othBar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:8px calc(-1*max(4vw,16px)) -8px;padding:6px 12px;background:#ff9a5c;color:#1a1206;font-weight:600;font-size:15px}
+#othBar[hidden]{display:none}#othGo{min-height:32px;padding:0 12px;background:#1a1206;color:#fff;border:0;border-radius:8px;font-weight:600;font-size:14px}
+@media(max-width:880px){body[data-v=money] header .mon,body[data-v=settings] header .mon{display:none}}
+@media(min-width:881px){body[data-v=money] header .mon,body[data-v=settings] header .mon{visibility:hidden}}
+body[data-v=money] #othBar,body[data-v=settings] #othBar{display:none}
+nav a{position:relative}
+.bdg{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:99px;background:#e5322d;color:#fff;font-size:12px;font-weight:700;line-height:1}
+.bdg.dot{min-width:9px;width:9px;height:9px;padding:0;background:#ff9a5c;box-shadow:0 0 0 2px var(--co)}
+.bdg[hidden]{display:none}
+.cloud{display:inline-flex;align-items:center;gap:5px;color:#ffffffc8;font-size:13px;font-weight:600;white-space:nowrap}
+.cloud.warn{color:#1a1206;background:#ff9a5c;border-radius:99px;padding:3px 10px 3px 7px}
+.cloud.ok .cl{display:none}.cloud:not(.ok) .ck{display:none}
+.hbtn{color:#fff;background:transparent;border:1px solid #ffffff80;min-width:44px;min-height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:8px}
+.hbtn:hover,.gear:hover{background:#ffffff1f}
+.hbtn .moon{display:none}:root[data-theme=dark] .hbtn .sun{display:none}:root[data-theme=dark] .hbtn .moon{display:inline-flex}
+@media(min-width:881px){header .hrow .cloud{order:3}header .hrow #instBtn,header .hrow .demoCta{order:3}header .hrow #thBtn{order:4}header .hrow .gear{order:5}}
+@media(max-width:880px){header .hrow .cloud{order:2}header .hrow #thBtn{order:3;min-width:40px;min-height:40px}header .hrow .gear{order:4}
+  .bdg{position:absolute;top:2px;left:calc(50% + 6px);margin:0;min-width:18px;height:18px;font-size:11px;padding:0 5px;box-shadow:0 0 0 2px var(--card)}
+  .bdg.dot{top:5px;left:calc(50% + 10px);box-shadow:0 0 0 2px var(--card)}
+  #othBar{font-size:14px}}
+#othBar .osh{display:none}
+@media(max-width:560px){#othBar{flex-wrap:nowrap;gap:10px}#othBar .olg{display:none}#othBar .osh{display:inline}#othGo{min-height:30px;padding:0 10px;font-size:13px;white-space:nowrap}header .hrow #thBtn{display:none}.cloud.ok{display:none}.cloud .cl{font-size:12px}}
 /* v61: Download app is a quiet outline, not orange */
 #instBtn{background:transparent!important;border:1px solid #ffffff80!important;color:#fff!important;font-weight:600}
 #instBtn:hover{background:#ffffff1f!important}
@@ -334,8 +358,8 @@ nav a svg{display:none}
   <div class="mon"><button id="mPrev" aria-label="Previous month">‹</button><button type="button" id="mLbl" class="mlbl" aria-haspopup="dialog" title="Pick any month"></button><button id="mNext" aria-label="Next month">›</button></div>
   <button id="instBtn" style="background:#ff9a5c;border-color:#ff9a5c;color:#1a1206">Download app</button>
   <span id="acct" hidden><span id="who"></span><button id="logout">Log out</button></span>
-  <nav aria-label="Main"><a href="#work" data-v="work"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"/></svg><span>Work</span></a><a href="#clients" data-v="clients"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.7 3 2.4 3.5 5.2"/></svg><span>Clients</span></a><a href="#payments" data-v="payments"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M15.5 15h2.5"/></svg><span>Payments</span></a><a href="#money" data-v="money"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M12 20V8M19 20V4"/></svg><span>Accounts</span></a></nav><a href="#settings" class="gear" data-v="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
-</div></header>
+  <nav aria-label="Main"><a href="#work" data-v="work"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"/></svg><span>Work</span></a><a href="#clients" data-v="clients"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.7 3 2.4 3.5 5.2"/></svg><span>Clients</span></a><a href="#payments" data-v="payments"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M15.5 15h2.5"/></svg><span>Payments</span></a><a href="#money" data-v="money"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M12 20V8M19 20V4"/></svg><span>Accounts</span></a></nav><span id="cloud" class="cloud ok" role="status" title="All changes saved to your account"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.8 3.8 0 0 1 17.5 18z"/><path class="ck" d="M9.5 13.2l1.8 1.8 3.4-3.6"/></svg><span class="cl">Saved</span></span><button type="button" id="thBtn" class="hbtn" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="sun"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="moon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span></button><a href="#settings" class="gear" data-v="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
+</div><div id="othBar" hidden><span id="othTxt"></span><button type="button" id="othGo"></button></div></header>
 
 <main class="pad">
   <div id="syncBar" class="sync" role="status" hidden></div>
@@ -605,7 +629,7 @@ function makeDb(){
       t.textContent=`${n} change${n>1?'s':''} not uploaded to your account yet. ${n>1?'They are':'It is'} kept safe on this device and will upload by ${n>1?'themselves':'itself'} when the connection is back. Don't log out or clear browser data until then.`;
       const go=document.createElement('button');go.type='button';go.textContent='Try now';go.onclick=()=>{go.disabled=true;go.textContent='Trying…';flush()};b.append(t,go);b.hidden=false}
     else if(offline){b.className='sync';b.textContent='No connection to the server right now. Showing your last saved copy. Any changes you make are kept on this device.';b.hidden=false}
-    else b.hidden=true}
+    else b.hidden=true;window.edCloud&&edCloud(n,offline)}
   function queue(o){outbox=outbox.filter(x=>!(x.c===o.c&&x.id===o.id));outbox.push(o);saveOb()}
   async function flush(){if(flushing)return;flushing=true;try{while(outbox.length){const o=outbox[0];
       try{if(o.op==='put')await put(o.c,o.id,o.data);else await del(o.c,o.id);outbox.shift();offline=false;saveOb()}
@@ -765,7 +789,17 @@ function toast(msg,undo,ms){
 const fail=e=>(!/free_limit/.test(e&&e.message||'')&&e&&window.edReport&&edReport('Save failed: '+(e.code||'')+' '+(e.message||''),'fail()'),/free_limit/.test(e&&e.message||''))?openPro(`The Free plan has up to ${PRO.freeClients} clients.`):toast('Could not save: '+(e&&e.code==='quota_exceeded'?'storage is full':'please try again'));
 
 /* ---------- figures ---------- */
-function drawFigs(){
+function hdrBdg(v,txt,title){const a=document.querySelector(`nav a[data-v="${v}"]`);if(!a)return;let b=a.querySelector('.bdg');
+  if(!b){b=document.createElement('b');b.className='bdg';a.appendChild(b)}
+  b.hidden=txt==null;b.classList.toggle('dot',txt==='');b.textContent=txt||'';b.title=title||'';
+  const nm=a.querySelector('span').textContent;a.setAttribute('aria-label',txt==null?nm:`${nm}, ${title}`)}
+function hdrDraw(){
+  const cur=today.slice(0,7),oth=month!==cur;document.querySelector('header').classList.toggle('othm',oth);$('#othBar').hidden=!oth;
+  if(oth){const ml=m=>new Date(+m.slice(0,4),+m.slice(5,7)-1,1);$('#othTxt').innerHTML=`<span class="olg">You're looking at ${mName(month)}</span><span class="osh">Viewing ${ml(month).toLocaleString('en-IN',{month:'short'})} ${month.slice(0,4)}</span>`;$('#othGo').textContent=`Back to ${ml(cur).toLocaleString('en-IN',{month:'long'})}`}
+  const late=S.tasks.filter(t=>!isDone(t)&&t.due&&t.due<today).length;hdrBdg('work',late?String(late):null,`${late} late`);
+  const ow=owedAll();hdrBdg('payments',ow>0?'':null,`${rs(ow)} pending`);
+}
+function drawFigs(){hdrDraw();
   const R=location.hash.slice(1)==='payments'?mRange():{from:month,to:month,label:mName(month),one:true,all:false};
   const earned=workIn(R);
   const recv=sum(S.pays.filter(p=>inPer(R,p.forMonth)),p=>p.amount);
@@ -961,16 +995,17 @@ S.mp=(()=>{try{const v=localStorage.getItem('ed-mper');return MPER.some(([k])=>k
 S.mc=(()=>{try{const v=JSON.parse(localStorage.getItem('ed-mcus')||'{}');return /^\d{4}-\d\d$/.test(v.from)&&/^\d{4}-\d\d$/.test(v.to)?v:{}}catch{return {}}})();
 const fyS=m=>{const y=+m.slice(0,4);return (+m.slice(5,7)>=4?y:y-1)+'-04'};
 const fyLbl=f=>{const y=+f.slice(0,4);return `FY ${y}-${String(y+1).slice(2)} (Apr ${y} – Mar ${y+1})`};
+const mBase=()=>location.hash.slice(1)==='money'?today.slice(0,7):month;
 function mRange(){
   const k=S.mp;
   if(k==='l'){const ds=[...S.pays.map(p=>p.date),...S.money.map(e=>e.date)].map(d=>String(d||'').slice(0,7)).filter(d=>/^\d{4}-\d\d$/.test(d)).sort();
     const lbl=ds.length?`all time (${spanLbl(ds[0],ds[ds.length-1])})`:'all time';return {from:'0000-00',to:'9999-99',label:lbl,short:'all time',one:false,all:true}}
-  let from=month,to=month,label='',short='';
-  if(k==='lm')from=to=ymAdd(month,-1);
-  else if(k==='q'){from=ymAdd(month,-((+month.slice(5,7)-1)%3));to=ymAdd(from,2)}
-  else if(k==='3'||k==='6'||k==='y')from=ymAdd(month,1-{'3':3,'6':6,y:12}[k]);
-  else if(k==='fy'||k==='lfy'){from=fyS(month);if(k==='lfy')from=ymAdd(from,-12);to=ymAdd(from,11);label=fyLbl(from);short=label.split(' (')[0]}
-  else if(k==='c'){from=S.mc.from||month;to=S.mc.to||month;if(from>to)[from,to]=[to,from]}
+  const bm=mBase();let from=bm,to=bm,label='',short='';
+  if(k==='lm')from=to=ymAdd(bm,-1);
+  else if(k==='q'){from=ymAdd(bm,-((+bm.slice(5,7)-1)%3));to=ymAdd(from,2)}
+  else if(k==='3'||k==='6'||k==='y')from=ymAdd(bm,1-{'3':3,'6':6,y:12}[k]);
+  else if(k==='fy'||k==='lfy'){from=fyS(bm);if(k==='lfy')from=ymAdd(from,-12);to=ymAdd(from,11);label=fyLbl(from);short=label.split(' (')[0]}
+  else if(k==='c'){from=S.mc.from||bm;to=S.mc.to||bm;if(from>to)[from,to]=[to,from]}
   label=label||(from===to?mName(from):spanLbl(from,to));
   return {from,to,label,short:short||label,one:from===to,all:false};
 }
@@ -986,7 +1021,7 @@ function perUI(){const R=mRange();
 const setHtml=(el,h)=>{if(el&&el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}};
 function perRedraw(){try{localStorage.setItem('ed-mper',S.mp);localStorage.setItem('ed-mcus',JSON.stringify(S.mc))}catch{}drawFigs();drawPay();drawMoney()}
 document.addEventListener('change',e=>{const t=e.target;if(!t.matches)return;
-  if(t.matches('[data-per]')){S.mp=t.value;if(S.mp==='c'&&!(S.mc.from&&S.mc.to))S.mc={from:ymAdd(month,-2),to:month};perRedraw();
+  if(t.matches('[data-per]')){S.mp=t.value;if(S.mp==='c'&&!(S.mc.from&&S.mc.to))S.mc={from:ymAdd(mBase(),-2),to:mBase()};perRedraw();
     if(S.mp==='c'){const box=t.closest('.bar'),i=box&&box.querySelector('[data-pc=from]');if(i)i.focus()}}
   else if(t.matches('[data-pc]')&&/^\d{4}-\d\d$/.test(t.value)){S.mc={...S.mc,[t.dataset.pc]:t.value};const k=t.dataset.pc,box=t.closest('.bar');perRedraw();const i=box&&box.querySelector(`[data-pc=${k}]`);if(i)i.focus()}
 });
@@ -1182,6 +1217,7 @@ function route(){
   $('#vWork').hidden=v!=='work';$('#vPay').hidden=v!=='payments';$('#vMoney').hidden=v!=='money';$('#vCli').hidden=v!=='clients';$('#vStudio').hidden=v!=='studio';$('#vSet').hidden=v!=='settings';$('#figs').hidden=v==='money'||v==='work'||v==='studio'||v==='settings';$('#pper').hidden=v!=='payments';drawFigs();document.body.classList.toggle('onwork',v==='work');if(v!=='work'&&!$('#chat').hidden)chatOpen(false);
   if(v==='studio'){localStorage.setItem('edStudioOn','1');openStudio($('#vStudio'),'full')}else if(studio&&!(v==='work'&&studioRoot&&studioRoot.parentNode===$('#wsHost')&&wsSeen))studio.pause();
   wsSync();if(v==='work')studioWarm();if(v==='money')setTimeout(yearChart,0);
+  document.body.dataset.v=v;
   document.querySelectorAll('nav a,a.gear').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 }
 addEventListener('hashchange',route);
@@ -1308,6 +1344,11 @@ function mjDraw(){$('#mjY').textContent=mjY;const cur=today.slice(0,7);
 $('#mLbl').onclick=()=>{mjY=+month.slice(0,4);mjDraw();$('#mjdlg').showModal();const b=$(`[data-mj="${month}"]`);if(b)b.focus()};
 $('#mjPrev').onclick=()=>{mjY--;mjDraw()};$('#mjNext').onclick=()=>{mjY++;mjDraw()};
 $('#mjG').onclick=e=>{const b=e.target.closest('[data-mj]');if(!b)return;month=b.dataset.mj;$('#mjdlg').close();drawAll()};
+window.edCloud=(n,off)=>{const c=$('#cloud');if(!c)return;off=off||!navigator.onLine;const ok=!n&&!off;c.className='cloud '+(ok?'ok':'warn');
+  c.querySelector('.cl').textContent=off?'Offline':n?'Saving…':'Saved';
+  c.title=ok?'All changes saved to your account':off?'No internet. Your changes are kept on this device and upload when you are back online.':`${n} change${n>1?'s':''} waiting to upload`};
+addEventListener('offline',()=>edCloud(0,true));addEventListener('online',()=>edCloud(0,false));
+$('#othGo').onclick=()=>{month=today.slice(0,7);drawAll()};
 $('#mjNow').onclick=()=>{month=today.slice(0,7);$('#mjdlg').close();drawAll()};
 
 function openEdit(id){
@@ -1404,7 +1445,10 @@ $('#eDel').onclick=async()=>{
   const e=S.money.find(x=>x.id===mEdit);$('#mdlg').close();if(!e||!db)return;const {id,...data}=e;
   try{await db.doc('money/'+id).delete();toast('Deleted: '+catLabel(e.cat)+' '+rs(e.amount),()=>db.doc('money/'+id).set(data).catch(fail))}catch(err){fail(err)}
 };
-function thDraw(){const t=document.documentElement.dataset.theme||'light';document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===t)))}
+const thDark=()=>{const t=document.documentElement.dataset.theme;return t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)};
+function thDraw(){const t=document.documentElement.dataset.theme||'light';document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===t)));
+  const d=thDark(),b=$('#thBtn');if(b){const l=d?'Switch to light mode':'Switch to dark mode';b.setAttribute('aria-label',l);b.title=l;b.classList.toggle('isdark',d)}}
+$('#thBtn').onclick=()=>{const t=thDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('ed-theme',t)}catch{}thDraw()};
 document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{document.documentElement.dataset.theme=b.dataset.th;try{localStorage.setItem('ed-theme',b.dataset.th)}catch{}thDraw()});thDraw();
 $('#csvM').onclick=()=>{const R=mRange();moneyCsv(R.from+'-01',R.to+'-31',R.all?'editordesk-money-all.csv':R.one?`editordesk-money-${R.from}.csv`:`editordesk-money-${R.from}-to-${R.to}.csv`,R.label)};
 $('#csvY').onclick=()=>{const [f,t,l]=fyOf(month);moneyCsv(f,t,`editordesk-money-${l}.csv`,'this financial year')};
@@ -1688,7 +1732,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=61;window.ED_APP_V=APP_V;
+const APP_V=64;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

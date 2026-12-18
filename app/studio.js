@@ -496,7 +496,7 @@ export function mount(root,api){
 
   function fitHeight(){
     if(emb)return;
-    const r=wrap.getBoundingClientRect(),z=(r.height/wrap.offsetHeight)||1;const h=Math.max(420,(innerHeight-(r.top+scrollY)-14)/z);if(Math.abs(wrap.clientHeight-h)>2)wrap.style.height=h+'px';
+    const r=wrap.getBoundingClientRect(),z=(r.height/wrap.offsetHeight)||1;const h=Math.max(420,(innerHeight-(r.top+scrollY)-14-(parseFloat(getComputedStyle(document.body).paddingBottom)||0))/z);if(Math.abs(wrap.clientHeight-h)>2)wrap.style.height=h+'px';
   }
   addEventListener('resize',fitHeight);
   const wide=()=>camera&&camera.aspect>=1;

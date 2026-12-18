@@ -201,6 +201,14 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
 [hidden]{display:none!important}
 @media(min-width:1100px){body{zoom:1.2}}
 @media(min-width:1700px){body{zoom:1.35}}
+/* v50 UI fixes */
+.fig span{display:block;line-height:1.35}
+select{text-overflow:ellipsis}
+@media(max-width:560px){nav{overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{flex:1 0 auto;padding:0 7px;font-size:14.5px}}
+@media(min-width:561px) and (max-width:1099px){nav{order:10;flex:1 1 calc(100% - 62px)}.gear{order:11}}
+#vSet{max-width:880px}
+#vSet h2:not(.sett){font-size:21px;margin:26px 0 10px}
+@media(min-width:881px){body.scrolled #chatFab{width:56px;height:56px;padding:0;justify-content:center}body.scrolled #chatFab .cl{display:none}}
 .scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}.stack td:empty{display:none}td.n{text-align:start}}
 #auth{position:fixed;inset:0;z-index:20;background:var(--co);display:grid;place-items:center;padding:16px;overflow:auto}
@@ -1385,7 +1393,7 @@ function chatHello(){if(chatLog.childElementCount)return;
   const cs=clients().map(c=>c.name),a=cs[0]||'Sunrise Clinic',b=cs[1]||a;
   say2(`Hi! Type your work and I will add it for you.<span class="ex">e.g. 3 reels ${esc(a)} 500, 1 long video ${esc(b)} 2500 due 20 dec</span>`+'<span class="ex">Add "done" or "editing" to put it straight in that list.</span>')}
 function chatOpen(on){$('#chat').hidden=!on;if(on){const n=(clients()[0]||{}).name;if(n)$('#qText').placeholder=`e.g. 3 reels ${n} 500`}$('#chatFab').setAttribute('aria-expanded',String(on));if(on){chatHello();setTimeout(()=>$('#qText').focus(),30)}else $('#chatFab').focus()}
-$('#chatFab').onclick=()=>chatOpen(true);$('#chatX').onclick=()=>chatOpen(false);
+$('#chatFab').onclick=()=>chatOpen(true);addEventListener('scroll',()=>document.body.classList.toggle('scrolled',scrollY>120),{passive:true});$('#chatX').onclick=()=>chatOpen(false);
 $('#chat').addEventListener('keydown',e=>{if(e.key==='Escape')chatOpen(false)});
 function drawCard(id){const c=qCards[id],el=c.el;
   if(c.done){el.innerHTML=`✓ Added ${c.done} item${c.done>1?'s':''}. Type more any time.`;return}
@@ -1514,7 +1522,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=49;window.ED_APP_V=APP_V;
+const APP_V=50;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

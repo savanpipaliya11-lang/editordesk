@@ -198,7 +198,7 @@ main{max-width:2200px;margin:auto;padding-block:16px 70px}
 .psec{grid-column:1/-1;margin-top:6px}.psec>summary{cursor:pointer;font-weight:700;color:var(--mut);padding:10px 2px;list-style:none}.psec>summary::before{content:"▸ "}.psec[open]>summary::before{content:"▾ "}.psec>summary::-webkit-details-marker{display:none}
 .psec .pcx{opacity:.85}.pz{color:#c2410c;font-weight:600}:root[data-theme=dark] .pz{color:#ffb380}
 .cpause{display:grid;gap:6px;margin-top:14px;padding:12px;border:1px dashed var(--line);border-radius:10px}.cpause small{color:var(--mut);font-size:14px}
-.cprow{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.cprow label{flex:1 1 160px}
+.pzh{color:var(--mut)!important}.cprow{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.cprow label{flex:1 1 160px}
 @media(max-width:600px){.bar input{max-width:none;margin-left:0}}
 .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
 @media(max-width:1600px){.board{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr}.board .col:nth-child(3){grid-column:2;grid-row:1/span 2}}
@@ -857,9 +857,12 @@ const isDone=t=>t.status==='done';
 /* monthly packages: client.pkgs = [{from:'YYYY-MM',on,amount,count,types}] - a change applies from its month on */
 const PL={reel:'reels',long:'long videos',post:'posts',other:'other items'};
 const ymAdd=(m,k)=>{const [y,mo]=m.split('-').map(Number);const d=new Date(y,mo-1+k,1);return `${d.getFullYear()}-${pad(d.getMonth()+1)}`};
-/* paused clients: client.pausedFrom='YYYY-MM' - hidden from new work from that month, package stops; history stays */
-const act=(c,m)=>!c||!c.pausedFrom||m<c.pausedFrom;
-const pkgFor=(c,m)=>{if(c&&c.pausedFrom&&m>=c.pausedFrom)return null;let p=null;for(const x of ((c&&c.pkgs)||[]).slice().sort((a,b)=>a.from.localeCompare(b.from)))if(x.from<=m)p=x;return p&&p.on?p:null};
+/* paused clients: client.pauses=[{from:'YYYY-MM',to:'YYYY-MM'?}] - paused from 'from' up to (not incl.) 'to'; no 'to' = still paused.
+   In paused months: hidden from new work and the package is not charged. Old work, payments and pending stay. (pausedFrom = older single pause) */
+const pzs=c=>((c&&c.pauses)||[]).concat(c&&c.pausedFrom?[{from:c.pausedFrom}]:[]);
+const act=(c,m)=>!c||!pzs(c).some(p=>m>=p.from&&(!p.to||m<p.to));
+const pzOpen=c=>pzs(c).find(p=>!p.to);
+const pkgFor=(c,m)=>{if(c&&!act(c,m))return null;let p=null;for(const x of ((c&&c.pkgs)||[]).slice().sort((a,b)=>a.from.localeCompare(b.from)))if(x.from<=m)p=x;return p&&p.on?p:null};
 const pkgTxt=p=>`${+p.count} ${(p.types&&p.types.length?p.types:['reel']).map(t=>PL[t]||t).join(' + ')}`;
 function cliMonth(c,m){
   const items=S.tasks.filter(t=>t.client===c.id&&isDone(t)&&String(t.date||'').startsWith(m)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
@@ -1292,7 +1295,7 @@ function drawCli(force){
   const sumTxt=c=>{const p=pkgFor(c,month),r=TYPES.filter(([k])=>(c.rates||{})[k]!=null&&(c.rates||{})[k]!=='').map(([k,l])=>`${l} ${rs(c.rates[k])}`);
     return [p?`Package ${rs(p.amount)} for ${p.count}`:'',...r].filter(Boolean).join(' · ')||'No rates yet'};
   const tm=today.slice(0,7),mL=m=>mName(m);
-  const card=c=>`<details class="pcx" data-cx="${esc(c.id)}" style="--c:${col(c.color)}"${cliOpen.has(c.id)?' open':''}><summary><i class="dot" style="--c:${col(c.color)}"></i><span class="cxn"><b>${esc(c.name)}</b><small>${c.pausedFrom?`<span class="pz">${act(c,tm)?'Pauses from':'Paused from'} ${esc(mL(c.pausedFrom))}</span> · `:''}${esc(sumTxt(c))}</small></span><span class="cxe">Edit</span></summary><form class="pc" data-cid="${esc(c.id)}" style="--c:${col(c.color)}">
+  const card=c=>`<details class="pcx" data-cx="${esc(c.id)}" style="--c:${col(c.color)}"${cliOpen.has(c.id)?' open':''}><summary><i class="dot" style="--c:${col(c.color)}"></i><span class="cxn"><b>${esc(c.name)}</b><small>${pzOpen(c)?`<span class="pz">${act(c,tm)?'Stops from':'Not working since'} ${esc(mL(pzOpen(c).from))}</span> · `:''}${esc(sumTxt(c))}</small></span><span class="cxe">Edit</span></summary><form class="pc" data-cid="${esc(c.id)}" style="--c:${col(c.color)}">
     <div class="two"><label>Name<input name="name" value="${esc(c.name)}" required autocomplete="off"></label><label>Colour<input name="color" type="color" value="${esc(col(c.color))}"></label></div>
     <label>WhatsApp number<input name="phone" type="tel" inputmode="tel" value="${esc(c.phone||'')}" placeholder="e.g. 98765 43210"></label>
     <div class="rates">${TYPES.map(([k,l])=>`<label>${esc(l)} ₹<input name="r_${k}" type="number" min="0" step="1" value="${esc((c.rates||{})[k]??'')}"></label>`).join('')}</div>
@@ -1303,8 +1306,10 @@ function drawCli(force){
       <label>Change starts from<input name="pk_from" type="month" value="${esc(month)}"></label>
       <p class="msub" style="margin:0">The package amount is charged every month. Items beyond the limit are charged at the rates above.</p></div></div>`})()}
     <div class="acts"><button class="pri" type="submit">Save</button></div>
-    ${c.pausedFrom?`<div class="cpause"><b>${act(c,tm)?'Pauses from':'Paused from'} ${esc(mL(c.pausedFrom))}</b><small>Hidden from the Work page and Add work. Old work, payments and pending money stay.</small><button type="button" data-resume="${esc(c.id)}">Make active again</button></div>`
-      :`<div class="cpause"><b>Stopped working with this client?</b><small>Pause hides them from the Work page and Add work, and stops their monthly package. Old work, payments and pending money stay.</small><div class="cprow"><label>Paused from<input type="month" data-pfrom value="${esc(ymAdd(tm,1))}"></label><button type="button" data-pause="${esc(c.id)}">Pause client</button></div></div>`}
+    ${(()=>{const o=pzOpen(c),past=pzs(c).filter(p=>p.to).map(p=>`${mL(p.from)} – ${mL(ymAdd(p.to,-1))}`);
+      const hist=past.length?`<small class="pzh">Paused before: ${esc(past.join(', '))}</small>`:'';
+      return o?`<div class="cpause"><b>${act(c,tm)?'Stops from':'Not working since'} ${esc(mL(o.from))}</b><small>Hidden from the Work page and Add work, and no package is charged in these months. Old work, payments and pending money stay.</small>${hist}<div class="cprow"><label>Working again from<input type="month" data-rfrom value="${esc(o.from>tm?o.from:tm)}"></label><button type="button" class="pri" data-resume="${esc(c.id)}">Make active again</button></div></div>`
+      :`<div class="cpause"><b>Stopped working with this client?</b><small>Pause hides them from the Work page and Add work, and stops their monthly package. Old work, payments and pending money stay. If they come back, open them under Paused clients and tap Make active again.</small>${hist}<div class="cprow"><label>First month with no work<input type="month" data-pfrom value="${esc(ymAdd(tm,1))}"></label><button type="button" data-pause="${esc(c.id)}">Pause client</button></div></div>`})()}
     <button type="button" class="cdel" data-del="${esc(c.id)}">Delete client</button></form></details>`;
   const on=clients().filter(c=>act(c,tm)),off=clients().filter(c=>!act(c,tm));
   $('#clist').innerHTML=(on.map(card).join('')||(off.length?'':'<p class="empty">No clients yet.</p>'))+
@@ -1592,7 +1597,7 @@ $('#clist').addEventListener('submit',async e=>{
    if(on&&(nw.amount<=0||nw.count<1))return toast('Enter the package amount and items per month.');
    const cur=pkgFor(c,from),same=on?(cur&&+cur.amount===nw.amount&&+cur.count===nw.count&&String(cur.types||['reel'])===String(nw.types)):!cur;
    if(!same){pkgs=pkgs.filter(x=>x.from!==from);pkgs.push(nw);pkgs.sort((a,b)=>a.from.localeCompare(b.from));if(!pkgs.some(x=>x.on))pkgs=[]}}
-  const data={name:String(fd.get('name')).trim()||'Client',color:col(fd.get('color')),phone:String(fd.get('phone')||'').trim(),rates,order:c.order??99};if(pkgs.length)data.pkgs=pkgs;if(c.pausedFrom)data.pausedFrom=c.pausedFrom;
+  const data={name:String(fd.get('name')).trim()||'Client',color:col(fd.get('color')),phone:String(fd.get('phone')||'').trim(),rates,order:c.order??99};if(pkgs.length)data.pkgs=pkgs;if(c.pauses)data.pauses=c.pauses;if(c.pausedFrom)data.pausedFrom=c.pausedFrom;
   try{await db.doc('clients/'+id).set(data);document.activeElement?.blur();cliOpen.delete(id);toast('Client saved');drawCli(true)}catch(err){fail(err)}
 });
 /* delete a client: simple yes/no when it has no work or payments, else type the name; 10 s Undo puts everything back */
@@ -1600,8 +1605,11 @@ let delCid=null;
 $('#clist').addEventListener('click',async e=>{const b=e.target.closest('[data-pause],[data-resume]');if(!b||!db)return;e.preventDefault();
   const id=b.dataset.pause||b.dataset.resume,c=S.clients.find(x=>x.id===id);if(!c)return;
   if(b.dataset.pause){const m=(b.closest('form').querySelector('[data-pfrom]').value||today).slice(0,7);
-    try{await db.doc('clients/'+id).update({pausedFrom:m});cliOpen.delete(id);toast(`${c.name} paused from ${mName(m)}`,()=>db.doc('clients/'+id).update({pausedFrom:''}).catch(fail));drawCli(true)}catch(err){fail(err)}}
-  else{try{await db.doc('clients/'+id).update({pausedFrom:''});toast(`${c.name} is active again`);drawCli(true)}catch(err){fail(err)}}});
+    const before={pauses:c.pauses||[],pausedFrom:c.pausedFrom||''};
+    try{await db.doc('clients/'+id).update({pauses:pzs(c).filter(p=>p.to).concat([{from:m}]),pausedFrom:''});cliOpen.delete(id);toast(`${c.name} paused from ${mName(m)}`,()=>db.doc('clients/'+id).update(before).catch(fail));drawCli(true)}catch(err){fail(err)}}
+  else{const m=(b.closest('form').querySelector('[data-rfrom]').value||today).slice(0,7);
+    const ps=pzs(c).map(p=>p.to?p:{from:p.from,to:m}).filter(p=>p.to>p.from);
+    try{await db.doc('clients/'+id).update({pauses:ps,pausedFrom:''});cliOpen.add(id);toast(`${c.name} is active again from ${mName(m)}`);drawCli(true)}catch(err){fail(err)}}});
 $('#clist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;e.preventDefault();
   const id=b.dataset.del,c=S.clients.find(x=>x.id===id);if(!c)return;delCid=id;
   const nt=S.tasks.filter(t=>t.client===id).length,np=S.pays.filter(p=>p.client===id).length,big=nt+np>0;
@@ -1855,7 +1863,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=69;window.ED_APP_V=APP_V;
+const APP_V=70;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

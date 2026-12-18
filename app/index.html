@@ -86,7 +86,7 @@ main{max-width:2200px;margin:auto;padding-block:16px 70px}
 .fig .big{font-size:clamp(26px,3.4vw,38px);margin-top:6px}
 .fig small{display:block;font-size:12px;color:var(--mut);margin-top:4px;line-height:1.35}
 .due{color:var(--due)}.ok{color:var(--ok)}
-.add{position:relative;display:grid;grid-template-columns:minmax(128px,.8fr) minmax(118px,1.3fr) minmax(124px,2fr) minmax(84px,.7fr) minmax(66px,.6fr) minmax(136px,.9fr) minmax(90px,1.2fr) auto;gap:8px;align-items:end;margin-top:22px;padding:20px 14px 12px;background:var(--zone);border:2px solid var(--co);border-radius:14px;box-shadow:0 6px 22px #1240e022}
+.add{position:relative;display:grid;grid-template-columns:minmax(128px,.8fr) minmax(118px,1.3fr) minmax(124px,2fr) minmax(84px,.7fr) minmax(66px,.6fr) minmax(136px,.9fr) minmax(90px,1.2fr) auto;gap:8px;align-items:end;margin-top:22px;padding:20px 14px 12px;background:var(--zone);border:2px solid var(--co);border-radius:14px}
 .add::before{content:"Add new work";position:absolute;top:-12px;left:14px;background:var(--co);color:#fff;font-size:13px;font-weight:700;padding:3px 12px;border-radius:99px}
 .add .sv{padding:0 16px;white-space:nowrap}.add input,.add select{font-size:15px;padding:0 8px}.add input[type=date]{padding:0 6px}
 .add .amore{grid-column:1/-1;justify-self:start;min-height:34px;border:0;background:none;color:var(--co);padding:0 2px;font-size:14px;font-weight:600}
@@ -121,7 +121,7 @@ main{max-width:2200px;margin:auto;padding-block:16px 70px}
 .pzh{color:var(--mut)!important}.cprow{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.cprow label{flex:1 1 160px}
 @media(max-width:600px){.bar input{max-width:none;margin-left:0}}
 .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
-@media(max-width:1600px){.board{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr}.board .col:nth-child(3){grid-column:2;grid-row:1/span 2}}
+@media(max-width:999px){.board{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr}.board .col:nth-child(3){grid-column:2;grid-row:1/span 2}}
 @media(max-width:860px){.board{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.board .col:nth-child(3){grid-column:auto;grid-row:auto}}
 .col{background:var(--zone);border-radius:12px;padding:10px;min-height:150px}
 .col h3{font-size:19px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:4px 4px 10px}
@@ -155,17 +155,44 @@ main{max-width:2200px;margin:auto;padding-block:16px 70px}
 .fl{min-height:34px;padding:0 14px;border-radius:99px;background:var(--st);color:var(--sk);border:1px solid color-mix(in srgb,var(--sc) 35%,transparent);font-size:14px;font-weight:600}
 .fl b{font-weight:800;margin-right:2px}.fa{color:var(--mut)}
 @media(min-width:861px){.flow{display:none}}
-@container (max-width:500px){.card .nx[data-to=edit] .nxl,.card .nx[data-to=done] .nxl{display:none}.card .acts .nx{min-width:38px}}
-@container (max-width:560px){.card{gap:6px}.card .d{flex-basis:3em}.card .cn{flex-basis:5em}}
-@container (max-width:440px){.card .cn{flex-basis:4.2em}}
-@container (max-width:380px){.card .pr{display:none}.card .cn{flex-basis:4em}.card .acts button{min-width:38px;padding:0 6px}.card .acts .nxl{display:none}.card .acts .nxi{display:inline}}
-@container (max-width:480px){
-  .card{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;grid-template-areas:"pk tt tt tt ac" "pk d cn pr ac";column-gap:6px;row-gap:1px;padding:6px 5px 6px 10px}
-  .card .pick{grid-area:pk}.card .tt{grid-area:tt;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3}
-  .card .d{grid-area:d;font-size:12.5px}.card .cn{grid-area:cn;font-size:12.5px}.card .cn::before{content:"· "}
-  .card .pr{grid-area:pr;display:block;font-size:13px}.card .acts{grid-area:ac;align-self:center}
-  .card .acts .nx .nxl{display:inline}.card .acts .nx .nxi{display:none}.card .acts .nx{padding:0 9px}
-  .card .acts [data-ed] .nxl{display:none}.card .acts [data-ed] .nxi{display:inline}}
+/* v73 calmer board: two-line cards, deadline words, hover actions, Today bar, drag and drop, small animations */
+.add{background:var(--card);border:1px solid color-mix(in srgb,var(--co) 45%,var(--line))}
+.col[class*=st-]{background:light-dark(#f7f8fb,#0c1121);border:1px solid var(--line);border-top:4px solid var(--sc)}
+.card{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;grid-template-areas:"pk tt tt tt ac" "pk d cn pr ac";column-gap:8px;row-gap:3px;padding:7px 6px 7px 10px;margin-bottom:6px;transition:box-shadow .15s,transform .15s}
+.card .pick{grid-area:pk}.card .tt{grid-area:tt;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3;font-size:15px}
+.card .d{grid-area:d;font-size:12.5px;align-self:center}.card .cn{grid-area:cn;font-size:12.5px;align-self:center}.card .cn::before{content:"· "}
+.card .pr{grid-area:pr;font-size:13px;align-self:center}.card .acts{grid-area:ac;align-self:center}
+.card .acts .nx .nxl{display:inline}.card .acts .nx .nxi{display:none}.card .acts .nx{padding:0 10px}
+.card .acts [data-ed] .nxl{display:none}.card .acts [data-ed] .nxi{display:inline}.card .acts [data-ed]{min-width:38px;padding:0 6px}
+.card .d.dl{padding:1px 8px;border-radius:99px;font-weight:600;font-size:12px;white-space:nowrap}
+.dl.dlate{background:light-dark(#fcebeb,#3d1517);color:light-dark(#a32d2d,#ff9b93)}.dl.dtoday{background:light-dark(#faeeda,#3a2408);color:light-dark(#854f0b,#fac775)}.dl.dsoon{background:light-dark(#eef0f5,#1c2338);color:var(--mut)}
+.card .d.dl+.cn::before{content:""}
+.nsh{display:none}@container (max-width:420px){.nlg{display:none}.nsh{display:inline}}
+@container (max-width:460px){.card{grid-template-areas:"pk tt tt tt ac" "pk d cn pr pr"}.card .acts{align-self:start}.card .pr{justify-self:end}}
+@media(hover:hover) and (pointer:fine){.card{position:relative}.card:hover{box-shadow:0 4px 14px light-dark(#1b2a5a1f,#0008)}
+  .card .acts{position:relative}
+  .card .acts [data-ed]{position:absolute;right:calc(100% + 4px);top:50%;transform:translateY(-50%);background:var(--card);box-shadow:0 2px 8px light-dark(#1b2a5a26,#0009);opacity:0;pointer-events:none;transition:opacity .15s}
+  .card.isdone .acts{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:flex;gap:4px;padding-left:22px;background:linear-gradient(90deg,transparent,var(--card) 20px);opacity:0;pointer-events:none;transition:opacity .15s}
+  .card.isdone .acts [data-ed]{position:static;transform:none;opacity:1;pointer-events:auto;box-shadow:none}
+  .card:hover .acts [data-ed],.card:focus-within .acts [data-ed],.card.isdone:hover .acts,.card.isdone:focus-within .acts{opacity:1;pointer-events:auto}}
+.card[draggable=true]{cursor:grab}.card.dragging{opacity:.45;transform:rotate(-1.5deg)}
+.drophint{border:2px dashed var(--sc);border-radius:8px;color:var(--sk);background:var(--st);text-align:center;font-size:13px;font-weight:600;padding:12px 8px;margin:0 0 8px}
+.col.dropon{box-shadow:0 0 0 3px color-mix(in srgb,var(--sc) 45%,transparent)}.col.dropon .drophint{border-style:solid}
+@keyframes cin{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes cdone{0%,15%{background:light-dark(#d5ecbd,#24451a);box-shadow:0 0 0 3px #97c45980}100%{background:var(--card);box-shadow:0 0 0 0 #97c45900}}
+.card.justin{animation:cin .35s ease-out}.card.justdone{animation:cin .35s ease-out,cdone 1.6s ease-out}
+@media(prefers-reduced-motion:reduce){.card.justin,.card.justdone{animation:none}.card{transition:none}}
+.today{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:14px}
+.today .tdl{font-weight:700;margin-right:2px}
+.tg{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:99px;border:0;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+button.tg,a.tg{cursor:pointer}button.tg:hover,a.tg:hover{filter:brightness(.95)}
+.tg.tlate{background:light-dark(#fcebeb,#3d1517);color:light-dark(#a32d2d,#ff9b93)}.tg.tdue{background:light-dark(#faeeda,#3a2408);color:light-dark(#854f0b,#fac775)}
+.tg.tpay{background:light-dark(#e6f1fb,#0b2744);color:light-dark(#0c447c,#b5d4f4)}.tg.tok{background:light-dark(#eaf3de,#16300a);color:light-dark(#27500a,#c0dd97)}
+.today .tmw{margin-left:auto;color:var(--mut);white-space:nowrap}.today .tmw b{color:var(--ink)}
+@media(max-width:600px){.today{padding:8px 10px;gap:6px}.today .tmw{display:none}.tg{padding:0 10px;font-size:13.5px}.tools #csvW span{display:none}.tools #csvW{width:44px;padding:0;justify-content:center}}
+@media(max-width:380px){.today .tdl{display:none}}
+@media(max-width:420px){.tools{gap:6px}.tools .chip{padding:0 9px}.tools #q{padding:0 8px}}
+@media(max-width:360px){.flow{gap:5px}.fl{padding:0 10px;font-size:13px}}
 .card.sel{outline:3px solid var(--co);outline-offset:1px}
 .card .pick{display:none}.selon .card .pick{display:flex;align-items:center;flex:none;margin:0;min-height:0}
 .card .pick input{width:22px;height:22px;min-height:22px}
@@ -313,7 +340,6 @@ nav a svg{display:none}
 .wfd{margin-top:8px}.wff{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .wfsum{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--mut);margin:-4px 0 12px}.wfsum b{color:var(--ink)}.wfsum button{min-height:36px;padding:0 12px}
 @media(min-width:861px){.board[data-n="1"]{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.board[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}}
-.wcsv{margin-top:14px}
 .mon .mlbl{width:auto;min-width:8.6em;border-color:transparent;font-weight:700;padding:0 8px}.mon .mlbl::after{content:" ▾";font-size:12px;opacity:.8}.mon .mlbl:hover{border-color:#ffffff70}
 .mjh{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}.mjh b{font-size:22px}.mjh button{width:44px;padding:0}
 .mjg{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mjg button[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}.mjg button.now{border-color:var(--co)}
@@ -410,6 +436,7 @@ nav a svg{display:none}
   <section class="figs" id="figs"></section>
 
   <section id="vWork" class="shut">
+    <div class="today" id="today" hidden></div>
     <button type="button" class="pri" id="addOpen" aria-expanded="false">+ Add work</button>
     <form class="add" id="addf">
       <label>Date<input id="aDate" type="date"></label>
@@ -424,13 +451,12 @@ nav a svg{display:none}
       <div class="aextra" id="aExtra" hidden><label class="lk">Delivery link (optional)<input id="aLink" type="text" inputmode="url" placeholder="Drive or WeTransfer link" autocomplete="off"></label></div>
     </form>
     <div class="bar" id="chips"></div>
-    <div class="tools" id="tools"><input id="q" type="search" placeholder="Search work" aria-label="Search work"><button type="button" class="chip tool" id="wfBtn" aria-expanded="false" aria-controls="wfp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span></button><button type="button" class="chip tool" id="selBtn" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><span>Select</span></button></div>
+    <div class="tools" id="tools"><input id="q" type="search" placeholder="Search work" aria-label="Search work"><button type="button" class="chip tool" id="wfBtn" aria-expanded="false" aria-controls="wfp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span></button><button type="button" class="chip tool" id="selBtn" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><span>Select</span></button><button type="button" class="chip tool" id="csvW" title="Download this list for Excel" aria-label="Download this list for Excel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Excel</span></button></div>
     <div class="wfp" id="wfp" hidden></div>
     <div class="wfsum" id="wfSum" hidden></div>
     <div class="sync" id="pkgLine" hidden></div>
     <div class="flow" id="flow"></div>
     <div class="board" id="board"></div>
-    <div class="bar wcsv"><button type="button" id="csvW">Download this list for Excel</button></div>
     <div id="selBar" hidden><b id="selN">0 selected</b><select id="selTo" aria-label="Move selected to"></select><button type="button" class="pri" id="selMove">Move</button><button type="button" id="selDel">Delete</button><button type="button" id="selCancel">Cancel</button></div>
     <section id="wsHost" hidden><h2>Your studio</h2></section>
   <a id="wsLink" class="wslink" href="#studio" hidden><span class="wsi" aria-hidden="true">🤖</span><span><b>Your studio</b><small>See your clients as robots at work</small></span><span aria-hidden="true">›</span></a>
@@ -903,26 +929,35 @@ function drawWork(){
   {const w=$('#wfBtn'),n=wfN();w.classList.toggle('on',!!n);w.setAttribute('aria-expanded',String(!!S.wfOpen));w.querySelector('span').textContent=n?`Filters · ${n}`:'Filters';
    const sb=$('#selBtn');sb.setAttribute('aria-pressed',String(!!S.selOn));sb.querySelector('span').textContent=S.selOn?'Done selecting':'Select';
    const q=$('#q');if(document.activeElement!==q&&q.value!==S.q)q.value=S.q}
-  drawWfp();drawBoard();
+  drawWfp();drawToday();drawBoard();
 }
+/* v73 Today bar: what needs you now */
+function drawToday(){const el=$('#today');if(!S.tasks.length){el.hidden=true;return}
+  const late=S.tasks.filter(t=>!isDone(t)&&t.due&&t.due<today).length,dt=S.tasks.filter(t=>!isDone(t)&&t.due===today).length,ow=owedAll(),mw=workIn({from:month,to:month,label:mName(month),one:true,all:false});
+  el.innerHTML=`<b class="tdl">Today</b>`+(late?`<button type="button" class="tg tlate" data-tlate>${late} late</button>`:'<span class="tg tok">Nothing late ✓</span>')+(dt?`<button type="button" class="tg tdue" data-tdue>${dt} due today</button>`:'')+(ow>0?`<a class="tg tpay" href="#payments">${esc(rs(ow))} to collect</a>`:'<span class="tg tok">All paid ✓</span>')+`<span class="tmw">${esc(mName(month).split(' ')[0])}: <b>${esc(rs(mw))}</b> work done</span>`;
+  el.hidden=false}
 function drawBoard(){
   $('#board').classList.toggle('selon',S.selOn);
   {const c=S.cf!=='all'&&S.clients.find(x=>x.id===S.cf),p=c&&pkgFor(c,month),el=$('#pkgLine');
    if(p){const r=cliMonth(c,month),u=r.inPkg.length+r.extra.length,n=+p.count;el.innerHTML=`<b>${esc(c.name)}</b> package in ${esc(mName(month))}: <b>${u} of ${n}</b> ${esc(PL[(p.types||['reel'])[0]]||'items')} done · ${u>n?`<span class="due-tag">${u-n} extra</span>`:`${n-u} left`}`;el.hidden=false}else el.hidden=true}
   const W=S.wf,mk=month+'|'+S.cf+'|'+S.q.trim().toLowerCase()+'|'+JSON.stringify(W);if(S.moreKey!==mk){S.moreKey=mk;S.more={}}
   const shownCols=ST.filter(([k])=>!W.st.length||W.st.includes(k)).length;$('#board').dataset.n=shownCols;
+  const dnd=!S.selOn&&matchMedia('(hover:hover) and (pointer:fine) and (min-width:861px)').matches;let flashHit=false;
   $('#board').innerHTML=ST.map(([k,l],i)=>{
     if(W.st.length&&!W.st.includes(k))return '';
     let items=wItems(k);
     if(k==='done')items=items.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
     else items.sort((a,b)=>String(a.due||'9999').localeCompare(String(b.due||'9999'))||String(a.date).localeCompare(String(b.date)));
     const nxt=ST[i+1],lim=S.more[k]||5,shown=items.slice(0,lim);
-    const rows=shown.map(t=>{const c=cl(t.client),late=!isDone(t)&&t.due&&t.due<today,dueT=!isDone(t)&&t.due===today;
+    const rows=shown.map(t=>{const c=cl(t.client),late=!isDone(t)&&t.due&&t.due<today;
+      let dl='',dc='';if(!isDone(t)&&t.due){const n=Math.round((Date.parse(t.due)-Date.parse(today))/864e5);
+        if(n<0){dl=n===-1?'1 day late':`${-n} days late`;dc='dlate'}else if(n===0){dl='Due today';dc='dtoday'}else if(n===1){dl='Due tomorrow';dc='dsoon'}else if(n<7){dl=`Due in ${n} days`;dc='dsoon'}else{dl='Due '+dShort(t.due);dc='dsoon'}}
+      const fl=S.flash&&!S.flash.used&&S.flash.id===t.id&&stOf(t)===S.flash.to&&Date.now()-S.flash.at<4000;if(fl)flashHit=true;
       const p=pkgFor(c,String(t.date||'').slice(0,7)),price=p&&(p.types&&p.types.length?p.types:['reel']).includes(t.type||'reel')?'Package':rs(t.price);
       const tip=[t.title,c.name,TL[t.type]||t.type,'Date '+dShort(t.date),t.due&&!isDone(t)?'Due '+dShort(t.due):'',+t.rev?'Changes '+(+t.rev):'',t.dur,t.note].filter(Boolean).join(' · ');
-      return `<div class="card${late?' late':''}${isDone(t)?' isdone':''}${S.sel.has(t.id)?' sel':''}" data-card="${esc(t.id)}" style="--c:${col(c.color)}" title="${esc(tip)}">
+      return `<div class="card${late?' late':''}${isDone(t)?' isdone':''}${S.sel.has(t.id)?' sel':''}${fl?(S.flash.to==='done'?' justdone':' justin'):''}" data-card="${esc(t.id)}" style="--c:${col(c.color)}" title="${esc(tip)}"${dnd?' draggable="true"':''}>
       <label class="pick"><input type="checkbox" data-pick="${esc(t.id)}" aria-label="Select ${esc(t.title)}"${S.sel.has(t.id)?' checked':''}></label>
-      <span class="d${late||dueT?' due-tag':''}">${late?'Late':dueT?'Today':esc(dShort(t.date))}</span><span class="cn">${esc(c.name)}</span><span class="tt">${esc(t.title)}</span><b class="pr">${esc(price)}</b>
+      <span class="d${dc?' dl '+dc:''}">${dc?esc(dl):esc(dShort(t.date))}</span><span class="cn">${esc(c.name)}</span><span class="tt">${esc(t.title)}</span><b class="pr">${esc(price)}</b>
       <span class="acts">${nxt?`<button class="nx" data-nx="${esc(t.id)}" data-to="${nxt[0]}" aria-label="Move to ${esc(nxt[1])}">${nxt[0]==='done'?'<span class="nxl"><span class="nlg">Mark done</span><span class="nsh">Done</span> </span>✓':'<span class="nxl"><span class="nlg">Start editing</span><span class="nsh">Start</span> </span>→'}</button>`:`<button class="nx" data-nx="${esc(t.id)}" data-to="todo" aria-label="Reopen"><span class="nxl">Reopen</span><span class="nxi" aria-hidden="true">↺</span></button>`}<button data-ed="${esc(t.id)}" aria-label="Edit"><span class="nxl">Edit</span><span class="nxi" aria-hidden="true">✎</span></button></span></div>`}).join('');
     const more=items.length>lim?`<button type="button" class="more" data-more="${k}">Show more (${items.length-lim} left)</button>`:'';
     const head=k==='done'?(W.dm==='m'?`${items.length} in ${esc(mName(month).split(' ')[0])}`:`${items.length} done`):`${items.length} · ${esc(rs(sum(items,t=>inPkgT(t)?0:t.price)))}${items.some(inPkgT)?' + package':''}`;
@@ -930,6 +965,7 @@ function drawBoard(){
     const empty=wfN()?'Nothing matches the filters.':k==='todo'?'Nothing waiting. Add work above.':k==='edit'?'Nothing in editing. Tap Start editing on a To do item.':`Nothing delivered yet${W.dm==='m'?' in '+esc(mName(month).split(' ')[0]):''}.`;
     return `<div class="col st-${k}" data-col="${k}"><h3><span class="sic">${STI[k]}</span><span class="stt">${esc(l)}${k==='edit'&&items.length?'<i class="ldot" aria-hidden="true"></i>':''}</span><small>${head}</small></h3><p class="ssub">${esc(sub)}</p>${rows||`<div class="empty">${empty}</div>`}${more}</div>`;
   }).join('');
+  if(flashHit)S.flash.used=true;
   $('#flow').innerHTML=ST.filter(([k])=>!W.st.length||W.st.includes(k)).map(([k,l])=>`<button type="button" class="fl st-${k}" data-flow="${k}"><b>${wItems(k).length}</b> ${esc(l.toLowerCase())}</button>`).join('<span class="fa" aria-hidden="true">→</span>');
 }
 
@@ -1361,6 +1397,23 @@ $('#selMove').onclick=async()=>{if(!db||!S.sel.size)return;const to=$('#selTo').
 $('#selDel').onclick=async()=>{if(!db||!S.sel.size)return;const ids=[...S.sel];if(!confirm(`Delete ${ids.length} work item${ids.length>1?'s':''}?`))return;
   const back=ids.map(id=>S.tasks.find(x=>x.id===id)).filter(Boolean).map(({id,...d})=>[id,d]);S.selOn=false;S.sel.clear();selSync();
   try{for(const id of ids)await db.doc('tasks/'+id).delete();drawWork();toast(`${ids.length} deleted`,async()=>{for(const [id,d] of back)await db.doc('tasks/'+id).set(d).catch(fail)})}catch(err){fail(err)}};
+/* v73 one move for buttons and drag and drop; S.flash plays the small animation on the moved card */
+async function moveTask(id,to){const t=S.tasks.find(x=>x.id===id);if(!t||!db||stOf(t)===to)return;const prev=t.status||'todo';S.flash={id,to,at:Date.now()};
+  try{await db.doc('tasks/'+id).update({status:to});toast(`${t.title}: ${SL[to]}`,()=>db.doc('tasks/'+id).update({status:prev}).catch(fail))}catch(err){S.flash=null;fail(err)}}
+{const qm=matchMedia('(max-width:600px)'),qp=()=>{$('#q').placeholder=qm.matches?'Search':'Search work'};qp();qm.addEventListener&&qm.addEventListener('change',qp)}
+const DNDOK=matchMedia('(hover:hover) and (pointer:fine) and (min-width:861px)');
+const DROPTXT={todo:'Drop here to move back to To do',edit:'Drop here to start editing',done:'Drop here to mark done'};
+{const bd=$('#board');let from=null,id=null;
+  const clear=()=>{bd.classList.remove('dnd');bd.querySelectorAll('.drophint').forEach(x=>x.remove());bd.querySelectorAll('.dropon,.dragging').forEach(x=>x.classList.remove('dropon','dragging'))};
+  bd.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('[data-card]');if(!c||S.selOn)return;id=c.dataset.card;const t=S.tasks.find(x=>x.id===id);if(!t)return;from=stOf(t);
+    e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',t.title)}catch{}
+    requestAnimationFrame(()=>{c.classList.add('dragging');bd.classList.add('dnd');bd.querySelectorAll('[data-col]').forEach(col=>{if(col.dataset.col===from)return;const h=document.createElement('div');h.className='drophint';h.textContent=DROPTXT[col.dataset.col];col.querySelector('.ssub').after(h)})})});
+  bd.addEventListener('dragover',e=>{if(!id)return;const col=e.target.closest('[data-col]');if(!col||col.dataset.col===from)return;e.preventDefault();e.dataTransfer.dropEffect='move';
+    if(!col.classList.contains('dropon')){bd.querySelectorAll('.dropon').forEach(x=>x.classList.remove('dropon'));col.classList.add('dropon')}});
+  bd.addEventListener('dragleave',e=>{const col=e.target.closest('[data-col]');if(col&&!col.contains(e.relatedTarget))col.classList.remove('dropon')});
+  bd.addEventListener('drop',e=>{const col=e.target.closest('[data-col]');if(!id||!col||col.dataset.col===from)return;e.preventDefault();const k=col.dataset.col,x=id;id=null;clear();moveTask(x,k)});
+  bd.addEventListener('dragend',()=>{id=null;from=null;clear()});
+  DNDOK.addEventListener&&DNDOK.addEventListener('change',()=>{if(location.hash.slice(1)==='work'||!location.hash)drawBoard()})}
 $('#vWork').addEventListener('click',async e=>{
   if(S.selOn){const card=e.target.closest('[data-card]');if(card&&!e.target.closest('input,label')){const id=card.dataset.card,cb=card.querySelector('[data-pick]');cb.checked=!cb.checked;cb.dispatchEvent(new Event('change',{bubbles:true}));return}}
   const b=e.target.closest('button');if(!b)return;
@@ -1370,14 +1423,12 @@ $('#vWork').addEventListener('click',async e=>{
     const x={client:t.client,title:nextTitle(t.title),type:t.type,price:t.price,date:today,due:'',rev:0,status:'todo',dur:'',note:'',created:Date.now()};
     try{const r=await db.collection('tasks').add(x);toast('Added: '+x.title,()=>r.delete().catch(fail))}catch(err){fail(err)}return}
   if('chmore' in b.dataset){S.chMore=!S.chMore;drawWork();return}
+  if('tlate' in b.dataset){S.wf.late=true;S.cf='all';wfSave();drawWork();$('#board').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if('tdue' in b.dataset){S.cf='all';drawWork();const c=$('#board .dtoday');if(c){const cd=c.closest('.card');cd.scrollIntoView({behavior:'smooth',block:'center'});cd.classList.remove('justin');void cd.offsetWidth;cd.classList.add('justin')}return}
   if(b.dataset.flow){const c=document.querySelector(`#board [data-col="${b.dataset.flow}"]`);if(c)c.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(b.dataset.cf){S.cf=b.dataset.cf;drawWork();return}
   if(b.dataset.more){S.more[b.dataset.more]=(S.more[b.dataset.more]||5)+10;drawBoard();return}
-  if(b.dataset.nx&&db){
-    const id=b.dataset.nx,t=S.tasks.find(x=>x.id===id);if(!t)return;
-    const prev=t.status||'todo',to=b.dataset.to;
-    try{await db.doc('tasks/'+id).update({status:to});toast(`${t.title}: ${SL[to]}`,()=>db.doc('tasks/'+id).update({status:prev}).catch(fail))}catch(err){fail(err)}
-  }
+  if(b.dataset.nx&&db)await moveTask(b.dataset.nx,b.dataset.to);
   if(b.dataset.ed)openEdit(b.dataset.ed);
   if(b.dataset.rv&&db){
     const id=b.dataset.rv,t=S.tasks.find(x=>x.id===id);if(!t)return;const prev={status:t.status,rev:+t.rev||0};
@@ -1810,7 +1861,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=72;window.ED_APP_V=APP_V;
+const APP_V=77;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

@@ -181,6 +181,24 @@ main{max-width:2200px;margin:auto;padding-block:16px 70px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle;background:var(--c)}
 .bar input{max-width:240px;margin-left:auto}
+#chips{margin-bottom:10px}
+.chip{display:inline-flex;align-items:center}
+.chip .cnt{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;margin-left:7px;border-radius:99px;background:var(--line);color:var(--ink);font-size:12px;font-weight:700}
+.chip[aria-pressed=true] .cnt{background:color-mix(in srgb,var(--bg) 25%,transparent);color:var(--bg)}
+.chip.zero:not([aria-pressed=true]){color:var(--mut)}.chip.zero:not([aria-pressed=true]) .dot{opacity:.55}
+.chmore{border-style:dashed}
+@media(min-width:601px){#chips:not(.open) .xtra{display:none}}
+.tools{display:flex;gap:8px;align-items:center;margin:0 0 12px}
+.tools input{flex:1 1 auto;min-width:0;max-width:440px}
+.tools .chip{gap:6px;flex:none}
+@media(max-width:600px){#chips{flex-wrap:nowrap;overflow-x:auto;margin-left:calc(-1*max(4vw,16px));margin-right:calc(-1*max(4vw,16px));padding:2px max(4vw,16px);scrollbar-width:none;scroll-padding-inline:16px}
+  #chips::-webkit-scrollbar{display:none}#chips .chip{flex:0 0 auto}#chips .chmore{display:none}
+  .tools input{max-width:none}.tools .chip{padding:0 11px}}
+@media(max-width:340px){.tools .chip span{display:none}.tools .chip{width:44px;padding:0;justify-content:center}}
+.psec{grid-column:1/-1;margin-top:6px}.psec>summary{cursor:pointer;font-weight:700;color:var(--mut);padding:10px 2px;list-style:none}.psec>summary::before{content:"▸ "}.psec[open]>summary::before{content:"▾ "}.psec>summary::-webkit-details-marker{display:none}
+.psec .pcx{opacity:.85}.pz{color:#c2410c;font-weight:600}:root[data-theme=dark] .pz{color:#ffb380}
+.cpause{display:grid;gap:6px;margin-top:14px;padding:12px;border:1px dashed var(--line);border-radius:10px}.cpause small{color:var(--mut);font-size:14px}
+.cprow{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.cprow label{flex:1 1 160px}
 @media(max-width:600px){.bar input{max-width:none;margin-left:0}}
 .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
 @media(max-width:1600px){.board{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr}.board .col:nth-child(3){grid-column:2;grid-row:1/span 2}}
@@ -301,7 +319,7 @@ header.othm .mon .mlbl{background:#ff9a5c;color:#1a1206;border-color:#ff9a5c}
 body[data-v=money] #othBar,body[data-v=settings] #othBar{display:none}
 nav a{position:relative}
 .bdg{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:99px;background:#e5322d;color:#fff;font-size:12px;font-weight:700;line-height:1}
-.bdg.dot{min-width:9px;width:9px;height:9px;padding:0;background:#ff9a5c;box-shadow:0 0 0 2px var(--co)}
+.bdg.bdot{min-width:9px;width:9px;height:9px;padding:0;background:#ff9a5c;box-shadow:0 0 0 2px var(--co)}
 .bdg[hidden]{display:none}
 .cloud{display:inline-flex;align-items:center;gap:5px;color:#ffffffc8;font-size:13px;font-weight:600;white-space:nowrap}
 .cloud.warn{color:#1a1206;background:#ff9a5c;border-radius:99px;padding:3px 10px 3px 7px}
@@ -312,7 +330,7 @@ nav a{position:relative}
 @media(min-width:881px){header .hrow .cloud{order:3}header .hrow #instBtn,header .hrow .demoCta{order:3}header .hrow #thBtn{order:4}header .hrow .gear{order:5}}
 @media(max-width:880px){header .hrow .cloud{order:2}header .hrow #thBtn{order:3;min-width:40px;min-height:40px}header .hrow .gear{order:4}
   .bdg{position:absolute;top:2px;left:calc(50% + 6px);margin:0;min-width:18px;height:18px;font-size:11px;padding:0 5px;box-shadow:0 0 0 2px var(--card)}
-  .bdg.dot{top:5px;left:calc(50% + 10px);box-shadow:0 0 0 2px var(--card)}
+  .bdg.bdot{top:5px;left:calc(50% + 10px);box-shadow:0 0 0 2px var(--card)}
   #othBar{font-size:14px}}
 #othBar .osh{display:none}
 @media(max-width:560px){#othBar{flex-wrap:nowrap;gap:10px}#othBar .olg{display:none}#othBar .osh{display:inline}#othGo{min-height:30px;padding:0 10px;font-size:13px;white-space:nowrap}header .hrow #thBtn{display:none}.cloud.ok{display:none}.cloud .cl{font-size:12px}}
@@ -466,6 +484,7 @@ nav a svg{display:none}
       <div class="aextra" id="aExtra" hidden><label class="lk">Delivery link (optional)<input id="aLink" type="text" inputmode="url" placeholder="Drive or WeTransfer link" autocomplete="off"></label></div>
     </form>
     <div class="bar" id="chips"></div>
+    <div class="tools" id="tools"><input id="q" type="search" placeholder="Search work" aria-label="Search work"><button type="button" class="chip tool" id="wfBtn" aria-expanded="false" aria-controls="wfp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span></button><button type="button" class="chip tool" id="selBtn" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><span>Select</span></button></div>
     <div class="wfp" id="wfp" hidden></div>
     <div class="wfsum" id="wfSum" hidden></div>
     <div class="sync" id="pkgLine" hidden></div>
@@ -838,7 +857,9 @@ const isDone=t=>t.status==='done';
 /* monthly packages: client.pkgs = [{from:'YYYY-MM',on,amount,count,types}] - a change applies from its month on */
 const PL={reel:'reels',long:'long videos',post:'posts',other:'other items'};
 const ymAdd=(m,k)=>{const [y,mo]=m.split('-').map(Number);const d=new Date(y,mo-1+k,1);return `${d.getFullYear()}-${pad(d.getMonth()+1)}`};
-const pkgFor=(c,m)=>{let p=null;for(const x of ((c&&c.pkgs)||[]).slice().sort((a,b)=>a.from.localeCompare(b.from)))if(x.from<=m)p=x;return p&&p.on?p:null};
+/* paused clients: client.pausedFrom='YYYY-MM' - hidden from new work from that month, package stops; history stays */
+const act=(c,m)=>!c||!c.pausedFrom||m<c.pausedFrom;
+const pkgFor=(c,m)=>{if(c&&c.pausedFrom&&m>=c.pausedFrom)return null;let p=null;for(const x of ((c&&c.pkgs)||[]).slice().sort((a,b)=>a.from.localeCompare(b.from)))if(x.from<=m)p=x;return p&&p.on?p:null};
 const pkgTxt=p=>`${+p.count} ${(p.types&&p.types.length?p.types:['reel']).map(t=>PL[t]||t).join(' + ')}`;
 function cliMonth(c,m){
   const items=S.tasks.filter(t=>t.client===c.id&&isDone(t)&&String(t.date||'').startsWith(m)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
@@ -861,7 +882,7 @@ const owedAll=()=>sum(S.clients,cliTotal)+sum(orphanDone(),t=>t.price)-sum(S.pay
 const cliOwed=c=>cliTotal(c)-sum(S.pays.filter(p=>p.client===c.id),p=>p.amount);
 
 const opts=(list,val)=>list.map(([v,l])=>`<option value="${esc(v)}"${v===val?' selected':''}>${esc(l)}</option>`).join('');
-const cliOpts=val=>opts(clients().map(c=>[c.id,c.name]),val);
+const cliOpts=(val,only)=>opts(clients().filter(c=>!only||act(c,month)).map(c=>[c.id,c.name+(act(c,today.slice(0,7))?'':' (paused)')]),val);
 
 function toast(msg,undo,ms){
   $('#tMsg').textContent=msg;undoFn=undo||null;$('#tUndo').hidden=!undo;$('#toast').hidden=false;
@@ -872,7 +893,7 @@ const fail=e=>(!/free_limit/.test(e&&e.message||'')&&e&&window.edReport&&edRepor
 /* ---------- figures ---------- */
 function hdrBdg(v,txt,title){const a=document.querySelector(`nav a[data-v="${v}"]`);if(!a)return;let b=a.querySelector('.bdg');
   if(!b){b=document.createElement('b');b.className='bdg';a.appendChild(b)}
-  b.hidden=txt==null;b.classList.toggle('dot',txt==='');b.textContent=txt||'';b.title=title||'';
+  b.hidden=txt==null;b.classList.toggle('bdot',txt==='');b.textContent=txt||'';b.title=title||'';
   const nm=a.querySelector('span').textContent;a.setAttribute('aria-label',txt==null?nm:`${nm}, ${title}`)}
 function hdrDraw(){
   const cur=today.slice(0,7),oth=month!==cur;document.querySelector('header').classList.toggle('othm',oth);$('#othBar').hidden=!oth;
@@ -926,9 +947,16 @@ function drawWfp(){const W=S.wf,p=$('#wfp'),sm=$('#wfSum'),n=wfN();p.hidden=!S.w
 }
 function drawWork(){
   const cs=clients();
-  $('#chips').innerHTML=[['all','All clients','']].concat(cs.map(c=>[c.id,c.name,col(c.color)])).map(([id,n,c])=>
-    `<button class="chip" data-cf="${esc(id)}" aria-pressed="${S.cf===id}">${c?`<i class="dot" style="--c:${c}"></i>`:''}${esc(n)}</button>`).join('')+
-    `<button class="chip${wfN()?' on':''}" id="wfBtn" aria-expanded="${S.wfOpen}" aria-controls="wfp">Filters${wfN()?` · ${wfN()}`:''}</button><button class="chip" id="selBtn" aria-pressed="${S.selOn}">${S.selOn?'Done selecting':'Select'}</button><input id="q" type="search" placeholder="Search work" aria-label="Search work" value="${esc(S.q)}">`;
+  const open=id=>S.tasks.filter(t=>t.client===id&&!isDone(t)).length;
+  const vis=cs.filter(c=>act(c,month)||c.id===S.cf);
+  const MAX=8,extra=vis.length>MAX;
+  $('#chips').classList.toggle('open',!!S.chMore);
+  $('#chips').innerHTML=`<button class="chip" data-cf="all" aria-pressed="${S.cf==='all'}">All clients</button>`+vis.map((c,i)=>{const n=open(c.id);
+    return `<button class="chip${n?'':' zero'}${extra&&i>=MAX&&c.id!==S.cf?' xtra':''}" data-cf="${esc(c.id)}" aria-pressed="${S.cf===c.id}" title="${n?`${n} not done yet`:'Nothing open'}"><i class="dot" style="--c:${col(c.color)}"></i>${esc(c.name)}${n?`<span class="cnt">${n}</span>`:''}</button>`}).join('')+
+    (extra?`<button class="chip chmore" data-chmore>${S.chMore?'Less ▴':`More ▾ ${vis.length-MAX}`}</button>`:'');
+  {const w=$('#wfBtn'),n=wfN();w.classList.toggle('on',!!n);w.setAttribute('aria-expanded',String(!!S.wfOpen));w.querySelector('span').textContent=n?`Filters · ${n}`:'Filters';
+   const sb=$('#selBtn');sb.setAttribute('aria-pressed',String(!!S.selOn));sb.querySelector('span').textContent=S.selOn?'Done selecting':'Select';
+   const q=$('#q');if(document.activeElement!==q&&q.value!==S.q)q.value=S.q}
   drawWfp();drawBoard();
 }
 function drawBoard(){
@@ -1255,7 +1283,7 @@ function printStmt(c){const V=stmtView(c),R=V.R,bal=V.now,p=me();
   const t=document.title;document.title=`Statement ${c.name} ${today}`;window.print();document.title=t}
 
 /* ---------- clients ---------- */
-const cliOpen=new Set();let cliNew=null;
+const cliOpen=new Set();let cliNew=null;S.psecOpen=false;
 function drawCli(force){
   const key=JSON.stringify(S.clients);
   if(!force&&(key===cliDrawn||$('#clist').contains(document.activeElement)))return;
@@ -1263,7 +1291,8 @@ function drawCli(force){
   if(cliNew){for(const c of S.clients)if(!cliNew.has(c.id))cliOpen.add(c.id);if(S.clients.some(c=>!cliNew.has(c.id)))cliNew=null}
   const sumTxt=c=>{const p=pkgFor(c,month),r=TYPES.filter(([k])=>(c.rates||{})[k]!=null&&(c.rates||{})[k]!=='').map(([k,l])=>`${l} ${rs(c.rates[k])}`);
     return [p?`Package ${rs(p.amount)} for ${p.count}`:'',...r].filter(Boolean).join(' · ')||'No rates yet'};
-  $('#clist').innerHTML=clients().map(c=>`<details class="pcx" data-cx="${esc(c.id)}" style="--c:${col(c.color)}"${cliOpen.has(c.id)?' open':''}><summary><i class="dot" style="--c:${col(c.color)}"></i><span class="cxn"><b>${esc(c.name)}</b><small>${esc(sumTxt(c))}</small></span><span class="cxe">Edit</span></summary><form class="pc" data-cid="${esc(c.id)}" style="--c:${col(c.color)}">
+  const tm=today.slice(0,7),mL=m=>mName(m);
+  const card=c=>`<details class="pcx" data-cx="${esc(c.id)}" style="--c:${col(c.color)}"${cliOpen.has(c.id)?' open':''}><summary><i class="dot" style="--c:${col(c.color)}"></i><span class="cxn"><b>${esc(c.name)}</b><small>${c.pausedFrom?`<span class="pz">${act(c,tm)?'Pauses from':'Paused from'} ${esc(mL(c.pausedFrom))}</span> · `:''}${esc(sumTxt(c))}</small></span><span class="cxe">Edit</span></summary><form class="pc" data-cid="${esc(c.id)}" style="--c:${col(c.color)}">
     <div class="two"><label>Name<input name="name" value="${esc(c.name)}" required autocomplete="off"></label><label>Colour<input name="color" type="color" value="${esc(col(c.color))}"></label></div>
     <label>WhatsApp number<input name="phone" type="tel" inputmode="tel" value="${esc(c.phone||'')}" placeholder="e.g. 98765 43210"></label>
     <div class="rates">${TYPES.map(([k,l])=>`<label>${esc(l)} ₹<input name="r_${k}" type="number" min="0" step="1" value="${esc((c.rates||{})[k]??'')}"></label>`).join('')}</div>
@@ -1273,12 +1302,18 @@ function drawCli(force){
       <div class="pkt"><span style="color:var(--mut)">Counts:</span>${TYPES.map(([k,l])=>`<label><input type="checkbox" name="pk_t_${k}"${ty.includes(k)?' checked':''}>${esc(l)}</label>`).join('')}</div>
       <label>Change starts from<input name="pk_from" type="month" value="${esc(month)}"></label>
       <p class="msub" style="margin:0">The package amount is charged every month. Items beyond the limit are charged at the rates above.</p></div></div>`})()}
-    <div class="acts"><button class="pri" type="submit">Save</button></div><button type="button" class="cdel" data-del="${esc(c.id)}">Delete client</button></form></details>`).join('')||'<p class="empty">No clients yet.</p>';
+    <div class="acts"><button class="pri" type="submit">Save</button></div>
+    ${c.pausedFrom?`<div class="cpause"><b>${act(c,tm)?'Pauses from':'Paused from'} ${esc(mL(c.pausedFrom))}</b><small>Hidden from the Work page and Add work. Old work, payments and pending money stay.</small><button type="button" data-resume="${esc(c.id)}">Make active again</button></div>`
+      :`<div class="cpause"><b>Stopped working with this client?</b><small>Pause hides them from the Work page and Add work, and stops their monthly package. Old work, payments and pending money stay.</small><div class="cprow"><label>Paused from<input type="month" data-pfrom value="${esc(ymAdd(tm,1))}"></label><button type="button" data-pause="${esc(c.id)}">Pause client</button></div></div>`}
+    <button type="button" class="cdel" data-del="${esc(c.id)}">Delete client</button></form></details>`;
+  const on=clients().filter(c=>act(c,tm)),off=clients().filter(c=>!act(c,tm));
+  $('#clist').innerHTML=(on.map(card).join('')||(off.length?'':'<p class="empty">No clients yet.</p>'))+
+    (off.length?`<details class="psec"${S.psecOpen?' open':''}><summary>Paused clients (${off.length})</summary><div class="grid2">${off.map(card).join('')}</div></details>`:'');
 }
 
 /* ---------- selects ---------- */
 function fillSelects(){
-  for(const id of ['#aClient','#pClient','#dClient']){const el=$(id),v=el.value;el.innerHTML=cliOpts(v);if(v&&[...el.options].some(o=>o.value===v))el.value=v}
+  for(const id of ['#aClient','#pClient','#dClient']){const el=$(id),v=el.value;el.innerHTML=cliOpts(v,id==='#aClient');if(v&&[...el.options].some(o=>o.value===v))el.value=v}
 }
 function autoPrice(){
   if(touched)return;
@@ -1288,7 +1323,7 @@ function autoPrice(){
 
 function drawAll(){
   {const [y,mo]=month.split('-').map(Number),d=new Date(y,mo-1,1);$('#mLbl').innerHTML=`<span class="mlf">${d.toLocaleString('en-IN',{month:'long'})}</span><span class="mls">${d.toLocaleString('en-IN',{month:'short'})}</span> ${y}`;$('#mLbl').setAttribute('aria-label',`${mName(month)}. Pick any month`)}
-  drawFigs();drawWork();drawPay();drawMoney();drawCli();drawPlan();
+  fillSelects();drawFigs();drawWork();drawPay();drawMoney();drawCli();drawPlan();
   if(studio)studio.refresh(studioData());
 }
 
@@ -1308,7 +1343,7 @@ let studio=null,studioLoading=null,studioRoot=null,wsSeen=false;
 function studioData(){
   const paid={};for(const p of S.pays)paid[p.client]=(paid[p.client]||0)+(+p.amount||0);
   return{month,mName:mName(month),rs,work:workMonth(month),owed:owedAll(),
-    clients:clients().map(c=>({id:c.id,name:c.name,owed:cliTotal(c)-(paid[c.id]||0)})),
+    clients:clients().filter(c=>act(c,month)).map(c=>({id:c.id,name:c.name,owed:cliTotal(c)-(paid[c.id]||0)})),
     tasks:S.tasks.map(t=>({id:t.id,client:t.client,title:t.title,date:t.date,due:t.due||'',status:stOf(t)}))}
 }
 const studioUnder=()=>localStorage.getItem('edStudioOn')!=='0'&&!matchMedia('(pointer:coarse)').matches&&innerWidth>=900;
@@ -1383,6 +1418,7 @@ $('#vWork').addEventListener('click',async e=>{
   if(b.dataset.sa&&db){const t=S.tasks.find(x=>x.id===b.dataset.sa);if(!t)return;
     const x={client:t.client,title:nextTitle(t.title),type:t.type,price:t.price,date:today,due:'',rev:0,status:'todo',dur:'',note:'',created:Date.now()};
     try{const r=await db.collection('tasks').add(x);toast('Added: '+x.title,()=>r.delete().catch(fail))}catch(err){fail(err)}return}
+  if('chmore' in b.dataset){S.chMore=!S.chMore;drawWork();return}
   if(b.dataset.cf){S.cf=b.dataset.cf;drawWork();return}
   if(b.dataset.more){S.more[b.dataset.more]=(S.more[b.dataset.more]||5)+10;drawBoard();return}
   if(b.dataset.nx&&db){
@@ -1542,7 +1578,7 @@ $('#bCopy').onclick=async()=>{
   catch{$('#bText').select();toast('Copy was blocked. The text is selected: press Ctrl+C.')}
 };
 
-$('#clist').addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.pcx')){if(d.open)cliOpen.add(d.dataset.cx);else cliOpen.delete(d.dataset.cx)}},true);
+$('#clist').addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.psec'))S.psecOpen=d.open;if(d.matches&&d.matches('details.pcx')){if(d.open)cliOpen.add(d.dataset.cx);else cliOpen.delete(d.dataset.cx)}},true);
 $('#clist').addEventListener('change',e=>{if(e.target.name==='pk_on'){const f=e.target.closest('form').querySelector('.pkgf');f.hidden=!e.target.checked}});
 $('#clist').addEventListener('submit',async e=>{
   e.preventDefault();if(!db)return;
@@ -1556,11 +1592,16 @@ $('#clist').addEventListener('submit',async e=>{
    if(on&&(nw.amount<=0||nw.count<1))return toast('Enter the package amount and items per month.');
    const cur=pkgFor(c,from),same=on?(cur&&+cur.amount===nw.amount&&+cur.count===nw.count&&String(cur.types||['reel'])===String(nw.types)):!cur;
    if(!same){pkgs=pkgs.filter(x=>x.from!==from);pkgs.push(nw);pkgs.sort((a,b)=>a.from.localeCompare(b.from));if(!pkgs.some(x=>x.on))pkgs=[]}}
-  const data={name:String(fd.get('name')).trim()||'Client',color:col(fd.get('color')),phone:String(fd.get('phone')||'').trim(),rates,order:c.order??99};if(pkgs.length)data.pkgs=pkgs;
+  const data={name:String(fd.get('name')).trim()||'Client',color:col(fd.get('color')),phone:String(fd.get('phone')||'').trim(),rates,order:c.order??99};if(pkgs.length)data.pkgs=pkgs;if(c.pausedFrom)data.pausedFrom=c.pausedFrom;
   try{await db.doc('clients/'+id).set(data);document.activeElement?.blur();cliOpen.delete(id);toast('Client saved');drawCli(true)}catch(err){fail(err)}
 });
 /* delete a client: simple yes/no when it has no work or payments, else type the name; 10 s Undo puts everything back */
 let delCid=null;
+$('#clist').addEventListener('click',async e=>{const b=e.target.closest('[data-pause],[data-resume]');if(!b||!db)return;e.preventDefault();
+  const id=b.dataset.pause||b.dataset.resume,c=S.clients.find(x=>x.id===id);if(!c)return;
+  if(b.dataset.pause){const m=(b.closest('form').querySelector('[data-pfrom]').value||today).slice(0,7);
+    try{await db.doc('clients/'+id).update({pausedFrom:m});cliOpen.delete(id);toast(`${c.name} paused from ${mName(m)}`,()=>db.doc('clients/'+id).update({pausedFrom:''}).catch(fail));drawCli(true)}catch(err){fail(err)}}
+  else{try{await db.doc('clients/'+id).update({pausedFrom:''});toast(`${c.name} is active again`);drawCli(true)}catch(err){fail(err)}}});
 $('#clist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;e.preventDefault();
   const id=b.dataset.del,c=S.clients.find(x=>x.id===id);if(!c)return;delCid=id;
   const nt=S.tasks.filter(t=>t.client===id).length,np=S.pays.filter(p=>p.client===id).length,big=nt+np>0;
@@ -1645,8 +1686,9 @@ function qDate(x){
 }
 function findCli(rest){
   const word=n=>new RegExp('(^|[^\\p{L}\\p{N}])'+reEsc(n)+'(?=$|[^\\p{L}\\p{N}])','iu');let best=null;
-  for(const c of clients()){const n=String(c.name||'').trim();if(!n)continue;const m=rest.match(word(n));if(m&&(!best||n.length>best.n.length))best={c,n,m:m[0]}}
-  if(!best)for(const c of clients()){const w=String(c.name||'').trim().split(/\s+/)[0];if(w.length<3)continue;const m=rest.match(word(w));if(m){best={c,n:w,m:m[0]};break}}
+  const live=clients().filter(c=>act(c,month));
+  for(const c of live){const n=String(c.name||'').trim();if(!n)continue;const m=rest.match(word(n));if(m&&(!best||n.length>best.n.length))best={c,n,m:m[0]}}
+  if(!best)for(const c of live){const w=String(c.name||'').trim().split(/\s+/)[0];if(w.length<3)continue;const m=rest.match(word(w));if(m){best={c,n:w,m:m[0]};break}}
   return best;
 }
 function qParse(text){
@@ -1813,7 +1855,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=65;window.ED_APP_V=APP_V;
+const APP_V=69;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

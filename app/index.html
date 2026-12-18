@@ -212,13 +212,17 @@ select{text-overflow:ellipsis}
 @media(max-width:560px){nav{overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{flex:1 0 auto;padding:0 7px;font-size:14.5px}}
 @media(min-width:561px) and (max-width:1099px){nav{order:10;flex:1 1 calc(100% - 62px)}.gear{order:11}}
 #vSet{max-width:880px}
+/* v61: Download app is a quiet outline, not orange */
+#instBtn{background:transparent!important;border:1px solid #ffffff80!important;color:#fff!important;font-weight:600}
+#instBtn:hover{background:#ffffff1f!important}
+.wslink{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;font-size:16px}.wslink[hidden]{display:none}.wslink .wsi{font-size:26px}.wslink>span:nth-child(2){flex:1}.wslink small{display:block;color:var(--mut);font-size:14px}
 /* v58 header: one sticky row on PC; on phone and tablet a slim top row and tabs in a bottom bar */
 header{position:sticky;top:0;z-index:15;box-shadow:0 2px 10px #0b1b6a33}
 #acct{display:none!important}
 .mls{display:none}
 nav a svg{display:none}
-@media(min-width:881px){header .hrow{flex-wrap:wrap;gap:10px 12px}header h1{order:0;margin-right:6px;font-size:clamp(24px,2.4vw,30px);white-space:nowrap}nav{order:1;flex-wrap:nowrap}nav a{padding:0 12px;white-space:nowrap}
-  .mon{order:2;margin-left:auto}#instBtn,.demoCta{order:3;white-space:nowrap}.gear{order:4}header .hrow>*{flex-shrink:0}nav{flex:0 1 auto;min-width:0}}
+@media(min-width:881px){header .hrow{flex-wrap:wrap;gap:10px 12px}header h1{order:0;margin-right:auto;font-size:clamp(24px,2.4vw,30px);white-space:nowrap}nav{order:1;flex-wrap:nowrap}nav a{padding:0 12px;white-space:nowrap}
+  .mon{order:2;margin-left:6px}#instBtn,.demoCta{order:3;white-space:nowrap}.gear{order:4}header .hrow>*{flex-shrink:0}nav{flex:0 1 auto;min-width:0}}
 @media(min-width:881px) and (max-width:1500px){.mlf{display:none}.mls{display:inline}.mon .mlbl{min-width:0}nav a{padding:0 8px}.mon button{width:40px}#instBtn{padding:0 10px;font-size:0}#instBtn::before{content:"⬇ App";font-size:15px}.demoCta{display:none!important}}
 @media(min-width:881px) and (max-width:1099px){header h1{font-size:24px}nav a{padding:0 9px}}
 @media(max-width:880px){
@@ -330,7 +334,7 @@ nav a svg{display:none}
   <div class="mon"><button id="mPrev" aria-label="Previous month">‹</button><button type="button" id="mLbl" class="mlbl" aria-haspopup="dialog" title="Pick any month"></button><button id="mNext" aria-label="Next month">›</button></div>
   <button id="instBtn" style="background:#ff9a5c;border-color:#ff9a5c;color:#1a1206">Download app</button>
   <span id="acct" hidden><span id="who"></span><button id="logout">Log out</button></span>
-  <nav aria-label="Main"><a href="#work" data-v="work"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"/></svg><span>Work</span></a><a href="#payments" data-v="payments"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M15.5 15h2.5"/></svg><span>Payments</span></a><a href="#money" data-v="money"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M12 20V8M19 20V4"/></svg><span>Money</span></a><a href="#clients" data-v="clients"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.7 3 2.4 3.5 5.2"/></svg><span>Clients</span></a><a href="#studio" data-v="studio"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Studio</span></a></nav><a href="#settings" class="gear" data-v="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
+  <nav aria-label="Main"><a href="#work" data-v="work"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"/></svg><span>Work</span></a><a href="#clients" data-v="clients"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.7 3 2.4 3.5 5.2"/></svg><span>Clients</span></a><a href="#payments" data-v="payments"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M15.5 15h2.5"/></svg><span>Payments</span></a><a href="#money" data-v="money"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M12 20V8M19 20V4"/></svg><span>Accounts</span></a></nav><a href="#settings" class="gear" data-v="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
 </div></header>
 
 <main class="pad">
@@ -364,6 +368,7 @@ nav a svg{display:none}
     <div class="bar wcsv"><button type="button" id="csvW">Download this list for Excel</button></div>
     <div id="selBar" hidden><b id="selN">0 selected</b><select id="selTo" aria-label="Move selected to"></select><button type="button" class="pri" id="selMove">Move</button><button type="button" id="selDel">Delete</button><button type="button" id="selCancel">Cancel</button></div>
     <section id="wsHost" hidden><h2>Your studio</h2></section>
+  <a id="wsLink" class="wslink" href="#studio" hidden><span class="wsi" aria-hidden="true">🤖</span><span><b>Your studio</b><small>See your clients as robots at work</small></span><span aria-hidden="true">›</span></a>
   </section>
 
   <section id="vPay" hidden>
@@ -383,7 +388,7 @@ nav a svg{display:none}
   </section>
 
   <section id="vMoney" hidden>
-    <h2 id="monH" style="margin-top:6px">Money</h2>
+    <h2 id="monH" style="margin-top:6px">Accounts</h2>
     <div class="bar" id="mper" role="group" aria-label="Time period"></div>
     <section class="figs" id="mfigs"></section>
     <p class="mhint">"Work done" counts work by its date, paid or not. "Client money received" counts payments by the date the money arrived. Profit and Saved use money received. Only you can see this screen.</p>
@@ -999,7 +1004,7 @@ function drawMoney(){
   const prof=edit-off,saved=edit+oinc-off-per;
   const earned=workIn(R);
   const owed=owedAll();
-  $('#monH').textContent=S.mp==='l'?`Money, ${R.label}`:`Money in ${R.label}`;
+  $('#monH').textContent=S.mp==='l'?`Accounts, ${R.label}`:`Accounts for ${R.label}`;
   const mn=one?mName(R.from).split(' ')[0]:R.label,pe=one&&R.from===month?'this month':'in this period';
   const F=[[`Work done ${one?'in '+mn:''}`.trim(),rs(earned),'',`Done work dated in ${mn}, paid or not`],[`Client money received ${one?'in '+mn:''}`.trim(),rs(edit),'ok',`Payments with a received date in ${mn}`],['Pending payment, all months',rp(owed),owed>0?'due':'ok','Done work not paid yet, all months'],['Other income',rs(oinc),'ok','Salary, YouTube, workshops and other income you added'],['Office expenses',rs(off),'','Business costs you added'],['Personal expenses',rs(per),'','Home and family costs you added'],['Business profit',minus(prof),prof<0?'due':'ok','Client money received − office expenses'],[pe==='this month'?'Saved this month':'Saved in this period',minus(saved),saved<0?'due':'ok','All money in − all money out']];
   $('#mfigs').innerHTML=F.map(([l,v,c,n])=>`<div class="fig"><span>${esc(l)}</span><div class="big ${c}">${esc(v)}</div><small>${esc(n)}</small></div>`).join('');
@@ -1190,7 +1195,7 @@ function studioData(){
     tasks:S.tasks.map(t=>({id:t.id,client:t.client,title:t.title,date:t.date,due:t.due||'',status:stOf(t)}))}
 }
 const studioUnder=()=>localStorage.getItem('edStudioOn')!=='0'&&!matchMedia('(pointer:coarse)').matches&&innerWidth>=900;
-function wsSync(){const on=studioUnder();$('#wsHost').hidden=!on;if(!on&&studio&&studioRoot&&studioRoot.parentNode===$('#wsHost'))studio.pause()}
+function wsSync(){const on=studioUnder();$('#wsHost').hidden=!on;$('#wsLink').hidden=on;if(!on&&studio&&studioRoot&&studioRoot.parentNode===$('#wsHost'))studio.pause()}
 async function openStudio(host,mode){
   if(!studioRoot){studioRoot=document.createElement('div');studioRoot.id='studioRoot';studioRoot.innerHTML='<p style="padding:60px 20px;text-align:center;color:var(--mut)">Loading the studio…</p>'}
   if(studioRoot.parentNode!==host)host.appendChild(studioRoot);
@@ -1683,7 +1688,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=60;window.ED_APP_V=APP_V;
+const APP_V=61;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

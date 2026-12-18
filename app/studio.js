@@ -589,7 +589,7 @@ export function mount(root,api){
       el.innerHTML=`<h3 data-desk="${i}" title="Open ${esc(c.name)}"><span class="ic">${ICONS[i%ICONS.length]}</span>${esc(c.name)}</h3><span class="stPill ${c.urg}">${pill}</span><div class="stDone">✓ ${c.done.length} done in ${esc(mon())}</div>${body}`;
     });
     bar.innerHTML=`<span class="ok">✓</span><span>Work done</span><strong>${esc(data.rs(data.work))}</strong><span class="sep"></span><span class="wait">◷</span><span>Pending</span><strong>${esc(data.rs(data.owed))}</strong>`;
-    bar.title=`Work done in ${data.mName} · Pending payment, all months · Click to open Money`+(dd.hidden?` · ${dd.hidden} more client${dd.hidden>1?'s':''} not shown`:'');
+    bar.title=`Work done in ${data.mName} · Pending payment, all months · Click to open Accounts`+(dd.hidden?` · ${dd.hidden} more client${dd.hidden>1?'s':''} not shown`:'');
     drawCard(dd);
   }
   function refresh(d){

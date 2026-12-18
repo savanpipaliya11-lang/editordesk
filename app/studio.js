@@ -428,7 +428,7 @@ const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
 export function mount(root,api){
   if(!document.getElementById('stCss')){const st=document.createElement('style');st.id='stCss';st.textContent=CSS;document.head.appendChild(st)}
   root.innerHTML=`<div class="stWrap"><canvas aria-label="3D studio: one robot for each client"></canvas><div class="stLayer"></div>
-    <div class="stTop"><span class="stTag">Studio</span><span class="sp"></span><button type="button" data-st="view" hidden>Corner view</button><button type="button" data-st="reset">Reset view</button><button type="button" data-st="full" hidden>Full screen</button><button type="button" data-st="hide" hidden>Hide studio</button><button type="button" data-st="work">Back to Work</button></div>
+    <div class="stTop"><span class="stTag">Studio</span><span class="sp"></span><button type="button" data-st="reset">Reset view</button><button type="button" data-st="full" hidden>Full screen</button><button type="button" data-st="hide" hidden>Hide studio</button><button type="button" data-st="work">Back to Work</button></div>
     <div class="stHint">Drag to look around · Point at a robot for a summary · Click a robot or a task</div>
     <button type="button" class="stNav l" data-st="prev" aria-label="Previous desk" hidden>‹</button><button type="button" class="stNav r" data-st="next" aria-label="Next desk" hidden>›</button>
     <div class="stBar" role="button" tabindex="0" data-st="money"></div><div class="stTip" hidden></div><div class="stCard" hidden></div><div class="stMsg">Loading the studio…</div></div>`;
@@ -439,7 +439,7 @@ export function mount(root,api){
 
   // phones get the light version; PCs get soft shadows in corners (AO), glow and a lens vignette
   const hi=!(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<820)&&!/[?&]lo\b/.test(location.search);
-  let emb=false,flat=false,flatBox=null,corner=localStorage.getItem('edStudioCorner')==='1';
+  let emb=false,flat=false,flatBox=null,corner=false;
   let renderer=null,scene=null,camera=null,controls=null,sun=null,composer=null,gtao=null,M=null,world=null;
   let warming=false,clock=null,R=null,desks=[],holos=[],dl=[],data=null,n=0,focus=null,fly=null,running=true,last=performance.now(),sig=null,cardId=null,prevDone=null,prevMonth=null;
   const t0=last,now=()=>(performance.now()-t0)/1000,fit={pos:new THREE.Vector3(),tgt:new THREE.Vector3()},cheer=new Map(),perf={n:0,sum:0,step:0};
@@ -489,7 +489,7 @@ export function mount(root,api){
     if(flat)return;flat=true;console.warn('Studio: simple view ('+why+')');
     if(renderer){renderer.setAnimationLoop(null);try{renderer.dispose()}catch(e){}}
     canvas.hidden=true;layer.innerHTML='';desks=[];holos=[];tip.hidden=true;hint.hidden=true;
-    for(const k of['view','reset','prev','next'])btn(k).hidden=true;
+    for(const k of['reset','prev','next'])btn(k).hidden=true;
     flatBox=document.createElement('div');flatBox.className='stFlat';wrap.insertBefore(flatBox,layer);
     msg.hidden=true;sig=null;if(data)refresh(data);
   }
@@ -514,7 +514,7 @@ export function mount(root,api){
     }else{fit.tgt.set(0,few?1.55:1.3,-.6);fit.pos.set(0,few?2.15:1.95,-.6+d)}
     controls.maxDistance=d*1.45;
     const small=camera.aspect<1&&n>1;btn('prev').hidden=!small;btn('next').hidden=!small;
-    btn('view').hidden=!wide()||n<2;btn('view').textContent=corner?'Front view':'Corner view';
+    
     if(small&&focus===null)focus=0;
     goTo(focus,instant);
   }

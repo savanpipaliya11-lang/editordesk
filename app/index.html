@@ -191,6 +191,7 @@ button.tg,a.tg{cursor:pointer}button.tg:hover,a.tg:hover{filter:brightness(.95)}
 .today .tmw{margin-left:auto;color:var(--mut);white-space:nowrap}.today .tmw b{color:var(--ink)}
 @media(max-width:600px){.today{padding:8px 10px;gap:6px}.today .tmw{display:none}.tg{padding:0 10px;font-size:13.5px}.tools #csvW span{display:none}.tools #csvW{width:44px;padding:0;justify-content:center}}
 @media(max-width:380px){.today .tdl{display:none}}
+#wsHost{margin-top:24px}
 @media(max-width:420px){.tools{gap:6px}.tools .chip{padding:0 9px}.tools #q{padding:0 8px}}
 @media(max-width:360px){.flow{gap:5px}.fl{padding:0 10px;font-size:13px}}
 .card.sel{outline:3px solid var(--co);outline-offset:1px}
@@ -458,7 +459,7 @@ nav a svg{display:none}
     <div class="flow" id="flow"></div>
     <div class="board" id="board"></div>
     <div id="selBar" hidden><b id="selN">0 selected</b><select id="selTo" aria-label="Move selected to"></select><button type="button" class="pri" id="selMove">Move</button><button type="button" id="selDel">Delete</button><button type="button" id="selCancel">Cancel</button></div>
-    <section id="wsHost" hidden><h2>Your studio</h2></section>
+    <section id="wsHost" hidden aria-label="Your studio"></section>
   <a id="wsLink" class="wslink" href="#studio" hidden><span class="wsi" aria-hidden="true">🤖</span><span><b>Your studio</b><small>See your clients as robots at work</small></span><span aria-hidden="true">›</span></a>
   </section>
 
@@ -1861,7 +1862,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=77;window.ED_APP_V=APP_V;
+const APP_V=79;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

@@ -241,10 +241,10 @@ button.tg,a.tg{cursor:pointer}button.tg:hover,a.tg:hover{filter:brightness(.95)}
 .cfl input{width:210px}.cfl select{width:auto;min-width:150px}
 .cxst{flex:none;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
 .cxst.ok{background:light-dark(#dcfce7,#14351f);color:light-dark(#15803d,#4ade80)}.cxst.part{background:light-dark(#fef3c7,#3a2a0a);color:light-dark(#b45309,#fbbf24)}.cxst.no{background:light-dark(#fee2e2,#3b1414);color:light-dark(#b91c1c,#f87171)}
-.cxm{grid-column:1/-1;height:6px;margin:-3px 0 0;border-radius:99px;background:var(--line);overflow:hidden}.cxm i{display:block;height:100%;background:var(--ok);border-radius:99px}
-.cxft{margin:-4px 0 0;font-size:13px;color:var(--mut)}
-.cxc .cxa{display:flex;flex-wrap:wrap;gap:8px}.cxc .cxa button{flex:1 1 0;min-width:0;padding:0 8px}.cxc .cxa [data-crec]{flex-basis:100%}.cxc .cxa .cxrem{gap:5px}.cxc .cxa .cxrem svg{flex:none;width:17px;height:17px}
-.cxx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:-4px}.cxx button{min-height:38px;font-size:14px;padding:0 6px}
+.cxp{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;margin:-2px 0 0}.cxp b{font-size:26px;font-weight:800;line-height:1.15;letter-spacing:-.01em;color:var(--mut)}.cxp span{font-size:14px;color:var(--mut)}.cxp.due b{color:var(--due)}.cxp.ok b{color:var(--ok)}.cxp em{font-style:normal}.cxp em.old{color:var(--due);font-weight:700}
+.cxln{margin:-6px 0 0;font-size:13.5px;color:var(--mut)}.cxrm{margin:-8px 0 0;font-size:12.5px;color:var(--mut)}.cxrt{margin:-4px 0 0;font-size:13px;line-height:1.5;color:var(--mut)}
+.cxc .cxa{display:flex;flex-wrap:wrap;gap:8px}.cxc .cxa button{flex:1 1 0;min-width:0;padding:0 8px}.cxc .cxa [data-crec]{flex:2 1 0}.cxc .cxa.due [data-crec]{flex-basis:100%}.cxc .cxa .cxrem{gap:5px}.cxc .cxa .cxrem svg{flex:none;width:17px;height:17px}
+.cxx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:-4px}.cxx button{min-height:38px;font-size:14px;padding:0 6px}
 .cftb{border:0;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%;min-height:0;display:block}.cftb:hover,.cftb:focus-visible{outline:2px solid var(--due);outline-offset:-2px}.cftb small{color:var(--due)!important;font-weight:600}
 #paydlg{width:min(480px,94vw)}#paydlg .payd{padding:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.payd h3{font-size:21px;margin:0}
 .phint{margin:-6px 0 0;font-size:13px;color:var(--mut)}.phint:empty{display:none}
@@ -276,12 +276,8 @@ button.tg,a.tg{cursor:pointer}button.tg:hover,a.tg:hover{filter:brightness(.95)}
 .cxc .pz{margin:-6px 0 0;font-size:13.5px}
 .cxnm{flex:1;min-width:0;background:none;border:0;padding:0;min-height:0;font:inherit;font-size:17px;font-weight:700;color:var(--ink);text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}.cxnm:hover{text-decoration:underline;text-underline-offset:3px}
 .cxnote{margin:-4px 0 0;font-size:13.5px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;overflow-wrap:anywhere}
-.cxs .cxsn{font-size:12.5px;margin-top:1px}.cxs .cxsn.due{color:var(--due);font-weight:600}.cxnone{font-size:14px!important;color:var(--mut)!important;display:inline!important;font-weight:500}
-.cxbar{display:block!important;height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:5px;max-width:120px}.cxbar i{display:block;height:100%;background:var(--ok);border-radius:99px}
-.cxadd{min-height:30px;padding:0 12px;font-size:13px;border-radius:99px}
+.cxadd{min-height:30px;padding:0 12px;font-size:13px;border-radius:99px;align-self:flex-start}
 .cxa button:last-child:nth-child(odd){grid-column:1/-1}.cxrem{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#15803d}.cxrem svg{width:17px;height:17px}:root[data-theme=dark] .cxrem{color:#4ade80}
-.cxs{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.cxs span{display:block;font-size:12.5px;color:var(--mut)}.cxs b{font-size:16px}
-.cxr{display:flex;flex-wrap:wrap;gap:6px}.cxr span{font-size:12.5px;padding:3px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--mut)}
 .cxa{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cxa button{min-height:40px}
 dialog.side{position:fixed;inset:0 0 0 auto;margin:0;width:min(460px,100vw);height:auto;max-height:none;max-width:100vw;border-radius:16px 0 0 16px;overflow:auto;overscroll-behavior:contain}
 dialog.side[open]{animation:sdin .28s cubic-bezier(.2,.8,.2,1)}@keyframes sdin{from{transform:translateX(48px);opacity:0}}
@@ -709,7 +705,7 @@ nav a svg{display:none}
   <div data-ws="2" hidden><h3>Your first client</h3><p style="color:var(--mut)">Step 2 of 3: add one client and your usual prices. The price fills itself when you add work.</p>
     <div class="two"><label>Client name<input id="wCli"></label><label>Client WhatsApp (optional)<input id="wCliPh" type="tel" inputmode="tel"></label>
     <label>Reel price ₹<input id="wReel" type="number" min="0" value="500"></label><label>Long video price ₹<input id="wLong" type="number" min="0" value="2000"></label></div></div>
-  <div data-ws="3" hidden><h3>You're ready! 🎉</h3><p>Here is how it works:</p><ol style="margin:0;padding-left:20px;line-height:1.7"><li><b>Add work</b> at the top of the Work screen.</li><li>Move it to <b>Done</b> when the client approves.</li><li>Open <b>Clients &amp; Payments → Bill</b> and send it on WhatsApp with your UPI QR.</li><li>Save each payment you receive. Pending money updates by itself.</li></ol></div>
+  <div data-ws="3" hidden><h3>You're ready! 🎉</h3><p>Here is how it works:</p><ol style="margin:0;padding-left:20px;line-height:1.7"><li><b>Add work</b> at the top of the Work screen.</li><li>Move it to <b>Done</b> when the client approves.</li><li>Open <b>Clients &amp; Payments → More → Bill</b> and send it on WhatsApp with your UPI QR.</li><li>Save each payment you receive. Pending money updates by itself.</li></ol></div>
   <div class="foot"><button type="button" id="wSkip">Skip</button><button type="button" id="wBack" hidden>Back</button><button class="pri" type="button" id="wNext">Next</button></div>
 </form></dialog>
 <div id="printArea"></div>
@@ -1565,23 +1561,21 @@ function drawCli(force){
   $('#cq').hidden=$('#csort').hidden=!many;$('#csort').value=S.csort;$('#cfl').hidden=all.length<2;
   const info=new Map(all.map(c=>{const mine=S.tasks.filter(t=>t.client===c.id);return [c.id,{open:mine.filter(t=>!isDone(t)).length,r:cliMonth(c,month),ow:cliOwed(c),since:pendSince(c),rec:sum(S.pays.filter(p=>p.client===c.id&&payM(p)===month),p=>p.amount),part:(()=>{const pm=pendMonths(c);return pm.length>0&&S.pays.some(p=>p.client===c.id&&pm.some(([m])=>m===payM(p)))})(),any:cliMonths(c).length>0||S.pays.some(p=>p.client===c.id),paid:S.pays.filter(p=>p.client===c.id).reduce((a,p)=>{const d=String(p.date||'');return d>a?d:a},'')}]}));
   const mon=mName(month).slice(0,3);
-  const card=c=>{const I=info.get(c.id),r=I.r,p=r.p,o=pzOpen(c),n=waNum(c.phone);
-    const done=p?`${r.inPkg.length+r.extra.length} of ${+p.count}`:`${r.items.length} · ${rs(r.value)}`;
-    const old=I.ow>0.5&&I.since&&I.since<ymAdd(tm,-1);
-    const pend=I.ow>0.5?`<b class="due">${esc(rs(I.ow))}</b>${I.since?`<span class="cxsn${old?' due':''}">since ${esc(mName(I.since).slice(0,3))}${I.since.slice(0,4)!==tm.slice(0,4)?' '+I.since.slice(0,4):''}</span>`:''}`:I.ow<-0.5?`<b class="ok">${esc(rs(-I.ow))} advance</b>`:'<b class="ok">All paid</b>';
-    const used=p?r.inPkg.length+r.extra.length:0,pct=p&&+p.count>0?Math.min(100,used/ +p.count*100):0;
-    const st=!I.any?null:I.ow<-0.5?['ok','Advance']:I.ow<=0.5?['ok','Paid ✓']:I.part?['part','Part paid']:['no','Not paid'];
-    const mp=r.value>0?Math.min(100,I.rec/r.value*100):0,id=esc(c.id),more=S.cmore.has(c.id);
-    const ft=[`${I.open} open job${I.open===1?'':'s'}`,I.ow>0.5?(c.remAt?`Reminded ${remAgo(c.remAt)}`:'Not reminded yet'):''].filter(Boolean).join(' · ');
+  const card=c=>{const I=info.get(c.id),r=I.r,p=r.p,o=pzOpen(c),n=waNum(c.phone),id=esc(c.id),more=S.cmore.has(c.id),due=I.ow>0.5;
+    const old=due&&I.since&&I.since<ymAdd(tm,-1),since=I.since?esc(mName(I.since).slice(0,3)+(I.since.slice(0,4)!==tm.slice(0,4)?' '+I.since.slice(0,4):'')):'';
+    const used=p?r.inPkg.length+r.extra.length:0,hasM=r.value>0||I.rec>0;
+    const st=!I.any?null:I.ow<-0.5?['ok','Advance']:!due?['ok','Paid']:I.part?['part','Part paid']:['no','Not paid'];
+    const big=due?`<div class="cxp due"><b>${esc(rs(I.ow))}</b><span>pending${since?` since <em${old?' class="old"':''}>${since}</em>`:''}</span></div>`:I.ow<-0.5?`<div class="cxp ok"><b>${esc(rs(-I.ow))}</b><span>advance</span></div>`:`<div class="cxp${I.any?' ok':''}"><b>${I.any?'All paid':'Nothing pending'}</b></div>`;
+    const ln=esc(mon)+': '+[hasM?`${rs(r.value)} work`:'no work yet',hasM?`${rs(I.rec)} received`:'',p?`${used} of ${+p.count} done`:''].filter(Boolean).map(esc).join(' · ');
     const chips=[p?`Package ${rs(p.amount)} for ${+p.count}`:'',...TYPES.filter(([k])=>(c.rates||{})[k]!=null&&(c.rates||{})[k]!=='').map(([k,l])=>`${l} ${rs(c.rates[k])}`)].filter(Boolean);
     return `<div class="cxc" style="--c:${col(c.color)}"><div class="cxt"><i class="dot" style="--c:${col(c.color)}"></i><button type="button" class="cxnm" data-cedit="${esc(c.id)}" title="Edit ${esc(c.name)}">${esc(c.name)}</button>${st?`<span class="cxst ${st[0]}">${st[1]}</span>`:''}${n?`<a class="cwa" href="https://wa.me/${n}" target="_blank" rel="noopener" title="WhatsApp ${esc(c.name)}" aria-label="WhatsApp ${esc(c.name)}">${WAI}</a>`:''}</div>
       ${c.note?`<p class="cxnote">${esc(c.note)}</p>`:''}
       ${o?`<p class="pz">${act(c,tm)?'Stops from':'Not working since'} ${esc(mName(o.from))}</p>`:''}
-      <div class="cxs"><div><span>Work in ${esc(mon)}</span><b>${esc(rs(r.value))}</b><span class="cxsn">${p?`Package ${used} of ${+p.count}`:`${r.items.length} done`}</span>${p?`<span class="cxbar" aria-hidden="true"><i style="width:${pct.toFixed(1)}%"></i></span>`:''}</div><div><span>Received for ${esc(mon)}</span><b class="${I.rec>0?'ok':''}">${esc(rs(I.rec))}</b></div>${r.value>0?`<p class="cxm" aria-hidden="true"><i style="width:${mp.toFixed(1)}%"></i></p>`:''}<div><span>Pending, all months</span>${pend}</div><div><span>Last paid</span><b>${I.paid?esc(dMon(I.paid)):'<span class="cxnone">None yet</span>'}</b></div></div>
-      <p class="cxft">${esc(ft)}</p>
-      <div class="cxr">${chips.length?chips.map(x=>`<span>${esc(x)}</span>`).join(''):`<button type="button" class="cxadd" data-cedit="${esc(c.id)}">+ Add rates</button>`}</div>
-      <div class="cxa"><button type="button"${I.ow>0.5?' class="pri"':''} data-crec="${id}">Record payment</button>${I.ow>0.5?`<button type="button" class="cxrem" data-crem="${id}">${WAI}Remind</button>`:''}<button type="button" data-cbill="${id}">Bill</button><button type="button" class="cxmb" data-cmore="${id}" aria-expanded="${more}">${more?'Less':'More'} <span aria-hidden="true">${more?'▴':'▾'}</span></button></div>
-      ${more?`<div class="cxx"><button type="button" data-cst="${id}">Statement</button><button type="button" data-cwork="${id}">Show work</button><button type="button" data-cedit="${id}">Edit</button></div>`:''}</div>`};
+      ${big}
+      <p class="cxln">${ln}</p>
+      ${due&&c.remAt?`<p class="cxrm">Reminded ${esc(remAgo(c.remAt))}</p>`:''}
+      <div class="cxa${due?' due':''}"><button type="button"${due?' class="pri"':''} data-crec="${id}">Record payment</button>${due?`<button type="button" class="cxrem" data-crem="${id}">${WAI}Remind</button>`:''}<button type="button" class="cxmb" data-cmore="${id}" aria-expanded="${more}">${more?'Less':'More'} <span aria-hidden="true">${more?'▴':'▾'}</span></button></div>
+      ${more?`<div class="cxx"><button type="button" data-cbill="${id}">Bill</button><button type="button" data-cst="${id}">Statement</button><button type="button" data-cwork="${id}">Show work</button><button type="button" data-cedit="${id}">Edit</button></div>${chips.length?`<p class="cxrt">Rates: ${chips.map(esc).join(' · ')}</p>`:`<button type="button" class="cxadd" data-cedit="${id}">+ Add rates</button>`}`:''}</div>`};
   const by=S.csort==='old'?(x,y)=>{const a=info.get(x.id),b=info.get(y.id),sa=a.ow>0.5&&a.since||'9999',sb=b.ow>0.5&&b.since||'9999';return sa.localeCompare(sb)||b.ow-a.ow||x.name.localeCompare(y.name)}:S.csort==='az'?(x,y)=>x.name.localeCompare(y.name):S.csort==='work'?(x,y)=>info.get(y.id).r.items.length-info.get(x.id).r.items.length||x.name.localeCompare(y.name):(x,y)=>info.get(y.id).ow-info.get(x.id).ow||x.name.localeCompare(y.name);
   const fit=c=>!q||String(c.name).toLowerCase().includes(q);
   const on=all.filter(c=>act(c,tm)&&fit(c)).sort(by),off=all.filter(c=>!act(c,tm)&&fit(c)).sort(by);
@@ -2270,7 +2264,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=104;window.ED_APP_V=APP_V;
+const APP_V=105;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

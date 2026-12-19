@@ -263,8 +263,12 @@ dialog .foot{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex
 dialog .foot .del{margin-right:auto;color:var(--due)}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:10px;display:flex;gap:12px;align-items:center;z-index:9;max-width:92vw}
 #toast button{min-height:36px}
-#chatFab{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:8px;min-height:54px;padding:0 20px 0 16px;border-radius:999px;border:0;background:var(--co);color:#fff;font-weight:700;font-size:15px;box-shadow:0 8px 24px #1240e055,0 2px 6px #0003;cursor:pointer}
-#chatFab .ci{display:grid;place-items:center}#chatFab .ci svg{width:20px;height:20px}#chat .cav svg{width:16px;height:16px}body.signed.onwork::after{content:"";display:block;height:84px}#chatFab[hidden],#chat[hidden]{display:none}
+#chatFab{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:0;height:56px;min-width:56px;padding:0 18px;border-radius:999px;border:0;background:var(--co);color:#fff;font-weight:700;font-size:15px;box-shadow:0 8px 24px #1240e055,0 2px 6px #0003;cursor:pointer}
+#chatFab .ci{display:grid;place-items:center;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#chatFab .cl{max-width:0;opacity:0;margin-left:0;white-space:nowrap;overflow:hidden;transition:max-width .35s cubic-bezier(.2,.8,.2,1),opacity .25s ease,margin-left .35s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){#chatFab:hover .cl{max-width:112px;opacity:1;margin-left:8px}#chatFab:hover .ci{transform:rotate(90deg)}}#chatFab:focus-visible .cl{max-width:112px;opacity:1;margin-left:8px}
+@media(prefers-reduced-motion:reduce){#chatFab .cl,#chatFab .ci{transition:none}}
+#chatFab .ci svg{width:20px;height:20px}#chat .cav svg{width:16px;height:16px}body.signed.onwork::after{content:"";display:block;height:84px}#chatFab[hidden],#chat[hidden]{display:none}
 #chatFab[aria-expanded=true],body:not(.onwork) #chatFab{display:none}
 #chat{position:fixed;right:20px;bottom:20px;z-index:41;width:min(400px,calc(100vw - 24px));height:min(560px,calc(100dvh - 40px));display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px #0004;overflow:hidden}
 #chat .chd{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 14px;background:var(--co);color:#fff}
@@ -365,7 +369,7 @@ nav a svg{display:none}
 .srng{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}#sCus{display:inline-flex;gap:8px;flex-wrap:wrap}#sCus[hidden]{display:none}
 @media(max-width:560px){.perl{width:100%}.perl select{flex:1}.pcus{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}.pcus label{flex-direction:column;align-items:stretch;gap:2px}.pcus input{width:100%;min-width:0;padding:0 6px;font-size:15px}}
 #vSet h2:not(.sett){font-size:21px;margin:26px 0 10px}
-@media(min-width:881px){body.scrolled #chatFab{width:56px;height:56px;padding:0;justify-content:center}body.scrolled #chatFab .cl{display:none}}
+
 .scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}.stack td:empty{display:none}td.n{text-align:start}}
 #auth{position:fixed;inset:0;z-index:20;background:var(--co);display:grid;place-items:center;padding:16px;overflow:auto}
@@ -1913,7 +1917,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=85;window.ED_APP_V=APP_V;
+const APP_V=87;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

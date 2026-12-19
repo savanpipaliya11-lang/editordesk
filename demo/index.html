@@ -325,7 +325,7 @@ button.tg,a.tg{cursor:pointer}button.tg:hover,a.tg:hover{filter:brightness(.95)}
 .cxln{margin:-6px 0 0;font-size:13.5px;color:var(--mut)}.cxrm{margin:-8px 0 0;font-size:12.5px;color:var(--mut)}.cxrt{margin:-4px 0 0;font-size:13px;line-height:1.5;color:var(--mut)}
 .cxc .cxa{display:flex;flex-wrap:wrap;gap:8px}.cxc .cxa button{flex:1 1 0;min-width:0;padding:0 8px}.cxc .cxa [data-crec]{flex:2 1 0}.cxc .cxa.due [data-crec]{flex-basis:100%}.cxc .cxa .cxrem{gap:5px}.cxc .cxa .cxrem svg{flex:none;width:17px;height:17px}
 .cxx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:-4px}.cxx button{min-height:38px;font-size:14px;padding:0 6px}
-.cftb{border:0;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%;min-height:0;display:block}.cftb:hover,.cftb:focus-visible{outline:2px solid var(--due);outline-offset:-2px}.cftb small{color:var(--due)!important;font-weight:600}
+.cftb{font:inherit;color:inherit;cursor:pointer;width:100%;min-height:0}.cftb:hover,.cftb:focus-visible{outline:2px solid var(--ci);outline-offset:-2px}
 #paydlg{width:min(480px,94vw)}#paydlg .payd{padding:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.payd h3{font-size:21px;margin:0}
 .phint{margin:-6px 0 0;font-size:13px;color:var(--mut)}.phint:empty{display:none}
 .pqk{display:flex;flex-wrap:wrap;gap:6px;margin-top:-4px}.pqk:empty{display:none}.pqk button{min-height:32px;padding:0 12px;border-radius:99px;font-size:13.5px}
@@ -342,7 +342,17 @@ button.tg,a.tg{cursor:pointer}button.tg:hover,a.tg:hover{filter:brightness(.95)}
 .cpa{font-size:16px;white-space:nowrap}.cpx{min-height:34px;width:34px;padding:0;border-radius:50%;font-size:18px;line-height:1;color:var(--mut)}.cpx:hover{color:var(--due);border-color:var(--due)}
 .cplm{margin:6px 0 8px;width:100%}.cplr .empty{margin:12px 0}
 @media(max-width:600px){.cfl input{width:100%;flex:1 1 100%}.cplh input{width:100%;flex:1 1 100%}.cpr{grid-template-columns:50px minmax(0,1fr) auto 32px;gap:8px}.pg2{grid-template-columns:1fr}.payd{padding:14px}}
-.cfig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:4px 0 12px}.cft{background:var(--zone);border-radius:12px;padding:12px 14px;min-width:0}.cft span{display:block;font-size:13px;color:var(--mut)}.cft b{display:block;font-size:22px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cft small{font-size:12.5px;color:var(--mut)}
+.ctop{display:grid;gap:12px;margin:4px 0 12px}.ctop .cdc{margin:0}@media(min-width:900px){.ctop{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}@media(min-width:900px) and (max-width:1199px){.ctop .cdsvg{width:140px;height:140px}.ctop .cdb{gap:16px;flex-wrap:nowrap}.ctop .cdl{flex:1 1 0}.ctop .cdr{font-size:14px;gap:8px;grid-template-columns:10px minmax(0,1fr) auto 70px}.ctop .cdr em{font-size:13px}}
+.cfig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cft{background:var(--cb);border:1px solid var(--cl);border-radius:12px;padding:12px 14px;min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:3px;text-align:left}
+.cfh{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--cx);min-width:0}.cfi{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--ci);color:#fff;flex:none}.cfi svg{width:17px;height:17px}
+.cft b{display:block;font-size:24px;line-height:1.25;margin-top:4px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cft small{font-size:12.5px;font-weight:500;color:var(--mut)}
+.cfbar{display:block;height:5px;border-radius:99px;background:var(--cl);overflow:hidden;margin-top:4px}.cfbar i{display:block;height:100%;background:var(--ci);border-radius:99px}
+.k-act{--ci:#2563eb;--cb:light-dark(#eff6ff,#111d33);--cl:light-dark(#cfe0fd,#1e3a6e);--cx:light-dark(#1d4ed8,#93c5fd)}
+.k-work{--ci:#7c3aed;--cb:light-dark(#f5f3ff,#1d1733);--cl:light-dark(#e2dafe,#3b2a6b);--cx:light-dark(#6d28d9,#c4b5fd)}
+.k-rec,.k-ok{--ci:#16a34a;--cb:light-dark(#f0fdf4,#0f2418);--cl:light-dark(#c6f0d4,#1d4d30);--cx:light-dark(#15803d,#86efac)}
+.k-pend{--ci:#dc2626;--cb:light-dark(#fef2f2,#2a1212);--cl:light-dark(#fbd0d0,#5c1d1d);--cx:light-dark(#b91c1c,#fca5a5)}
+.k-rec b,.k-ok b,.k-pend b{color:var(--cx)}.k-pend small{color:var(--cx);font-weight:700}
 .cdc{background:var(--zone);border-radius:12px;padding:14px 16px;margin-bottom:14px}.cdh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.cdh>b{flex:1 1 200px;font-size:16px}
 .cdsg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}.cdsg button{border:0;border-radius:0;min-height:32px;padding:0 12px;font-size:13.5px;background:transparent;color:var(--ink)}.cdsg button.on{background:var(--co);color:#fff}
 .cdb{display:flex;align-items:center;gap:26px;flex-wrap:wrap}.cdsvg{width:170px;height:170px;flex:none}.cdsvg circle{transition:opacity .15s}.cdt{font-size:18px;font-weight:700;fill:var(--ink)}.cds{font-size:12px;fill:var(--mut)}
@@ -694,8 +704,8 @@ nav a svg{display:none}
 
   <section id="vCli" hidden>
     <div class="cxh"><h2>Clients &amp; Payments</h2><button type="button" class="pri" id="addCli">+ Add client</button></div>
-    <div class="cfig" id="cfig"></div>
-    <div class="cdc" id="cdc"></div>
+    <div class="ctop"><div class="cfig" id="cfig"></div>
+    <div class="cdc" id="cdc"></div></div>
     <div class="cfl" id="cfl" hidden><div class="cfc" id="cfc" role="group" aria-label="Show clients"></div><input id="cq" type="search" placeholder="Search clients" aria-label="Search clients" autocomplete="off" hidden><select id="csort" aria-label="Sort clients" hidden><option value="pend">Most pending</option><option value="old">Oldest pending</option><option value="az">A to Z</option><option value="work">Most work</option></select></div>
     <div class="grid2" id="clist"></div>
     <section class="cpl" id="cpl" hidden aria-labelledby="cplH"><div class="cplh"><h2 id="cplH">Payments received</h2><div class="cdsg" id="cplSeg" role="group" aria-label="Which payments"></div><input id="plq" type="search" placeholder="Search payments" aria-label="Search payments" autocomplete="off" hidden><b class="cplt" id="cplT"></b></div><div class="cplr" id="cplR"></div></section>
@@ -1670,14 +1680,23 @@ function drawCli(force){
   $('#clist').innerHTML=(on.map(card).join('')||(off.length?'':`<p class="empty">${q?'No client matches your search.':'No clients yet. Add your first client.'}</p>`))+
     (off.length?`<details class="psec"${S.psecOpen||q?' open':''}><summary>Paused clients (${off.length})</summary><div class="grid2">${off.map(card).join('')}</div></details>`:'');
 }
-/* Clients page top: 4 number boxes + round chart of each client's share of work or money */
+/* Clients page top: 4 coloured number boxes (2 x 2) + round chart of each client's share of work or money */
+const CFI=(()=>{const g=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+  return{users:g('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5A4.5 4.5 0 0 1 7 14h4a4.5 4.5 0 0 1 4.5 4.5V20"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M21.5 20v-1.5a4.5 4.5 0 0 0-3-4.2"/>'),
+    film:g('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3 9h4.5M3 15h4.5M16.5 9H21M16.5 15H21"/>'),
+    check:g('<circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/>'),
+    clock:g('<circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/>')}})();
 function drawCliTop(all,info,nOn,ow){
   if(!all.length){$('#cfig').innerHTML='';$('#cdc').innerHTML='';$('#cdc').hidden=true;return}
   const mon=mName(month).split(' ')[0],y=month.slice(0,4),pm=p=>p.forMonth||String(p.date||'').slice(0,7);
   const orph=m=>sum(orphanDone().filter(t=>S.cdp==='y'&&!m?String(t.date||'').startsWith(y):String(t.date||'').startsWith(m||month)),t=>t.price);
   const workM=sum(all,c=>info.get(c.id).r.value)+orph(month),recM=sum(S.pays.filter(p=>pm(p)===month),p=>p.amount);
-  $('#cfig').innerHTML=[['Active clients',`${nOn}`,`of ${all.length} total`],[`Work in ${mon.slice(0,3)}`,rs(workM)],[`Received for ${mon.slice(0,3)}`,rs(recM)],['Pending',rs(Math.max(ow,0)),ow>0.5?(n=>`${n} client${n===1?'':'s'} · See who`)(all.filter(c=>info.get(c.id).ow>0.5).length):'All paid',ow>0.5?'due':'',ow>0.5]]
-    .map(([l,v,sub,cls,btn])=>btn?`<button type="button" class="cft cftb" data-cpend><span>${esc(l)}</span><b class="${cls||''}">${esc(v)}</b><small>${esc(sub)}</small></button>`:`<div class="cft"><span>${esc(l)}</span><b class="${cls||''}">${esc(v)}</b>${sub?`<small>${esc(sub)}</small>`:''}</div>`).join('');
+  const jobs=sum(all,c=>info.get(c.id).r.items.length)+orphanDone().filter(t=>String(t.date||'').startsWith(month)).length,pc=workM>0?Math.min(100,recM/workM*100):0,nP=all.filter(c=>info.get(c.id).ow>0.5).length;
+  const box=(k,ic,l,v,sub,extra,btn)=>`<${btn?'button type="button" data-cpend':'div'} class="cft k-${k}${btn?' cftb':''}"><span class="cfh"><i class="cfi" aria-hidden="true">${ic}</i>${esc(l)}</span><b>${esc(v)}</b><small>${esc(sub)}</small>${extra||''}</${btn?'button':'div'}>`;
+  $('#cfig').innerHTML=box('act',CFI.users,'Active clients',`${nOn}`,`of ${all.length} client${all.length===1?'':'s'}`)
+    +box('work',CFI.film,'Work done',rs(workM),`${mon} · ${jobs} job${jobs===1?'':'s'}`)
+    +box('rec',CFI.check,'Received',rs(recM),workM>0?`${pc>0&&pc<1?'<1':Math.round(pc)}% of work`:mon,workM>0?`<span class="cfbar" aria-hidden="true"><i style="width:${pc.toFixed(1)}%"></i></span>`:'')
+    +(ow>0.5?box('pend',CFI.clock,'Pending',rs(ow),`${nP} client${nP===1?'':'s'} · See who →`,'',true):box('ok',CFI.clock,'Pending',rs(0),'All paid ✓'));
   const W=S.cdk==='w',Yr=S.cdp==='y',inP=m=>Yr?String(m||'').slice(0,4)===y:m===month;
   const val=c=>W?(Yr?sum(cliMonths(c).filter(m=>m.slice(0,4)===y),m=>cliMonth(c,m).value):info.get(c.id).r.value):sum(S.pays.filter(p=>p.client===c.id&&inP(pm(p))),p=>p.amount);
   let rows=all.map(c=>({n:c.name,c:col(c.color),v:val(c)})).filter(r=>r.v>0).sort((a,b)=>b.v-a.v);
@@ -2348,7 +2367,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=106;window.ED_APP_V=APP_V;
+const APP_V=108;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

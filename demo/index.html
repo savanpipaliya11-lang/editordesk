@@ -1124,7 +1124,7 @@ let agentKey='',agentOn=false;
 const agentCmd=k=>`Set-Content -Path "$env:USERPROFILE\\.claude\\editordesk.key" -Value "${k}" -NoNewline`;
 async function drawAgent(){const w=$('#agentWrap'),box=$('#agentBox');if(!window.edRpc){w.hidden=true;return}
   let s;try{const {data,error}=await edRpc('ed_agent_status');if(error)throw error;s=data}catch{w.hidden=true;return}
-  if(!s||!s.admin){w.hidden=true;return}w.hidden=false;agentOn=!!s.on;
+  if(!s||!s.admin){w.hidden=true;return}w.hidden=false;agentOn=!!s.on;if(!psOwner){psOwner=true;$('#postBtn').hidden=false}
   const log=(s.log||[]).map(l=>`<li><span>${esc(l.what)}</span><small>${esc(agoTxt(l.at))}</small></li>`).join('');
   box.innerHTML=`<div class="ag"><p class="agt"><b>${CLM}Claude on your PC</b>${s.on?'<span class="agon">Connected</span>':'<span class="agoff">Off</span>'}</p>
     <small>Claude can add your jobs and change their status, deadline, note or type. It can't delete anything, see payments or touch other accounts.${s.on?` Key made ${esc(dLbl(String(s.made||'').slice(0,10)))} · last used ${esc(agoTxt(s.used))}.`:''}</small>
@@ -1145,7 +1145,7 @@ $('#agentBox').addEventListener('click',async e=>{const b=e.target.closest('butt
 
 /* v91 Posting plan: only for the owner (admin). Saved in this account's settings as doc "posting" ({posts:[...]}). */
 let psOwner=false,psTab='to',psOpen=null,psWk=null;
-async function psCheck(){if(!window.edRpc)return;try{const {data,error}=await edRpc('ed_agent_status');if(error||!data||!data.admin)return;psOwner=true;$('#postBtn').hidden=false;if(location.hash==='#posting')route()}catch{}}
+let psAsk=0;async function psCheck(){if(psOwner||!window.edRpc||Date.now()-psAsk<4000)return;psAsk=Date.now();try{const {data,error}=await edRpc('ed_agent_status');if(error||!data||!data.admin)return;psOwner=true;$('#postBtn').hidden=false;if(location.hash==='#posting')route()}catch{}}
 const psAll=()=>((S.set&&S.set.posting&&S.set.posting.posts)||[]).slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
 const psNow=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
 const psLate=p=>p.status!=='Posted'&&(p.date<today||(p.date===today&&p.time<psNow()));
@@ -1661,7 +1661,7 @@ function drawAll(){
 function route(){
   let v=['work','payments','money','clients','studio','settings','posting'].includes(location.hash.slice(1))?location.hash.slice(1):'work';if(v==='posting'&&!psOwner)v='work';
   $('#vWork').hidden=v!=='work';$('#vPay').hidden=v!=='payments';$('#vMoney').hidden=v!=='money';$('#vCli').hidden=v!=='clients';$('#vStudio').hidden=v!=='studio';$('#vSet').hidden=v!=='settings';$('#vPost').hidden=v!=='posting';$('#figs').hidden=v==='posting'||v==='money'||v==='work'||v==='studio'||v==='settings'||v==='clients';$('#pper').hidden=v!=='payments';drawFigs();document.body.classList.toggle('onwork',v==='work');if(v!=='work'&&!$('#chat').hidden)chatOpen(false);
-  if(v==='settings')drawAgent();if(v==='posting')drawPost();
+  if(v==='settings')drawAgent();if(v==='posting')drawPost();if(!psOwner&&db)psCheck();
   if(v==='studio'){localStorage.setItem('edStudioOn','1');openStudio($('#vStudio'),'full')}else if(studio&&!(v==='work'&&studioRoot&&studioRoot.parentNode===$('#wsHost')&&wsSeen))studio.pause();
   wsSync();if(v==='work')studioWarm();if(v==='money')setTimeout(yearChart,0);
   document.body.dataset.v=v;
@@ -2230,7 +2230,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=93;window.ED_APP_V=APP_V;
+const APP_V=94;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

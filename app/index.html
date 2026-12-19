@@ -294,7 +294,7 @@ dialog.side[open]{animation:sdin .28s cubic-bezier(.2,.8,.2,1)}@keyframes sdin{f
 .sdh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--bg);border-bottom:1px solid var(--line)}.sdh h3{flex:1;font-size:21px;margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sdx{flex:none;width:40px;min-height:40px;padding:0;border-radius:50%;font-size:16px}
 #cxdlg form.pc{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;border-radius:0;border-top:0;padding:16px 18px 24px;background:transparent}
-.tyset{display:grid;gap:8px;max-width:560px;margin-bottom:8px}.tyrow{display:flex;gap:8px}.tyrow input{flex:1;min-width:0}.tyrow.off input{color:var(--mut);text-decoration:line-through}.tyrow button{min-width:84px}.tyft{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.tyft small{color:var(--mut)}
+.tyset{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.tyrow{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;background:var(--card);padding:3px 4px 3px 16px;min-width:0}.tyrow:focus-within{border-color:var(--co);box-shadow:0 0 0 3px light-dark(#dbe4ff,#1e2b5c)}.tyrow input{flex:1;min-width:0;border:0;background:transparent;min-height:38px;padding:0;font-weight:600;box-shadow:none;outline:0}.tyrow button{min-width:0;min-height:34px;padding:0 12px;border-radius:99px;font-size:13.5px}.tyrow.off{border-style:dashed;background:transparent}.tyrow.off input{color:var(--mut);text-decoration:line-through}.tyft{display:flex}.tyft button{flex:1;min-height:46px;border-radius:99px;border-style:dashed;color:var(--co);font-weight:700}
 @media(max-width:600px){dialog.side{width:100vw;border-radius:0}.cxh input{order:3;flex:1 1 60%;width:auto}.cxh select{order:4;flex:1 1 30%;min-width:0}}
 @media(prefers-reduced-motion:reduce){dialog.side[open]{animation:none}}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
@@ -372,7 +372,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
 select{text-overflow:ellipsis}
 @media(max-width:560px){nav{overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{flex:1 0 auto;padding:0 7px;font-size:14.5px}}
 @media(min-width:561px) and (max-width:1099px){nav{order:10;flex:1 1 calc(100% - 62px)}.gear{order:11}}
-#vSet{max-width:880px}
+#vSet{max-width:1080px}
 /* v62 header extras: other-month warning, tab badges, month hidden where unused, saved sign, theme switch */
 header.othm .mon .mlbl{background:#ff9a5c;color:#1a1206;border-color:#ff9a5c}
 #othBar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:8px calc(-1*max(4vw,16px)) -8px;padding:6px 12px;background:#ff9a5c;color:#1a1206;font-weight:600;font-size:15px}
@@ -441,6 +441,34 @@ nav a svg{display:none}
 .srng{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}#sCus{display:inline-flex;gap:8px;flex-wrap:wrap}#sCus[hidden]{display:none}
 @media(max-width:560px){.perl{width:100%}.perl select{flex:1}.pcus{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}.pcus label{flex-direction:column;align-items:stretch;gap:2px}.pcus input{width:100%;min-width:0;padding:0 6px;font-size:15px}}
 #vSet h2:not(.sett){font-size:21px;margin:26px 0 10px}
+.sxw{display:grid;grid-template-columns:210px minmax(0,1fr);gap:24px;align-items:start;margin-top:8px}
+.sxnav{position:sticky;top:96px;display:flex;flex-direction:column;gap:4px}
+.sxnav button{display:flex;align-items:center;gap:10px;justify-content:flex-start;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--mut);font-weight:600;box-shadow:none}
+.sxnav button svg{width:19px;height:19px;flex:none}.sxnav button:hover{background:var(--zone);color:var(--ink)}.sxnav button[aria-current]{background:light-dark(#e8eeff,#1c2752);color:var(--co)}
+.sxmain{display:flex;flex-direction:column;gap:16px;min-width:0}
+.sxc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:16px;min-width:0;scroll-margin-top:96px}
+.sxh{display:flex;gap:14px;align-items:flex-start}.sxh h3{margin:0;font-size:19px}.sxh p{margin:3px 0 0;color:var(--mut);font-size:14px}
+.sxi{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--ib);color:var(--ix)}.sxi svg{width:22px;height:22px}
+.c-plan{--ib:light-dark(#fff1e0,#3a2610);--ix:light-dark(#c2410c,#fdba74)}.c-biz{--ib:light-dark(#e3ebff,#1a2650);--ix:light-dark(#1d4ed8,#93c5fd)}.c-types{--ib:light-dark(#f1e8ff,#2d1d4d);--ix:light-dark(#7c3aed,#c4b5fd)}.c-look{--ib:light-dark(#dff7f1,#123a33);--ix:light-dark(#0f766e,#5eead4)}.c-acc{--ib:light-dark(#eef0f4,#262b36);--ix:light-dark(#475569,#cbd5e1)}.c-cl{--ib:light-dark(#fdeee6,#3a1f14);--ix:light-dark(#c2410c,#fdba74)}
+.sxprof{flex-direction:row;align-items:center;gap:14px;background:linear-gradient(135deg,light-dark(#eef3ff,#16204a),light-dark(#fff5ec,#2a1c12));border-color:light-dark(#d6e0ff,#28356b)}
+.sxav{width:54px;height:54px;border-radius:50%;background:var(--co);color:#fff;display:grid;place-items:center;font:700 20px "Space Grotesk",sans-serif;flex:none}
+.sxpn{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.sxpn b{font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sxpn small{color:var(--mut);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sxpn .lnk{align-self:flex-start;font-size:16px}
+.sxbd{flex:none;font-size:13px;font-weight:700;border-radius:99px;padding:5px 12px;white-space:nowrap}.sxbd.pro{background:var(--co);color:#fff}.sxbd.promo{background:light-dark(#fff1e0,#3a2610);color:light-dark(#c2410c,#fdba74)}.sxbd.free{background:var(--zone);color:var(--ink)}
+.sxpromo{margin:0;border-radius:12px;padding:10px 14px;background:light-dark(#fff4e8,#33220f);border:1px solid light-dark(#ffd3a8,#5c3a17);font-size:14.5px}
+.sxplans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sxpl{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg);min-width:0}.sxpl.pro{border:2px solid var(--co);background:light-dark(#f5f8ff,#121a3d)}.sxpl.on{box-shadow:0 0 0 4px light-dark(#e6ecff,#1a2550)}
+.sxph{display:flex;align-items:center;justify-content:space-between;gap:8px}.sxph h4{margin:0;font-size:18px}.sxcur{font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;background:light-dark(#dcfce7,#14422b);color:light-dark(#15803d,#86efac);white-space:nowrap}
+.sxamt{margin:0;font:700 30px "Space Grotesk",sans-serif;line-height:1.1}.sxamt small{font:500 14px Inter,sans-serif;color:var(--mut)}
+.sxul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:14.5px;flex:1}.sxul li{display:flex;gap:8px;align-items:flex-start}.sxul li::before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:light-dark(#dcfce7,#14422b);color:light-dark(#15803d,#86efac);margin-top:1px}
+.sxmeter{display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--mut)}.sxmeter b{color:var(--ink)}.sxbar{display:block;height:7px;border-radius:99px;background:var(--line);overflow:hidden}.sxbar i{display:block;height:100%;border-radius:99px;background:var(--co)}.sxmeter.full .sxbar i{background:light-dark(#d97706,#f59e0b)}
+.sxnote{margin:0;font-size:14px;color:var(--mut)}.sxpl .pri{align-self:stretch}
+.sxc .setf{background:none;border:0;padding:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.thg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.thg button{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:0;padding:10px;border-radius:12px;font-weight:600}.thg button[aria-pressed=true]{border:2px solid var(--co);color:var(--co);padding:9px}
+.thp{display:block;width:100%;height:48px;border-radius:8px;border:1px solid var(--line)}.thp.l{background:linear-gradient(#1240e0 0 12px,#fff 12px)}.thp.d{background:linear-gradient(#1240e0 0 12px,#0f1424 12px)}.thp.a{background:linear-gradient(#1240e0 0 12px,transparent 12px),linear-gradient(135deg,#fff 50%,#0f1424 50%)}
+.sxrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}.sxh+.sxrow{border-top:0;padding-top:0}.sxrow p{margin:0;min-width:0}.sxrow small{display:block;color:var(--mut);font-size:13.5px}
+.sxbtns{display:flex;gap:8px;flex-wrap:wrap}.sxfile{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:16px;font-weight:600;cursor:pointer}.sxfile input{position:absolute;width:1px;height:1px;opacity:0}.sxfile:focus-within{outline:2px solid var(--co);outline-offset:2px}
+@media(max-width:899px){.sxw{grid-template-columns:1fr;gap:12px}.sxnav{position:sticky;top:56px;z-index:5;flex-direction:row;overflow-x:auto;gap:6px;padding:10px 0 8px;background:var(--bg);scrollbar-width:none}.sxnav::-webkit-scrollbar{display:none}.sxnav button{flex:none;min-height:38px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:14px}.sxnav button svg{width:16px;height:16px}.sxc{scroll-margin-top:124px}}
+@media(max-width:600px){.sxc{padding:16px;border-radius:14px}.sxplans,.sxc .setf{grid-template-columns:1fr}.sxprof{flex-wrap:wrap}.sxbd{order:3}.sxh h3{font-size:18px}.sxi{width:38px;height:38px}}
 
 .scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}.stack td:empty{display:none}td.n{text-align:start}}
@@ -653,12 +681,12 @@ nav a svg{display:none}
   </section>
   <section id="vSet" hidden>
     <h2 class="sett">Settings</h2>
-    <h2>Display</h2>
-    <div class="plan"><p>Theme</p><div class="seg" role="group" aria-label="Theme"><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button><button type="button" data-th="auto">Auto</button></div></div>
-    <div class="plan"><p><span id="verTxt">Editor Desk</span><small id="verMsg"></small></p><button type="button" id="verChk">Check for updates</button></div>
-    <h2>Your plan</h2>
-    <div class="plan" id="planBox"></div>
-    <h2>Your details (shown on bills)</h2>
+    <div class="sxw">
+    <div class="sxnav" role="navigation" aria-label="Settings sections"><button type="button" data-sn="setPlan" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>Plan</button><button type="button" data-sn="setBiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>Business details</button><button type="button" data-sn="setTypes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Work types</button><button type="button" data-sn="setLook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Look</button><button type="button" data-sn="setAcc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>Account and data</button><button type="button" data-sn="agentWrap" id="snAgent" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg>Connect Claude</button></div>
+    <div class="sxmain">
+    <div class="sxc sxprof" id="sxProf"></div>
+    <section class="sxc" id="setPlan" aria-labelledby="sxPlanH"><div class="sxh c-plan"><span class="sxi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg></span><div><h3 id="sxPlanH">Your plan</h3><p>Free or Pro. You pay by UPI; nothing is ever charged automatically.</p></div></div><div id="planBox"></div></section>
+    <section class="sxc" id="setBiz" aria-labelledby="sxBizH"><div class="sxh c-biz"><span class="sxi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><div><h3 id="sxBizH">Business details</h3><p>Shown on your bills, statements and WhatsApp reminders.</p></div></div>
     <form class="setf" id="setf">
       <label>Your name<input name="name" autocomplete="name" placeholder="e.g. Savan Pipaliya"></label>
       <label>Business name<input name="business" autocomplete="organization" placeholder="e.g. Savan Edits"></label>
@@ -666,15 +694,13 @@ nav a svg{display:none}
       <label>UPI ID (for payment QR)<input name="upi" autocomplete="off" placeholder="e.g. savan@okaxis"></label>
       <label>Bill number starts with<input name="prefix" autocomplete="off" placeholder="e.g. SE"></label>
       <div class="acts"><button class="pri" type="submit">Save details</button></div>
-    </form>
-    <h2>Work types</h2>
-    <div class="tyset" id="tySet"></div>
-    <h2>Your account</h2>
-    <div class="plan"><p>Logged in as <b id="who2"></b></p><button type="button" id="logout2">Log out</button></div>
-    <div id="agentWrap" hidden><h2>Connect Claude</h2><div class="plan agbox" id="agentBox"></div></div>
-    <h2>Your data</h2>
-    <p style="color:var(--mut);margin-top:-4px">Everything is saved in your account and syncs to every phone and PC where you log in. You can also keep a backup file.</p>
-    <div class="bar"><button id="bkBtn">Download backup</button><label class="chip" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:16px;font-weight:600;cursor:pointer">Restore backup<input id="rsFile" type="file" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0"></label></div>
+    </form></section>
+    <section class="sxc" id="setTypes" aria-labelledby="sxTyH"><div class="sxh c-types"><span class="sxi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><div><h3 id="sxTyH">Work types</h3><p>Tap a name to rename it. Hidden types leave Add work and rate cards; old work keeps its type.</p></div></div><div class="tyset" id="tySet"></div></section>
+    <section class="sxc" id="setLook" aria-labelledby="sxLookH"><div class="sxh c-look"><span class="sxi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></span><div><h3 id="sxLookH">Look</h3><p>Choose light or dark, or follow your phone or PC.</p></div></div><div class="thg" role="group" aria-label="Theme"><button type="button" data-th="light"><span class="thp l" aria-hidden="true"></span>Light</button><button type="button" data-th="dark"><span class="thp d" aria-hidden="true"></span>Dark</button><button type="button" data-th="auto"><span class="thp a" aria-hidden="true"></span>Auto</button></div><div class="sxrow"><p><span id="verTxt">Editor Desk</span><small id="verMsg"></small></p><button type="button" id="verChk">Check for updates</button></div></section>
+    <section class="sxc" id="setAcc" aria-labelledby="sxAccH"><div class="sxh c-acc"><span class="sxi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span><div><h3 id="sxAccH">Account and data</h3><p>Everything is saved in your account and syncs to every phone and PC where you log in.</p></div></div><div class="sxrow"><p>Logged in as <b id="who2"></b></p><button type="button" id="logout2">Log out</button></div><div class="sxrow"><p>Backup file<small>Keep a copy of everything on this device, or bring one back.</small></p><span class="sxbtns"><button type="button" id="bkBtn">Download backup</button><label class="sxfile">Restore backup<input id="rsFile" type="file" accept=".json,application/json"></label></span></div></section>
+    <section class="sxc" id="agentWrap" aria-labelledby="sxClH" hidden><div class="sxh c-cl"><span class="sxi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg></span><div><h3 id="sxClH">Connect Claude</h3><p>Let Claude on your PC add jobs to your work list.</p></div></div><div class="agbox" id="agentBox"></div></section>
+    </div>
+    </div>
   </section>
   <section id="vPost" hidden></section>
   <section id="vStudio" hidden></section>
@@ -1139,6 +1165,7 @@ $('#askList').addEventListener('click',async e=>{const b=e.target.closest('[data
 $('#askList').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();const r=e.target.closest('[data-aid]');if(r)askOk(r.dataset.aid)}});
 $('#askLater').onclick=()=>$('#askdlg').close();
 $('#askAll').onclick=async()=>{let n=0;for(const r of [...$('#askList').querySelectorAll('[data-aid]')]){if(!await askOk(r.dataset.aid,true))return;n++}if(n)toast(`Added ${n} job${n===1?'':'s'}`)};
+new MutationObserver(()=>{const n=$('#snAgent');if(n)n.hidden=$('#agentWrap').hidden}).observe($('#agentWrap'),{attributes:true,attributeFilter:['hidden']});
 async function drawAgent(){const w=$('#agentWrap'),box=$('#agentBox');if(!window.edRpc){w.hidden=true;return}
   let s;try{const {data,error}=await edRpc('ed_agent_status');if(error)throw error;s=data}catch{w.hidden=true;return}
   if(!s||!s.admin){w.hidden=true;return}w.hidden=false;agentOn=!!s.on;if(!psOwner){psOwner=true;$('#postBtn').hidden=false}
@@ -1706,7 +1733,7 @@ function openTypeDlg(from){tyFrom=from;const c=from==='add'?cl($('#aClient').val
   $('#tydlg').showModal();setTimeout(()=>$('#tyName').focus(),30)}
 function drawTypesSet(){const el=$('#tySet');if(!el||el.contains(document.activeElement))return;const all=tyList();
   el.innerHTML=all.map(x=>`<div class="tyrow${x.off?' off':''}"><input value="${esc(x.l)}" data-tyl="${esc(x.k)}" maxlength="40" aria-label="Name of type ${esc(x.l)}"><button type="button" data-tyoff="${esc(x.k)}">${x.off?'Show':'Hide'}</button></div>`).join('')+
-    `<div class="tyft"><button type="button" id="tyAdd2">+ Add type</button><small>Hidden types leave Add work and rate cards. Old work keeps its type.</small></div>`}
+    `<div class="tyft"><button type="button" id="tyAdd2">+ Add type</button></div>`}
 
 /* ---------- selects ---------- */
 function fillSelects(){
@@ -2108,7 +2135,7 @@ $('#tySet').addEventListener('click',e=>{const b=e.target.closest('[data-tyoff]'
 
 /* ---------- your details ---------- */
 let setDrawn='';
-function drawSet(){const p=me(),k=JSON.stringify(p);if(k===setDrawn||$('#setf').contains(document.activeElement))return;setDrawn=k;for(const n of ['name','business','phone','upi','prefix'])$('#setf').elements[n].value=p[n]||''}
+function drawSet(){drawProf();const p=me(),k=JSON.stringify(p);if(k===setDrawn||$('#setf').contains(document.activeElement))return;setDrawn=k;for(const n of ['name','business','phone','upi','prefix'])$('#setf').elements[n].value=p[n]||''}
 $('#setf').onsubmit=async e=>{e.preventDefault();if(!db)return;const f=e.target.elements,np={...me()};for(const n of ['name','business','phone','upi','prefix'])np[n]=f[n].value.trim();np.prefix=np.prefix.replace(/[^A-Za-z0-9-]/g,'').replace(/-+$/,'').slice(0,8);
   try{await db.doc('settings/profile').set(np);document.activeElement?.blur();toast('Details saved')}catch(err){fail(err)}};
 /* ---------- plans: Free / Pro ---------- */
@@ -2120,14 +2147,32 @@ const hasPro=()=>isPro()||promoOn();
 const dLong=v=>new Date(v).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 const promoTxt=()=>dLong(Date.parse(PRO.promoEnd)-60000);
 const myEmail=()=>$('#who').textContent||'';
+/* Settings menu: jump to a section, highlight the one in view */
+let sxLock=0;const sxMark=id=>{const nav=$('.sxnav');if(!nav)return;nav.querySelectorAll('[data-sn]').forEach(x=>{if(x.dataset.sn===id){if(!x.hasAttribute('aria-current')&&nav.scrollWidth>nav.clientWidth+2)nav.scrollTo({left:Math.max(0,x.offsetLeft-nav.offsetLeft-16),behavior:'smooth'});x.setAttribute('aria-current','true')}else x.removeAttribute('aria-current')})};
+document.addEventListener('click',e=>{const b=e.target.closest('#vSet [data-sn]');if(!b)return;const t=document.getElementById(b.dataset.sn);if(!t||t.hidden)return;sxLock=Date.now();sxMark(b.dataset.sn);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+addEventListener('scroll',()=>{const v=$('#vSet');if(!v||v.hidden||Date.now()-sxLock<900)return;let id='setPlan';
+  for(const b of document.querySelectorAll('.sxnav [data-sn]')){const t=document.getElementById(b.dataset.sn);if(t&&!t.hidden&&t.getBoundingClientRect().top<160)id=b.dataset.sn}
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4){const l=[...document.querySelectorAll('.sxnav [data-sn]')].filter(b=>!b.hidden).pop();if(l)id=l.dataset.sn}
+  sxMark(id)},{passive:true});
+function drawProf(){const el=$('#sxProf');if(!el)return;const p=me()||{},nm=String(p.business||p.name||'').trim(),em=myEmail();
+  const ini=(nm||em||'?').split(/[\s@._-]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';
+  const bd=isPro()?['pro','Pro']:promoOn()?['promo','Pro free till '+promoTxt()]:['free','Free plan'];
+  const h=`<span class="sxav" aria-hidden="true">${esc(ini)}</span><div class="sxpn">${nm?`<b>${esc(nm)}</b>`:'<button type="button" class="lnk" data-sn="setBiz">Add your business name</button>'}<small>${esc(em)}</small></div><span class="sxbd ${bd[0]}">${esc(bd[1])}</span>`;
+  if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h}}
 function drawPlan(){
   const box=$('#planBox'),bar=$('#planBar');
   $('#qBadge').textContent=isPro()?'Pro':promoOn()?'Pro · free till '+promoTxt():'Pro';
-  let h='';
-  if(isPro())h=`<p><b>Pro ✓</b> · active until <b>${esc(dLong(plan.pro_until))}</b>. Unlimited clients and Add by typing.</p><button type="button" data-pro="1">Pay for next month</button>`;
-  else if(promoOn())h=`<p><b>Free early access.</b> Every Pro feature is free for everyone until <b>${esc(promoTxt())}</b>. After that: Free plan (up to ${PRO.freeClients} clients) or Pro ${esc(rs(PRO.price))} / month.</p><button type="button" data-pro="1">See Pro</button>`;
-  else h=`<p><b>Free plan</b> · up to ${PRO.freeClients} clients (you have ${S.clients.length}).</p><button type="button" class="pri" data-pro="1">Upgrade to Pro ${esc(rs(PRO.price))}</button>`;
+  const pro=isPro(),promo=promoOn()&&!pro,cur=pro||promo?'pro':'free',n=S.clients.length,lim=PRO.freeClients;
+  const ul=a=>`<ul class="sxul">${a.map(x=>`<li><span>${x}</span></li>`).join('')}</ul>`;
+  const meter=pro?'':`<div class="sxmeter${n>=lim?' full':''}"><span>${promo?`You have <b>${n} client${n===1?'':'s'}</b>${n>lim?` · Free allows ${lim} after ${esc(promoTxt())}`:''}`:`Clients: <b>${n} of ${lim}</b>${n>=lim?' · limit reached':''}`}</span><span class="sxbar" aria-hidden="true"><i style="width:${Math.min(100,n/lim*100).toFixed(0)}%"></i></span></div>`;
+  let h=promo?`<p class="sxpromo">🎉 Early access: every Pro feature is free for you until <b>${esc(promoTxt())}</b>. No payment needed now.</p>`:'';
+  h+=`<div class="sxplans"><div class="sxpl${cur==='free'?' on':''}"><div class="sxph"><h4>Free</h4>${cur==='free'?'<span class="sxcur">Your plan</span>':''}</div><p class="sxamt">₹0 <small>forever</small></p>`+
+    ul([`Up to <b>${lim} clients</b>`,'Work board, rates and bills','Payments and Accounts','Backup file any time'])+meter+'</div>'+
+    `<div class="sxpl pro${cur==='pro'?' on':''}"><div class="sxph"><h4>Pro</h4>${pro?'<span class="sxcur">Your plan</span>':promo?'<span class="sxcur">Using free now</span>':''}</div><p class="sxamt">${esc(rs(PRO.price))} <small>/ month</small></p>`+
+    ul(['<b>Unlimited clients</b>','<b>Add by typing</b>: many jobs in one line','Every new Pro feature','Pay by UPI, no auto charge'])+
+    (pro?`<p class="sxnote">Active until <b>${esc(dLong(plan.pro_until))}</b></p><button type="button" class="pri" data-pro="1">Pay for next month</button>`:`<button type="button" class="pri" data-pro="1">${promo?'See how to pay':'Upgrade to Pro '+esc(rs(PRO.price))}</button>`)+'</div></div>';
   if(box.dataset.h!==h){box.innerHTML=h;box.dataset.h=h}
+  drawProf();
   const hide=localStorage.getItem('ed-promo-hide')===PRO.promoEnd;
   if(promoOn()&&!isPro()&&!hide){if(!bar.dataset.on){bar.innerHTML='';const t=document.createElement('span');t.textContent=`🎉 Early access: every Pro feature is free for everyone until ${promoTxt()}. Try "Add by typing": the blue button at the bottom right.`;
       const b=document.createElement('span');b.style.cssText='display:flex;gap:8px;flex:none';const m=document.createElement('button');m.type='button';m.textContent='See plans';m.onclick=()=>openPro('');
@@ -2340,7 +2385,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=113;window.ED_APP_V=APP_V;
+const APP_V=118;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

@@ -272,6 +272,14 @@ button.tg,a.tg{cursor:pointer}button.tg:hover,a.tg:hover{filter:brightness(.95)}
 @media(max-width:600px){.today{padding:8px 10px;gap:6px}.today .tmw{display:none}.tg{padding:0 10px;font-size:13.5px}.tools #csvW span{display:none}.tools #csvW{width:44px;padding:0;justify-content:center}}
 @media(max-width:380px){.today .tdl{display:none}}
 #wsHost{margin-top:24px}
+.card .bot{display:inline-flex;align-items:center;vertical-align:1px;margin-left:6px;min-height:0;height:20px;padding:0 7px;border-radius:99px;border:0;background:light-dark(#eeedfe,#26215c);color:light-dark(#3c3489,#cecbf6);font-size:11px;font-weight:600;cursor:pointer}
+.agbox{display:block}.ag>small{display:block;color:var(--mut);font-size:14px;margin:6px 0 12px}
+.agt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.agon,.agoff{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px}
+.agon{background:light-dark(#eaf3de,#16300a);color:light-dark(#27500a,#c0dd97)}.agoff{background:var(--zone);color:var(--mut)}
+.agkey{border:2px solid var(--co);border-radius:10px;padding:12px;margin:0 0 12px;display:grid;gap:8px}.agkey span{color:var(--mut);font-size:14px}
+.agkey code{font:13px/1.5 ui-monospace,Consolas,monospace;background:var(--zone);border-radius:8px;padding:8px 10px;word-break:break-all;user-select:all}
+.aglog{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.aglog summary{cursor:pointer;font-weight:700;font-size:14px}
+.aglog ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}.aglog li{display:flex;gap:10px;justify-content:space-between;font-size:14px}.aglog li small{color:var(--mut);white-space:nowrap}
 @media(max-width:420px){.tools{gap:6px}.tools .chip{padding:0 9px}.tools #q{padding:0 8px}}
 @media(max-width:360px){.flow{gap:5px}.fl{padding:0 10px;font-size:13px}}
 .card.sel{outline:3px solid var(--co);outline-offset:1px}
@@ -615,6 +623,7 @@ nav a svg{display:none}
     </form>
     <h2>Your account</h2>
     <div class="plan"><p>Logged in as <b id="who2"></b></p><button type="button" id="logout2">Exit demo</button></div>
+    <div id="agentWrap" hidden><h2>Connect Claude</h2><div class="plan agbox" id="agentBox"></div></div>
     <h2>Your data</h2>
     <p style="color:var(--mut);margin-top:-4px">Everything is saved in your account and syncs to every phone and PC where you log in. You can also keep a backup file.</p>
     <div class="bar"><button id="bkBtn">Download backup</button><label class="chip" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:16px;font-weight:600;cursor:pointer">Restore backup<input id="rsFile" type="file" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0"></label></div>
@@ -750,6 +759,7 @@ if(!cfg.url||!cfg.key||!window.supabase){
   gate.hidden=false;view('login');$('#authForm').hidden=true;say('Editor Desk accounts are being set up. Please try again soon.',true);
 }else{
 const sb=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+window.edRpc=(f,a)=>sb.rpc(f,a||{});
 let user=null,started=false,recovering=/type=recovery/.test(location.hash);
 const nice=e=>{const m=String(e&&e.message||e||'');
   if(/invalid login/i.test(m))return'Email or password is wrong.';
@@ -1013,6 +1023,30 @@ function drawWork(){
    const q=$('#q');if(document.activeElement!==q&&q.value!==S.q)q.value=S.q}
   drawWfp();drawToday();drawBoard();
 }
+/* v80 Connect Claude (admins only for now). The key is made in this browser; only its SHA-256 hash goes to Supabase. */
+const agoTxt=t=>{if(!t)return 'never';const m=Math.round((Date.now()-Date.parse(t))/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+(m<2880?' day ago':' days ago')};
+let agentKey='',agentOn=false;
+const agentCmd=k=>`Set-Content -Path "$env:USERPROFILE\\.claude\\editordesk.key" -Value "${k}" -NoNewline`;
+async function drawAgent(){const w=$('#agentWrap'),box=$('#agentBox');if(!window.edRpc){w.hidden=true;return}
+  let s;try{const {data,error}=await edRpc('ed_agent_status');if(error)throw error;s=data}catch{w.hidden=true;return}
+  if(!s||!s.admin){w.hidden=true;return}w.hidden=false;agentOn=!!s.on;
+  const log=(s.log||[]).map(l=>`<li><span>${esc(l.what)}</span><small>${esc(agoTxt(l.at))}</small></li>`).join('');
+  box.innerHTML=`<div class="ag"><p class="agt"><b>🤖 Claude on your PC</b>${s.on?'<span class="agon">Connected</span>':'<span class="agoff">Off</span>'}</p>
+    <small>Claude can add your jobs and change their status, deadline or note. It can't delete anything, see payments or touch other accounts.${s.on?` Key made ${esc(dLbl(String(s.made||'').slice(0,10)))} · last used ${esc(agoTxt(s.used))}.`:''}</small>
+    ${agentKey?`<div class="agkey"><b>Your new key is ready. It is shown only once.</b><span>Open PowerShell on your PC, paste this line and press Enter:</span><code>${esc(agentCmd(agentKey))}</code><div class="acts"><button type="button" class="pri" id="agCopy">Copy the line</button><button type="button" id="agHide">I saved it</button></div></div>`:''}
+    <div class="acts"><button type="button"${s.on?'':' class="pri"'} id="agMake">${s.on?'Make a new key':'Make my Claude key'}</button>${s.on?'<button type="button" id="agOff">Turn off</button>':''}</div>
+    ${log?`<details class="aglog" open><summary>Recent Claude changes</summary><ul>${log}</ul></details>`:''}</div>`}
+$('#agentBox').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!window.edRpc)return;
+  try{
+    if(b.id==='agMake'){if(agentOn&&!confirm('Make a new key? The old key stops working right away.'))return;
+      const r=crypto.getRandomValues(new Uint8Array(32)),k='edk_'+btoa(String.fromCharCode(...r)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+      const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+      const {error}=await edRpc('ed_agent_key_make',{h});if(error)throw error;agentKey=k;await drawAgent();toast('Key made. Copy the line and run it in PowerShell.')}
+    else if(b.id==='agOff'){if(!confirm('Turn off Claude? It can no longer change your jobs until you make a new key.'))return;
+      const {error}=await edRpc('ed_agent_key_off');if(error)throw error;agentKey='';await drawAgent();toast('Claude is turned off.')}
+    else if(b.id==='agCopy'){try{await navigator.clipboard.writeText(agentCmd(agentKey));toast('Copied. Paste it in PowerShell and press Enter.')}catch{prompt('Copy this line:',agentCmd(agentKey))}}
+    else if(b.id==='agHide'){agentKey='';await drawAgent()}
+  }catch(err){fail(err)}});
 /* v73 Today bar: what needs you now */
 function drawToday(){const el=$('#today');if(!S.tasks.length){el.hidden=true;return}
   const late=S.tasks.filter(t=>!isDone(t)&&t.due&&t.due<today).length,dt=S.tasks.filter(t=>!isDone(t)&&t.due===today).length,ow=owedAll(),mw=workIn({from:month,to:month,label:mName(month),one:true,all:false});
@@ -1039,7 +1073,7 @@ function drawBoard(){
       const tip=[t.title,c.name,TL[t.type]||t.type,'Date '+dShort(t.date),t.due&&!isDone(t)?'Due '+dShort(t.due):'',+t.rev?'Changes '+(+t.rev):'',t.dur,t.note].filter(Boolean).join(' · ');
       return `<div class="card${late?' late':''}${isDone(t)?' isdone':''}${S.sel.has(t.id)?' sel':''}${fl?(S.flash.to==='done'?' justdone':' justin'):''}" data-card="${esc(t.id)}" style="--c:${col(c.color)}" title="${esc(tip)}"${dnd?' draggable="true"':''}>
       <label class="pick"><input type="checkbox" data-pick="${esc(t.id)}" aria-label="Select ${esc(t.title)}"${S.sel.has(t.id)?' checked':''}></label>
-      <span class="d${dc?' dl '+dc:''}">${dc?esc(dl):esc(dShort(t.date))}</span><span class="cn">${esc(c.name)}</span><span class="tt">${esc(t.title)}</span><b class="pr">${esc(price)}</b>
+      <span class="d${dc?' dl '+dc:''}">${dc?esc(dl):esc(dShort(t.date))}</span><span class="cn">${esc(c.name)}</span><span class="tt">${esc(t.title)}${t.ai&&t.ai.by==='claude'?`<button type="button" class="bot" data-ai="${esc(t.id)}" title="Added by Claude">🤖 Claude</button>`:''}</span><b class="pr">${esc(price)}</b>
       <span class="acts">${nxt?`<button class="nx" data-nx="${esc(t.id)}" data-to="${nxt[0]}" aria-label="Move to ${esc(nxt[1])}">${nxt[0]==='done'?'<span class="nxl"><span class="nlg">Mark done</span><span class="nsh">Done</span> </span>✓':'<span class="nxl"><span class="nlg">Start editing</span><span class="nsh">Start</span> </span>→'}</button>`:`<button class="nx" data-nx="${esc(t.id)}" data-to="todo" aria-label="Reopen"><span class="nxl">Reopen</span><span class="nxi" aria-hidden="true">↺</span></button>`}<button data-ed="${esc(t.id)}" aria-label="Edit"><span class="nxl">Edit</span><span class="nxi" aria-hidden="true">✎</span></button></span></div>`}).join('');
     const more=items.length>lim?`<button type="button" class="more" data-more="${k}">Show more (${items.length-lim} left)</button>`:'';
     const head=k==='done'?(W.dm==='m'?`${items.length} in ${esc(mName(month).split(' ')[0])}`:`${items.length} done`):`${items.length} · ${esc(rs(sum(items,t=>inPkgT(t)?0:t.price)))}${items.some(inPkgT)?' + package':''}`;
@@ -1400,6 +1434,7 @@ function drawAll(){
 function route(){
   const v=['work','payments','money','clients','studio','settings'].includes(location.hash.slice(1))?location.hash.slice(1):'work';
   $('#vWork').hidden=v!=='work';$('#vPay').hidden=v!=='payments';$('#vMoney').hidden=v!=='money';$('#vCli').hidden=v!=='clients';$('#vStudio').hidden=v!=='studio';$('#vSet').hidden=v!=='settings';$('#figs').hidden=v==='money'||v==='work'||v==='studio'||v==='settings';$('#pper').hidden=v!=='payments';drawFigs();document.body.classList.toggle('onwork',v==='work');if(v!=='work'&&!$('#chat').hidden)chatOpen(false);
+  if(v==='settings')drawAgent();
   if(v==='studio'){localStorage.setItem('edStudioOn','1');openStudio($('#vStudio'),'full')}else if(studio&&!(v==='work'&&studioRoot&&studioRoot.parentNode===$('#wsHost')&&wsSeen))studio.pause();
   wsSync();if(v==='work')studioWarm();if(v==='money')setTimeout(yearChart,0);
   document.body.dataset.v=v;
@@ -1505,6 +1540,7 @@ $('#vWork').addEventListener('click',async e=>{
     const x={client:t.client,title:nextTitle(t.title),type:t.type,price:t.price,date:today,due:'',rev:0,status:'todo',dur:'',note:'',created:Date.now()};
     try{const r=await db.collection('tasks').add(x);toast('Added: '+x.title,()=>r.delete().catch(fail))}catch(err){fail(err)}return}
   if('chmore' in b.dataset){S.chMore=!S.chMore;drawWork();return}
+  if(b.dataset.ai){const t=S.tasks.find(x=>x.id===b.dataset.ai),a=(t&&t.ai)||{};toast(`Added by Claude${a.last&&a.last!=='Added'?' · last change: '+a.last:''}${a.at?' · '+agoTxt(a.at):''}`);return}
   if('tlate' in b.dataset){S.wf.late=true;S.cf='all';wfSave();drawWork();$('#board').scrollIntoView({behavior:'smooth',block:'start'});return}
   if('tdue' in b.dataset){S.cf='all';drawWork();const c=$('#board .dtoday');if(c){const cd=c.closest('.card');cd.scrollIntoView({behavior:'smooth',block:'center'});cd.classList.remove('justin');void cd.offsetWidth;cd.classList.add('justin')}return}
   if(b.dataset.flow){const c=document.querySelector(`#board [data-col="${b.dataset.flow}"]`);if(c)c.scrollIntoView({behavior:'smooth',block:'start'});return}
@@ -1943,7 +1979,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=79;window.ED_APP_V=APP_V;
+const APP_V=80;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

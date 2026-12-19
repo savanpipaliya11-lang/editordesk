@@ -577,9 +577,20 @@ nav a svg{display:none}
 .mcard{background:var(--zone);border-radius:14px;padding:14px 16px;margin-bottom:14px}.mcard h2{margin:0 0 4px;font-size:18px}.myr .yrbox{background:var(--card)}
 .ysum{margin:0 0 10px;color:var(--mut);font-size:14.5px}.ysum b{color:var(--ink)}.ysum b.ok{color:var(--ok)}.ysum b.due{color:var(--due)}.ysum b.sv{color:light-dark(#1d4ed8,#93c5fd)}
 .viz{--sin:light-dark(#16a34a,#22c55e);--sout:light-dark(#dc2626,#f87171)}
-.menth{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-bottom:4px}.menth h2{margin:0}.menth .bar{margin:0}.mlist{display:grid}
-.mrow{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;min-height:58px;padding:8px 6px;font:inherit;color:var(--ink);cursor:pointer}.mrow:first-child{border-top:0}.mrow:hover,.mrow:focus-visible{background:var(--card)}
-.mrd{font-size:13px;color:var(--mut);font-weight:600}@media(max-width:600px){.mrow{grid-template-columns:38px minmax(0,1fr) auto;gap:8px;padding:8px 2px}.mrd{font-size:12px;line-height:1.25}}.mrt{min-width:0}.mrt b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mrt small{display:block;font-size:12.5px;color:var(--mut);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mra{font-weight:700;font-size:15px;white-space:nowrap}.mra.in{color:var(--ok)}.mlall{margin-top:8px;min-height:36px;justify-self:start}
+.mhist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;margin-top:10px}@media(max-width:760px){.mhist{grid-template-columns:1fr}}
+.mhc{border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:7px;min-width:0;background:var(--hb);border:1px solid var(--hl)}
+.mhc.in{--hb:light-dark(#effaf3,#0e261a);--hl:light-dark(#bbf7d0,#1d4d33);--hx:light-dark(#15803d,#4ade80);--hd:light-dark(#dcfce7,#14422b)}
+.mhc.out{--hb:light-dark(#fef3f2,#2a1315);--hl:light-dark(#fecaca,#5a1f23);--hx:light-dark(#b91c1c,#f87171);--hd:light-dark(#fee2e2,#4a1c20)}
+.mhh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:2px 4px 3px}.mhh h3{margin:0;font-size:17px;color:var(--hx)}.mhh b{font:700 19px "Space Grotesk",sans-serif;color:var(--hx)}
+.mhr{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid transparent;border-radius:11px;min-height:60px;padding:7px 12px 7px 7px;font:inherit;font-weight:400;color:var(--ink);cursor:pointer;box-shadow:none}.mhr:hover,.mhr:focus-visible{border-color:var(--hx)}
+.mhdt{display:flex;flex-direction:column;align-items:center;justify-content:center;height:46px;border-radius:9px;background:var(--hd);font-size:11.5px;font-weight:600;color:var(--mut);line-height:1.1}.mhdt b{font:700 18px "Space Grotesk",sans-serif;color:var(--ink)}.mhdt svg{width:22px;height:22px;color:var(--hx)}
+.mht{min-width:0;display:flex;flex-direction:column;gap:3px}.mht b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mht small{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtg{align-self:flex-start;font-style:normal;font-size:11.5px;font-weight:700;line-height:1.5;border-radius:99px;padding:0 8px;background:var(--tb);color:var(--tx);white-space:nowrap}.mtg.o{--tb:light-dark(#dbeafe,#1e3a5f);--tx:light-dark(#1d4ed8,#93c5fd)}.mtg.p{--tb:light-dark(#ffedd5,#4a2a10);--tx:light-dark(#c2410c,#fdba74)}
+.mha{font:700 15.5px "Space Grotesk",sans-serif;white-space:nowrap;color:var(--hx)}
+.mhe{margin:2px 4px 6px;color:var(--mut);font-size:14px}.mhm{align-self:flex-start;min-height:34px;padding:0 12px;border-radius:99px;font-size:13.5px}
+@media(max-width:600px){.mhr{grid-template-columns:42px minmax(0,1fr) auto;gap:9px;padding:6px 10px 6px 6px}.mhdt{height:42px}.mhdt b{font-size:16px}}
+#mvdlg{width:min(420px,94vw)}#mvdlg .mvf{grid-template-columns:1fr;gap:10px}.mvf h3{margin:0;font-size:20px}.mvamt{margin:0;font:700 30px "Space Grotesk",sans-serif}.mvamt.in{color:var(--ok)}.mvamt.out{color:var(--due)}
+.mvkv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 18px;margin:0 0 6px;font-size:15px}.mvkv dt{color:var(--mut)}.mvkv dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .mdl{margin:12px 0 0;font-size:13.5px;color:var(--mut)}.lnk{background:none;border:0;padding:0;min-height:0;color:var(--co);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 #adlg{width:min(520px,94vw)}#adlg .monf{grid-template-columns:1fr 1fr;background:none;padding:18px;border-radius:0;align-items:end}#adlg .monf h3,#adlg .monf .segs,#adlg .monf .w,#adlg .monf .chk,#adlg .monf .foot{grid-column:1/-1}#adlg h3{margin:0;font-size:21px}@media(max-width:400px){#adlg .monf{grid-template-columns:1fr}}
 #mper{margin:0}
@@ -694,8 +705,8 @@ nav a svg{display:none}
     <section class="mcard myr"><h2 id="yrH">Your year</h2><p class="ysum" id="yrStats"></p>
       <div class="yrbox viz"><div class="ylg" id="yrLeg"></div><div id="yrChart"></div></div>
       <details class="ytab"><summary>Month-by-month table</summary><div class="scroll"><table id="yrTab" class="stack"></table></div></details></section>
-    <section class="mcard"><div class="menth"><h2 id="mlH">Expenses and other income</h2><div class="bar" id="mchips"></div></div>
-      <div class="mlist" id="mlist"></div>
+    <section class="mcard"><h2 id="mlH">History</h2>
+      <div class="mhist"><div class="mhc in" id="mhIn"></div><div class="mhc out" id="mhOut"></div></div>
       <p class="mdl">Download for Excel: <button type="button" class="lnk" id="csvM">This month</button> · <button type="button" class="lnk" id="csvY">This financial year</button></p></section>
     <dialog id="adlg" aria-labelledby="aT"><form class="monf" id="monf">
       <h3 id="aT">Add expense</h3>
@@ -776,6 +787,13 @@ nav a svg{display:none}
   <label>Note<input id="eNote" autocomplete="off"></label>
   <label class="chk full"><input type="checkbox" id="eRep">Repeats every month</label>
   <div class="foot"><button type="button" class="del" id="eDel">Delete</button><button type="button" id="eCancel">Cancel</button><button class="pri" type="submit">Save</button></div>
+</form></dialog>
+
+<dialog id="mvdlg" aria-labelledby="vT"><form method="dialog" class="mvf">
+  <h3 id="vT"></h3>
+  <p class="mvamt" id="vAmt"></p>
+  <dl class="mvkv" id="vKv"></dl>
+  <div class="foot"><button type="button" class="del" id="vDel">Delete</button><button type="button" id="vClose">Close</button><button type="button" class="pri" id="vEdit">Edit</button></div>
 </form></dialog>
 
 <dialog id="mjdlg" aria-label="Pick a month"><form method="dialog">
@@ -1429,7 +1447,7 @@ const grp=e=>e.kind==='inc'?'inc':(e.side==='personal'?'personal':'office');
 const catLabel=c=>String(c||'').startsWith('x:')?String(c).slice(2):(CATL[c]||'Other');
 const minus=n=>n<0?'−'+rs(-n):rs(n);
 const nextM=m=>{const [y,mo]=m.split('-').map(Number);const d=new Date(y,mo,1);return `${d.getFullYear()}-${pad(d.getMonth()+1)}`};
-const M={kind:'exp',side:'office'};let mEdit=null,repDone=false,mShown='';S.mwMore={};S.mlAll=false;
+const M={kind:'exp',side:'office'};let mEdit=null,repDone=false,mShown='';S.mwMore={};S.mhAll={};
 const mGroup=()=>M.kind==='inc'?'inc':M.side;
 function catOpts(g,val){
   const own=((S.set.moneycats||{})[g]||[]).map(l=>['x:'+l,l]);const list=[...CATG[g],...own];
@@ -1524,19 +1542,22 @@ function drawMoney(){
       (rows.length>5?`<button type="button" class="mwm" data-mwm="${cls}">${all?'Show less':`+ ${rows.length-5} more`}</button>`:''):`<p class="empty">${esc(empty)}</p>`)+'</div>'};
   $('#mcats').innerHTML=wc('k-rec','Where money came from',tin,inRows,`No money came in ${pe} yet.`)+wc('k-pend','Where money went',tout,outRows,`No expenses ${pe}. Tap − Add expense to add one.`);
   drawYear();
-  /* entries: expenses and other income (client payments are on Clients & Payments) */
-  if(!['all','exp','inc'].includes(S.mf))S.mf='all';
-  const nI=ms.filter(e=>grp(e)==='inc').length;
-  $('#mchips').innerHTML=[['all','All',ms.length],['exp','Expenses',ms.length-nI],['inc','Income',nI]].map(([k,l,n])=>`<button class="chip" data-mf="${k}" aria-pressed="${S.mf===k}">${esc(l)} ${n}</button>`).join('');
+  /* history: income on the left, expenses on the right; tap a row for details */
+  $('#mlH').textContent=S.mp==='l'?`History, ${R.label}`:`History for ${R.label}`;
   $('#csvM').textContent=R.all?'All time':R.one?mName(R.from):R.short;
   $('#csvY').textContent=fyOf(month)[2].replace('FY','FY ');
-  const dShort=d=>!d?'':`${+d.slice(8,10)} ${mSh(d.slice(0,7))}${d.slice(0,4)!==month.slice(0,4)?' '+d.slice(2,4):''}`;
-  const list=ms.filter(e=>S.mf==='all'||(S.mf==='inc')===(grp(e)==='inc')).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.created||0)-(a.created||0));
-  const cap=S.mlAll?list.length:15;
-  $('#mlist').innerHTML=list.slice(0,cap).map(e=>{const g=grp(e),sub=[g==='inc'?'':GL[g].split(' ')[0],e.note,HOWL[e.how]||'',repOn(e)?'↻ monthly':''].filter(Boolean).join(' · ');
-    return `<button type="button" class="mrow" data-med="${esc(e.id)}" title="Tap to edit"><span class="mrd">${esc(dShort(e.date))}</span><span class="mrt"><b>${esc(catLabel(e.cat))}</b>${sub?`<small>${esc(sub)}</small>`:''}</span><span class="mra${g==='inc'?' in':''}">${g==='inc'?'+':'−'}${esc(rs(e.amount))}</span></button>`}).join('')+
-    (list.length>cap?`<button type="button" class="mlall" data-mlall>Show all ${list.length}</button>`:'')||
-    `<p class="empty">${S.mf==='inc'&&edit>0?`No other income ${pe}. Client payments are already counted in Money in.`:`No entries for ${esc(R.label)} yet. Tap − Add expense or + Add income.`}</p>`;
+  const byNew=(x,y)=>String(y.date).localeCompare(String(x.date))||(y.created||0)-(x.created||0);
+  const dbox=d=>{d=String(d||'');const m=d.slice(0,7);return `<span class="mhdt"><b>${+d.slice(8,10)||'·'}</b>${esc(mName(m).slice(0,3)+(m.slice(0,4)!==month.slice(0,4)?' '+m.slice(2,4):''))}</span>`};
+  const row=e=>{const g=grp(e),inc=g==='inc';
+    return `<button type="button" class="mhr" data-mvw="${esc(e.id)}" title="Tap for details">${dbox(e.date)}<span class="mht">${inc?'':`<i class="mtg ${g==='office'?'o':'p'}">${g==='office'?'Office':'Personal'}${repOn(e)?' · ↻ monthly':''}</i>`}<b>${esc(catLabel(e.cat))}</b>${inc&&e.note?`<small>${esc(e.note)}</small>`:''}</span><span class="mha">${inc?'+':'−'}${esc(rs(e.amount))}</span></button>`};
+  const col=(k,title,tot,list,top,empty)=>{const all=S.mhAll[k],cap=all?list.length:12;
+    return `<div class="mhh"><h3>${title}</h3><b>${esc(rs(tot))}</b></div>`+top+list.slice(0,cap).map(row).join('')+
+      (list.length>12?`<button type="button" class="mhm" data-mlall="${k}">${all?'Show less':`Show all ${list.length}`}</button>`:'')+
+      (!top&&!list.length?`<p class="mhe">${empty}</p>`:'')};
+  const nP=S.pays.filter(p=>inMon(p.date)).length;
+  const cpRow=edit>0?`<button type="button" class="mhr" data-mcp title="See these payments on Clients &amp; Payments"><span class="mhdt">${CFI.users}</span><span class="mht"><b>Client payments</b><small>${nP} received · see list →</small></span><span class="mha">+${esc(rs(edit))}</span></button>`:'';
+  $('#mhIn').innerHTML=col('in','Income',tin,ms.filter(e=>grp(e)==='inc').sort(byNew),cpRow,`No income ${esc(pe)} yet. <button type="button" class="lnk" data-madd="inc">+ Add income</button>`);
+  $('#mhOut').innerHTML=col('out','Expenses',tout,ms.filter(e=>grp(e)!=='inc').sort(byNew),'',`No expenses ${esc(pe)} yet. <button type="button" class="lnk" data-madd="exp">− Add expense</button>`);
 }
 /* monthly repeats: a repeating entry is copied into each new month once its day arrives.
    The copy id is fixed (entry id + month), so two devices never make two copies. */
@@ -2009,11 +2030,12 @@ $('#vMoney').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.mk){M.kind=b.dataset.mk;setMK()}
   if(b.dataset.ms){M.side=b.dataset.ms;setMK()}
-  if(b.dataset.mf){S.mf=b.dataset.mf;S.mlAll=false;drawMoney()}
   if(b.dataset.madd){M.kind=b.dataset.madd;setMK();$('#adlg').showModal();setTimeout(()=>$('#mAmt').focus(),30)}
   if(b.dataset.mwm){S.mwMore[b.dataset.mwm]=!S.mwMore[b.dataset.mwm];drawMoney()}
   if(b.hasAttribute('data-mowed'))location.hash='payments';
-  if(b.hasAttribute('data-mlall')){S.mlAll=true;drawMoney()}
+  if(b.dataset.mlall){S.mhAll[b.dataset.mlall]=!S.mhAll[b.dataset.mlall];drawMoney()}
+  if(b.dataset.mvw)openMView(b.dataset.mvw);
+  if(b.hasAttribute('data-mcp')){S.plAll=true;location.hash='clients';setTimeout(()=>{drawPay();const l=$('#cpl');if(l&&!l.hidden)l.scrollIntoView({block:'start'})},80)}
   if(b.id==='aNo')$('#adlg').close();
   if(b.dataset.mp){S.mp=b.dataset.mp;try{localStorage.setItem('ed-mper',S.mp)}catch{}drawMoney()}
   if(b.dataset.med)openMEdit(b.dataset.med);
@@ -2036,6 +2058,18 @@ function openMEdit(id){
   $('#eHowL').firstChild.textContent=g==='inc'?'Received in':'Paid by';
   $('#mdlg').showModal();
 }
+function openMView(id){
+  const e=S.money.find(x=>x.id===id);if(!e)return;mEdit=id;const g=grp(e),inc=g==='inc',d=String(e.date||'');
+  $('#vT').textContent=catLabel(e.cat);
+  const a=$('#vAmt');a.textContent=(inc?'+':'−')+rs(e.amount);a.className='mvamt '+(inc?'in':'out');
+  const dl=d?new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10)||1).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}):'—';
+  const kv=[['Type',GL[g]],['Date',dl],[inc?'Received in':'Paid by',HOWL[e.how]||'—'],['Note',e.note||'—'],['Repeats',repOn(e)?'Every month':'No']];
+  $('#vKv').innerHTML=kv.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+  $('#mvdlg').showModal();
+}
+$('#vClose').onclick=()=>$('#mvdlg').close();
+$('#vEdit').onclick=()=>{$('#mvdlg').close();openMEdit(mEdit)};
+$('#vDel').onclick=()=>{$('#mvdlg').close();$('#eDel').onclick()};
 $('#eKind').onchange=()=>{const g=$('#eKind').value,v=$('#eCat').value;$('#eCat').innerHTML=catOpts(g,CATG[g].some(([k])=>k===v)?v:undefined);if(!CATG[g].some(([k])=>k===v))$('#eCat').selectedIndex=0;$('#eHowL').firstChild.textContent=g==='inc'?'Received in':'Paid by'};
 $('#eCat').onchange=e=>{if(e.target.value==='__new')newCat(e.target,$('#eKind').value)};
 $('#eCancel').onclick=()=>$('#mdlg').close();
@@ -2118,7 +2152,7 @@ $('#cdYes').onclick=async()=>{const id=delCid;delCid=null;$('#cdlg').close();if(
 $('#addCli').onclick=()=>openCliPanel(null);
 $('#cxX').onclick=()=>$('#cxdlg').close();
 /* tap anywhere outside an open popup closes it, the same as its Cancel / Close button. A drag that starts inside the popup does not count. */
-(()=>{const NO={adlg:'aNo',dlg:'dCancel',mdlg:'eCancel',paydlg:'payNo',askdlg:'askLater',cxdlg:'cxX',tydlg:'tyNo',cdlg:'cdNo',rdlg:'rsNo',idlg:'impNo',bdlg:'bClose',sdlg:'sClose'};let down=null;
+(()=>{const NO={mvdlg:'vClose',adlg:'aNo',dlg:'dCancel',mdlg:'eCancel',paydlg:'payNo',askdlg:'askLater',cxdlg:'cxX',tydlg:'tyNo',cdlg:'cdNo',rdlg:'rsNo',idlg:'impNo',bdlg:'bClose',sdlg:'sClose'};let down=null;
   const out=(d,e)=>{const r=d.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom};
   addEventListener('pointerdown',e=>{const d=e.target;down=d instanceof HTMLDialogElement&&d.open&&out(d,e)?d:null},true);
   addEventListener('click',e=>{const d=e.target,go=d===down&&d.open&&out(d,e);down=null;if(!go)return;const b=NO[d.id]&&document.getElementById(NO[d.id]);if(b&&!b.hidden&&!b.disabled)b.click();else d.close()},true)})();
@@ -2387,7 +2421,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=110;window.ED_APP_V=APP_V;
+const APP_V=113;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

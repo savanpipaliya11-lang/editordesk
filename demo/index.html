@@ -311,6 +311,12 @@ button.tg,a.tg{cursor:pointer}button.tg:hover,a.tg:hover{filter:brightness(.95)}
 .cxt{display:flex;align-items:center;gap:9px;min-width:0;min-height:36px}.cxt b{flex:1;min-width:0;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cwa{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:#15803d}.cwa svg{width:19px;height:19px}.cwa:hover{border-color:#15803d}:root[data-theme=dark] .cwa{color:#4ade80}
 .cxc .pz{margin:-6px 0 0;font-size:13.5px}
+.cxnm{flex:1;min-width:0;background:none;border:0;padding:0;min-height:0;font:inherit;font-size:17px;font-weight:700;color:var(--ink);text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}.cxnm:hover{text-decoration:underline;text-underline-offset:3px}
+.cxnote{margin:-4px 0 0;font-size:13.5px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;overflow-wrap:anywhere}
+.cxs .cxsn{font-size:12.5px;margin-top:1px}.cxs .cxsn.due{color:var(--due);font-weight:600}.cxnone{font-size:14px!important;color:var(--mut)!important;display:inline!important;font-weight:500}
+.cxbar{display:block!important;height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:5px;max-width:120px}.cxbar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.cxadd{min-height:30px;padding:0 12px;font-size:13px;border-radius:99px}
+.cxa button:last-child:nth-child(odd){grid-column:1/-1}.cxrem{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#15803d}.cxrem svg{width:17px;height:17px}:root[data-theme=dark] .cxrem{color:#4ade80}
 .cxs{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.cxs span{display:block;font-size:12.5px;color:var(--mut)}.cxs b{font-size:16px}
 .cxr{display:flex;flex-wrap:wrap;gap:6px}.cxr span{font-size:12.5px;padding:3px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--mut)}
 .cxa{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cxa button{min-height:40px}
@@ -631,7 +637,7 @@ nav a svg{display:none}
   </section>
 
   <section id="vCli" hidden>
-    <div class="cxh"><h2>Clients</h2><input id="cq" type="search" placeholder="Search clients" aria-label="Search clients" autocomplete="off" hidden><select id="csort" aria-label="Sort clients" hidden><option value="pend">Most pending</option><option value="az">A to Z</option><option value="work">Most work</option></select><button class="pri" id="addCli">+ Add client</button></div>
+    <div class="cxh"><h2>Clients</h2><input id="cq" type="search" placeholder="Search clients" aria-label="Search clients" autocomplete="off" hidden><select id="csort" aria-label="Sort clients" hidden><option value="pend">Most pending</option><option value="old">Oldest pending</option><option value="az">A to Z</option><option value="work">Most work</option></select><button class="pri" id="addCli">+ Add client</button></div>
     <p class="csum" id="csum"></p>
     <div class="grid2" id="clist"></div>
   </section>
@@ -1419,6 +1425,7 @@ function stmtDraw(){const c=stCli;if(!c)return;const V=stmtView(c),bf=V.part&&V.
   $('#sTab').innerHTML=`<thead><tr><th>Month</th><th class="n">Work done</th><th class="n">Paid</th><th class="n">Balance</th></tr></thead><tbody>${bf}${V.R.map(r=>`<tr><td>${esc(mName(r.m))}</td><td class="n">${esc(rs(r.work))}</td><td class="n">${esc(rs(r.paid))}</td><td class="n ${r.bal>0?'due':''}">${esc(rp(r.bal))}</td></tr>`).join('')||`<tr><td colspan="4" class="empty">${V.part?'No work or payments in this period.':'No work or payments yet.'}</td></tr>`}</tbody>`;
   $('#sTot').innerHTML=(V.part?`<span style="font-size:15px;color:var(--mut)">${esc(V.lbl)}: work ${esc(rs(V.work))}, paid ${esc(rs(V.paid))}, balance at the end <b>${esc(rp(V.close))}</b></span><br>`:'')+`Pending now: <b class="${V.now>0?'due':'ok'}">${esc(rp(V.now))}</b>`}
 function openStmt(c){stCli=c;stmtDraw();$('#sdlg').showModal()}
+function openBillFor(c){billCli=c;$('#bH').textContent=`${c.name}: ${mName(month)}`;$('#bText').value=bill(c,billNo(c));$('#bNo').textContent=billNo(c)?'Bill no. '+billNo(c):'A bill number is given when you send or download it.';$('#bdlg').showModal()}
 $('#sPer').onchange=()=>{const c=$('#sPer').value==='c',cur=today.slice(0,7);$('#sCus').hidden=!c;if(c&&!$('#sFrom').value){$('#sFrom').value=ymAdd(cur,-2);$('#sTo').value=cur}stmtDraw();if(c)$('#sFrom').focus()};
 $('#sFrom').onchange=$('#sTo').onchange=stmtDraw;
 function stmtText(c){const V=stmtView(c),R=V.R,bal=V.now,p=me();
@@ -1431,28 +1438,37 @@ function printStmt(c){const V=stmtView(c),R=V.R,bal=V.now,p=me();
   const t=document.title;document.title=`Statement ${c.name} ${today}`;window.print();document.title=t}
 
 /* ---------- clients ---------- */
-S.psecOpen=false;S.cq='';S.csort=['pend','az','work'].includes(localStorage.getItem('ed-csort'))?localStorage.getItem('ed-csort'):'pend';
+S.psecOpen=false;S.cq='';S.csort=['pend','old','az','work'].includes(localStorage.getItem('ed-csort'))?localStorage.getItem('ed-csort'):'pend';
 const WAI='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7z"/><path fill="currentColor" d="M9.2 8.4c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.4.9 1.2 1.7 2.1 2.1l.6-.5c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.5c0 .3 0 .6-.4.8-.5.3-1.2.5-1.9.3-2.2-.6-4.1-2.5-4.7-4.7-.2-.7 0-1.4.3-1.9z"/></svg>';
+const dMon=d=>{const x=new Date(String(d).slice(0,10)+'T00:00');return isNaN(x)?'':x.toLocaleDateString('en-IN',{day:'numeric',month:'short'})+(String(d).slice(0,4)!==today.slice(0,4)?' '+String(d).slice(0,4):'')};
+/* first month of the money still pending: walk the months, work in, payments out; it resets when the balance is cleared */
+const pendSince=c=>{const pays=S.pays.filter(p=>p.client===c.id),pm=p=>p.forMonth||String(p.date||'').slice(0,7);
+  const ms=[...new Set(cliMonths(c).concat(pays.map(pm).filter(Boolean)))].sort();let bal=0,since=null;
+  for(const m of ms){bal+=cliMonth(c,m).value-sum(pays.filter(p=>pm(p)===m),p=>p.amount);if(bal<=0.5)since=null;else if(!since)since=m}
+  return since};
 const dayAgo=d=>{if(!d)return '—';if(d===today)return 'Today';const n=Math.round((Date.parse(today)-Date.parse(d))/864e5);if(n===1)return 'Yesterday';if(n>1&&n<31)return `${n} days ago`;return dShort(d)};
 /* Clients page: one card per client with this month's numbers; Edit opens the side panel */
 function drawCli(force){
   const tm=today.slice(0,7),all=clients(),q=S.cq.trim().toLowerCase(),many=all.length>=5;
-  const key=[month,S.csort,q,S.psecOpen,JSON.stringify(S.clients),S.tasks.map(t=>t.id+t.client+t.status+t.date+t.price+t.type).join(),S.pays.map(p=>p.id+p.client+p.amount).join(),JSON.stringify(TYPES)].join('|');
+  const key=[month,S.csort,q,S.psecOpen,JSON.stringify(S.clients),S.tasks.map(t=>t.id+t.client+t.status+t.date+t.price+t.type).join(),S.pays.map(p=>p.id+p.client+p.amount+p.date+p.forMonth).join(),JSON.stringify(TYPES)].join('|');
   if(!force&&key===cliDrawn)return;
   cliDrawn=key;
   $('#cq').hidden=$('#csort').hidden=!many;$('#csort').value=S.csort;
-  const info=new Map(all.map(c=>{const mine=S.tasks.filter(t=>t.client===c.id);return [c.id,{open:mine.filter(t=>!isDone(t)).length,r:cliMonth(c,month),ow:cliOwed(c),last:mine.reduce((a,t)=>{const d=String(t.date||'');return d<=today&&d>a?d:a},'')}]}));
+  const info=new Map(all.map(c=>{const mine=S.tasks.filter(t=>t.client===c.id);return [c.id,{open:mine.filter(t=>!isDone(t)).length,r:cliMonth(c,month),ow:cliOwed(c),since:pendSince(c),paid:S.pays.filter(p=>p.client===c.id).reduce((a,p)=>{const d=String(p.date||'');return d>a?d:a},'')}]}));
   const mon=mName(month).slice(0,3);
   const card=c=>{const I=info.get(c.id),r=I.r,p=r.p,o=pzOpen(c),n=waNum(c.phone);
     const done=p?`${r.inPkg.length+r.extra.length} of ${+p.count}`:`${r.items.length} · ${rs(r.value)}`;
-    const pend=I.ow>0.5?`<b class="due">${esc(rs(I.ow))}</b>`:I.ow<-0.5?`<b class="ok">${esc(rs(-I.ow))} advance</b>`:'<b class="ok">All paid</b>';
+    const old=I.ow>0.5&&I.since&&I.since<ymAdd(tm,-1);
+    const pend=I.ow>0.5?`<b class="due">${esc(rs(I.ow))}</b>${I.since?`<span class="cxsn${old?' due':''}">since ${esc(mName(I.since).slice(0,3))}${I.since.slice(0,4)!==tm.slice(0,4)?' '+I.since.slice(0,4):''}</span>`:''}`:I.ow<-0.5?`<b class="ok">${esc(rs(-I.ow))} advance</b>`:'<b class="ok">All paid</b>';
+    const used=p?r.inPkg.length+r.extra.length:0,pct=p&&+p.count>0?Math.min(100,used/ +p.count*100):0;
     const chips=[p?`Package ${rs(p.amount)} for ${+p.count}`:'',...TYPES.filter(([k])=>(c.rates||{})[k]!=null&&(c.rates||{})[k]!=='').map(([k,l])=>`${l} ${rs(c.rates[k])}`)].filter(Boolean);
-    return `<div class="cxc" style="--c:${col(c.color)}"><div class="cxt"><i class="dot" style="--c:${col(c.color)}"></i><b title="${esc(c.name)}">${esc(c.name)}</b>${n?`<a class="cwa" href="https://wa.me/${n}" target="_blank" rel="noopener" title="WhatsApp ${esc(c.name)}" aria-label="WhatsApp ${esc(c.name)}">${WAI}</a>`:''}</div>
+    return `<div class="cxc" style="--c:${col(c.color)}"><div class="cxt"><i class="dot" style="--c:${col(c.color)}"></i><button type="button" class="cxnm" data-cedit="${esc(c.id)}" title="Edit ${esc(c.name)}">${esc(c.name)}</button>${n?`<a class="cwa" href="https://wa.me/${n}" target="_blank" rel="noopener" title="WhatsApp ${esc(c.name)}" aria-label="WhatsApp ${esc(c.name)}">${WAI}</a>`:''}</div>
+      ${c.note?`<p class="cxnote">${esc(c.note)}</p>`:''}
       ${o?`<p class="pz">${act(c,tm)?'Stops from':'Not working since'} ${esc(mName(o.from))}</p>`:''}
-      <div class="cxs"><div><span>Open</span><b>${I.open} job${I.open===1?'':'s'}</b></div><div><span>${p?'Package in':'Done in'} ${esc(mon)}</span><b>${esc(done)}</b></div><div><span>Pending</span>${pend}</div><div><span>Last work</span><b>${esc(dayAgo(I.last))}</b></div></div>
-      <div class="cxr">${(chips.length?chips:['No rates yet']).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
-      <div class="cxa"><button type="button" data-cwork="${esc(c.id)}">Show work</button><button type="button" data-cedit="${esc(c.id)}">Edit</button></div></div>`};
-  const by=S.csort==='az'?(x,y)=>x.name.localeCompare(y.name):S.csort==='work'?(x,y)=>info.get(y.id).r.items.length-info.get(x.id).r.items.length||x.name.localeCompare(y.name):(x,y)=>info.get(y.id).ow-info.get(x.id).ow||x.name.localeCompare(y.name);
+      <div class="cxs"><div><span>Open</span><b>${I.open} job${I.open===1?'':'s'}</b></div><div><span>${p?'Package in':'Done in'} ${esc(mon)}</span><b>${esc(done)}</b>${p?`<span class="cxbar" aria-hidden="true"><i style="width:${pct.toFixed(1)}%"></i></span>`:''}</div><div><span>Pending</span>${pend}</div><div><span>Last paid</span><b>${I.paid?esc(dMon(I.paid)):'<span class="cxnone">None yet</span>'}</b></div></div>
+      <div class="cxr">${chips.length?chips.map(x=>`<span>${esc(x)}</span>`).join(''):`<button type="button" class="cxadd" data-cedit="${esc(c.id)}">+ Add rates</button>`}</div>
+      <div class="cxa">${I.ow>0.5?`<button type="button" class="cxrem" data-crem="${esc(c.id)}">${WAI}Remind</button>`:''}<button type="button" data-cbill="${esc(c.id)}">Bill</button><button type="button" data-cwork="${esc(c.id)}">Show work</button><button type="button" data-cedit="${esc(c.id)}">Edit</button></div></div>`};
+  const by=S.csort==='old'?(x,y)=>{const a=info.get(x.id),b=info.get(y.id),sa=a.ow>0.5&&a.since||'9999',sb=b.ow>0.5&&b.since||'9999';return sa.localeCompare(sb)||b.ow-a.ow||x.name.localeCompare(y.name)}:S.csort==='az'?(x,y)=>x.name.localeCompare(y.name):S.csort==='work'?(x,y)=>info.get(y.id).r.items.length-info.get(x.id).r.items.length||x.name.localeCompare(y.name):(x,y)=>info.get(y.id).ow-info.get(x.id).ow||x.name.localeCompare(y.name);
   const fit=c=>!q||String(c.name).toLowerCase().includes(q);
   const on=all.filter(c=>act(c,tm)&&fit(c)).sort(by),off=all.filter(c=>!act(c,tm)&&fit(c)).sort(by);
   const nOn=all.filter(c=>act(c,tm)).length,nOff=all.length-nOn,ow=owedAll();
@@ -1466,6 +1482,7 @@ function cliForm(c,isNew){const tm=today.slice(0,7),mL=m=>mName(m);
   return `<form class="pc" data-cid="${esc(c.id||'')}" style="--c:${col(c.color)}">
     <div class="two"><label>Name<input name="name" value="${esc(c.name)}" required autocomplete="off" placeholder="Client name"></label><label>Colour<input name="color" type="color" value="${esc(col(c.color))}"></label></div>
     <label>WhatsApp number<input name="phone" type="tel" inputmode="tel" value="${esc(c.phone||'')}" placeholder="e.g. 98765 43210"></label>
+    <label>Note (shown on the card)<input name="note" maxlength="120" value="${esc(c.note||'')}" placeholder="e.g. Pays on 5th, logo top right" autocomplete="off"></label>
     <div class="rates">${TYPES.map(([k,l])=>`<label>${esc(l)} ₹<input name="r_${k}" type="number" min="0" step="1" value="${esc((c.rates||{})[k]??'')}"></label>`).join('')}</div>
     ${(()=>{const p=pkgFor(c,month),last=((c.pkgs)||[]).slice().sort((a,b)=>a.from.localeCompare(b.from)).pop(),v=p||(last&&last.on?last:null)||{amount:'',count:'',types:['reel']},ty=v.types&&v.types.length?v.types:['reel'];
       return `<div class="pkg"><label class="chk"><input type="checkbox" name="pk_on"${p?' checked':''}>Monthly package</label>
@@ -1709,7 +1726,7 @@ $('#dDel').onclick=async()=>{
 $('#vPay').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.pay){$('#pClient').value=b.dataset.pay;$('#pFor').value=month;$('#pAmt').focus();$('#payf').scrollIntoView({behavior:'smooth',block:'center'})}
-  if(b.dataset.bill){const c=cl(b.dataset.bill);billCli=c;$('#bH').textContent=`${c.name}: ${mName(month)}`;$('#bText').value=bill(c,billNo(c));$('#bNo').textContent=billNo(c)?'Bill no. '+billNo(c):'A bill number is given when you send or download it.';$('#bdlg').showModal()}
+  if(b.dataset.bill)openBillFor(cl(b.dataset.bill));
   if(b.dataset.st){openStmt(cl(b.dataset.st));return}
   if(b.dataset.rem){const c=cl(b.dataset.rem);openWa(c.phone,remindText(c));if(!c.phone)toast('Tip: add this client\'s WhatsApp number on the Clients screen.')}
   if(b.dataset.pdel&&db){
@@ -1807,7 +1824,7 @@ $('#cxBody').addEventListener('submit',async e=>{
    if(on&&(nw.amount<=0||nw.count<1))return toast('Enter the package amount and items per month.');
    const cur=pkgFor(c,from),same=on?(cur&&+cur.amount===nw.amount&&+cur.count===nw.count&&String(cur.types||['reel'])===String(nw.types)):!cur;
    if(!same){pkgs=pkgs.filter(x=>x.from!==from);pkgs.push(nw);pkgs.sort((a,b)=>a.from.localeCompare(b.from));if(!pkgs.some(x=>x.on))pkgs=[]}}
-  const data={name:String(fd.get('name')).trim()||'Client',color:col(fd.get('color')),phone:String(fd.get('phone')||'').trim(),rates,order:c.order??(isNew?S.clients.length:99)};if(pkgs.length)data.pkgs=pkgs;if(c.pauses)data.pauses=c.pauses;if(c.pausedFrom)data.pausedFrom=c.pausedFrom;
+  const data={name:String(fd.get('name')).trim()||'Client',color:col(fd.get('color')),phone:String(fd.get('phone')||'').trim(),note:String(fd.get('note')||'').trim().slice(0,120),rates,order:c.order??(isNew?S.clients.length:99)};if(!data.note)delete data.note;if(pkgs.length)data.pkgs=pkgs;if(c.pauses)data.pauses=c.pauses;if(c.pausedFrom)data.pausedFrom=c.pausedFrom;
   try{await db.doc('clients/'+id).set(data);$('#cxdlg').close();toast(isNew?`Client added: ${data.name}`:'Client saved');if(isNew&&cxFrom==='add'){pickCli=id;fillSelects();$('#aTitle').focus()}drawCli(true)}catch(err){fail(err)}
 });
 /* delete a client: simple yes/no when it has no work or payments, else type the name; 10 s Undo puts everything back */
@@ -1839,7 +1856,9 @@ $('#addCli').onclick=()=>openCliPanel(null);
 $('#cxX').onclick=()=>$('#cxdlg').close();
 $('#cxdlg').addEventListener('click',e=>{const d=e.currentTarget;if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});
 $('#clist').addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.psec'))S.psecOpen=d.open},true);
-$('#clist').addEventListener('click',e=>{const b=e.target.closest('[data-cwork],[data-cedit]');if(!b)return;if(b.dataset.cwork)showCliWork(b.dataset.cwork);else openCliPanel(b.dataset.cedit)});
+$('#clist').addEventListener('click',e=>{const b=e.target.closest('[data-cwork],[data-cedit],[data-crem],[data-cbill]');if(!b)return;const d=b.dataset;
+  if(d.cwork)showCliWork(d.cwork);else if(d.cedit)openCliPanel(d.cedit);else if(d.cbill)openBillFor(cl(d.cbill));
+  else{const c=cl(d.crem);openWa(c.phone,remindText(c));if(!c.phone)toast('Tip: add this client\'s WhatsApp number in Edit, so the reminder goes straight to them.')}});
 $('#cq').oninput=e=>{S.cq=e.target.value;drawCli(true)};
 $('#csort').onchange=e=>{S.csort=e.target.value;localStorage.setItem('ed-csort',S.csort);drawCli(true)};
 $('#tyNo').onclick=()=>$('#tydlg').close();
@@ -2091,7 +2110,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=89;window.ED_APP_V=APP_V;
+const APP_V=90;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

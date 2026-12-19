@@ -306,7 +306,14 @@ button.tg,a.tg{cursor:pointer}button.tg:hover,a.tg:hover{filter:brightness(.95)}
 .acts .nx{flex:1}
 .empty{color:var(--mut);font-size:14px;padding:6px 4px}
 .cxh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 4px}.cxh h2{margin:0 auto 0 0}.cxh input{width:220px}.cxh select{width:auto;min-width:150px}
-.csum{color:var(--mut);margin:0 0 14px}.csum .due,.csum .ok{font-weight:600}
+.cfig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:4px 0 12px}.cft{background:var(--zone);border-radius:12px;padding:12px 14px;min-width:0}.cft span{display:block;font-size:13px;color:var(--mut)}.cft b{display:block;font-size:22px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cft small{font-size:12.5px;color:var(--mut)}
+.cdc{background:var(--zone);border-radius:12px;padding:14px 16px;margin-bottom:14px}.cdh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.cdh>b{flex:1 1 200px;font-size:16px}
+.cdsg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}.cdsg button{border:0;border-radius:0;min-height:32px;padding:0 12px;font-size:13.5px;background:transparent;color:var(--ink)}.cdsg button.on{background:var(--co);color:#fff}
+.cdb{display:flex;align-items:center;gap:26px;flex-wrap:wrap}.cdsvg{width:170px;height:170px;flex:none}.cdsvg circle{transition:opacity .15s}.cdt{font-size:18px;font-weight:700;fill:var(--ink)}.cds{font-size:12px;fill:var(--mut)}
+.cdl{flex:1 1 240px;display:grid;gap:8px;min-width:0}.cdr{display:grid;grid-template-columns:10px minmax(0,1fr) auto 84px;gap:10px;align-items:center;font-size:14.5px;padding:2px 4px;border-radius:6px;transition:opacity .15s}.cdr i{width:10px;height:10px;border-radius:50%}.cdr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cdr em{font-style:normal;color:var(--mut);text-align:right;font-size:13.5px}.cde{color:var(--mut);margin:0}
+.cdc.hl .cdsvg g circle:not(.on),.cdc.hl .cdr:not(.on){opacity:.3}
+@media(max-width:700px){.cfig{grid-template-columns:repeat(2,minmax(0,1fr))}.cdb{justify-content:center}.cdh>b{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.cdsvg circle,.cdr{transition:none}}
 .cxc{background:var(--zone);border-radius:12px;border-left:6px solid var(--c);padding:14px 16px;display:flex;flex-direction:column;gap:12px;min-width:0;align-self:start}
 .cxt{display:flex;align-items:center;gap:9px;min-width:0;min-height:36px}.cxt b{flex:1;min-width:0;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cwa{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:#15803d}.cwa svg{width:19px;height:19px}.cwa:hover{border-color:#15803d}:root[data-theme=dark] .cwa{color:#4ade80}
@@ -540,6 +547,38 @@ nav a svg{display:none}
 @media print{body>*:not(#printArea){display:none!important}#printArea{display:block!important;color:#000;background:#fff;font:14px/1.5 Inter,sans-serif;padding:24px}
 #printArea h1{font:700 28px "Space Grotesk",sans-serif;color:#1240e0;margin:0}#printArea table{width:100%;border-collapse:collapse;margin:18px 0}#printArea th,#printArea td{border-bottom:1px solid #ccd;padding:7px 4px;text-align:left}#printArea .n{text-align:right}
 #printArea .ph{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}#printArea .tot td{font-weight:700;font-size:16px}#printArea .pay{display:flex;gap:18px;align-items:center;margin-top:16px;border:1px solid #ccd;border-radius:10px;padding:12px}#printArea .pay svg{width:130px;height:130px}}
+
+/* v91 Posting plan (owner only) */
+.ps-h{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between;margin:6px 0 12px}.ps-h h2{margin:0}.ps-h small{color:var(--mut);display:block}
+.ps-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.ps-st div{background:var(--zone);border-radius:14px;padding:10px 12px}.ps-st b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif}.ps-st span{color:var(--mut);font-size:13px}
+.ps-st .bad b{color:var(--due)}.ps-st .ok b{color:var(--ok)}
+.ps-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:start}
+.ps-nx,.ps-wk,.ps-ls{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--card)}
+.ps-kick{display:inline-block;font-size:13px;font-weight:600;color:var(--co);background:var(--zone);padding:2px 10px;border-radius:99px}
+:root[data-theme=dark] .ps-kick{color:#8fa8ff}
+.ps-nx h3{margin:8px 0 2px;font:700 22px/1.15 "Space Grotesk",sans-serif}.ps-nx .when{color:var(--mut);margin:0 0 8px}
+.ps-cap{white-space:pre-wrap;background:var(--zone);border-radius:12px;padding:10px 12px;max-height:200px;overflow:auto;font-size:14px;margin:0 0 8px}
+.ps-file{font-size:13px;color:var(--mut);overflow-wrap:anywhere;margin:0 0 10px}
+.ps-note{background:color-mix(in srgb,#ff9a5c 18%,transparent);border-radius:10px;padding:7px 10px;font-size:14px;margin:0 0 8px}
+.ps-acts{display:flex;gap:8px;flex-wrap:wrap}
+.ps-okb{background:var(--ok);border-color:var(--ok);color:#fff}:root[data-theme=dark] .ps-okb{color:#05210f}
+.ps-wkh{display:flex;align-items:center;gap:8px;margin-bottom:8px}.ps-wkh b{flex:1}
+.ps-days{display:grid;grid-template-columns:repeat(7,minmax(92px,1fr));gap:6px;overflow-x:auto;padding-bottom:4px}
+.ps-day{border:1px solid var(--line);border-radius:12px;padding:6px;min-height:110px}.ps-day.now{border-color:var(--co);box-shadow:inset 0 0 0 1px var(--co)}
+.ps-day .d{font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:4px}.ps-day .d b{color:var(--ink)}
+.ps-chip{display:block;width:100%;text-align:left;font-size:12px;line-height:1.25;min-height:0;padding:5px 6px;border-radius:8px;margin-top:5px;border:0;background:var(--zone);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ps-chip.done{color:var(--mut);text-decoration:line-through;background:color-mix(in srgb,var(--ok) 14%,transparent)}.ps-chip.late{background:color-mix(in srgb,var(--due) 16%,transparent)}
+.ps-ls{margin-top:12px}.ps-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.ps-it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.ps-it:first-of-type{border-top:0}
+.ps-it h4{margin:0;font-size:15px}.ps-it p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.ps-pill{font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;margin-left:6px;background:var(--zone);color:var(--mut)}.ps-pill.done{color:var(--ok)}.ps-pill.late{color:var(--due)}
+.ps-ed{grid-column:1/-1;background:var(--zone);border-radius:12px;padding:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ps-ed label{display:grid;gap:4px;font-size:13px;color:var(--mut)}.ps-ed .w{grid-column:1/-1}
+.ps-ed input,.ps-ed textarea,.ps-ed select{font-size:16px}
+.ps-empty{text-align:center;padding:24px 12px;color:var(--mut)}
+@media(max-width:900px){.ps-g{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ps-st{grid-template-columns:repeat(2,minmax(0,1fr))}.ps-ed{grid-template-columns:minmax(0,1fr)}.ps-it{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -577,7 +616,7 @@ nav a svg{display:none}
       <div class="aextra" id="aExtra" hidden><label class="lk">Delivery link (optional)<input id="aLink" type="text" inputmode="url" placeholder="Drive or WeTransfer link" autocomplete="off"></label></div>
     </form>
     <div class="wrow"><div class="bar" id="chips"></div>
-    <div class="tools" id="tools"><input id="q" type="search" placeholder="Search work" aria-label="Search work"><button type="button" class="chip tool" id="wfBtn" title="Filters" aria-expanded="false" aria-controls="wfp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span></button><button type="button" class="chip tool" id="selBtn" title="Select" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><span>Select</span></button><button type="button" class="chip tool" id="csvW" title="Download this list for Excel" aria-label="Download this list for Excel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Excel</span></button></div>
+    <div class="tools" id="tools"><a href="#posting" class="chip tool" id="postBtn" hidden title="Posting plan (only you)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 14.5l2 2 4-4"/></svg><span>Posting</span></a><input id="q" type="search" placeholder="Search work" aria-label="Search work"><button type="button" class="chip tool" id="wfBtn" title="Filters" aria-expanded="false" aria-controls="wfp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span></button><button type="button" class="chip tool" id="selBtn" title="Select" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><span>Select</span></button><button type="button" class="chip tool" id="csvW" title="Download this list for Excel" aria-label="Download this list for Excel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Excel</span></button></div>
     </div>
     <div class="wfp" id="wfp" hidden></div>
     <div class="wfsum" id="wfSum" hidden></div>
@@ -638,7 +677,8 @@ nav a svg{display:none}
 
   <section id="vCli" hidden>
     <div class="cxh"><h2>Clients</h2><input id="cq" type="search" placeholder="Search clients" aria-label="Search clients" autocomplete="off" hidden><select id="csort" aria-label="Sort clients" hidden><option value="pend">Most pending</option><option value="old">Oldest pending</option><option value="az">A to Z</option><option value="work">Most work</option></select><button class="pri" id="addCli">+ Add client</button></div>
-    <p class="csum" id="csum"></p>
+    <div class="cfig" id="cfig"></div>
+    <div class="cdc" id="cdc"></div>
     <div class="grid2" id="clist"></div>
   </section>
   <section id="vSet" hidden>
@@ -666,6 +706,7 @@ nav a svg{display:none}
     <p style="color:var(--mut);margin-top:-4px">Everything is saved in your account and syncs to every phone and PC where you log in. You can also keep a backup file.</p>
     <div class="bar"><button id="bkBtn">Download backup</button><label class="chip" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:16px;font-weight:600;cursor:pointer">Restore backup<input id="rsFile" type="file" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0"></label></div>
   </section>
+  <section id="vPost" hidden></section>
   <section id="vStudio" hidden></section>
 </main>
 
@@ -1101,6 +1142,59 @@ $('#agentBox').addEventListener('click',async e=>{const b=e.target.closest('butt
     else if(b.id==='agCopy'){try{await navigator.clipboard.writeText(agentCmd(agentKey));toast('Copied. Paste it in PowerShell and press Enter.')}catch{prompt('Copy this line:',agentCmd(agentKey))}}
     else if(b.id==='agHide'){agentKey='';await drawAgent()}
   }catch(err){fail(err)}});
+
+/* v91 Posting plan: only for the owner (admin). Saved in this account's settings as doc "posting" ({posts:[...]}). */
+let psOwner=false,psTab='to',psOpen=null,psWk=null;
+async function psCheck(){if(!window.edRpc)return;try{const {data,error}=await edRpc('ed_agent_status');if(error||!data||!data.admin)return;psOwner=true;$('#postBtn').hidden=false;if(location.hash==='#posting')route()}catch{}}
+const psAll=()=>((S.set&&S.set.posting&&S.set.posting.posts)||[]).slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+const psNow=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+const psLate=p=>p.status!=='Posted'&&(p.date<today||(p.date===today&&p.time<psNow()));
+const psD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const psYmd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const psFmt=s=>s?psD(s).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}):'';
+const ps12=t=>{const [h,m]=(t||'00:00').split(':').map(Number);return (h%12||12)+':'+pad(m)+(h<12?' AM':' PM')};
+async function psSave(posts,msg,undo){try{await db.doc('settings/posting').set({posts,at:Date.now()});if(msg)toast(msg,undo)}catch(e){fail(e)}}
+function psFilt(k){const s=psAll();return k==='to'?s.filter(p=>p.status!=='Posted'):k==='late'?s.filter(psLate):k==='done'?s.filter(p=>p.status==='Posted').reverse():s}
+function drawPost(){const el=$('#vPost');if(!psOwner){el.innerHTML='';return}
+  const all=psAll(),done=all.filter(p=>p.status==='Posted').length,late=all.filter(psLate).length,views=all.reduce((s,p)=>s+(+p.views||0),0);
+  if(!psWk){psWk=psD(today);psWk.setDate(psWk.getDate()-((psWk.getDay()+6)%7))}
+  const head=`<div class="ps-h"><div><h2>Posting plan</h2><small>Only you can see this. 1:00 PM reel, 8:00 PM second post.</small></div><div class="ps-acts"><button type="button" class="pri" data-ps="add">+ Add post</button><label class="chip tool" style="cursor:pointer">Import file<input type="file" id="psFile" accept=".json,application/json" hidden></label></div></div>`;
+  if(!all.length){el.innerHTML=head+(psOpen==='new'?`<div class="ps-ls">${psForm({id:'new',date:today,time:'13:00',type:'Reel',status:'To post'})}</div>`:'')+`<div class="ps-empty"><p><b>No posts planned yet.</b></p><p>Add a post, or import your plan file (posting-import.json).</p></div>`;return}
+  const n=all.find(p=>p.status!=='Posted');
+  const tmr=psYmd(new Date(psD(today).getTime()+864e5));
+  const nx=n?`<section class="ps-nx"><span class="ps-kick">${n.date===today?'Today':psLate(n)?'Overdue':n.date===tmr?'Tomorrow':'Next up'} · ${esc(n.type||'')}</span><h3>${esc(n.title)}</h3><p class="when">${esc(psFmt(n.date))} · ${ps12(n.time)}</p>${n.note?`<p class="ps-note">${esc(n.note)}</p>`:''}<div class="ps-cap">${esc(n.caption||'')}</div><p class="ps-file">${n.file?'File: '+esc(n.file):''}${n.cover&&n.cover!=='-'?'<br>Cover: '+esc(n.cover):''}</p><div class="ps-acts"><button type="button" class="pri" data-ps="copy" data-id="${esc(n.id)}">Copy caption</button><button type="button" data-ps="tags" data-id="${esc(n.id)}">Copy hashtags</button><button type="button" class="ps-okb" data-ps="post" data-id="${esc(n.id)}">Mark posted</button></div></section>`:`<section class="ps-nx"><span class="ps-kick">All done</span><h3>Everything is posted</h3><p class="when">Add next week's posts.</p></section>`;
+  const days=[...Array(7)].map((_,i)=>{const d=new Date(psWk);d.setDate(d.getDate()+i);return psYmd(d)});
+  const wk=`<section class="ps-wk"><div class="ps-wkh"><button type="button" data-ps="wk" data-n="-7" aria-label="Previous week">‹</button><b>${esc(psFmt(days[0]))} – ${esc(psFmt(days[6]))}</b><button type="button" data-ps="wk" data-n="7" aria-label="Next week">›</button></div><div class="ps-days">${days.map(d=>{const dd=psD(d);return `<div class="ps-day${d===today?' now':''}"><div class="d">${dd.toLocaleDateString('en-IN',{weekday:'short'})}<b>${dd.getDate()}</b></div>${all.filter(p=>p.date===d).map(p=>`<button type="button" class="ps-chip${p.status==='Posted'?' done':psLate(p)?' late':''}" data-ps="open" data-id="${esc(p.id)}" title="${esc(p.title)}">${ps12(p.time).replace(':00','')} ${esc(String(p.title).replace(/ ·.*/,''))}</button>`).join('')}</div>`}).join('')}</div></section>`;
+  const tabs=[['to','To post'],['late','Overdue'],['done','Posted'],['all','All']].map(([k,l])=>`<button type="button" class="chip" aria-pressed="${psTab===k}" data-ps="tab" data-t="${k}">${l}<span class="cnt">${psFilt(k).length}</span></button>`).join('');
+  const list=psFilt(psTab),items=list.length?list.map(p=>`<div class="ps-it"><div><h4>${esc(p.title)}<span class="ps-pill${p.status==='Posted'?' done':psLate(p)?' late':''}">${p.status==='Posted'?'Posted':psLate(p)?'Overdue':'To post'}</span></h4><p>${esc(psFmt(p.date))} · ${ps12(p.time)} · ${esc(p.type||'')}${p.views?' · '+(+p.views).toLocaleString('en-IN')+' views':''}${p.link?` · <a href="${esc(p.link)}" target="_blank" rel="noopener">Open post</a>`:''}</p></div><div class="ps-acts"><button type="button" data-ps="copy" data-id="${esc(p.id)}">Copy</button>${p.status==='Posted'?`<button type="button" data-ps="unpost" data-id="${esc(p.id)}">Not posted</button>`:`<button type="button" class="ps-okb" data-ps="post" data-id="${esc(p.id)}">Posted</button>`}<button type="button" data-ps="open" data-id="${esc(p.id)}">Edit</button></div>${psOpen===p.id?psForm(p):''}</div>`).join(''):'<p class="ps-empty">Nothing here.</p>';
+  el.innerHTML=head+`<div class="ps-st"><div class="ok"><b>${done}</b><span>Posted</span></div><div><b>${all.length-done}</b><span>Left to post</span></div><div class="${late?'bad':''}"><b>${late}</b><span>Overdue</span></div><div><b>${views.toLocaleString('en-IN')}</b><span>Views logged</span></div></div><div class="ps-g">${nx}${wk}</div>`+
+    `<section class="ps-ls">${psOpen==='new'?psForm({id:'new',date:today,time:'13:00',type:'Reel',status:'To post'}):''}<div class="ps-tabs">${tabs}</div>${items}</section>`;
+}
+function psForm(p){return `<form class="ps-ed" id="psEd" data-id="${esc(p.id)}"><label class="w">Title<input name="title" required value="${esc(p.title||'')}"></label><label>Date<input type="date" name="date" required value="${esc(p.date||today)}"></label><label>Time<input type="time" name="time" required value="${esc(p.time||'13:00')}"></label><label>Type<select name="type">${['Reel','Post','Carousel','Story'].map(x=>`<option${x===p.type?' selected':''}>${x}</option>`).join('')}</select></label><label class="w">Caption<textarea name="caption" rows="5">${esc(p.caption||'')}</textarea></label><label>File<input name="file" value="${esc(p.file||'')}"></label><label>Cover<input name="cover" value="${esc(p.cover||'')}"></label><label>Views<input type="number" min="0" name="views" value="${esc(p.views||'')}"></label><label class="w">Instagram link<input type="text" inputmode="url" autocomplete="off" name="link" placeholder="instagram.com/reel/..." value="${esc(p.link||'')}"></label><label class="w">Note<input name="note" value="${esc(p.note||'')}"></label><div class="ps-acts w"><button class="pri">Save</button><button type="button" data-ps="close">Close</button>${p.id!=='new'?'<button type="button" data-ps="del" data-id="'+esc(p.id)+'">Delete</button>':''}</div></form>`}
+$('#vPost').addEventListener('click',async e=>{const b=e.target.closest('[data-ps]');if(!b)return;const k=b.dataset.ps,id=b.dataset.id,all=psAll(),p=all.find(x=>x.id===id),before=JSON.parse(JSON.stringify(all)),undo=()=>psSave(before,'Undone');
+  const cp=async(txt,msg)=>{try{await navigator.clipboard.writeText(txt);toast(msg)}catch{prompt('Copy this:',txt)}};
+  if(k==='copy'&&p)cp(p.caption||'','Caption copied');
+  else if(k==='tags'&&p)cp(((p.caption||'').match(/#[\w]+/g)||[]).join(' '),'Hashtags copied');
+  else if(k==='post'&&p){p.status='Posted';p.posted=today;await psSave(all,'Marked posted: '+p.title,undo)}
+  else if(k==='unpost'&&p){p.status='To post';p.posted='';await psSave(all,'Back to To post',undo)}
+  else if(k==='del'&&p){if(!confirm('Delete "'+p.title+'" from the plan?'))return;psOpen=null;await psSave(all.filter(x=>x.id!==id),'Deleted',undo)}
+  else if(k==='open'){psOpen=id;psTab='all';drawPost();$('#psEd')&&$('#psEd').scrollIntoView({block:'center'})}
+  else if(k==='add'){psOpen='new';drawPost();$('#psEd')&&$('#psEd').scrollIntoView({block:'center'})}
+  else if(k==='close'){psOpen=null;drawPost()}
+  else if(k==='tab'){psTab=b.dataset.t;drawPost()}
+  else if(k==='wk'){psWk.setDate(psWk.getDate()+(+b.dataset.n));drawPost()}});
+$('#vPost').addEventListener('submit',async e=>{if(e.target.id!=='psEd')return;e.preventDefault();const f=new FormData(e.target),id=e.target.dataset.id,all=psAll(),before=JSON.parse(JSON.stringify(all));
+  const x=Object.fromEntries(['title','date','time','type','caption','file','cover','views','link','note'].map(n=>[n,String(f.get(n)||'').trim()]));
+  if(x.link&&!/^https?:\/\//i.test(x.link))x.link='https://'+x.link;
+  if(id==='new'){all.push({id:crypto.randomUUID(),status:'To post',posted:'',...x})}else{const p=all.find(q=>q.id===id);if(!p)return;Object.assign(p,x);if(x.link&&p.status!=='Posted'){p.status='Posted';p.posted=today}}
+  psOpen=null;await psSave(all,id==='new'?'Added: '+x.title:'Saved',()=>psSave(before,'Undone'))});
+$('#vPost').addEventListener('change',async e=>{if(e.target.id!=='psFile'||!e.target.files[0])return;
+  try{const r=JSON.parse(await e.target.files[0].text()),inc=Array.isArray(r)?r:r.posts;if(!Array.isArray(inc))throw 0;
+    const all=psAll(),before=JSON.parse(JSON.stringify(all)),ids=new Set(all.map(p=>p.id));let n=0;
+    for(const q of inc){if(!q||!q.title||!/^\d{4}-\d\d-\d\d$/.test(q.date||''))continue;const id=String(q.id||crypto.randomUUID());if(ids.has(id))continue;ids.add(id);n++;
+      all.push({id,title:String(q.title),date:q.date,time:/^\d\d:\d\d$/.test(q.time||'')?q.time:'13:00',type:String(q.type||'Reel'),status:q.status==='Posted'?'Posted':'To post',posted:String(q.posted||''),caption:String(q.caption||''),file:String(q.file||''),cover:String(q.cover||''),note:String(q.note||''),link:String(q.link||''),views:String(q.views||'')})}
+    await psSave(all,n?`Imported ${n} post${n>1?'s':''}`:'Nothing new to import',n?()=>psSave(before,'Undone'):null)}catch{toast('That file is not a posting plan file.')}
+  e.target.value=''});
 /* v73 Today bar: what needs you now */
 function drawToday(){const el=$('#today');if(!S.tasks.length){el.hidden=true;return}
   const late=S.tasks.filter(t=>!isDone(t)&&t.due&&t.due<today).length,dt=S.tasks.filter(t=>!isDone(t)&&t.due===today).length,ow=owedAll(),mw=workIn({from:month,to:month,label:mName(month),one:true,all:false});
@@ -1438,7 +1532,7 @@ function printStmt(c){const V=stmtView(c),R=V.R,bal=V.now,p=me();
   const t=document.title;document.title=`Statement ${c.name} ${today}`;window.print();document.title=t}
 
 /* ---------- clients ---------- */
-S.psecOpen=false;S.cq='';S.csort=['pend','old','az','work'].includes(localStorage.getItem('ed-csort'))?localStorage.getItem('ed-csort'):'pend';
+S.psecOpen=false;S.cq='';S.cdk='w';S.cdp='m';S.csort=['pend','old','az','work'].includes(localStorage.getItem('ed-csort'))?localStorage.getItem('ed-csort'):'pend';
 const WAI='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7z"/><path fill="currentColor" d="M9.2 8.4c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.4.9 1.2 1.7 2.1 2.1l.6-.5c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.5c0 .3 0 .6-.4.8-.5.3-1.2.5-1.9.3-2.2-.6-4.1-2.5-4.7-4.7-.2-.7 0-1.4.3-1.9z"/></svg>';
 const dMon=d=>{const x=new Date(String(d).slice(0,10)+'T00:00');return isNaN(x)?'':x.toLocaleDateString('en-IN',{day:'numeric',month:'short'})+(String(d).slice(0,4)!==today.slice(0,4)?' '+String(d).slice(0,4):'')};
 /* first month of the money still pending: walk the months, work in, payments out; it resets when the balance is cleared */
@@ -1450,7 +1544,7 @@ const dayAgo=d=>{if(!d)return '—';if(d===today)return 'Today';const n=Math.rou
 /* Clients page: one card per client with this month's numbers; Edit opens the side panel */
 function drawCli(force){
   const tm=today.slice(0,7),all=clients(),q=S.cq.trim().toLowerCase(),many=all.length>=5;
-  const key=[month,S.csort,q,S.psecOpen,JSON.stringify(S.clients),S.tasks.map(t=>t.id+t.client+t.status+t.date+t.price+t.type).join(),S.pays.map(p=>p.id+p.client+p.amount+p.date+p.forMonth).join(),JSON.stringify(TYPES)].join('|');
+  const key=[month,S.csort,q,S.psecOpen,JSON.stringify(S.clients),S.tasks.map(t=>t.id+t.client+t.status+t.date+t.price+t.type).join(),S.pays.map(p=>p.id+p.client+p.amount+p.date+p.forMonth).join(),JSON.stringify(TYPES),S.cdk,S.cdp].join('|');
   if(!force&&key===cliDrawn)return;
   cliDrawn=key;
   $('#cq').hidden=$('#csort').hidden=!many;$('#csort').value=S.csort;
@@ -1472,9 +1566,31 @@ function drawCli(force){
   const fit=c=>!q||String(c.name).toLowerCase().includes(q);
   const on=all.filter(c=>act(c,tm)&&fit(c)).sort(by),off=all.filter(c=>!act(c,tm)&&fit(c)).sort(by);
   const nOn=all.filter(c=>act(c,tm)).length,nOff=all.length-nOn,ow=owedAll();
-  $('#csum').innerHTML=all.length?`${nOn} active${nOff?` · ${nOff} paused`:''} · ${ow>0.5?`<span class="due">${esc(rs(ow))} pending</span>`:'<span class="ok">All paid</span>'}`:'';
+  drawCliTop(all,info,nOn,ow);
   $('#clist').innerHTML=(on.map(card).join('')||(off.length?'':`<p class="empty">${q?'No client matches your search.':'No clients yet. Add your first client.'}</p>`))+
     (off.length?`<details class="psec"${S.psecOpen||q?' open':''}><summary>Paused clients (${off.length})</summary><div class="grid2">${off.map(card).join('')}</div></details>`:'');
+}
+/* Clients page top: 4 number boxes + round chart of each client's share of work or money */
+function drawCliTop(all,info,nOn,ow){
+  if(!all.length){$('#cfig').innerHTML='';$('#cdc').innerHTML='';$('#cdc').hidden=true;return}
+  const mon=mName(month).split(' ')[0],y=month.slice(0,4),pm=p=>p.forMonth||String(p.date||'').slice(0,7);
+  const orph=m=>sum(orphanDone().filter(t=>S.cdp==='y'&&!m?String(t.date||'').startsWith(y):String(t.date||'').startsWith(m||month)),t=>t.price);
+  const workM=sum(all,c=>info.get(c.id).r.value)+orph(month),recM=sum(S.pays.filter(p=>pm(p)===month),p=>p.amount);
+  $('#cfig').innerHTML=[['Active clients',`${nOn}`,`of ${all.length} total`],[`Work in ${mon}`,rs(workM)],[`Received in ${mon}`,rs(recM)],['Pending',rs(Math.max(ow,0)),ow>0.5?'':'All paid',ow>0.5?'due':'']]
+    .map(([l,v,sub,cls])=>`<div class="cft"><span>${esc(l)}</span><b class="${cls||''}">${esc(v)}</b>${sub?`<small>${esc(sub)}</small>`:''}</div>`).join('');
+  const W=S.cdk==='w',Yr=S.cdp==='y',inP=m=>Yr?String(m||'').slice(0,4)===y:m===month;
+  const val=c=>W?(Yr?sum(cliMonths(c).filter(m=>m.slice(0,4)===y),m=>cliMonth(c,m).value):info.get(c.id).r.value):sum(S.pays.filter(p=>p.client===c.id&&inP(pm(p))),p=>p.amount);
+  let rows=all.map(c=>({n:c.name,c:col(c.color),v:val(c)})).filter(r=>r.v>0).sort((a,b)=>b.v-a.v);
+  if(W){const o=Yr?orph(null):orph(month);if(o>0)rows.push({n:'Deleted clients',c:'#8a8f99',v:o})}
+  if(rows.length>6){const rest=rows.slice(5);rows=rows.slice(0,5).concat([{n:`${rest.length} others`,c:'#8a8f99',v:sum(rest,r=>r.v)}])}
+  const tot=sum(rows,r=>r.v),R0=62,L=2*Math.PI*R0,gap=rows.length>1?3:0,per=Yr?(y===today.slice(0,4)?'this year':y):`in ${mon.slice(0,3)}`;
+  let off=0;const segs=rows.map((r,i)=>{const f=r.v/tot,len=Math.max(f*L-gap,0.5),pc=f*100,t=`${r.n}: ${pc<1?'<1':Math.round(pc)}% · ${rs(r.v)}`;
+    const h=`<circle data-i="${i}" cx="85" cy="85" r="${R0}" fill="none" stroke="${esc(r.c)}" stroke-width="20" stroke-dasharray="${len.toFixed(2)} ${(L-len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"><title>${esc(t)}</title></circle>`;off+=f*L;return h}).join('');
+  const seg=(k,v,l,cur)=>`<button type="button" data-${k}="${v}" class="${cur?'on':''}" aria-pressed="${cur}">${esc(l)}</button>`;
+  $('#cdc').hidden=false;
+  $('#cdc').innerHTML=`<div class="cdh"><b>${W?'Who gives you the most work':'Who paid you the most'}</b><div class="cdsg" role="group" aria-label="Show">${seg('cdk','w','Work',W)}${seg('cdk','m','Money received',!W)}</div><div class="cdsg" role="group" aria-label="Period">${seg('cdp','m',mon,!Yr)}${seg('cdp','y',y===today.slice(0,4)?'This year':y,Yr)}</div></div>
+    <div class="cdb"><svg class="cdsvg" viewBox="0 0 170 170" role="img" aria-label="${esc((W?'Work':'Money received')+' by client '+per)}"><circle cx="85" cy="85" r="${R0}" fill="none" stroke="var(--line)" stroke-width="20"/><g transform="rotate(-90 85 85)">${tot>0?segs:''}</g><text x="85" y="83" text-anchor="middle" class="cdt">${esc(rs(tot))}</text><text x="85" y="103" text-anchor="middle" class="cds">${W?'work':'received'} ${esc(per)}</text></svg>
+    <div class="cdl">${tot>0?rows.map((r,i)=>{const pc=r.v/tot*100;return `<div class="cdr" data-i="${i}"><i style="background:${esc(r.c)}"></i><span title="${esc(r.n)}">${esc(r.n)}</span><b>${pc<1?'<1':Math.round(pc)}%</b><em>${esc(rs(r.v))}</em></div>`}).join(''):`<p class="cde">${W?'No work':'No money received'} ${esc(per)} yet.</p>`}</div></div>`;
 }
 function showCliWork(id){S.cf=id;S.q='';if(location.hash.slice(1)!=='work')location.hash='work';drawWork();($('#chips')||$('#vWork')).scrollIntoView({behavior:'smooth',block:'start'})}
 /* client edit form, shown in the side panel (also used for a new client) */
@@ -1543,9 +1659,9 @@ function drawAll(){
 
 /* ---------- views ---------- */
 function route(){
-  const v=['work','payments','money','clients','studio','settings'].includes(location.hash.slice(1))?location.hash.slice(1):'work';
-  $('#vWork').hidden=v!=='work';$('#vPay').hidden=v!=='payments';$('#vMoney').hidden=v!=='money';$('#vCli').hidden=v!=='clients';$('#vStudio').hidden=v!=='studio';$('#vSet').hidden=v!=='settings';$('#figs').hidden=v==='money'||v==='work'||v==='studio'||v==='settings'||v==='clients';$('#pper').hidden=v!=='payments';drawFigs();document.body.classList.toggle('onwork',v==='work');if(v!=='work'&&!$('#chat').hidden)chatOpen(false);
-  if(v==='settings')drawAgent();
+  let v=['work','payments','money','clients','studio','settings','posting'].includes(location.hash.slice(1))?location.hash.slice(1):'work';if(v==='posting'&&!psOwner)v='work';
+  $('#vWork').hidden=v!=='work';$('#vPay').hidden=v!=='payments';$('#vMoney').hidden=v!=='money';$('#vCli').hidden=v!=='clients';$('#vStudio').hidden=v!=='studio';$('#vSet').hidden=v!=='settings';$('#vPost').hidden=v!=='posting';$('#figs').hidden=v==='posting'||v==='money'||v==='work'||v==='studio'||v==='settings'||v==='clients';$('#pper').hidden=v!=='payments';drawFigs();document.body.classList.toggle('onwork',v==='work');if(v!=='work'&&!$('#chat').hidden)chatOpen(false);
+  if(v==='settings')drawAgent();if(v==='posting')drawPost();
   if(v==='studio'){localStorage.setItem('edStudioOn','1');openStudio($('#vStudio'),'full')}else if(studio&&!(v==='work'&&studioRoot&&studioRoot.parentNode===$('#wsHost')&&wsSeen))studio.pause();
   wsSync();if(v==='work')studioWarm();if(v==='money')setTimeout(yearChart,0);
   document.body.dataset.v=v;
@@ -1860,6 +1976,10 @@ $('#clist').addEventListener('click',e=>{const b=e.target.closest('[data-cwork],
   if(d.cwork)showCliWork(d.cwork);else if(d.cedit)openCliPanel(d.cedit);else if(d.cbill)openBillFor(cl(d.cbill));
   else{const c=cl(d.crem);openWa(c.phone,remindText(c));if(!c.phone)toast('Tip: add this client\'s WhatsApp number in Edit, so the reminder goes straight to them.')}});
 $('#cq').oninput=e=>{S.cq=e.target.value;drawCli(true)};
+$('#cdc').addEventListener('click',e=>{const b=e.target.closest('[data-cdk],[data-cdp]');if(!b)return;if(b.dataset.cdk)S.cdk=b.dataset.cdk;else S.cdp=b.dataset.cdp;drawCli(true)});
+const cdHl=i=>{const c=$('#cdc');c.classList.toggle('hl',i!=null);c.querySelectorAll('[data-i]').forEach(x=>x.classList.toggle('on',x.dataset.i===i))};
+$('#cdc').addEventListener('mouseover',e=>{const x=e.target.closest('[data-i]');cdHl(x?x.dataset.i:null)});
+$('#cdc').addEventListener('mouseleave',()=>cdHl(null));
 $('#csort').onchange=e=>{S.csort=e.target.value;localStorage.setItem('ed-csort',S.csort);drawCli(true)};
 $('#tyNo').onclick=()=>$('#tydlg').close();
 $('#tyform').onsubmit=async e=>{e.preventDefault();const name=$('#tyName').value.trim().replace(/\s+/g,' ').slice(0,40);if(!name)return $('#tyName').focus();
@@ -2040,9 +2160,9 @@ function listen(name,key){
   db=await window.edReady;clearTimeout(loadT);note.textContent='Loading your data…';
   if(window.edPlan)edPlan.then(p=>{plan=p||{};planAt=Date.now();drawPlan()});
   if(!db){clearTimeout(loadT);note.textContent='Saving needs Claude sign-in. Open this page from your Claude account.';return}
-  listen('clients','clients');listen('tasks','tasks');listen('payments','pays');listen('money','money');
+  listen('clients','clients');listen('tasks','tasks');listen('payments','pays');listen('money','money');psCheck();
   let setFirst=true;
-  db.collection('settings').onSnapshot(s=>{S.set=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));drawSet();fillMonCats();tySync();
+  db.collection('settings').onSnapshot(s=>{S.set=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));drawSet();fillMonCats();tySync();if(location.hash==='#posting')drawPost();
     if(setFirst&&!s.metadata.fromCache){setFirst=false;setTimeout(maybeWelcome,600)}},()=>{});
 })();
 }
@@ -2110,7 +2230,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=90;window.ED_APP_V=APP_V;
+const APP_V=91;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

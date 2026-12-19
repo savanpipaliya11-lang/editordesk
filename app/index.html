@@ -264,7 +264,7 @@ dialog .foot .del{margin-right:auto;color:var(--due)}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:10px;display:flex;gap:12px;align-items:center;z-index:9;max-width:92vw}
 #toast button{min-height:36px}
 #chatFab{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:8px;min-height:54px;padding:0 20px 0 16px;border-radius:999px;border:0;background:var(--co);color:#fff;font-weight:700;font-size:15px;box-shadow:0 8px 24px #1240e055,0 2px 6px #0003;cursor:pointer}
-#chatFab .ci{font-size:20px}body.signed.onwork::after{content:"";display:block;height:84px}#chatFab[hidden],#chat[hidden]{display:none}
+#chatFab .ci{display:grid;place-items:center}#chatFab .ci svg{width:20px;height:20px}#chat .cav svg{width:16px;height:16px}body.signed.onwork::after{content:"";display:block;height:84px}#chatFab[hidden],#chat[hidden]{display:none}
 #chatFab[aria-expanded=true],body:not(.onwork) #chatFab{display:none}
 #chat{position:fixed;right:20px;bottom:20px;z-index:41;width:min(400px,calc(100vw - 24px));height:min(560px,calc(100dvh - 40px));display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px #0004;overflow:hidden}
 #chat .chd{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 14px;background:var(--co);color:#fff}
@@ -666,9 +666,9 @@ nav a svg{display:none}
   <div class="full" id="proPay"></div>
   <div class="foot"><button type="submit">Close</button></div>
 </form></dialog>
-<button type="button" id="chatFab" aria-label="Add work by typing" aria-expanded="false" aria-controls="chat" hidden><span class="ci" aria-hidden="true">✨</span><span class="cl">Add by typing</span></button>
+<button type="button" id="chatFab" aria-label="Add work by typing" aria-expanded="false" aria-controls="chat" hidden><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5C12.6 8 16 11.4 21.5 12C16 12.6 12.6 16 12 21.5C11.4 16 8 12.6 2.5 12C8 11.4 11.4 8 12 2.5Z"/></svg></span><span class="cl">Add by typing</span></button>
 <section id="chat" role="dialog" aria-modal="false" aria-labelledby="chatT" hidden>
-  <div class="chd"><span class="cav" aria-hidden="true">✨</span><b id="chatT">Add by typing</b><span class="badge" id="qBadge">Pro</span><button type="button" id="chatX" aria-label="Close chat">✕</button></div>
+  <div class="chd"><span class="cav" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5C12.6 8 16 11.4 21.5 12C16 12.6 12.6 16 12 21.5C11.4 16 8 12.6 2.5 12C8 11.4 11.4 8 12 2.5Z"/></svg></span><b id="chatT">Add by typing</b><span class="badge" id="qBadge">Pro</span><button type="button" id="chatX" aria-label="Close chat">✕</button></div>
   <div id="chatLog" aria-live="polite"></div>
   <form id="qf" autocomplete="off"><input id="qText" placeholder="e.g. 3 reels Sunrise Clinic 500" aria-label="Type your work"><button type="submit" class="pri" aria-label="Send">➤</button></form>
 </section>
@@ -939,8 +939,8 @@ function drawWfp(){const W=S.wf,p=$('#wfp'),sm=$('#wfSum'),n=wfN();p.hidden=!S.w
     <div class="wfg"><b>Date</b><div>${[['m','Shown month'],['all','All dates'],['c','Pick dates']].map(([k,l])=>ch('wdm',k,W.dm===k,l)).join('')}</div>${W.dm==='c'?`<div class="wfd pcus"><label>From<input type="date" data-wd="df" value="${esc(W.df)}" aria-label="From date"></label><label>To<input type="date" data-wd="dto" value="${esc(W.dto)}" aria-label="To date"></label></div>`:''}<small>${W.dm==='m'?`Done shows ${esc(mName(month))}. To do and Editing show everything.`:W.dm==='all'?'All work, any date, in every column.':'Work dated between these days, in every column.'}</small></div>
     <div class="wff"><button type="button" data-wclr>Clear all</button><button type="button" class="pri" data-wdone>Show ${wItems().length} item${wItems().length===1?'':'s'}</button></div>`;
   const parts=[];if(W.st.length)parts.push(W.st.map(k=>SL[k]).join(', '));if(W.ty.length)parts.push(W.ty.map(k=>TL[k]).join(', '));if(W.pay)parts.push(W.pay==='paid'?'Paid':'Not paid yet');if(W.late)parts.push('Late only');
-  if(W.dm==='all')parts.push('All dates');if(W.dm==='c')parts.push(W.df||W.dto?`${dLbl(W.df)||'start'} to ${dLbl(W.dto)||'today'}`:'Pick dates');
-  sm.hidden=S.wfOpen||!n;if(!sm.hidden)sm.innerHTML=`<span>Filtered: <b>${esc(parts.join(' · '))}</b></span><button type="button" data-wclr>Clear filters</button>`;
+  if(S.aiOnly)parts.unshift('Claude jobs only');if(W.dm==='all')parts.push('All dates');if(W.dm==='c')parts.push(W.df||W.dto?`${dLbl(W.df)||'start'} to ${dLbl(W.dto)||'today'}`:'Pick dates');
+  sm.hidden=S.wfOpen||!(n||S.aiOnly);if(!sm.hidden)sm.innerHTML=`<span>Filtered: <b>${esc(parts.join(' · '))}</b></span><button type="button" data-wclr>Clear filters</button>`;
 }
 function drawWork(){
   const cs=clients();
@@ -1011,7 +1011,7 @@ function drawBoard(){
       <span class="acts">${nxt?`<button class="nx" data-nx="${esc(t.id)}" data-to="${nxt[0]}" aria-label="Move to ${esc(nxt[1])}">${nxt[0]==='done'?'<span class="nxl"><span class="nlg">Mark done</span><span class="nsh">Done</span> </span>✓':'<span class="nxl"><span class="nlg">Start editing</span><span class="nsh">Start</span> </span>→'}</button>`:`<button class="nx" data-nx="${esc(t.id)}" data-to="todo" aria-label="Reopen"><span class="nxl">Reopen</span><span class="nxi" aria-hidden="true">↺</span></button>`}<button data-ed="${esc(t.id)}" aria-label="Edit"><span class="nxl">Edit</span><span class="nxi" aria-hidden="true">✎</span></button></span></div>`}).join('');
     const more=items.length>lim?`<button type="button" class="more" data-more="${k}">Show more (${items.length-lim} left)</button>`:'';
     const head=k==='done'?(W.dm==='m'?`${items.length} in ${esc(mName(month).split(' ')[0])}`:`${items.length} done`):`${items.length} · ${esc(rs(sum(items,t=>inPkgT(t)?0:t.price)))}${items.some(inPkgT)?' + package':''}`;
-    const empty=wfN()?'Nothing matches the filters.':k==='todo'?'Nothing waiting. Add work above.':k==='edit'?'Nothing in editing. Tap Start editing on a To do item.':`Nothing delivered yet${W.dm==='m'?' in '+esc(mName(month).split(' ')[0]):''}.`;
+    const empty=S.aiOnly?'No Claude jobs here.':wfN()?'Nothing matches the filters.':k==='todo'?'Nothing waiting. Add work above.':k==='edit'?'Nothing in editing. Tap Start editing on a To do item.':`Nothing delivered yet${W.dm==='m'?' in '+esc(mName(month).split(' ')[0]):''}.`;
     return `<div class="col st-${k}" data-col="${k}"><h3><span class="sic">${STI[k]}</span><span class="stt">${esc(l)}${k==='edit'&&items.length?'<i class="ldot" aria-hidden="true"></i>':''}</span><small>${head}</small></h3>${rows||`<div class="empty">${empty}</div>`}${more}</div>`;
   }).join('');
   if(flashHit)S.flash.used=true;
@@ -1495,7 +1495,7 @@ $('#vWork').addEventListener('click',e=>{const b=e.target.closest('button');if(!
   else if(b.dataset.wpay){W.pay=b.dataset.wpay==='any'?'':b.dataset.wpay;key=`[data-wpay="${b.dataset.wpay}"]`}
   else if(b.dataset.wlate){W.late=!W.late;key='[data-wlate]'}
   else if(b.dataset.wdm){W.dm=b.dataset.wdm;if(W.dm==='c'&&!W.df&&!W.dto){W.df=month+'-01';W.dto=month===today.slice(0,7)?today:month+'-'+pad(new Date(+month.slice(0,4),+month.slice(5,7),0).getDate())}key=W.dm==='c'?'[data-wd=df]':`[data-wdm="${b.dataset.wdm}"]`}
-  else if('wclr' in b.dataset){S.wf=WF0();key=S.wfOpen?'[data-wdone]':'#wfBtn'}
+  else if('wclr' in b.dataset){S.wf=WF0();S.aiOnly=false;key=S.wfOpen?'[data-wdone]':'#wfBtn'}
   else if('wdone' in b.dataset){S.wfOpen=false;key='#wfBtn'}
   else return;
   wfSave();drawWork();const f=key&&$(key);if(f)f.focus()});
@@ -1705,7 +1705,7 @@ function drawPlan(){
   else h=`<p><b>Free plan</b> · up to ${PRO.freeClients} clients (you have ${S.clients.length}).</p><button type="button" class="pri" data-pro="1">Upgrade to Pro ${esc(rs(PRO.price))}</button>`;
   if(box.dataset.h!==h){box.innerHTML=h;box.dataset.h=h}
   const hide=localStorage.getItem('ed-promo-hide')===PRO.promoEnd;
-  if(promoOn()&&!isPro()&&!hide){if(!bar.dataset.on){bar.innerHTML='';const t=document.createElement('span');t.textContent=`🎉 Early access: every Pro feature is free for everyone until ${promoTxt()}. Try "Add by typing": the ✨ button at the bottom right.`;
+  if(promoOn()&&!isPro()&&!hide){if(!bar.dataset.on){bar.innerHTML='';const t=document.createElement('span');t.textContent=`🎉 Early access: every Pro feature is free for everyone until ${promoTxt()}. Try "Add by typing": the blue button at the bottom right.`;
       const b=document.createElement('span');b.style.cssText='display:flex;gap:8px;flex:none';const m=document.createElement('button');m.type='button';m.textContent='See plans';m.onclick=()=>openPro('');
       const x=document.createElement('button');x.type='button';x.textContent='✕';x.setAttribute('aria-label','Hide');x.onclick=()=>{localStorage.setItem('ed-promo-hide',PRO.promoEnd);bar.hidden=true};b.append(m,x);bar.append(t,b);bar.dataset.on=1}bar.hidden=false}
   else bar.hidden=true;
@@ -1913,7 +1913,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=84;window.ED_APP_V=APP_V;
+const APP_V=85;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

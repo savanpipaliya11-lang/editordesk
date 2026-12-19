@@ -429,7 +429,7 @@ export function mount(root,api){
   if(!document.getElementById('stCss')){const st=document.createElement('style');st.id='stCss';st.textContent=CSS;document.head.appendChild(st)}
   root.innerHTML=`<div class="stWrap"><canvas aria-label="3D studio: one robot for each client"></canvas><div class="stLayer"></div>
     <div class="stTop"><span class="stTag">Studio</span><span class="sp"></span><button type="button" data-st="reset">Reset view</button><button type="button" data-st="full" hidden>Full screen</button><button type="button" data-st="hide" hidden>Hide studio</button><button type="button" data-st="work">Back to Work</button></div>
-    <div class="stHint">Drag to look around · Point at a robot for a summary · Click a robot or a task</div>
+    <div class="stHint">Click a robot to zoom in · Reset view to zoom out</div>
     <button type="button" class="stNav l" data-st="prev" aria-label="Previous desk" hidden>‹</button><button type="button" class="stNav r" data-st="next" aria-label="Next desk" hidden>›</button>
     <div class="stBar" role="button" tabindex="0" data-st="money"></div><div class="stTip" hidden></div><div class="stCard" hidden></div><div class="stMsg">Loading the studio…</div></div>`;
   const wrap=root.querySelector('.stWrap'),canvas=wrap.querySelector('canvas'),layer=wrap.querySelector('.stLayer'),bar=wrap.querySelector('.stBar'),msg=wrap.querySelector('.stMsg'),
@@ -462,6 +462,7 @@ export function mount(root,api){
     controls.enableDamping=true;controls.dampingFactor=.08;controls.enablePan=false;
     controls.minPolarAngle=1.05;controls.maxPolarAngle=1.53;controls.minAzimuthAngle=-.65;controls.maxAzimuthAngle=.95;controls.minDistance=2.2;
     controls.addEventListener('start',()=>{fly=null});
+    controls.enableRotate=false;controls.enableZoom=false;canvas.style.touchAction='pan-y'; // no turning or wheel zoom: the camera only moves when a robot is clicked
     scene.add(new THREE.HemisphereLight(0xfffaf2,0xe2d6c6,hi?.8:1.25));
     sun=new THREE.DirectionalLight(0xfff1dd,hi?3.0:2.4);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;
     scene.add(sun,sun.target);

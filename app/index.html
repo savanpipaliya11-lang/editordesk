@@ -89,11 +89,12 @@ main{max-width:2200px;margin:auto;padding-block:16px 70px}
 .add{position:relative;display:grid;grid-template-columns:minmax(128px,.8fr) minmax(118px,1.3fr) minmax(124px,2fr) minmax(84px,.7fr) minmax(66px,.6fr) minmax(136px,.9fr) minmax(90px,1.2fr) auto;gap:8px;align-items:end;margin-top:22px;padding:20px 14px 12px;background:var(--zone);border:2px solid var(--co);border-radius:14px}
 .add::before{content:"Add new work";position:absolute;top:-12px;left:14px;background:var(--co);color:#fff;font-size:13px;font-weight:700;padding:3px 12px;border-radius:99px}
 .add .sv{padding:0 16px;white-space:nowrap}.add input,.add select{font-size:15px;padding:0 8px}.add input[type=date]{padding:0 6px}
-.add .amore{grid-column:1/-1;justify-self:start;min-height:34px;border:0;background:none;color:var(--co);padding:0 2px;font-size:14px;font-weight:600}
+.add .svw{display:flex;flex-direction:column;gap:4px;align-items:stretch;min-width:0}
+.add .amore{align-self:center;min-height:0;height:18px;line-height:18px;border:0;background:none;color:var(--co);padding:0 2px;font-size:13px;font-weight:600;white-space:nowrap}
 :root[data-theme=dark] .add .amore{color:#8fa8ff}
 .add .aextra{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.add .aextra[hidden]{display:none}
-@media(min-width:881px) and (max-width:1099px){.add{grid-template-columns:repeat(4,minmax(0,1fr))}.add .t{grid-column:span 2}.add .sv{grid-column:1/-1}}
-@media(max-width:880px){.add{grid-template-columns:1fr 1fr}.add .t,.add .sv{grid-column:1/-1}.add .sv{order:5}.add .aextra{grid-template-columns:1fr}}
+@media(min-width:881px) and (max-width:1099px){.add{grid-template-columns:repeat(4,minmax(0,1fr))}.add .t{grid-column:span 2}.add .svw{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px}.add .svw .sv{flex:1}}
+@media(max-width:880px){.add{grid-template-columns:1fr 1fr}.add .t,.add .svw{grid-column:1/-1}.add .svw{order:5;flex-direction:row;align-items:center;gap:12px}.add .svw .sv{flex:1}.add .aextra{grid-template-columns:1fr}}
 #addOpen{display:none}
 @media(max-width:880px){#addOpen{display:flex;width:100%;justify-content:center;align-items:center;min-height:50px;font-size:17px;margin:12px 0 0}#vWork.shut #addf{display:none}}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px;align-items:center}
@@ -142,7 +143,7 @@ main{max-width:2200px;margin:auto;padding-block:16px 70px}
 .col h3{justify-content:flex-start;align-items:center;padding:4px 4px 0}.col h3 small{margin-left:auto}
 .sic{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--st);color:var(--sc);flex:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 30%,transparent)}
 .stt{display:inline-flex;align-items:center;gap:6px}
-.ssub{margin:0 4px 10px 42px;font-size:13px;color:var(--mut)}
+
 .ldot{width:8px;height:8px;border-radius:50%;background:var(--sc);display:inline-block;animation:ldot 1.6s ease-in-out infinite}
 @keyframes ldot{50%{opacity:.25;transform:scale(.8)}}
 @media(prefers-reduced-motion:reduce){.ldot{animation:none}}
@@ -192,7 +193,16 @@ button.tg,a.tg{cursor:pointer}button.tg:hover,a.tg:hover{filter:brightness(.95)}
 @media(max-width:600px){.today{padding:8px 10px;gap:6px}.today .tmw{display:none}.tg{padding:0 10px;font-size:13.5px}.tools #csvW span{display:none}.tools #csvW{width:44px;padding:0;justify-content:center}}
 @media(max-width:380px){.today .tdl{display:none}}
 #wsHost{margin-top:24px}
-.card .bot{display:inline-flex;align-items:center;vertical-align:1px;margin-left:6px;min-height:0;height:20px;padding:0 7px;border-radius:99px;border:0;background:light-dark(#eeedfe,#26215c);color:light-dark(#3c3489,#cecbf6);font-size:11px;font-weight:600;cursor:pointer}
+.card .bot{display:inline-flex;align-items:center;justify-content:center;vertical-align:-3px;margin-left:6px;min-height:0;width:22px;height:22px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:11px;font-weight:600;cursor:pointer}
+.clm{width:13px;height:13px;flex:none}.agt b{display:inline-flex;align-items:center;gap:6px}.agt .clm{width:18px;height:18px}
+.tg.tai{gap:6px;background:var(--card);color:var(--ink);border:1px solid var(--line)}.tg.tai .clm{width:15px;height:15px}.tg.tai.on{border-color:#d97757;background:light-dark(#fdf1ec,#2a1a14)}.tg.tai .tsh{display:none}
+@media(max-width:600px){.tg.tai .tlg{display:none}.tg.tai .tsh{display:inline}}
+.col h3{padding-bottom:10px}
+@media(min-width:1000px){.wrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:18px 0 12px}.wrow #chips{margin:0;flex:0 1 auto}.wrow{flex-wrap:nowrap;gap:12px}.wrow #chips{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;padding:2px}.wrow #chips::-webkit-scrollbar{display:none}
+  .wrow #chips.ovf{mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
+  .wrow .chip{flex:0 0 auto;min-height:40px;font-size:15px;padding:0 12px}.wrow .tools{margin:0;flex:0 0 auto;gap:8px}.wrow .tools input{flex:0 0 210px;width:210px;min-height:40px;height:40px;font-size:15px}}
+@media(min-width:1000px){.wrow .tools .chip span{display:none}.wrow .tools .chip{position:relative;width:40px;padding:0;justify-content:center}.wrow .tools input{flex-basis:200px;width:200px}
+  .wrow #wfBtn[data-n]::after{content:attr(data-n);position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:var(--co);color:#fff;font-size:11px;line-height:18px;text-align:center}}
 .agbox{display:block}.ag>small{display:block;color:var(--mut);font-size:14px;margin:6px 0 12px}
 .agt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.agon,.agoff{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px}
 .agon{background:light-dark(#eaf3de,#16300a);color:light-dark(#27500a,#c0dd97)}.agoff{background:var(--zone);color:var(--mut)}
@@ -455,12 +465,12 @@ nav a svg{display:none}
       <label>Price ₹<input id="aPrice" type="number" inputmode="numeric" min="0" step="1"></label>
       <label>Deadline<input id="aDue" type="date"></label>
       <label class="nt">Note<input id="aNote" placeholder="Optional" autocomplete="off" maxlength="300"></label>
-      <button class="pri sv" type="submit">Add work</button>
-      <button type="button" class="amore" id="aMore" aria-expanded="false" aria-controls="aExtra">+ Delivery link</button>
+      <div class="svw"><button type="button" class="amore" id="aMore" aria-expanded="false" aria-controls="aExtra">+ Delivery link</button><button class="pri sv" type="submit">Add work</button></div>
       <div class="aextra" id="aExtra" hidden><label class="lk">Delivery link (optional)<input id="aLink" type="text" inputmode="url" placeholder="Drive or WeTransfer link" autocomplete="off"></label></div>
     </form>
-    <div class="bar" id="chips"></div>
-    <div class="tools" id="tools"><input id="q" type="search" placeholder="Search work" aria-label="Search work"><button type="button" class="chip tool" id="wfBtn" aria-expanded="false" aria-controls="wfp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span></button><button type="button" class="chip tool" id="selBtn" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><span>Select</span></button><button type="button" class="chip tool" id="csvW" title="Download this list for Excel" aria-label="Download this list for Excel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Excel</span></button></div>
+    <div class="wrow"><div class="bar" id="chips"></div>
+    <div class="tools" id="tools"><input id="q" type="search" placeholder="Search work" aria-label="Search work"><button type="button" class="chip tool" id="wfBtn" title="Filters" aria-expanded="false" aria-controls="wfp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span></button><button type="button" class="chip tool" id="selBtn" title="Select" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><span>Select</span></button><button type="button" class="chip tool" id="csvW" title="Download this list for Excel" aria-label="Download this list for Excel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Excel</span></button></div>
+    </div>
     <div class="wfp" id="wfp" hidden></div>
     <div class="wfsum" id="wfSum" hidden></div>
     <div class="sync" id="pkgLine" hidden></div>
@@ -817,7 +827,10 @@ const TYPES=[['reel','Reel'],['long','Long video'],['post','Post'],['other','Oth
 const TL=Object.fromEntries(TYPES);
 const ST=[['todo','To do'],['edit','Editing'],['done','Done']];
 const STI={todo: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>', edit: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg>', done: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 10"/></svg>'};
-const SSUB={todo:'Not started yet',edit:'Working on it now'};
+const chOvf=()=>{const c=document.getElementById('chips');if(c)c.classList.toggle('ovf',c.scrollWidth>c.clientWidth+2&&c.scrollLeft+c.clientWidth<c.scrollWidth-4)};
+addEventListener('resize',chOvf);
+document.addEventListener('DOMContentLoaded',()=>{const c=document.getElementById('chips');if(!c)return;c.addEventListener('scroll',chOvf,{passive:true});c.addEventListener('wheel',e=>{if(c.scrollWidth>c.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)&&matchMedia('(min-width:1000px)').matches){c.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false})});
+const CLM='<svg class="clm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8v6.4M12 14.8v6.4M2.8 12h6.4M14.8 12h6.4M5.5 5.5l4.5 4.5M14 14l4.5 4.5M5.5 18.5l4.5-4.5M14 10l4.5-4.5" fill="none" stroke="#d97757" stroke-width="2.6" stroke-linecap="round"/></svg>';
 const SL={...Object.fromEntries(ST),review:'Editing'};
 const stOf=t=>{const s=t.status||'todo';return s==='review'?'edit':s};
 const pad=n=>String(n).padStart(2,'0');
@@ -909,6 +922,7 @@ function wItems(k){const W=S.wf,q=S.q.trim().toLowerCase();
     if(k&&stOf(t)!==k)return false;
     if(W.st.length&&!W.st.includes(stOf(t)))return false;
     if(S.cf!=='all'&&t.client!==S.cf)return false;
+    if(S.aiOnly&&!(t.ai&&typeof t.ai==='object'))return false;
     if(q&&!String(t.title).toLowerCase().includes(q))return false;
     if(W.ty.length&&!W.ty.includes(t.type||'reel'))return false;
     if(W.late&&!(!isDone(t)&&t.due&&t.due<today))return false;
@@ -937,7 +951,8 @@ function drawWork(){
   $('#chips').innerHTML=`<button class="chip" data-cf="all" aria-pressed="${S.cf==='all'}">All clients</button>`+vis.map((c,i)=>{const n=open(c.id);
     return `<button class="chip${n?'':' zero'}${extra&&i>=MAX&&c.id!==S.cf?' xtra':''}" data-cf="${esc(c.id)}" aria-pressed="${S.cf===c.id}" title="${n?`${n} not done yet`:'Nothing open'}"><i class="dot" style="--c:${col(c.color)}"></i>${esc(c.name)}${n?`<span class="cnt">${n}</span>`:''}</button>`}).join('')+
     (extra?`<button class="chip chmore" data-chmore>${S.chMore?'Less ▴':`More ▾ ${vis.length-MAX}`}</button>`:'');
-  {const w=$('#wfBtn'),n=wfN();w.classList.toggle('on',!!n);w.setAttribute('aria-expanded',String(!!S.wfOpen));w.querySelector('span').textContent=n?`Filters · ${n}`:'Filters';
+  requestAnimationFrame(chOvf);
+  {const w=$('#wfBtn'),n=wfN();w.classList.toggle('on',!!n);w.setAttribute('aria-expanded',String(!!S.wfOpen));w.querySelector('span').textContent=n?`Filters · ${n}`:'Filters';if(n)w.dataset.n=n;else delete w.dataset.n;w.title=n?`Filters (${n} on)`:'Filters';
    const sb=$('#selBtn');sb.setAttribute('aria-pressed',String(!!S.selOn));sb.querySelector('span').textContent=S.selOn?'Done selecting':'Select';
    const q=$('#q');if(document.activeElement!==q&&q.value!==S.q)q.value=S.q}
   drawWfp();drawToday();drawBoard();
@@ -950,8 +965,8 @@ async function drawAgent(){const w=$('#agentWrap'),box=$('#agentBox');if(!window
   let s;try{const {data,error}=await edRpc('ed_agent_status');if(error)throw error;s=data}catch{w.hidden=true;return}
   if(!s||!s.admin){w.hidden=true;return}w.hidden=false;agentOn=!!s.on;
   const log=(s.log||[]).map(l=>`<li><span>${esc(l.what)}</span><small>${esc(agoTxt(l.at))}</small></li>`).join('');
-  box.innerHTML=`<div class="ag"><p class="agt"><b>🤖 Claude on your PC</b>${s.on?'<span class="agon">Connected</span>':'<span class="agoff">Off</span>'}</p>
-    <small>Claude can add your jobs and change their status, deadline or note. It can't delete anything, see payments or touch other accounts.${s.on?` Key made ${esc(dLbl(String(s.made||'').slice(0,10)))} · last used ${esc(agoTxt(s.used))}.`:''}</small>
+  box.innerHTML=`<div class="ag"><p class="agt"><b>${CLM}Claude on your PC</b>${s.on?'<span class="agon">Connected</span>':'<span class="agoff">Off</span>'}</p>
+    <small>Claude can add your jobs and change their status, deadline, note or type. It can't delete anything, see payments or touch other accounts.${s.on?` Key made ${esc(dLbl(String(s.made||'').slice(0,10)))} · last used ${esc(agoTxt(s.used))}.`:''}</small>
     ${agentKey?`<div class="agkey"><b>Your new key is ready. It is shown only once.</b><span>Open PowerShell on your PC, paste this line and press Enter:</span><code>${esc(agentCmd(agentKey))}</code><div class="acts"><button type="button" class="pri" id="agCopy">Copy the line</button><button type="button" id="agHide">I saved it</button></div></div>`:''}
     <div class="acts"><button type="button"${s.on?'':' class="pri"'} id="agMake">${s.on?'Make a new key':'Make my Claude key'}</button>${s.on?'<button type="button" id="agOff">Turn off</button>':''}</div>
     ${log?`<details class="aglog" open><summary>Recent Claude changes</summary><ul>${log}</ul></details>`:''}</div>`}
@@ -969,7 +984,7 @@ $('#agentBox').addEventListener('click',async e=>{const b=e.target.closest('butt
 /* v73 Today bar: what needs you now */
 function drawToday(){const el=$('#today');if(!S.tasks.length){el.hidden=true;return}
   const late=S.tasks.filter(t=>!isDone(t)&&t.due&&t.due<today).length,dt=S.tasks.filter(t=>!isDone(t)&&t.due===today).length,ow=owedAll(),mw=workIn({from:month,to:month,label:mName(month),one:true,all:false});
-  el.innerHTML=`<b class="tdl">Today</b>`+(late?`<button type="button" class="tg tlate" data-tlate>${late} late</button>`:'<span class="tg tok">Nothing late ✓</span>')+(dt?`<button type="button" class="tg tdue" data-tdue>${dt} due today</button>`:'')+(ow>0?`<a class="tg tpay" href="#payments">${esc(rs(ow))} to collect</a>`:'<span class="tg tok">All paid ✓</span>')+`<span class="tmw">${esc(mName(month).split(' ')[0])}: <b>${esc(rs(mw))}</b> work done</span>`;
+  el.innerHTML=`<b class="tdl">Today</b>`+(late?`<button type="button" class="tg tlate" data-tlate>${late} late</button>`:'<span class="tg tok">Nothing late ✓</span>')+(dt?`<button type="button" class="tg tdue" data-tdue>${dt} due today</button>`:'')+(ow>0?`<a class="tg tpay" href="#payments">${esc(rs(ow))} to collect</a>`:'<span class="tg tok">All paid ✓</span>')+((()=>{const n=S.tasks.filter(t=>t.ai&&t.ai.at&&new Date(t.ai.at).toLocaleDateString('en-CA')===today).length;return n||S.aiOnly?`<button type="button" class="tg tai${S.aiOnly?' on':''}" data-tai aria-pressed="${!!S.aiOnly}">${CLM}${S.aiOnly?'<span>Claude jobs only · Show all</span>':`<span class="tlg">Claude updated ${n} job${n===1?'':'s'} today</span><span class="tsh">Claude · ${n}</span>`}</button>`:''})())+`<span class="tmw">${esc(mName(month).split(' ')[0])}: <b>${esc(rs(mw))}</b> work done</span>`;
   el.hidden=false}
 function drawBoard(){
   $('#board').classList.toggle('selon',S.selOn);
@@ -992,13 +1007,12 @@ function drawBoard(){
       const tip=[t.title,c.name,TL[t.type]||t.type,'Date '+dShort(t.date),t.due&&!isDone(t)?'Due '+dShort(t.due):'',+t.rev?'Changes '+(+t.rev):'',t.dur,t.note].filter(Boolean).join(' · ');
       return `<div class="card${late?' late':''}${isDone(t)?' isdone':''}${S.sel.has(t.id)?' sel':''}${fl?(S.flash.to==='done'?' justdone':' justin'):''}" data-card="${esc(t.id)}" style="--c:${col(c.color)}" title="${esc(tip)}"${dnd?' draggable="true"':''}>
       <label class="pick"><input type="checkbox" data-pick="${esc(t.id)}" aria-label="Select ${esc(t.title)}"${S.sel.has(t.id)?' checked':''}></label>
-      <span class="d${dc?' dl '+dc:''}">${dc?esc(dl):esc(dShort(t.date))}</span><span class="cn">${esc(c.name)}</span><span class="tt">${esc(t.title)}${t.ai&&t.ai.by==='claude'?`<button type="button" class="bot" data-ai="${esc(t.id)}" title="Added by Claude">🤖 Claude</button>`:''}</span><b class="pr">${esc(price)}</b>
+      <span class="d${dc?' dl '+dc:''}">${dc?esc(dl):esc(dShort(t.date))}</span><span class="cn">${esc(c.name)}</span><span class="tt">${esc(t.title)}${t.ai&&typeof t.ai==='object'?`<button type="button" class="bot" data-ai="${esc(t.id)}" title="${t.ai.by==='claude'?'Added by Claude':'Changed by Claude'}" aria-label="${t.ai.by==='claude'?'Added by Claude':'Changed by Claude'}">${CLM}</button>`:''}</span><b class="pr">${esc(price)}</b>
       <span class="acts">${nxt?`<button class="nx" data-nx="${esc(t.id)}" data-to="${nxt[0]}" aria-label="Move to ${esc(nxt[1])}">${nxt[0]==='done'?'<span class="nxl"><span class="nlg">Mark done</span><span class="nsh">Done</span> </span>✓':'<span class="nxl"><span class="nlg">Start editing</span><span class="nsh">Start</span> </span>→'}</button>`:`<button class="nx" data-nx="${esc(t.id)}" data-to="todo" aria-label="Reopen"><span class="nxl">Reopen</span><span class="nxi" aria-hidden="true">↺</span></button>`}<button data-ed="${esc(t.id)}" aria-label="Edit"><span class="nxl">Edit</span><span class="nxi" aria-hidden="true">✎</span></button></span></div>`}).join('');
     const more=items.length>lim?`<button type="button" class="more" data-more="${k}">Show more (${items.length-lim} left)</button>`:'';
     const head=k==='done'?(W.dm==='m'?`${items.length} in ${esc(mName(month).split(' ')[0])}`:`${items.length} done`):`${items.length} · ${esc(rs(sum(items,t=>inPkgT(t)?0:t.price)))}${items.some(inPkgT)?' + package':''}`;
-    const sub=k==='done'?(W.dm==='m'?`Delivered in ${mName(month).split(' ')[0]}`:'Delivered'):SSUB[k];
     const empty=wfN()?'Nothing matches the filters.':k==='todo'?'Nothing waiting. Add work above.':k==='edit'?'Nothing in editing. Tap Start editing on a To do item.':`Nothing delivered yet${W.dm==='m'?' in '+esc(mName(month).split(' ')[0]):''}.`;
-    return `<div class="col st-${k}" data-col="${k}"><h3><span class="sic">${STI[k]}</span><span class="stt">${esc(l)}${k==='edit'&&items.length?'<i class="ldot" aria-hidden="true"></i>':''}</span><small>${head}</small></h3><p class="ssub">${esc(sub)}</p>${rows||`<div class="empty">${empty}</div>`}${more}</div>`;
+    return `<div class="col st-${k}" data-col="${k}"><h3><span class="sic">${STI[k]}</span><span class="stt">${esc(l)}${k==='edit'&&items.length?'<i class="ldot" aria-hidden="true"></i>':''}</span><small>${head}</small></h3>${rows||`<div class="empty">${empty}</div>`}${more}</div>`;
   }).join('');
   if(flashHit)S.flash.used=true;
   $('#flow').innerHTML=ST.filter(([k])=>!W.st.length||W.st.includes(k)).map(([k,l])=>`<button type="button" class="fl st-${k}" data-flow="${k}"><b>${wItems(k).length}</b> ${esc(l.toLowerCase())}</button>`).join('<span class="fa" aria-hidden="true">→</span>');
@@ -1419,7 +1433,7 @@ $('#addf').onsubmit=async e=>{
 
 const fixLink=v=>{v=String(v||'').trim();if(!v)return '';if(!/^[a-z][a-z0-9+.-]*:/i.test(v))v='https://'+v;return /^https?:\/\//i.test(v)?v.slice(0,500):''};
 const nextTitle=t=>{const m=String(t).match(/^(.*?)(\d+)(\D*)$/);if(!m)return t;const n=String(+m[2]+1).padStart(m[2].length,'0');return m[1]+n+m[3]};
-function aMoreSet(on){$('#aExtra').hidden=!on;$('#aMore').setAttribute('aria-expanded',String(on));$('#aMore').textContent=on?'− Hide delivery link':'+ Delivery link'}
+function aMoreSet(on){$('#aExtra').hidden=!on;$('#aMore').setAttribute('aria-expanded',String(on));$('#aMore').textContent=on?'− Delivery link':'+ Delivery link'}
 aMoreSet((()=>{try{return localStorage.getItem('ed-amore')==='1'}catch{return false}})());
 $('#aMore').onclick=()=>{const on=$('#aExtra').hidden;aMoreSet(on);try{localStorage.setItem('ed-amore',on?'1':'0')}catch{}if(on)$('#aLink').focus()};
 $('#addOpen').onclick=()=>{const open=$('#vWork').classList.toggle('shut')===false;$('#addOpen').setAttribute('aria-expanded',String(open));$('#addOpen').textContent=open?'Close':'+ Add work';if(open)$('#aTitle').focus()};
@@ -1443,7 +1457,7 @@ const DROPTXT={todo:'Drop here to move back to To do',edit:'Drop here to start e
   const clear=()=>{bd.classList.remove('dnd');bd.querySelectorAll('.drophint').forEach(x=>x.remove());bd.querySelectorAll('.dropon,.dragging').forEach(x=>x.classList.remove('dropon','dragging'))};
   bd.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('[data-card]');if(!c||S.selOn)return;id=c.dataset.card;const t=S.tasks.find(x=>x.id===id);if(!t)return;from=stOf(t);
     e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',t.title)}catch{}
-    requestAnimationFrame(()=>{c.classList.add('dragging');bd.classList.add('dnd');bd.querySelectorAll('[data-col]').forEach(col=>{if(col.dataset.col===from)return;const h=document.createElement('div');h.className='drophint';h.textContent=DROPTXT[col.dataset.col];col.querySelector('.ssub').after(h)})})});
+    requestAnimationFrame(()=>{c.classList.add('dragging');bd.classList.add('dnd');bd.querySelectorAll('[data-col]').forEach(col=>{if(col.dataset.col===from)return;const h=document.createElement('div');h.className='drophint';h.textContent=DROPTXT[col.dataset.col];col.querySelector('h3').after(h)})})});
   bd.addEventListener('dragover',e=>{if(!id)return;const col=e.target.closest('[data-col]');if(!col||col.dataset.col===from)return;e.preventDefault();e.dataTransfer.dropEffect='move';
     if(!col.classList.contains('dropon')){bd.querySelectorAll('.dropon').forEach(x=>x.classList.remove('dropon'));col.classList.add('dropon')}});
   bd.addEventListener('dragleave',e=>{const col=e.target.closest('[data-col]');if(col&&!col.contains(e.relatedTarget))col.classList.remove('dropon')});
@@ -1459,7 +1473,8 @@ $('#vWork').addEventListener('click',async e=>{
     const x={client:t.client,title:nextTitle(t.title),type:t.type,price:t.price,date:today,due:'',rev:0,status:'todo',dur:'',note:'',created:Date.now()};
     try{const r=await db.collection('tasks').add(x);toast('Added: '+x.title,()=>r.delete().catch(fail))}catch(err){fail(err)}return}
   if('chmore' in b.dataset){S.chMore=!S.chMore;drawWork();return}
-  if(b.dataset.ai){const t=S.tasks.find(x=>x.id===b.dataset.ai),a=(t&&t.ai)||{};toast(`Added by Claude${a.last&&a.last!=='Added'?' · last change: '+a.last:''}${a.at?' · '+agoTxt(a.at):''}`);return}
+  if(b.dataset.ai){const t=S.tasks.find(x=>x.id===b.dataset.ai),a=(t&&t.ai)||{};const ls=a.last&&a.last!=='Added'?a.last:'';toast((a.by==='claude'&&!ls?'Added by Claude':'Claude: '+(ls||'changed this job'))+(a.at?' · '+agoTxt(a.at):''));return}
+  if('tai' in b.dataset){S.aiOnly=!S.aiOnly;drawWork();if(S.aiOnly)$('#board').scrollIntoView({behavior:'smooth',block:'start'});return}
   if('tlate' in b.dataset){S.wf.late=true;S.cf='all';wfSave();drawWork();$('#board').scrollIntoView({behavior:'smooth',block:'start'});return}
   if('tdue' in b.dataset){S.cf='all';drawWork();const c=$('#board .dtoday');if(c){const cd=c.closest('.card');cd.scrollIntoView({behavior:'smooth',block:'center'});cd.classList.remove('justin');void cd.offsetWidth;cd.classList.add('justin')}return}
   if(b.dataset.flow){const c=document.querySelector(`#board [data-col="${b.dataset.flow}"]`);if(c)c.scrollIntoView({behavior:'smooth',block:'start'});return}
@@ -1898,7 +1913,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=80;window.ED_APP_V=APP_V;
+const APP_V=84;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

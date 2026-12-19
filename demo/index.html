@@ -457,8 +457,8 @@ select{text-overflow:ellipsis}
 header.othm .mon .mlbl{background:#ff9a5c;color:#1a1206;border-color:#ff9a5c}
 #othBar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:8px calc(-1*max(4vw,16px)) -8px;padding:6px 12px;background:#ff9a5c;color:#1a1206;font-weight:600;font-size:15px}
 #othBar[hidden]{display:none}#othGo{min-height:32px;padding:0 12px;background:#1a1206;color:#fff;border:0;border-radius:8px;font-weight:600;font-size:14px}
-@media(max-width:880px){body[data-v=money] header .mon,body[data-v=settings] header .mon{display:none}}
-@media(min-width:881px){body[data-v=money] header .mon,body[data-v=settings] header .mon{visibility:hidden}}
+@media(max-width:880px){body[data-v=settings] header .mon{display:none}}
+@media(min-width:881px){body[data-v=settings] header .mon{visibility:hidden}}
 body[data-v=money] #othBar,body[data-v=settings] #othBar{display:none}
 nav a{position:relative}
 .bdg{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:99px;background:#e5322d;color:#fff;font-size:12px;font-weight:700;line-height:1}
@@ -564,9 +564,25 @@ nav a svg{display:none}
 @media(max-width:880px){.monf{grid-template-columns:1fr 1fr}.monf .w,.monf .sv,.monf .chk{grid-column:1/-1}}
 .chk{display:flex!important;align-items:center;gap:10px;font-size:15px;color:var(--ink);min-height:44px}
 .chk input{width:22px;height:22px;min-height:22px;flex:none}
-#mfigs{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:640px){#mfigs{grid-template-columns:1fr 1fr}}
-.mhint{color:var(--mut);font-size:14px;margin:8px 0 0}
-#mper{margin:2px 0 12px}
+
+.mhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 14px}.mhd h2{margin:0 auto 0 0}.mhb{display:flex;gap:8px}.mhb button{white-space:nowrap}.mxb{color:var(--due);border-color:light-dark(#fecaca,#5c1d1d)}
+@media(max-width:640px){.mhd h2{flex-basis:100%}.mhd #mper{flex:1 1 100%}.mhb{flex:1 1 100%}.mhb button{flex:1}}
+.mhero{background:var(--zone);border-radius:14px;padding:16px;display:grid;gap:12px;margin-bottom:14px}.mhero h3{margin:0;font-size:15px;font-weight:700;color:var(--mut)}
+.mh3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.mkb{border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;background:var(--cb);border:1px solid var(--cl);min-width:0}.mkb span{font-size:14px;font-weight:700;color:var(--cx)}.mkb b{font-size:28px;line-height:1.2;color:var(--cx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mkb small{font-size:12.5px;color:var(--mut);font-weight:500}
+@media(max-width:700px){.mh3{grid-template-columns:1fr 1fr}.mh3 .mkb:last-child{grid-column:1/-1}.mkb b{font-size:24px}}
+.mtags{display:flex;gap:8px;flex-wrap:wrap}.mtag{display:inline-flex;align-items:center;font-size:13.5px;font-weight:600;padding:5px 12px;min-height:32px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--ink)}.mtag.due{color:var(--due)}button.mtag:hover,button.mtag:focus-visible{border-color:var(--due)}
+.mwhere{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}@media(max-width:700px){.mwhere{grid-template-columns:1fr}}
+.mw{background:var(--zone);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}.mw h3{margin:0;font-size:16px;display:flex;justify-content:space-between;gap:10px}.mw h3 b{color:var(--cx)}.mw .empty{margin:0}
+.mwr{display:grid;gap:4px}.mwr>div{display:flex;justify-content:space-between;gap:8px;font-size:14.5px}.mwr>div span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mwr em{font-style:normal;font-size:12px;color:var(--mut);margin-left:6px}.mwb{display:block;height:6px;border-radius:99px;background:var(--line);overflow:hidden}.mwb i{display:block;height:100%;background:var(--ci);border-radius:99px}.mwm{align-self:flex-start;min-height:32px;padding:0 12px;font-size:13.5px;border-radius:99px}
+.mcard{background:var(--zone);border-radius:14px;padding:14px 16px;margin-bottom:14px}.mcard h2{margin:0 0 4px;font-size:18px}.myr .yrbox{background:var(--card)}
+.ysum{margin:0 0 10px;color:var(--mut);font-size:14.5px}.ysum b{color:var(--ink)}.ysum b.ok{color:var(--ok)}.ysum b.due{color:var(--due)}.ysum b.sv{color:light-dark(#1d4ed8,#93c5fd)}
+.viz{--sin:light-dark(#16a34a,#22c55e);--sout:light-dark(#dc2626,#f87171)}
+.menth{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-bottom:4px}.menth h2{margin:0}.menth .bar{margin:0}.mlist{display:grid}
+.mrow{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;min-height:58px;padding:8px 6px;font:inherit;color:var(--ink);cursor:pointer}.mrow:first-child{border-top:0}.mrow:hover,.mrow:focus-visible{background:var(--card)}
+.mrd{font-size:13px;color:var(--mut);font-weight:600}@media(max-width:600px){.mrow{grid-template-columns:38px minmax(0,1fr) auto;gap:8px;padding:8px 2px}.mrd{font-size:12px;line-height:1.25}}.mrt{min-width:0}.mrt b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mrt small{display:block;font-size:12.5px;color:var(--mut);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mra{font-weight:700;font-size:15px;white-space:nowrap}.mra.in{color:var(--ok)}.mlall{margin-top:8px;min-height:36px;justify-self:start}
+.mdl{margin:12px 0 0;font-size:13.5px;color:var(--mut)}.lnk{background:none;border:0;padding:0;min-height:0;color:var(--co);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#adlg{width:min(520px,94vw)}#adlg .monf{grid-template-columns:1fr 1fr;background:none;padding:18px;border-radius:0;align-items:end}#adlg .monf h3,#adlg .monf .segs,#adlg .monf .w,#adlg .monf .chk,#adlg .monf .foot{grid-column:1/-1}#adlg h3{margin:0;font-size:21px}@media(max-width:400px){#adlg .monf{grid-template-columns:1fr}}
+#mper{margin:0}
 .cbar{margin:10px 0 0}.cbar .row{padding:0;font-size:15px}.cbar .meter{margin:4px 0 0;height:8px}.cbar .meter i{background:var(--c)}
 .viz{--s1:#257de0;--s2:#00b894;--s3:#f47230}
 :root[data-theme=dark] .viz{--s1:#338ced;--s2:#00a888;--s3:#e76624}
@@ -672,12 +688,17 @@ nav a svg{display:none}
 
 
   <section id="vMoney" hidden>
-    <h2 id="monH" style="margin-top:6px">Accounts</h2>
-    <div class="bar" id="mper" role="group" aria-label="Time period"></div>
-    <section class="figs" id="mfigs"></section>
-    <p class="mhint">"Work done" counts work by its date, paid or not. "Client money received" counts payments by the date the money arrived. Profit and Saved use money received. Only you can see this screen.</p>
-    <h2>Add expense or income</h2>
-    <form class="monf" id="monf">
+    <div class="mhd"><h2 id="monH">Accounts</h2><div class="bar" id="mper" role="group" aria-label="Time period"></div><span class="mhb"><button type="button" class="mxb" data-madd="exp">− Add expense</button><button type="button" class="pri" data-madd="inc">+ Add income</button></span></div>
+    <section class="mhero" id="mhero"></section>
+    <div class="mwhere" id="mcats"></div>
+    <section class="mcard myr"><h2 id="yrH">Your year</h2><p class="ysum" id="yrStats"></p>
+      <div class="yrbox viz"><div class="ylg" id="yrLeg"></div><div id="yrChart"></div></div>
+      <details class="ytab"><summary>Month-by-month table</summary><div class="scroll"><table id="yrTab" class="stack"></table></div></details></section>
+    <section class="mcard"><div class="menth"><h2 id="mlH">Expenses and other income</h2><div class="bar" id="mchips"></div></div>
+      <div class="mlist" id="mlist"></div>
+      <p class="mdl">Download for Excel: <button type="button" class="lnk" id="csvM">This month</button> · <button type="button" class="lnk" id="csvY">This financial year</button></p></section>
+    <dialog id="adlg" aria-labelledby="aT"><form class="monf" id="monf">
+      <h3 id="aT">Add expense</h3>
       <div class="segs">
         <div class="seg" role="group" aria-label="Expense or income"><button type="button" data-mk="exp" aria-pressed="true">Expense</button><button type="button" data-mk="inc" aria-pressed="false">Income</button></div>
         <div class="seg" role="group" aria-label="Office or personal" id="mSideG"><button type="button" data-ms="office" aria-pressed="true">Office</button><button type="button" data-ms="personal" aria-pressed="false">Personal</button></div>
@@ -688,18 +709,8 @@ nav a svg{display:none}
       <label id="mHowL">Paid by<select id="mHow"></select></label>
       <label class="w">Note<input id="mNote" placeholder="e.g. Adobe Premiere Pro" autocomplete="off"></label>
       <label class="chk"><input type="checkbox" id="mRep">Repeats every month</label>
-      <button class="pri sv" type="submit" id="mSave">Save expense</button>
-    </form>
-    <h2>Where the money went</h2>
-    <div class="grid2" id="mcats"></div>
-    <h2 id="yrH">Your year</h2>
-    <div class="ystats" id="yrStats"></div>
-    <div class="yrbox viz"><div class="ylg" id="yrLeg"></div><div id="yrChart"></div></div>
-    <details class="ytab"><summary>Month-by-month table</summary><div class="scroll"><table id="yrTab" class="stack"></table></div></details>
-    <h2 id="mlH">Entries</h2>
-    <div class="bar" id="mchips"></div>
-    <div class="scroll"><table id="mtab"><thead><tr><th class="dsk">Date</th><th>What</th><th class="dsk">Note</th><th class="dsk">Paid by</th><th class="n">Amount</th><th></th></tr></thead><tbody id="mlist"></tbody></table></div>
-    <div class="bar"><button id="csvM">Download month for Excel</button><button id="csvY">Download financial year for Excel</button></div>
+      <div class="foot"><button type="button" id="aNo">Cancel</button><button class="pri sv" type="submit" id="mSave">Save expense</button></div>
+    </form></dialog>
   </section>
 
   <section id="vCli" hidden>
@@ -1418,7 +1429,7 @@ const grp=e=>e.kind==='inc'?'inc':(e.side==='personal'?'personal':'office');
 const catLabel=c=>String(c||'').startsWith('x:')?String(c).slice(2):(CATL[c]||'Other');
 const minus=n=>n<0?'−'+rs(-n):rs(n);
 const nextM=m=>{const [y,mo]=m.split('-').map(Number);const d=new Date(y,mo,1);return `${d.getFullYear()}-${pad(d.getMonth()+1)}`};
-const M={kind:'exp',side:'office'};let mEdit=null,repDone=false,mShown='';
+const M={kind:'exp',side:'office'};let mEdit=null,repDone=false,mShown='';S.mwMore={};S.mlAll=false;
 const mGroup=()=>M.kind==='inc'?'inc':M.side;
 function catOpts(g,val){
   const own=((S.set.moneycats||{})[g]||[]).map(l=>['x:'+l,l]);const list=[...CATG[g],...own];
@@ -1443,7 +1454,7 @@ function setMK(){
   document.querySelectorAll('[data-ms]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ms===M.side)));
   $('#mSideG').hidden=M.kind==='inc';
   $('#mHowL').firstChild.textContent=M.kind==='inc'?'Received in':'Paid by';
-  $('#mSave').textContent=M.kind==='inc'?'Save income':'Save expense';
+  $('#mSave').textContent=M.kind==='inc'?'Save income':'Save expense';$('#aT').textContent=M.kind==='inc'?'Add income':'Add expense';
   $('#mNote').placeholder=M.kind==='inc'?'e.g. YouTube AdSense':(M.side==='personal'?'e.g. Petrol':'e.g. Adobe Premiere Pro');
   $('#mCat').innerHTML=catOpts(mGroup());$('#mCat').selectedIndex=0;
 }
@@ -1453,7 +1464,7 @@ S.mp=(()=>{try{const v=localStorage.getItem('ed-mper');return MPER.some(([k])=>k
 S.mc=(()=>{try{const v=JSON.parse(localStorage.getItem('ed-mcus')||'{}');return /^\d{4}-\d\d$/.test(v.from)&&/^\d{4}-\d\d$/.test(v.to)?v:{}}catch{return {}}})();
 const fyS=m=>{const y=+m.slice(0,4);return (+m.slice(5,7)>=4?y:y-1)+'-04'};
 const fyLbl=f=>{const y=+f.slice(0,4);return `FY ${y}-${String(y+1).slice(2)} (Apr ${y} – Mar ${y+1})`};
-const mBase=()=>location.hash.slice(1)==='money'?today.slice(0,7):month;
+const mBase=()=>month;
 function mRange(){
   const k=S.mp;
   if(k==='l'){const ds=[...S.pays.map(p=>p.date),...S.money.map(e=>e.date)].map(d=>String(d||'').slice(0,7)).filter(d=>/^\d{4}-\d\d$/.test(d)).sort();
@@ -1494,30 +1505,38 @@ function drawMoney(){
   const oinc=sum(ms.filter(e=>grp(e)==='inc'),e=>e.amount);
   const off=sum(ms.filter(e=>grp(e)==='office'),e=>e.amount);
   const per=sum(ms.filter(e=>grp(e)==='personal'),e=>e.amount);
-  const prof=edit-off,saved=edit+oinc-off-per;
-  const earned=workIn(R);
-  const owed=owedAll();
-  $('#monH').textContent=S.mp==='l'?`Accounts, ${R.label}`:`Accounts for ${R.label}`;
-  const mn=one?mName(R.from).split(' ')[0]:R.label,pe=one&&R.from===month?'this month':'in this period';
-  const F=[[`Work done ${one?'in '+mn:''}`.trim(),rs(earned),'',`Done work dated in ${mn}, paid or not`],[`Client money received ${one?'in '+mn:''}`.trim(),rs(edit),'ok',`Payments with a received date in ${mn}`],['Pending payment, all months',rp(owed),owed>0?'due':'ok','Done work not paid yet, all months'],['Other income',rs(oinc),'ok','Salary, YouTube, workshops and other income you added'],['Office expenses',rs(off),'','Business costs you added'],['Personal expenses',rs(per),'','Home and family costs you added'],['Business profit',minus(prof),prof<0?'due':'ok','Client money received − office expenses'],[pe==='this month'?'Saved this month':'Saved in this period',minus(saved),saved<0?'due':'ok','All money in − all money out']];
-  $('#mfigs').innerHTML=F.map(([l,v,c,n])=>`<div class="fig"><span>${esc(l)}</span><div class="big ${c}">${esc(v)}</div><small>${esc(n)}</small></div>`).join('');
+  const tin=edit+oinc,tout=off+per,saved=tin-tout,prof=edit-off,owed=owedAll();
+  $('#monH').textContent='Accounts';
+  const mn=one?mName(R.from).split(' ')[0]:R.label,pe=one&&R.from===month?'this month':'in this period',sp=tin>0?Math.round(Math.abs(saved)/tin*100):0;
+  /* top: money in, money out, saved */
+  const kb=(cls,l,v,sub)=>`<div class="mkb ${cls}"><span>${esc(l)}</span><b>${esc(v)}</b><small>${esc(sub)}</small></div>`;
+  $('#mhero').innerHTML=`<h3>${esc(one?`Your money in ${mn}`:`Your money, ${R.label}`)}</h3><div class="mh3">`+
+    kb('k-rec','Money in',rs(tin),`clients ${rs(edit)} + other ${rs(oinc)}`)+
+    kb('k-pend','Money out',rs(tout),`office ${rs(off)} + personal ${rs(per)}`)+
+    kb(saved<0?'k-pend':'k-act','Saved',minus(saved),saved<0?`spent ${rs(-saved)} more than came in`:tin>0?`${sp}% of money in`:'nothing yet')+
+    `</div><div class="mtags"><span class="mtag${prof<0?' due':''}" title="Client money received minus office expenses">Editing profit ${esc(minus(prof))}</span>${owed>0.5?`<button type="button" class="mtag due" data-mowed>Still to collect from clients ${esc(rs(owed))} →</button>`:''}</div>`;
+  /* where money came from / went */
   const by=(list,extra)=>{const m=new Map(extra||[]);for(const e of list){const k=catLabel(e.cat);m.set(k,(m.get(k)||0)+(+e.amount||0))}return [...m].filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1])};
-  const card=(title,color,items,empty)=>{const tot=sum(items,x=>x[1]);
-    return `<div class="pc" style="--c:${color}"><h3>${esc(title)}</h3><div class="row tot" style="margin-top:0;border:0;padding-top:0"><span>Total</span><span>${esc(rs(tot))}</span></div>`+
-      (items.length?items.map(([k,v])=>`<div class="cbar"><div class="row"><span>${esc(k)}</span><b>${esc(rs(v))}</b></div><div class="meter" aria-hidden="true"><i style="width:${(v/tot*100).toFixed(1)}%"></i></div></div>`).join('')+
-      `<p class="mbig">Biggest: <b>${esc(items[0][0])}</b> (${Math.round(items[0][1]/tot*100)}%)</p>`:`<p class="empty">${esc(empty)}</p>`)+'</div>'};
-  $('#mcats').innerHTML=card('Office expenses','#1240e0',by(ms.filter(e=>grp(e)==='office')),`No office expenses ${pe}.`)+
-    card('Personal expenses','#e0569b',by(ms.filter(e=>grp(e)==='personal')),`No personal expenses ${pe}.`)+
-    card('Income','#0b7a3e',by(ms.filter(e=>grp(e)==='inc'),edit>0?[['Client payments (editing)',edit]]:[]),`No income received ${pe} yet.`);
-  const CH=[['all','All'],['office','Office'],['personal','Personal'],['inc','Income']];
-  $('#mchips').innerHTML=CH.map(([k,l])=>`<button class="chip" data-mf="${k}" aria-pressed="${S.mf===k}">${esc(l)} ${k==='all'?ms.length:ms.filter(e=>grp(e)===k).length}</button>`).join('');
+  const inRows=by(ms.filter(e=>grp(e)==='inc'),edit>0?[['Client payments',edit]]:[]);
+  const outRows=[...by(ms.filter(e=>grp(e)==='office')).map(([k,v])=>[k,v,'Office']),...by(ms.filter(e=>grp(e)==='personal')).map(([k,v])=>[k,v,'Personal'])].sort((a,b)=>b[1]-a[1]);
+  const wc=(cls,title,tot,rows,empty)=>{const all=S.mwMore[cls],show=all?rows:rows.slice(0,5);
+    return `<div class="mw ${cls}"><h3>${esc(title)}<b>${esc(rs(tot))}</b></h3>`+(rows.length?show.map(([l,v,tag])=>`<div class="mwr"><div><span>${esc(l)}${tag?`<em>${esc(tag)}</em>`:''}</span><b>${esc(rs(v))}</b></div><span class="mwb" aria-hidden="true"><i style="width:${(tot>0?v/tot*100:0).toFixed(1)}%"></i></span></div>`).join('')+
+      (rows.length>5?`<button type="button" class="mwm" data-mwm="${cls}">${all?'Show less':`+ ${rows.length-5} more`}</button>`:''):`<p class="empty">${esc(empty)}</p>`)+'</div>'};
+  $('#mcats').innerHTML=wc('k-rec','Where money came from',tin,inRows,`No money came in ${pe} yet.`)+wc('k-pend','Where money went',tout,outRows,`No expenses ${pe}. Tap − Add expense to add one.`);
   drawYear();
-  $('#mlH').textContent=S.mp==='l'?`Entries, ${R.label}`:`Entries for ${R.label}`;
-  $('#csvM').textContent=R.all?'Download all for Excel':`Download ${R.one?mName(R.from):R.short} for Excel`;
-  const dShort=d=>!d?'':one?d.slice(8,10)+'-'+d.slice(5,7):d.slice(8,10)+'-'+d.slice(5,7)+'-'+d.slice(2,4);
-  const list=ms.filter(e=>S.mf==='all'||grp(e)===S.mf).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.created||0)-(a.created||0));
-  $('#mlist').innerHTML=list.map(e=>{const g=grp(e);return `<tr><td class="dsk">${esc(dShort(e.date))}</td><td><b>${esc(catLabel(e.cat))}</b><div class="msub"><span class="mob">${esc(dShort(e.date))} · </span>${esc(GL[g])}${repOn(e)?' · ↻ monthly':''}<span class="mob">${e.how?' · '+esc(HOWL[e.how]||''):''}</span></div>${e.note?`<div class="msub mob">${esc(e.note)}</div>`:''}</td><td class="dsk">${esc(e.note)}</td><td class="dsk">${esc(HOWL[e.how]||'')}</td><td class="n"><b class="${g==='inc'?'ok':'minus'}">${g==='inc'?'+':'−'}${esc(rs(e.amount))}</b></td><td class="n"><button data-med="${esc(e.id)}">Edit</button></td></tr>`}).join('')||
-    `<tr><td colspan="6" class="empty">${S.mf==='inc'&&edit>0?`No other income ${pe}. Client payments are on the Clients &amp; Payments screen.`:`No entries for ${esc(R.label)} yet. Add your first expense above.`}</td></tr>`;
+  /* entries: expenses and other income (client payments are on Clients & Payments) */
+  if(!['all','exp','inc'].includes(S.mf))S.mf='all';
+  const nI=ms.filter(e=>grp(e)==='inc').length;
+  $('#mchips').innerHTML=[['all','All',ms.length],['exp','Expenses',ms.length-nI],['inc','Income',nI]].map(([k,l,n])=>`<button class="chip" data-mf="${k}" aria-pressed="${S.mf===k}">${esc(l)} ${n}</button>`).join('');
+  $('#csvM').textContent=R.all?'All time':R.one?mName(R.from):R.short;
+  $('#csvY').textContent=fyOf(month)[2].replace('FY','FY ');
+  const dShort=d=>!d?'':`${+d.slice(8,10)} ${mSh(d.slice(0,7))}${d.slice(0,4)!==month.slice(0,4)?' '+d.slice(2,4):''}`;
+  const list=ms.filter(e=>S.mf==='all'||(S.mf==='inc')===(grp(e)==='inc')).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.created||0)-(a.created||0));
+  const cap=S.mlAll?list.length:15;
+  $('#mlist').innerHTML=list.slice(0,cap).map(e=>{const g=grp(e),sub=[g==='inc'?'':GL[g].split(' ')[0],e.note,HOWL[e.how]||'',repOn(e)?'↻ monthly':''].filter(Boolean).join(' · ');
+    return `<button type="button" class="mrow" data-med="${esc(e.id)}" title="Tap to edit"><span class="mrd">${esc(dShort(e.date))}</span><span class="mrt"><b>${esc(catLabel(e.cat))}</b>${sub?`<small>${esc(sub)}</small>`:''}</span><span class="mra${g==='inc'?' in':''}">${g==='inc'?'+':'−'}${esc(rs(e.amount))}</span></button>`}).join('')+
+    (list.length>cap?`<button type="button" class="mlall" data-mlall>Show all ${list.length}</button>`:'')||
+    `<p class="empty">${S.mf==='inc'&&edit>0?`No other income ${pe}. Client payments are already counted in Money in.`:`No entries for ${esc(R.label)} yet. Tap − Add expense or + Add income.`}</p>`;
 }
 /* monthly repeats: a repeating entry is copied into each new month once its day arrives.
    The copy id is fixed (entry id + month), so two devices never make two copies. */
@@ -1558,43 +1577,39 @@ function moneyCsv(from,to,name,what){
 }
 
 /* ---------- your year: 12 months ending at the shown month ---------- */
-const YS=[['work','Work done','--s1'],['recv','Client money received','--s2'],['exp','Expenses','--s3']];
+const YS=[['inc','Money in','--sin'],['out','Money out','--sout']];
 const kfmt=v=>v>=100000?'₹'+(v/100000).toFixed(v>=1000000?0:1).replace(/\.0$/,'')+'L':v>=1000?'₹'+Math.round(v/1000)+'k':'₹'+Math.round(v);
 let yrData=[];
 function yearData(){const out=[];for(let i=11;i>=0;i--){const m=ymAdd(month,-i);const inM=d=>String(d||'').startsWith(m);
-  const ex=S.money.filter(e=>e.kind!=='inc'&&inM(e.date));
-  out.push({m,work:workMonth(m),recv:sum(S.pays.filter(p=>inM(p.date)),p=>p.amount),exp:sum(ex,e=>e.amount),office:sum(ex.filter(e=>e.side!=='personal'),e=>e.amount)})}return out}
+  const ex=S.money.filter(e=>inM(e.date));
+  out.push({m,inc:sum(S.pays.filter(p=>inM(p.date)),p=>p.amount)+sum(ex.filter(e=>e.kind==='inc'),e=>e.amount),out:sum(ex.filter(e=>e.kind!=='inc'),e=>e.amount)})}return out}
 function drawYear(){
   const D=yrData=yearData(),from=D[0].m,to=D[11].m;
   $('#yrH').textContent=`Your year: ${mName(from).replace(' ','\u00a0')} to ${mName(to)}`;
-  const T=k=>sum(D,d=>d[k]);const best=D.reduce((a,d)=>d.work>a.work?d:a,D[0]);
-  const bc=S.clients.map(c=>[c,sum(D,d=>cliMonth(c,d.m).value)]).sort((a,b)=>b[1]-a[1])[0];
-  const reels=S.tasks.filter(t=>isDone(t)&&(t.type||'reel')==='reel'&&String(t.date||'').slice(0,7)>=from&&String(t.date||'').slice(0,7)<=to);
-  const prof=T('recv')-T('office');
-  const st=[['Work done',rs(T('work'))],['Client money received',rs(T('recv'))],['Expenses',rs(T('exp'))],['Business profit',minus(prof)],['Best month',best.work>0?`${mName(best.m)} · ${rs(best.work)}`:'—'],['Best client',bc&&bc[1]>0?`${bc[0].name} · ${rs(bc[1])}`:'—'],['Average per reel',reels.length?rs(sum(reels,t=>t.price)/reels.length):'—']];
-  $('#yrStats').innerHTML=st.map(([l,v])=>`<div class="ystat"><span>${esc(l)}</span><b class="${l==='Business profit'?(prof<0?'due':'ok'):''}">${esc(v)}</b></div>`).join('');
+  const T=k=>sum(D,d=>d[k]),sv=T('inc')-T('out'),best=D.reduce((a,d)=>d.inc>a.inc?d:a,D[0]);
+  $('#yrStats').innerHTML=`In <b class="ok">${esc(rs(T('inc')))}</b> · Out <b class="due">${esc(rs(T('out')))}</b> · Saved <b class="${sv<0?'due':'sv'}">${esc(minus(sv))}</b>${best.inc>0?` · Best month <b>${esc(best.m.slice(0,4)===to.slice(0,4)?mName(best.m).split(' ')[0]:mName(best.m))}</b>`:''}`;
   $('#yrLeg').innerHTML=YS.map(([,l,v])=>`<span><i style="background:var(${v})"></i>${esc(l)}</span>`).join('');
-  $('#yrTab').innerHTML=`<thead><tr><th>Month</th><th class="n">Work done</th><th class="n">Received</th><th class="n">Expenses</th><th class="n">Received − expenses</th></tr></thead><tbody>${D.slice().reverse().map(d=>`<tr><td>${esc(mName(d.m))}</td><td class="n">${esc(rs(d.work))}</td><td class="n">${esc(rs(d.recv))}</td><td class="n">${esc(rs(d.exp))}</td><td class="n ${d.recv-d.exp<0?'due':''}">${esc(minus(d.recv-d.exp))}</td></tr>`).join('')}</tbody>`;
+  $('#yrTab').innerHTML=`<thead><tr><th>Month</th><th class="n">Money in</th><th class="n">Money out</th><th class="n">Saved</th></tr></thead><tbody>${D.slice().reverse().map(d=>`<tr><td>${esc(mName(d.m))}</td><td class="n">${esc(rs(d.inc))}</td><td class="n">${esc(rs(d.out))}</td><td class="n ${d.inc-d.out<0?'due':''}">${esc(minus(d.inc-d.out))}</td></tr>`).join('')}</tbody>`;
   yearChart();
 }
 function yearChart(){
   const el=$('#yrChart');if(!el||$('#vMoney').hidden)return;const D=yrData;const W=Math.max(300,el.clientWidth||600),H=W<520?200:240,pl=44,pr=6,pt=8,pb=24;
-  const mx=Math.max(0,...D.flatMap(d=>[d.work,d.recv,d.exp]));
-  if(!mx){el.innerHTML='<p class="empty">Add work, payments and expenses to see your year here.</p>';return}
+  const mx=Math.max(0,...D.flatMap(d=>YS.map(([k])=>d[k])));
+  if(!mx){el.innerHTML='<p class="empty">Add payments and expenses to see your year here.</p>';return}
   const step=(()=>{const r=mx/4,p=Math.pow(10,Math.floor(Math.log10(r))),n=r/p;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p})(),top=step*4;
-  const ih=H-pt-pb,iw=W-pl-pr,gw=iw/12,gap=2,bw=Math.max(2,Math.min(14,(gw-6-gap*2)/3));const y=v=>pt+ih-(v/top)*ih;
+  const ih=H-pt-pb,iw=W-pl-pr,gw=iw/12,gap=2,n=YS.length,bw=Math.max(2,Math.min(16,(gw-6-gap*(n-1))/n));const y=v=>pt+ih-(v/top)*ih;
   const bar=(x,v,c)=>{if(v<=0)return '';const h=Math.max(1.5,(v/top)*ih),r=Math.min(4,bw/2,h),y0=pt+ih,y1=y0-h;
     return `<path d="M${x},${y0}V${y1+r}Q${x},${y1} ${x+r},${y1}H${x+bw-r}Q${x+bw},${y1} ${x+bw},${y1+r}V${y0}Z" fill="var(${c})"/>`};
   let g='';for(let i=0;i<=4;i++){const v=step*i,yy=y(v);g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="var(--line)" stroke-width="1"${i?' stroke-dasharray="2 3"':''}/><text x="${pl-6}" y="${yy+4}" text-anchor="end">${kfmt(v)}</text>`}
   const every=W<520?2:1;
-  D.forEach((d,i)=>{const gx=pl+i*gw,bx=gx+(gw-(bw*3+gap*2))/2;
+  D.forEach((d,i)=>{const gx=pl+i*gw,bx=gx+(gw-(bw*n+gap*(n-1)))/2;
     g+=`<rect class="yh" data-i="${i}" x="${gx}" y="${pt}" width="${gw}" height="${ih}" fill="transparent"/>`;
     YS.forEach(([k,,c],j)=>{g+=bar(bx+j*(bw+gap),d[k],c)});
     if((11-i)%every===0)g+=`<text x="${gx+gw/2}" y="${H-6}" text-anchor="middle">${esc(new Date(+d.m.slice(0,4),+d.m.slice(5,7)-1,1).toLocaleString('en-IN',{month:'short'}))}</text>`});
-  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Bar chart of work done, client money received and expenses for the last 12 months. The same numbers are in the month-by-month table below.">${g}</svg><div class="ytip" hidden></div>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Bar chart of money in and money out for the last 12 months. The same numbers are in the month-by-month table below.">${g}</svg><div class="ytip" hidden></div>`;
   const tip=el.querySelector('.ytip'),svg=el.querySelector('svg');
   const show=(i,cx)=>{const d=D[i];svg.querySelectorAll('.yh').forEach(r=>r.setAttribute('fill',+r.dataset.i===i?'var(--zone)':'transparent'));
-    tip.innerHTML=`<b>${esc(mName(d.m))}</b><br>`+YS.map(([k,l,c])=>`<i style="background:var(${c})"></i>${esc(l)}: <b>${esc(rs(d[k]))}</b>`).join('<br>');tip.hidden=false;
+    tip.innerHTML=`<b>${esc(mName(d.m))}</b><br>`+YS.map(([k,l,c])=>`<i style="background:var(${c})"></i>${esc(l)}: <b>${esc(rs(d[k]))}</b>`).join('<br>')+`<br>Saved: <b>${esc(minus(d.inc-d.out))}</b>`;tip.hidden=false;
     const bw2=el.clientWidth,tw=tip.offsetWidth;let left=cx+12;if(left+tw>bw2)left=Math.max(0,cx-tw-12);tip.style.left=left+'px';tip.style.top=(($('#yrLeg').offsetHeight||20)+20)+'px'};
   const at=e=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)*(W/r.width);const i=Math.floor((x-pl)/gw);return i>=0&&i<12?[i,e.clientX-el.getBoundingClientRect().left]:null};
   svg.addEventListener('pointermove',e=>{const a=at(e);if(a)show(a[0],a[1])});
@@ -1994,7 +2009,12 @@ $('#vMoney').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.mk){M.kind=b.dataset.mk;setMK()}
   if(b.dataset.ms){M.side=b.dataset.ms;setMK()}
-  if(b.dataset.mf){S.mf=b.dataset.mf;drawMoney()}
+  if(b.dataset.mf){S.mf=b.dataset.mf;S.mlAll=false;drawMoney()}
+  if(b.dataset.madd){M.kind=b.dataset.madd;setMK();$('#adlg').showModal();setTimeout(()=>$('#mAmt').focus(),30)}
+  if(b.dataset.mwm){S.mwMore[b.dataset.mwm]=!S.mwMore[b.dataset.mwm];drawMoney()}
+  if(b.hasAttribute('data-mowed'))location.hash='payments';
+  if(b.hasAttribute('data-mlall')){S.mlAll=true;drawMoney()}
+  if(b.id==='aNo')$('#adlg').close();
   if(b.dataset.mp){S.mp=b.dataset.mp;try{localStorage.setItem('ed-mper',S.mp)}catch{}drawMoney()}
   if(b.dataset.med)openMEdit(b.dataset.med);
 });
@@ -2005,7 +2025,7 @@ $('#monf').onsubmit=async e=>{
   if(M.kind==='exp')x.side=M.side;
   if(x.amount<=0||!x.cat||x.cat==='__new')return;
   if($('#mRep').checked){x.repeat=true;const cur=today.slice(0,7),m=x.date.slice(0,7);x.upto=m>cur?m:cur}
-  $('#mAmt').value='';$('#mNote').value='';$('#mRep').checked=false;$('#mAmt').focus();
+  $('#mAmt').value='';$('#mNote').value='';$('#mRep').checked=false;$('#adlg').close();
   const where=x.date.slice(0,7)!==month?` (in ${mName(x.date.slice(0,7))})`:'';
   try{await db.collection('money').add(x);toast(`Saved ${rs(x.amount)}: ${catLabel(x.cat)}${where}`)}catch(err){fail(err)}
 };
@@ -2098,7 +2118,7 @@ $('#cdYes').onclick=async()=>{const id=delCid;delCid=null;$('#cdlg').close();if(
 $('#addCli').onclick=()=>openCliPanel(null);
 $('#cxX').onclick=()=>$('#cxdlg').close();
 /* tap anywhere outside an open popup closes it, the same as its Cancel / Close button. A drag that starts inside the popup does not count. */
-(()=>{const NO={dlg:'dCancel',mdlg:'eCancel',paydlg:'payNo',askdlg:'askLater',cxdlg:'cxX',tydlg:'tyNo',cdlg:'cdNo',rdlg:'rsNo',idlg:'impNo',bdlg:'bClose',sdlg:'sClose'};let down=null;
+(()=>{const NO={adlg:'aNo',dlg:'dCancel',mdlg:'eCancel',paydlg:'payNo',askdlg:'askLater',cxdlg:'cxX',tydlg:'tyNo',cdlg:'cdNo',rdlg:'rsNo',idlg:'impNo',bdlg:'bClose',sdlg:'sClose'};let down=null;
   const out=(d,e)=>{const r=d.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom};
   addEventListener('pointerdown',e=>{const d=e.target;down=d instanceof HTMLDialogElement&&d.open&&out(d,e)?d:null},true);
   addEventListener('click',e=>{const d=e.target,go=d===down&&d.open&&out(d,e);down=null;if(!go)return;const b=NO[d.id]&&document.getElementById(NO[d.id]);if(b&&!b.hidden&&!b.disabled)b.click();else d.close()},true)})();
@@ -2367,7 +2387,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=108;window.ED_APP_V=APP_V;
+const APP_V=110;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

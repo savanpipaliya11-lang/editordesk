@@ -197,7 +197,7 @@ main{max-width:2200px;margin:auto;padding-block:16px 70px}
   .tools input{max-width:none}.tools .chip{padding:0 11px}}
 @media(max-width:340px){.tools .chip span{display:none}.tools .chip{width:44px;padding:0;justify-content:center}}
 .psec{grid-column:1/-1;margin-top:6px}.psec>summary{cursor:pointer;font-weight:700;color:var(--mut);padding:10px 2px;list-style:none}.psec>summary::before{content:"▸ "}.psec[open]>summary::before{content:"▾ "}.psec>summary::-webkit-details-marker{display:none}
-.psec .pcx{opacity:.85}.pz{color:#c2410c;font-weight:600}:root[data-theme=dark] .pz{color:#ffb380}
+.psec .pcx,.psec .cxc{opacity:.85}.pz{color:#c2410c;font-weight:600}:root[data-theme=dark] .pz{color:#ffb380}
 .cpause{display:grid;gap:6px;margin-top:14px;padding:12px;border:1px dashed var(--line);border-radius:10px}.cpause small{color:var(--mut);font-size:14px}
 .pzh{color:var(--mut)!important}.cprow{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.cprow label{flex:1 1 160px}
 @media(max-width:600px){.bar input{max-width:none;margin-left:0}}
@@ -305,6 +305,23 @@ button.tg,a.tg{cursor:pointer}button.tg:hover,a.tg:hover{filter:brightness(.95)}
 .acts button{min-height:38px;font-size:14px;padding:0 10px}
 .acts .nx{flex:1}
 .empty{color:var(--mut);font-size:14px;padding:6px 4px}
+.cxh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 4px}.cxh h2{margin:0 auto 0 0}.cxh input{width:220px}.cxh select{width:auto;min-width:150px}
+.csum{color:var(--mut);margin:0 0 14px}.csum .due,.csum .ok{font-weight:600}
+.cxc{background:var(--zone);border-radius:12px;border-left:6px solid var(--c);padding:14px 16px;display:flex;flex-direction:column;gap:12px;min-width:0;align-self:start}
+.cxt{display:flex;align-items:center;gap:9px;min-width:0;min-height:36px}.cxt b{flex:1;min-width:0;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cwa{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:#15803d}.cwa svg{width:19px;height:19px}.cwa:hover{border-color:#15803d}:root[data-theme=dark] .cwa{color:#4ade80}
+.cxc .pz{margin:-6px 0 0;font-size:13.5px}
+.cxs{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.cxs span{display:block;font-size:12.5px;color:var(--mut)}.cxs b{font-size:16px}
+.cxr{display:flex;flex-wrap:wrap;gap:6px}.cxr span{font-size:12.5px;padding:3px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--mut)}
+.cxa{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cxa button{min-height:40px}
+dialog.side{position:fixed;inset:0 0 0 auto;margin:0;width:min(460px,100vw);height:auto;max-height:none;max-width:100vw;border-radius:16px 0 0 16px;overflow:auto;overscroll-behavior:contain}
+dialog.side[open]{animation:sdin .28s cubic-bezier(.2,.8,.2,1)}@keyframes sdin{from{transform:translateX(48px);opacity:0}}
+.sdh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--bg);border-bottom:1px solid var(--line)}.sdh h3{flex:1;font-size:21px;margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sdx{flex:none;width:40px;min-height:40px;padding:0;border-radius:50%;font-size:16px}
+#cxdlg form.pc{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;border-radius:0;border-top:0;padding:16px 18px 24px;background:transparent}
+.tyset{display:grid;gap:8px;max-width:560px;margin-bottom:8px}.tyrow{display:flex;gap:8px}.tyrow input{flex:1;min-width:0}.tyrow.off input{color:var(--mut);text-decoration:line-through}.tyrow button{min-width:84px}.tyft{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.tyft small{color:var(--mut)}
+@media(max-width:600px){dialog.side{width:100vw;border-radius:0}.cxh input{order:3;flex:1 1 60%;width:auto}.cxh select{order:4;flex:1 1 30%;min-width:0}}
+@media(prefers-reduced-motion:reduce){dialog.side[open]{animation:none}}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
 .pc{background:var(--zone);border-radius:12px;padding:16px;border-top:6px solid var(--c)}
 .pcx{background:var(--zone);border-radius:12px;border-left:6px solid var(--c);align-self:start}
@@ -614,10 +631,9 @@ nav a svg{display:none}
   </section>
 
   <section id="vCli" hidden>
-    <h2>Clients and rate cards</h2>
-    <p style="color:var(--mut);margin-top:-4px">The rate fills the price automatically when you add work. You can still change the price on any item.</p>
+    <div class="cxh"><h2>Clients</h2><input id="cq" type="search" placeholder="Search clients" aria-label="Search clients" autocomplete="off" hidden><select id="csort" aria-label="Sort clients" hidden><option value="pend">Most pending</option><option value="az">A to Z</option><option value="work">Most work</option></select><button class="pri" id="addCli">+ Add client</button></div>
+    <p class="csum" id="csum"></p>
     <div class="grid2" id="clist"></div>
-    <div class="bar"><button class="pri" id="addCli">Add client</button></div>
   </section>
   <section id="vSet" hidden>
     <h2 class="sett">Settings</h2>
@@ -635,6 +651,8 @@ nav a svg{display:none}
       <label>Bill number starts with<input name="prefix" autocomplete="off" placeholder="e.g. SE"></label>
       <div class="acts"><button class="pri" type="submit">Save details</button></div>
     </form>
+    <h2>Work types</h2>
+    <div class="tyset" id="tySet"></div>
     <h2>Your account</h2>
     <div class="plan"><p>Logged in as <b id="who2"></b></p><button type="button" id="logout2">Exit demo</button></div>
     <div id="agentWrap" hidden><h2>Connect Claude</h2><div class="plan agbox" id="agentBox"></div></div>
@@ -707,6 +725,12 @@ nav a svg{display:none}
 </form></dialog>
 <div id="printArea"></div>
 
+<dialog id="cxdlg" class="side" aria-labelledby="cxT"><div class="sdh"><h3 id="cxT">Edit client</h3><button type="button" class="sdx" id="cxX" aria-label="Close">✕</button></div><div id="cxBody"></div></dialog>
+<dialog id="tydlg" aria-labelledby="tyT"><form id="tyform"><h3 id="tyT">New work type</h3>
+<label class="full">Name<input id="tyName" maxlength="40" required autocomplete="off" placeholder="Thumbnail"></label>
+<label class="full" id="tyRateL"><span id="tyRateT">Rate (optional) ₹</span><input id="tyRate" type="number" min="0" step="1" inputmode="numeric"></label>
+<p class="full msub" style="margin:0">Every client gets a rate box for this type. You can rename or hide types in Settings.</p>
+<div class="foot"><button type="button" id="tyNo">Cancel</button><button class="pri" type="submit">Add type</button></div></form></dialog>
 <dialog id="cdlg"><form method="dialog"><h3 id="cdT"></h3><p class="full" id="cdInfo"></p><label class="full" id="cdTypeL" hidden>Type the client's name to confirm<input id="cdType" autocomplete="off"></label><div class="foot"><button type="button" id="cdNo">Cancel</button><button type="button" class="pri" id="cdYes" style="background:var(--due);border-color:var(--due)">Delete</button></div></form></dialog>
 <dialog id="rdlg"><form method="dialog"><h3>Restore this backup?</h3><p class="full" id="rsInfo"></p><p class="full" style="color:var(--due)">This replaces all data in Editor Desk on this PC.</p><div class="foot"><button type="button" id="rsNo">Cancel</button><button type="button" class="pri" id="rsYes">Replace my data</button></div></form></dialog>
 
@@ -908,8 +932,13 @@ $('#outNew').onclick=()=>logOut($('#outNew'));
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const col=c=>/^#[0-9a-f]{3,8}$/i.test(c||'')?c:'#8a8f99';
-const TYPES=[['reel','Reel'],['long','Long video'],['post','Post'],['other','Other']];
-const TL=Object.fromEntries(TYPES);
+const TYD=[['reel','Reel'],['long','Long video'],['post','Post'],['other','Other']];
+let TYPES=TYD.slice(),TYALL=TYD.slice(),TL=Object.fromEntries(TYD);
+/* work types: the 4 basic ones plus the user's own (settings/types). Each can be renamed or hidden; old work keeps its type. */
+function tyList(){const l=(S.set&&S.set.types&&Array.isArray(S.set.types.list))?S.set.types.list.filter(x=>x&&typeof x.k==='string'):[];const m=new Map(l.map(x=>[x.k,x]));
+  return TYD.map(([k,l0])=>({k,l:String((m.get(k)||{}).l||l0).slice(0,40),off:!!(m.get(k)||{}).off})).concat(l.filter(x=>/^c_[a-z0-9]{1,24}$/.test(x.k)).map(x=>({k:x.k,l:String(x.l||'Type').slice(0,40),off:!!x.off})))}
+function setTypes(){const all=tyList();TYALL=all.map(x=>[x.k,x.l]);TYPES=all.filter(x=>!x.off).map(x=>[x.k,x.l]);if(!TYPES.length)TYPES=[TYALL[0]];TL=Object.fromEntries(TYALL)}
+const plOf=k=>{const l=TL[k];if(!l)return 'items';const d=TYD.find(([x])=>x===k);if(d&&d[1]===l&&PL[k])return PL[k];const s=l.toLowerCase();return /s$/.test(s)?s:s+'s'};
 const ST=[['todo','To do'],['edit','Editing'],['done','Done']];
 const STI={todo: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>', edit: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg>', done: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 10"/></svg>'};
 const chOvf=()=>{const c=document.getElementById('chips');if(c)c.classList.toggle('ovf',c.scrollWidth>c.clientWidth+2&&c.scrollLeft+c.clientWidth<c.scrollWidth-4)};
@@ -941,7 +970,7 @@ const pzs=c=>((c&&c.pauses)||[]).concat(c&&c.pausedFrom?[{from:c.pausedFrom}]:[]
 const act=(c,m)=>!c||!pzs(c).some(p=>m>=p.from&&(!p.to||m<p.to));
 const pzOpen=c=>pzs(c).find(p=>!p.to);
 const pkgFor=(c,m)=>{if(c&&!act(c,m))return null;let p=null;for(const x of ((c&&c.pkgs)||[]).slice().sort((a,b)=>a.from.localeCompare(b.from)))if(x.from<=m)p=x;return p&&p.on?p:null};
-const pkgTxt=p=>`${+p.count} ${(p.types&&p.types.length?p.types:['reel']).map(t=>PL[t]||t).join(' + ')}`;
+const pkgTxt=p=>`${+p.count} ${(p.types&&p.types.length?p.types:['reel']).map(t=>plOf(t)).join(' + ')}`;
 function cliMonth(c,m){
   const items=S.tasks.filter(t=>t.client===c.id&&isDone(t)&&String(t.date||'').startsWith(m)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
   const p=pkgFor(c,m);if(!p)return{items,p:null,inPkg:[],extra:[],other:items,value:sum(items,t=>t.price)};
@@ -1074,7 +1103,7 @@ function drawToday(){const el=$('#today');if(!S.tasks.length){el.hidden=true;ret
 function drawBoard(){
   $('#board').classList.toggle('selon',S.selOn);
   {const c=S.cf!=='all'&&S.clients.find(x=>x.id===S.cf),p=c&&pkgFor(c,month),el=$('#pkgLine');
-   if(p){const r=cliMonth(c,month),u=r.inPkg.length+r.extra.length,n=+p.count;el.innerHTML=`<b>${esc(c.name)}</b> package in ${esc(mName(month))}: <b>${u} of ${n}</b> ${esc(PL[(p.types||['reel'])[0]]||'items')} done · ${u>n?`<span class="due-tag">${u-n} extra</span>`:`${n-u} left`}`;el.hidden=false}else el.hidden=true}
+   if(p){const r=cliMonth(c,month),u=r.inPkg.length+r.extra.length,n=+p.count;el.innerHTML=`<b>${esc(c.name)}</b> package in ${esc(mName(month))}: <b>${u} of ${n}</b> ${esc(plOf((p.types||['reel'])[0]))} done · ${u>n?`<span class="due-tag">${u-n} extra</span>`:`${n-u} left`}`;el.hidden=false}else el.hidden=true}
   const W=S.wf,mk=month+'|'+S.cf+'|'+S.q.trim().toLowerCase()+'|'+JSON.stringify(W);if(S.moreKey!==mk){S.moreKey=mk;S.more={}}
   const shownCols=ST.filter(([k])=>!W.st.length||W.st.includes(k)).length;$('#board').dataset.n=shownCols;
   const dnd=!S.selOn&&matchMedia('(hover:hover) and (pointer:fine) and (min-width:861px)').matches;let flashHit=false;
@@ -1121,7 +1150,7 @@ function bill(c,no){
   const {items,tot,rec,due,p:pk,inPkg,extra,other}=billData(c),p=me();
   const line=(t,i,v)=>`${i+1}. ${dShort(t.date)}  ${t.title} (${TL[t.type]||t.type})  ${v}`;
   const body=pk?[`*Monthly package (${pkgTxt(pk)}): ${rs(pk.amount)}*`,`Used: ${inPkg.length+extra.length} of ${+pk.count}`,...inPkg.map((t,i)=>line(t,i,'included')),
-      ...(extra.length?['',`*Extra ${PL[(pk.types||['reel'])[0]]||'items'} beyond the package*`,...extra.map((t,i)=>line(t,i,rs(t.price)))]:[]),
+      ...(extra.length?['',`*Extra ${plOf((pk.types||['reel'])[0])} beyond the package*`,...extra.map((t,i)=>line(t,i,rs(t.price)))]:[]),
       ...(other.length?['','*Other work*',...other.map((t,i)=>line(t,i,rs(t.price)))]:[])].join('\n')
     :items.map((t,i)=>line(t,i,rs(t.price))).join('\n');
   return `*${c.name}: ${mName(month)} bill*${no?`\nBill no. ${no}`:''}\n\n`+body+
@@ -1402,17 +1431,40 @@ function printStmt(c){const V=stmtView(c),R=V.R,bal=V.now,p=me();
   const t=document.title;document.title=`Statement ${c.name} ${today}`;window.print();document.title=t}
 
 /* ---------- clients ---------- */
-const cliOpen=new Set();let cliNew=null;S.psecOpen=false;
+S.psecOpen=false;S.cq='';S.csort=['pend','az','work'].includes(localStorage.getItem('ed-csort'))?localStorage.getItem('ed-csort'):'pend';
+const WAI='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7z"/><path fill="currentColor" d="M9.2 8.4c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.4.9 1.2 1.7 2.1 2.1l.6-.5c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.5c0 .3 0 .6-.4.8-.5.3-1.2.5-1.9.3-2.2-.6-4.1-2.5-4.7-4.7-.2-.7 0-1.4.3-1.9z"/></svg>';
+const dayAgo=d=>{if(!d)return '—';if(d===today)return 'Today';const n=Math.round((Date.parse(today)-Date.parse(d))/864e5);if(n===1)return 'Yesterday';if(n>1&&n<31)return `${n} days ago`;return dShort(d)};
+/* Clients page: one card per client with this month's numbers; Edit opens the side panel */
 function drawCli(force){
-  const key=JSON.stringify(S.clients);
-  if(!force&&(key===cliDrawn||$('#clist').contains(document.activeElement)))return;
+  const tm=today.slice(0,7),all=clients(),q=S.cq.trim().toLowerCase(),many=all.length>=5;
+  const key=[month,S.csort,q,S.psecOpen,JSON.stringify(S.clients),S.tasks.map(t=>t.id+t.client+t.status+t.date+t.price+t.type).join(),S.pays.map(p=>p.id+p.client+p.amount).join(),JSON.stringify(TYPES)].join('|');
+  if(!force&&key===cliDrawn)return;
   cliDrawn=key;
-  if(cliNew){for(const c of S.clients)if(!cliNew.has(c.id))cliOpen.add(c.id);if(S.clients.some(c=>!cliNew.has(c.id)))cliNew=null}
-  const sumTxt=c=>{const p=pkgFor(c,month),r=TYPES.filter(([k])=>(c.rates||{})[k]!=null&&(c.rates||{})[k]!=='').map(([k,l])=>`${l} ${rs(c.rates[k])}`);
-    return [p?`Package ${rs(p.amount)} for ${p.count}`:'',...r].filter(Boolean).join(' · ')||'No rates yet'};
-  const tm=today.slice(0,7),mL=m=>mName(m);
-  const card=c=>`<details class="pcx" data-cx="${esc(c.id)}" style="--c:${col(c.color)}"${cliOpen.has(c.id)?' open':''}><summary><i class="dot" style="--c:${col(c.color)}"></i><span class="cxn"><b>${esc(c.name)}</b><small>${pzOpen(c)?`<span class="pz">${act(c,tm)?'Stops from':'Not working since'} ${esc(mL(pzOpen(c).from))}</span> · `:''}${esc(sumTxt(c))}</small></span><span class="cxe">Edit</span></summary><form class="pc" data-cid="${esc(c.id)}" style="--c:${col(c.color)}">
-    <div class="two"><label>Name<input name="name" value="${esc(c.name)}" required autocomplete="off"></label><label>Colour<input name="color" type="color" value="${esc(col(c.color))}"></label></div>
+  $('#cq').hidden=$('#csort').hidden=!many;$('#csort').value=S.csort;
+  const info=new Map(all.map(c=>{const mine=S.tasks.filter(t=>t.client===c.id);return [c.id,{open:mine.filter(t=>!isDone(t)).length,r:cliMonth(c,month),ow:cliOwed(c),last:mine.reduce((a,t)=>{const d=String(t.date||'');return d<=today&&d>a?d:a},'')}]}));
+  const mon=mName(month).slice(0,3);
+  const card=c=>{const I=info.get(c.id),r=I.r,p=r.p,o=pzOpen(c),n=waNum(c.phone);
+    const done=p?`${r.inPkg.length+r.extra.length} of ${+p.count}`:`${r.items.length} · ${rs(r.value)}`;
+    const pend=I.ow>0.5?`<b class="due">${esc(rs(I.ow))}</b>`:I.ow<-0.5?`<b class="ok">${esc(rs(-I.ow))} advance</b>`:'<b class="ok">All paid</b>';
+    const chips=[p?`Package ${rs(p.amount)} for ${+p.count}`:'',...TYPES.filter(([k])=>(c.rates||{})[k]!=null&&(c.rates||{})[k]!=='').map(([k,l])=>`${l} ${rs(c.rates[k])}`)].filter(Boolean);
+    return `<div class="cxc" style="--c:${col(c.color)}"><div class="cxt"><i class="dot" style="--c:${col(c.color)}"></i><b title="${esc(c.name)}">${esc(c.name)}</b>${n?`<a class="cwa" href="https://wa.me/${n}" target="_blank" rel="noopener" title="WhatsApp ${esc(c.name)}" aria-label="WhatsApp ${esc(c.name)}">${WAI}</a>`:''}</div>
+      ${o?`<p class="pz">${act(c,tm)?'Stops from':'Not working since'} ${esc(mName(o.from))}</p>`:''}
+      <div class="cxs"><div><span>Open</span><b>${I.open} job${I.open===1?'':'s'}</b></div><div><span>${p?'Package in':'Done in'} ${esc(mon)}</span><b>${esc(done)}</b></div><div><span>Pending</span>${pend}</div><div><span>Last work</span><b>${esc(dayAgo(I.last))}</b></div></div>
+      <div class="cxr">${(chips.length?chips:['No rates yet']).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+      <div class="cxa"><button type="button" data-cwork="${esc(c.id)}">Show work</button><button type="button" data-cedit="${esc(c.id)}">Edit</button></div></div>`};
+  const by=S.csort==='az'?(x,y)=>x.name.localeCompare(y.name):S.csort==='work'?(x,y)=>info.get(y.id).r.items.length-info.get(x.id).r.items.length||x.name.localeCompare(y.name):(x,y)=>info.get(y.id).ow-info.get(x.id).ow||x.name.localeCompare(y.name);
+  const fit=c=>!q||String(c.name).toLowerCase().includes(q);
+  const on=all.filter(c=>act(c,tm)&&fit(c)).sort(by),off=all.filter(c=>!act(c,tm)&&fit(c)).sort(by);
+  const nOn=all.filter(c=>act(c,tm)).length,nOff=all.length-nOn,ow=owedAll();
+  $('#csum').innerHTML=all.length?`${nOn} active${nOff?` · ${nOff} paused`:''} · ${ow>0.5?`<span class="due">${esc(rs(ow))} pending</span>`:'<span class="ok">All paid</span>'}`:'';
+  $('#clist').innerHTML=(on.map(card).join('')||(off.length?'':`<p class="empty">${q?'No client matches your search.':'No clients yet. Add your first client.'}</p>`))+
+    (off.length?`<details class="psec"${S.psecOpen||q?' open':''}><summary>Paused clients (${off.length})</summary><div class="grid2">${off.map(card).join('')}</div></details>`:'');
+}
+function showCliWork(id){S.cf=id;S.q='';if(location.hash.slice(1)!=='work')location.hash='work';drawWork();($('#chips')||$('#vWork')).scrollIntoView({behavior:'smooth',block:'start'})}
+/* client edit form, shown in the side panel (also used for a new client) */
+function cliForm(c,isNew){const tm=today.slice(0,7),mL=m=>mName(m);
+  return `<form class="pc" data-cid="${esc(c.id||'')}" style="--c:${col(c.color)}">
+    <div class="two"><label>Name<input name="name" value="${esc(c.name)}" required autocomplete="off" placeholder="Client name"></label><label>Colour<input name="color" type="color" value="${esc(col(c.color))}"></label></div>
     <label>WhatsApp number<input name="phone" type="tel" inputmode="tel" value="${esc(c.phone||'')}" placeholder="e.g. 98765 43210"></label>
     <div class="rates">${TYPES.map(([k,l])=>`<label>${esc(l)} ₹<input name="r_${k}" type="number" min="0" step="1" value="${esc((c.rates||{})[k]??'')}"></label>`).join('')}</div>
     ${(()=>{const p=pkgFor(c,month),last=((c.pkgs)||[]).slice().sort((a,b)=>a.from.localeCompare(b.from)).pop(),v=p||(last&&last.on?last:null)||{amount:'',count:'',types:['reel']},ty=v.types&&v.types.length?v.types:['reel'];
@@ -1421,21 +1473,45 @@ function drawCli(force){
       <div class="pkt"><span style="color:var(--mut)">Counts:</span>${TYPES.map(([k,l])=>`<label><input type="checkbox" name="pk_t_${k}"${ty.includes(k)?' checked':''}>${esc(l)}</label>`).join('')}</div>
       <label>Change starts from<input name="pk_from" type="month" value="${esc(month)}"></label>
       <p class="msub" style="margin:0">The package amount is charged every month. Items beyond the limit are charged at the rates above.</p></div></div>`})()}
-    <div class="acts"><button class="pri" type="submit">Save</button></div>
-    ${(()=>{const o=pzOpen(c),past=pzs(c).filter(p=>p.to).map(p=>`${mL(p.from)} – ${mL(ymAdd(p.to,-1))}`);
+    <div class="acts"><button class="pri" type="submit">${isNew?'Add client':'Save'}</button></div>
+    ${isNew?'':(()=>{const o=pzOpen(c),past=pzs(c).filter(p=>p.to).map(p=>`${mL(p.from)} – ${mL(ymAdd(p.to,-1))}`);
       const hist=past.length?`<small class="pzh">Paused before: ${esc(past.join(', '))}</small>`:'';
       return o?`<div class="cpause"><b>${act(c,tm)?'Stops from':'Not working since'} ${esc(mL(o.from))}</b><small>Hidden from the Work page and Add work, and no package is charged in these months. Old work, payments and pending money stay.</small>${hist}<div class="cprow"><label>Working again from<input type="month" data-rfrom value="${esc(o.from>tm?o.from:tm)}"></label><button type="button" class="pri" data-resume="${esc(c.id)}">Make active again</button></div></div>`
       :`<div class="cpause"><b>Stopped working with this client?</b><small>Pause hides them from the Work page and Add work, and stops their monthly package. Old work, payments and pending money stay. If they come back, open them under Paused clients and tap Make active again.</small>${hist}<div class="cprow"><label>First month with no work<input type="month" data-pfrom value="${esc(ymAdd(tm,1))}"></label><button type="button" data-pause="${esc(c.id)}">Pause client</button></div></div>`})()}
-    <button type="button" class="cdel" data-del="${esc(c.id)}">Delete client</button></form></details>`;
-  const on=clients().filter(c=>act(c,tm)),off=clients().filter(c=>!act(c,tm));
-  $('#clist').innerHTML=(on.map(card).join('')||(off.length?'':'<p class="empty">No clients yet.</p>'))+
-    (off.length?`<details class="psec"${S.psecOpen?' open':''}><summary>Paused clients (${off.length})</summary><div class="grid2">${off.map(card).join('')}</div></details>`:'');
+    ${isNew?'':`<button type="button" class="cdel" data-del="${esc(c.id)}">Delete client</button>`}</form>`}
+const CXCOL=['#0f766e','#db2777','#ea580c','#7c3aed','#2563eb','#16a34a','#ca8a04','#dc2626'];
+let cxFrom=null,pickCli=null;
+function openCliPanel(id,from){
+  const c=id?S.clients.find(x=>x.id===id):null;
+  if(!c){if(!db)return;if(!hasPro()&&S.clients.length>=PRO.freeClients)return openPro(`The Free plan has up to ${PRO.freeClients} clients. You have ${S.clients.length}.`)}
+  cxFrom=from||null;
+  $('#cxT').textContent=c?`Edit ${c.name}`:'New client';
+  $('#cxBody').innerHTML=cliForm(c||{id:'',name:'',color:CXCOL[S.clients.length%CXCOL.length],rates:{}},!c);
+  const d=$('#cxdlg');if(!d.open)d.showModal();d.scrollTop=0;
+  if(!c)setTimeout(()=>d.querySelector('input[name=name]').focus(),30);
 }
+/* work types: add from Add work or Settings, rename or hide in Settings */
+let tyKey='',tyFrom=null;
+function tySync(){const k=JSON.stringify((S.set.types||{}).list||null);if(k===tyKey)return;tyKey=k;setTypes();fillTypes();drawTypesSet();try{drawCli(true);drawWork()}catch{}}
+async function saveTypes(all){S.set.types={list:all.map(x=>({k:x.k,l:x.l,off:!!x.off}))};tyKey='';tySync();if(!db)return;try{await db.doc('settings/types').set(S.set.types)}catch(err){fail(err)}}
+function openTypeDlg(from){tyFrom=from;const c=from==='add'?cl($('#aClient').value):null,ok=!!(c&&c.id&&S.clients.some(x=>x.id===c.id));
+  $('#tyName').value='';$('#tyRate').value='';$('#tyRateL').hidden=!ok;if(ok)$('#tyRateT').textContent=`Rate for ${c.name} ₹ (optional)`;
+  $('#tydlg').showModal();setTimeout(()=>$('#tyName').focus(),30)}
+function drawTypesSet(){const el=$('#tySet');if(!el||el.contains(document.activeElement))return;const all=tyList();
+  el.innerHTML=all.map(x=>`<div class="tyrow${x.off?' off':''}"><input value="${esc(x.l)}" data-tyl="${esc(x.k)}" maxlength="40" aria-label="Name of type ${esc(x.l)}"><button type="button" data-tyoff="${esc(x.k)}">${x.off?'Show':'Hide'}</button></div>`).join('')+
+    `<div class="tyft"><button type="button" id="tyAdd2">+ Add type</button><small>Hidden types leave Add work and rate cards. Old work keeps its type.</small></div>`}
 
 /* ---------- selects ---------- */
 function fillSelects(){
-  for(const id of ['#aClient','#pClient','#dClient']){const el=$(id),v=el.value;el.innerHTML=cliOpts(v,id==='#aClient');if(v&&[...el.options].some(o=>o.value===v))el.value=v}
+  for(const id of ['#aClient','#pClient','#dClient']){const el=$(id),v=el.value;el.innerHTML=cliOpts(v,id==='#aClient');
+    if(id==='#aClient'){if(!el.options.length)el.innerHTML='<option value="">No clients yet</option>';el.insertAdjacentHTML('beforeend','<option value="__newc">+ Add new client</option>')}
+    if(v&&v!=='__newc'&&[...el.options].some(o=>o.value===v))el.value=v}
+  const a=$('#aClient');if(pickCli&&[...a.options].some(o=>o.value===pickCli)){a.value=pickCli;pickCli=null;touched=false;autoPrice()}
+  a.dataset.prev=a.value==='__newc'?'':a.value;
 }
+function fillTypes(){const a=$('#aType'),av=a.value&&a.value!=='__new'?a.value:(a.dataset.prev||'reel'),pick=TYPES.some(([k])=>k===av)?av:TYPES[0][0];
+  a.innerHTML=opts(TYPES,pick)+'<option value="__new">+ Add new type</option>';a.value=pick;a.dataset.prev=pick;
+  const d=$('#dType'),dv=d.value;d.innerHTML=opts(TYPES,dv);if(dv&&!TYPES.some(([k])=>k===dv))d.insertAdjacentHTML('beforeend',`<option value="${esc(dv)}">${esc(TL[dv]||dv)}</option>`);if(dv)d.value=dv}
 function autoPrice(){
   if(touched)return;
   const r=(cl($('#aClient').value).rates||{})[$('#aType').value];
@@ -1451,7 +1527,7 @@ function drawAll(){
 /* ---------- views ---------- */
 function route(){
   const v=['work','payments','money','clients','studio','settings'].includes(location.hash.slice(1))?location.hash.slice(1):'work';
-  $('#vWork').hidden=v!=='work';$('#vPay').hidden=v!=='payments';$('#vMoney').hidden=v!=='money';$('#vCli').hidden=v!=='clients';$('#vStudio').hidden=v!=='studio';$('#vSet').hidden=v!=='settings';$('#figs').hidden=v==='money'||v==='work'||v==='studio'||v==='settings';$('#pper').hidden=v!=='payments';drawFigs();document.body.classList.toggle('onwork',v==='work');if(v!=='work'&&!$('#chat').hidden)chatOpen(false);
+  $('#vWork').hidden=v!=='work';$('#vPay').hidden=v!=='payments';$('#vMoney').hidden=v!=='money';$('#vCli').hidden=v!=='clients';$('#vStudio').hidden=v!=='studio';$('#vSet').hidden=v!=='settings';$('#figs').hidden=v==='money'||v==='work'||v==='studio'||v==='settings'||v==='clients';$('#pper').hidden=v!=='payments';drawFigs();document.body.classList.toggle('onwork',v==='work');if(v!=='work'&&!$('#chat').hidden)chatOpen(false);
   if(v==='settings')drawAgent();
   if(v==='studio'){localStorage.setItem('edStudioOn','1');openStudio($('#vStudio'),'full')}else if(studio&&!(v==='work'&&studioRoot&&studioRoot.parentNode===$('#wsHost')&&wsSeen))studio.pause();
   wsSync();if(v==='work')studioWarm();if(v==='money')setTimeout(yearChart,0);
@@ -1476,7 +1552,7 @@ async function openStudio(host,mode){
   if(!studio){
     if(!studioLoading)studioLoading=import('/app/studio.js').then(m=>{studio=m.mount(studioRoot,{data:studioData,openEdit,
       goWork:()=>{location.hash='work'},goFull:()=>{location.hash='studio'},goMoney:()=>{location.hash='money'},
-      openClient:id=>{S.cf=id;S.q='';if(location.hash.slice(1)!=='work')location.hash='work';drawWork();($('#chips')||$('#vWork')).scrollIntoView({behavior:'smooth',block:'start'})},
+      openClient:showCliWork,
       hide:()=>{localStorage.setItem('edStudioOn','0');wsSync()}})}).catch(e=>{console.error(e);studioRoot.innerHTML='<p style="padding:30px">Could not load the 3D studio. Check your internet and reload.</p>'});
     await studioLoading;if(!studio)return;
   }
@@ -1499,19 +1575,18 @@ $('#mPrev').onclick=()=>{const [y,m]=month.split('-').map(Number);const d=new Da
 $('#mNext').onclick=()=>{const [y,m]=month.split('-').map(Number);const d=new Date(y,m,1);month=`${d.getFullYear()}-${pad(d.getMonth()+1)}`;drawAll()};
 $('#tUndo').onclick=()=>{const f=undoFn;$('#toast').hidden=true;undoFn=null;if(f)f()};
 
-$('#aType').innerHTML=opts(TYPES,'reel');
-$('#dType').innerHTML=opts(TYPES);
+fillTypes();drawTypesSet();
 $('#dStatus').innerHTML=opts(ST);
 $('#aDate').value=today;$('#pDate').value=today;$('#pFor').value=month;
-$('#aClient').onchange=()=>{touched=false;autoPrice()};
-$('#aType').onchange=()=>{touched=false;autoPrice()};
+$('#aClient').onchange=e=>{const s=e.target;if(s.value==='__newc'){s.value=s.dataset.prev||'';if(!s.value&&s.options[0]&&s.options[0].value!=='__newc')s.selectedIndex=0;openCliPanel(null,'add');return}s.dataset.prev=s.value;touched=false;autoPrice()};
+$('#aType').onchange=e=>{const s=e.target;if(s.value==='__new'){s.value=s.dataset.prev||TYPES[0][0];openTypeDlg('add');return}s.dataset.prev=s.value;touched=false;autoPrice()};
 $('#aPrice').oninput=()=>{touched=true};
 
 $('#addf').onsubmit=async e=>{
   e.preventDefault();if(!db)return toast('Sign in to Claude to save');
   const t={client:$('#aClient').value,title:$('#aTitle').value.trim(),type:$('#aType').value,price:+$('#aPrice').value||0,date:$('#aDate').value||today,due:$('#aDue').value||'',rev:0,status:'todo',dur:'',note:$('#aNote').value.trim(),created:Date.now()};
   const lk=fixLink($('#aLink').value);if(lk)t.link=lk;
-  if(!t.client||!t.title)return;
+  if(!t.client||!t.title||t.client==='__newc'||t.type==='__new')return;
   $('#aTitle').value='';$('#aNote').value='';$('#aDue').value='';$('#aLink').value='';touched=false;autoPrice();$('#aTitle').focus();
   try{await db.collection('tasks').add(t);toast('Added: '+t.title)}catch(err){fail(err)}
 };
@@ -1610,7 +1685,7 @@ $('#mjNow').onclick=()=>{month=today.slice(0,7);$('#mjdlg').close();drawAll()};
 
 function openEdit(id){
   const t=S.tasks.find(x=>x.id===id);if(!t)return;editId=id;
-  $('#dTitle').value=t.title||'';$('#dClient').value=t.client;$('#dType').value=t.type||'reel';$('#dStatus').value=stOf(t);$('#dCopy').hidden=!t.link;
+  $('#dTitle').value=t.title||'';$('#dClient').value=t.client;{const d=$('#dType'),v=t.type||'reel';if(![...d.options].some(o=>o.value===v))d.insertAdjacentHTML('beforeend',`<option value="${esc(v)}">${esc(TL[v]||v)}</option>`);d.value=v}$('#dStatus').value=stOf(t);$('#dCopy').hidden=!t.link;
   $('#dDate').value=t.date||'';$('#dPrice').value=t.price??'';$('#dDur').value=t.dur||'';$('#dNote').value=t.note||'';$('#dLink').value=t.link||'';$('#dDue').value=t.due||'';$('#dRev').value=+t.rev||0;
   $('#dlg').showModal();
 }
@@ -1718,13 +1793,13 @@ $('#bCopy').onclick=async()=>{
   catch{$('#bText').select();toast('Copy was blocked. The text is selected: press Ctrl+C.')}
 };
 
-$('#clist').addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.psec'))S.psecOpen=d.open;if(d.matches&&d.matches('details.pcx')){if(d.open)cliOpen.add(d.dataset.cx);else cliOpen.delete(d.dataset.cx)}},true);
-$('#clist').addEventListener('change',e=>{if(e.target.name==='pk_on'){const f=e.target.closest('form').querySelector('.pkgf');f.hidden=!e.target.checked}});
-$('#clist').addEventListener('submit',async e=>{
+$('#cxBody').addEventListener('change',e=>{if(e.target.name==='pk_on'){const f=e.target.closest('form').querySelector('.pkgf');f.hidden=!e.target.checked}});
+$('#cxBody').addEventListener('submit',async e=>{
   e.preventDefault();if(!db)return;
-  const f=e.target,id=f.dataset.cid,fd=new FormData(f);
-  const rates={};for(const [k] of TYPES){const v=fd.get('r_'+k);if(v!==''&&v!=null)rates[k]=+v}
+  const f=e.target,isNew=!f.dataset.cid,id=f.dataset.cid||crypto.randomUUID(),fd=new FormData(f);
+  if(isNew&&!hasPro()&&S.clients.length>=PRO.freeClients)return openPro(`The Free plan has up to ${PRO.freeClients} clients. You have ${S.clients.length}.`);
   const c=S.clients.find(x=>x.id===id)||{};
+  const rates={};for(const k in (c.rates||{}))if(!TYPES.some(([x])=>x===k))rates[k]=c.rates[k];for(const [k] of TYPES){const v=fd.get('r_'+k);if(v!==''&&v!=null)rates[k]=+v}
   let pkgs=(c.pkgs||[]).slice();
   {const on=fd.get('pk_on')==='on',from=String(fd.get('pk_from')||month).slice(0,7)||month;
    const ty=TYPES.map(([k])=>k).filter(k=>fd.get('pk_t_'+k)==='on');
@@ -1732,20 +1807,20 @@ $('#clist').addEventListener('submit',async e=>{
    if(on&&(nw.amount<=0||nw.count<1))return toast('Enter the package amount and items per month.');
    const cur=pkgFor(c,from),same=on?(cur&&+cur.amount===nw.amount&&+cur.count===nw.count&&String(cur.types||['reel'])===String(nw.types)):!cur;
    if(!same){pkgs=pkgs.filter(x=>x.from!==from);pkgs.push(nw);pkgs.sort((a,b)=>a.from.localeCompare(b.from));if(!pkgs.some(x=>x.on))pkgs=[]}}
-  const data={name:String(fd.get('name')).trim()||'Client',color:col(fd.get('color')),phone:String(fd.get('phone')||'').trim(),rates,order:c.order??99};if(pkgs.length)data.pkgs=pkgs;if(c.pauses)data.pauses=c.pauses;if(c.pausedFrom)data.pausedFrom=c.pausedFrom;
-  try{await db.doc('clients/'+id).set(data);document.activeElement?.blur();cliOpen.delete(id);toast('Client saved');drawCli(true)}catch(err){fail(err)}
+  const data={name:String(fd.get('name')).trim()||'Client',color:col(fd.get('color')),phone:String(fd.get('phone')||'').trim(),rates,order:c.order??(isNew?S.clients.length:99)};if(pkgs.length)data.pkgs=pkgs;if(c.pauses)data.pauses=c.pauses;if(c.pausedFrom)data.pausedFrom=c.pausedFrom;
+  try{await db.doc('clients/'+id).set(data);$('#cxdlg').close();toast(isNew?`Client added: ${data.name}`:'Client saved');if(isNew&&cxFrom==='add'){pickCli=id;fillSelects();$('#aTitle').focus()}drawCli(true)}catch(err){fail(err)}
 });
 /* delete a client: simple yes/no when it has no work or payments, else type the name; 10 s Undo puts everything back */
 let delCid=null;
-$('#clist').addEventListener('click',async e=>{const b=e.target.closest('[data-pause],[data-resume]');if(!b||!db)return;e.preventDefault();
+$('#cxBody').addEventListener('click',async e=>{const b=e.target.closest('[data-pause],[data-resume]');if(!b||!db)return;e.preventDefault();
   const id=b.dataset.pause||b.dataset.resume,c=S.clients.find(x=>x.id===id);if(!c)return;
   if(b.dataset.pause){const m=(b.closest('form').querySelector('[data-pfrom]').value||today).slice(0,7);
     const before={pauses:c.pauses||[],pausedFrom:c.pausedFrom||''};
-    try{await db.doc('clients/'+id).update({pauses:pzs(c).filter(p=>p.to).concat([{from:m}]),pausedFrom:''});cliOpen.delete(id);toast(`${c.name} paused from ${mName(m)}`,()=>db.doc('clients/'+id).update(before).catch(fail));drawCli(true)}catch(err){fail(err)}}
+    try{await db.doc('clients/'+id).update({pauses:pzs(c).filter(p=>p.to).concat([{from:m}]),pausedFrom:''});$('#cxdlg').close();toast(`${c.name} paused from ${mName(m)}`,()=>db.doc('clients/'+id).update(before).catch(fail));drawCli(true)}catch(err){fail(err)}}
   else{const m=(b.closest('form').querySelector('[data-rfrom]').value||today).slice(0,7);
     const ps=pzs(c).map(p=>p.to?p:{from:p.from,to:m}).filter(p=>p.to>p.from);
-    try{await db.doc('clients/'+id).update({pauses:ps,pausedFrom:''});cliOpen.add(id);toast(`${c.name} is active again from ${mName(m)}`);drawCli(true)}catch(err){fail(err)}}});
-$('#clist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;e.preventDefault();
+    try{await db.doc('clients/'+id).update({pauses:ps,pausedFrom:''});$('#cxdlg').close();toast(`${c.name} is active again from ${mName(m)}`);drawCli(true)}catch(err){fail(err)}}});
+$('#cxBody').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;e.preventDefault();
   const id=b.dataset.del,c=S.clients.find(x=>x.id===id);if(!c)return;delCid=id;
   const nt=S.tasks.filter(t=>t.client===id).length,np=S.pays.filter(p=>p.client===id).length,big=nt+np>0;
   $('#cdT').textContent=`Delete ${c.name}?`;
@@ -1754,18 +1829,35 @@ $('#clist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');
   $('#cdYes').disabled=big;$('#cdlg').showModal();if(big)$('#cdType').focus()});
 $('#cdType').oninput=e=>{$('#cdYes').disabled=e.target.value.trim().toLowerCase()!==e.target.dataset.want};
 $('#cdNo').onclick=()=>{delCid=null;$('#cdlg').close()};
-$('#cdYes').onclick=async()=>{const id=delCid;delCid=null;$('#cdlg').close();if(!id||!db)return;
+$('#cdYes').onclick=async()=>{const id=delCid;delCid=null;$('#cdlg').close();if($('#cxdlg').open)$('#cxdlg').close();if(!id||!db)return;
   const all=db.dump(),back=[['clients',id,all.clients[id]]];
   for(const coll of ['tasks','payments'])for(const x in all[coll]||{})if(all[coll][x].client===id)back.push([coll,x,all[coll][x]]);
   const name=(all.clients[id]||{}).name||'Client';
   try{for(const [c,x] of back.slice().reverse())await db.doc(c+'/'+x).delete();drawCli(true);
     toast(`Deleted: ${name}`,async()=>{for(const [c,x,d] of back)await db.doc(c+'/'+x).set(d).catch(fail);drawCli(true)},10000)}catch(err){fail(err)}};
-$('#addCli').onclick=async()=>{
-  if(!db)return;
-  if(!hasPro()&&S.clients.length>=PRO.freeClients)return openPro(`The Free plan has up to ${PRO.freeClients} clients. You have ${S.clients.length}.`);
-  cliNew=new Set(S.clients.map(c=>c.id));
-  try{await db.collection('clients').add({name:'New client',color:'#6b5bd6',rates:{reel:500},order:S.clients.length});drawCli(true);toast('Client added. Set the name and rates, then Save.')}catch(err){fail(err)}
-};
+$('#addCli').onclick=()=>openCliPanel(null);
+$('#cxX').onclick=()=>$('#cxdlg').close();
+$('#cxdlg').addEventListener('click',e=>{const d=e.currentTarget;if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});
+$('#clist').addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.psec'))S.psecOpen=d.open},true);
+$('#clist').addEventListener('click',e=>{const b=e.target.closest('[data-cwork],[data-cedit]');if(!b)return;if(b.dataset.cwork)showCliWork(b.dataset.cwork);else openCliPanel(b.dataset.cedit)});
+$('#cq').oninput=e=>{S.cq=e.target.value;drawCli(true)};
+$('#csort').onchange=e=>{S.csort=e.target.value;localStorage.setItem('ed-csort',S.csort);drawCli(true)};
+$('#tyNo').onclick=()=>$('#tydlg').close();
+$('#tyform').onsubmit=async e=>{e.preventDefault();const name=$('#tyName').value.trim().replace(/\s+/g,' ').slice(0,40);if(!name)return $('#tyName').focus();
+  const all=tyList(),hit=all.find(x=>x.l.toLowerCase()===name.toLowerCase());let k;
+  if(hit){k=hit.k;hit.off=false}else{k='c_'+Math.random().toString(36).slice(2,10);all.push({k,l:name,off:false})}
+  const rate=$('#tyRate').value,c=tyFrom==='add'&&!$('#tyRateL').hidden?cl($('#aClient').value):null;$('#tydlg').close();
+  await saveTypes(all);
+  if(tyFrom==='add'){const a=$('#aType');a.value=k;a.dataset.prev=k;touched=false;
+    if(c&&c.id&&rate!==''){$('#aPrice').value=+rate;touched=true;if(db)try{await db.doc('clients/'+c.id).update({rates:{...(c.rates||{}),[k]:+rate}})}catch(err){fail(err)}}else autoPrice();
+    $('#aTitle').focus()}
+  toast(hit?`${hit.l} is in your types`:`Added type: ${name}`)};
+$('#tySet').addEventListener('change',e=>{const i=e.target.closest('[data-tyl]');if(!i)return;const name=i.value.trim().replace(/\s+/g,' ').slice(0,40),all=tyList(),x=all.find(y=>y.k===i.dataset.tyl);if(!x)return;
+  if(!name||all.some(y=>y!==x&&y.l.toLowerCase()===name.toLowerCase())){i.value=x.l;return toast(name?'That name is already used.':'A type needs a name.')}
+  if(name===x.l)return;x.l=name;saveTypes(all);toast('Type renamed')});
+$('#tySet').addEventListener('click',e=>{const b=e.target.closest('[data-tyoff]');
+  if(b){const all=tyList(),x=all.find(y=>y.k===b.dataset.tyoff);if(!x)return;if(!x.off&&all.filter(y=>!y.off).length<=1)return toast('Keep at least one type.');x.off=!x.off;b.blur();saveTypes(all);toast(x.off?`${x.l} is hidden`:`${x.l} is shown again`);return}
+  if(e.target.closest('#tyAdd2'))openTypeDlg('set')});
 
 /* ---------- your details ---------- */
 let setDrawn='';
@@ -1816,6 +1908,7 @@ addEventListener('focus',()=>{if(Date.now()-planAt>600000&&window.edReloadPlan){
 /* ---------- add by typing (Pro): "3 reels Nivam 400, 1 long Detoxpathy 2500 due 20 dec" ---------- */
 const MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
 const TYW=[['reel',/(?:^|\s)(reels?|shorts?|insta(?:gram)?)(?=\s|$)/i],['long',/(?:^|\s)(long\s+videos?|long|podcasts?|youtube|yt|vlogs?|documentar(?:y|ies)|videos?)(?=\s|$)/i],['post',/(?:^|\s)(posts?|statics?|carousels?|thumbnails?|thumbs?|banners?|creatives?)(?=\s|$)/i],['other',/(?:^|\s)(others?)(?=\s|$)/i]];
+const tyw=()=>TYPES.filter(([k])=>k.startsWith('c_')).map(([k,l])=>[k,new RegExp('(?:^|\\s)('+reEsc(l.toLowerCase()).replace(/\s+/g,'\\s+')+'(?:e?s)?)(?=\\s|$)','i')]).concat(TYW.filter(([k])=>TYPES.some(([x])=>x===k)));
 const reEsc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const isoD=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const normDigits=x=>x.replace(/[૦-૯]/g,d=>d.charCodeAt(0)-0x0AE6).replace(/[०-९]/g,d=>d.charCodeAt(0)-0x0966);
@@ -1843,11 +1936,11 @@ function qParse(text){
     const dd=qDate(rest);if(dd)cut(dd.text);
     const bc=findCli(rest);let cli;if(bc){cli=bc.c;cut(bc.m)}else{cli=lastCli||cl($('#aClient').value);if(!lastCli)notes.push(`No client name in "${seg}", so I used ${cli.name}.`)}
     lastCli=cli;
-    let type=null,tw=null;for(const [k,re] of TYW){const m=rest.match(re);if(m){type=k;tw=m[1];break}}
+    let type=null,tw=null;for(const [k,re] of tyw()){const m=rest.match(re);if(m){type=k;tw=m[1];break}}
     let qty=1;
     if(tw){const m=rest.match(new RegExp('(?:^|\\s)(\\d{1,2})\\s*(?:x|×|nos?\\.?|pcs?)?\\s*'+reEsc(tw)+'(?=\\s|$)','i'));if(m&&+m[1]>0){qty=Math.min(+m[1],50);cut(m[0])}else cut(new RegExp('(?:^|\\s)'+reEsc(tw)+'(?=\\s|$)','i'))}
     else{const m=rest.match(/(?:^|\s)(\d{1,2})\s*(?:x|×)(?=\s)/i);if(m){qty=Math.min(+m[1],50);cut(m[0])}}
-    if(!type)type=Object.keys(cli.rates||{})[0]||'reel';
+    if(!type)type=Object.keys(cli.rates||{}).find(k=>TYPES.some(([x])=>x===k))||TYPES[0][0];
     let price=null,m=rest.match(/(?:^|\s)total\s*:?\s*(?:₹|rs\.?|inr)?\s*(\d[\d,]*)/i);
     if(m){price=Math.round(+m[1].replace(/,/g,'')/qty);cut(m[0])}
     if(price==null){m=rest.match(/(?:₹|rs\.?\s*|inr\s*|@\s*)(\d[\d,]*)/i)||rest.match(/(\d[\d,]*)\s*(?:₹|rs\b\.?|rupees?|\/-|each|per\b|ea\b)/i);if(m){price=+m[1].replace(/,/g,'');cut(m[0])}}
@@ -1930,7 +2023,7 @@ function listen(name,key){
   if(!db){clearTimeout(loadT);note.textContent='Saving needs Claude sign-in. Open this page from your Claude account.';return}
   listen('clients','clients');listen('tasks','tasks');listen('payments','pays');listen('money','money');
   let setFirst=true;
-  db.collection('settings').onSnapshot(s=>{S.set=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));drawSet();fillMonCats();
+  db.collection('settings').onSnapshot(s=>{S.set=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));drawSet();fillMonCats();tySync();
     if(setFirst&&!s.metadata.fromCache){setFirst=false;setTimeout(maybeWelcome,600)}},()=>{});
 })();
 }
@@ -1998,7 +2091,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=87;window.ED_APP_V=APP_V;
+const APP_V=89;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

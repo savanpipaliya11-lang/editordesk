@@ -306,6 +306,14 @@ button.tg,a.tg{cursor:pointer}button.tg:hover,a.tg:hover{filter:brightness(.95)}
 .acts .nx{flex:1}
 .empty{color:var(--mut);font-size:14px;padding:6px 4px}
 .cxh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 4px}.cxh h2{margin:0 auto 0 0}.cxh input{width:220px}.cxh select{width:auto;min-width:150px}
+#askdlg{width:min(620px,94vw)}.askw{padding:18px;display:grid;gap:12px}.askh{display:flex;align-items:center;gap:10px}.askh .clm{width:26px;height:26px;flex:none}#askdlg .askh h3{font-size:21px;margin:0}
+#askList{display:grid;gap:10px;max-height:min(60vh,520px);overflow:auto}.askr{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;background:var(--zone)}
+.askt{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);min-width:0}.askt b{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.askb{margin-left:auto;font-size:12.5px;padding:2px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.askg{display:grid;grid-template-columns:minmax(0,1fr) 140px 110px;gap:8px}.aska{display:flex;gap:8px;justify-content:flex-end}
+.askf{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.askf small{color:var(--mut)}.askf span{display:flex;gap:8px}
+.tg.tak{border-color:#d97757;background:light-dark(#fdf1ec,#2a1a14);font-weight:600}
+.agask{display:flex!important;gap:10px;align-items:flex-start;margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer}.agask input{width:20px;height:20px;margin-top:2px;flex:none}.agask b{display:block;color:var(--ink);font-size:14.5px}.agask small{display:block;font-size:13px}
+@media(max-width:560px){.askg{grid-template-columns:1fr 1fr}.askg [data-k=title]{grid-column:1/-1}#askdlg .askh h3{font-size:18px}.askw{padding:14px}}
 .cfig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:4px 0 12px}.cft{background:var(--zone);border-radius:12px;padding:12px 14px;min-width:0}.cft span{display:block;font-size:13px;color:var(--mut)}.cft b{display:block;font-size:22px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cft small{font-size:12.5px;color:var(--mut)}
 .cdc{background:var(--zone);border-radius:12px;padding:14px 16px;margin-bottom:14px}.cdh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.cdh>b{flex:1 1 200px;font-size:16px}
 .cdsg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}.cdsg button{border:0;border-radius:0;min-height:32px;padding:0 12px;font-size:13.5px;background:transparent;color:var(--ink)}.cdsg button.on{background:var(--co);color:#fff}
@@ -772,6 +780,7 @@ nav a svg{display:none}
 </form></dialog>
 <div id="printArea"></div>
 
+<dialog id="askdlg" aria-labelledby="askT"><div class="askw"><div class="askh" id="askH"></div><p class="msub" style="margin:0">Check the name and price, then add. Nothing is on your board until you press Add.</p><div id="askList"></div><div class="askf"><small>Price comes from the rate card. Change it if needed.</small><span><button type="button" id="askLater">Later</button><button type="button" class="pri" id="askAll">Add all</button></span></div></div></dialog>
 <dialog id="cxdlg" class="side" aria-labelledby="cxT"><div class="sdh"><h3 id="cxT">Edit client</h3><button type="button" class="sdx" id="cxX" aria-label="Close">✕</button></div><div id="cxBody"></div></dialog>
 <dialog id="tydlg" aria-labelledby="tyT"><form id="tyform"><h3 id="tyT">New work type</h3>
 <label class="full">Name<input id="tyName" maxlength="40" required autocomplete="off" placeholder="Thumbnail"></label>
@@ -998,7 +1007,7 @@ const pad=n=>String(n).padStart(2,'0');
 const now=new Date();
 const today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
 let month=today.slice(0,7);
-const S={clients:[],tasks:[],pays:[],money:[],set:{},cf:'all',q:'',mf:'all',sel:new Set(),selOn:false};
+const S={clients:[],tasks:[],asks:[],pays:[],money:[],set:{},cf:'all',q:'',mf:'all',sel:new Set(),selOn:false};
 let db=null,undoFn=null,tTimer=0,editId=null,touched=false,cliDrawn='';
 const rs=n=>'₹'+Math.round(+n||0).toLocaleString('en-IN');
 const rp=n=>n<0?rs(-n)+' advance':rs(n);
@@ -1122,15 +1131,45 @@ function drawWork(){
 const agoTxt=t=>{if(!t)return 'never';const m=Math.round((Date.now()-Date.parse(t))/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+(m<2880?' day ago':' days ago')};
 let agentKey='',agentOn=false;
 const agentCmd=k=>`Set-Content -Path "$env:USERPROFILE\\.claude\\editordesk.key" -Value "${k}" -NoNewline`;
+/* jobs Claude adds wait here until you press Add (Settings > Connect Claude > Ask me before Claude adds a job) */
+const askSeen=new Set();
+const askRow=t=>{const c=cl(t.client),k=t.type||'reel',ty=TYPES.some(([x])=>x===k)?TYPES:TYPES.concat([[k,TL[k]||k]]);
+  return `<div class="askr" data-aid="${esc(t.id)}"><div class="askt"><i class="dot" style="--c:${col(c.color)}"></i><b>${esc(c.name)}</b><span class="askb">${esc(SL[stOf(t)]||'To do')}</span></div>
+  <div class="askg"><input data-k="title" value="${esc(t.title||'')}" maxlength="120" aria-label="Job name" autocomplete="off"><select data-k="type" aria-label="Type">${opts(ty,k)}</select><input data-k="price" type="number" min="0" step="1" inputmode="numeric" value="${esc(t.price??0)}" aria-label="Price in rupees"></div>
+  ${t.note?`<small class="msub" style="margin:0">${esc(t.note)}</small>`:''}<div class="aska"><button type="button" data-ano="${esc(t.id)}">Don't add</button><button type="button" class="pri" data-aok="${esc(t.id)}">Add</button></div></div>`};
+function syncAsk(){const L=$('#askList'),ids=new Set(S.asks.map(t=>t.id));
+  L.querySelectorAll('[data-aid]').forEach(r=>{if(!ids.has(r.dataset.aid))r.remove()});
+  const have=new Set([...L.querySelectorAll('[data-aid]')].map(r=>r.dataset.aid));
+  S.asks.filter(t=>!have.has(t.id)).sort((a,b)=>(a.created||0)-(b.created||0)).forEach(t=>L.insertAdjacentHTML('beforeend',askRow(t)));
+  const n=L.querySelectorAll('[data-aid]').length;if(!n){if($('#askdlg').open)$('#askdlg').close();return}
+  $('#askH').innerHTML=`${CLM}<h3 id="askT">Claude wants to add ${n} job${n===1?'':'s'}</h3>`;$('#askAll').hidden=n<2}
+function openAsk(){if(!S.asks.length)return;$('#askList').innerHTML='';syncAsk();S.asks.forEach(t=>askSeen.add(t.id));if(!$('#askdlg').open)$('#askdlg').showModal()}
+function askCheck(){if($('#askdlg').open)return syncAsk();if(!S.asks.some(t=>!askSeen.has(t.id))||document.querySelector('dialog[open]'))return;openAsk()}
+async function askOk(id,quiet){const t=S.asks.find(x=>x.id===id),r=$('#askList').querySelector(`[data-aid="${CSS.escape(id)}"]`);if(!t||!r||!db)return false;
+  const ti=r.querySelector('[data-k=title]'),title=ti.value.trim().replace(/\s+/g,' ').slice(0,120);if(!title){ti.focus();toast('Give the job a name first.');return false}
+  const ai={...t.ai};delete ai.ask;ai.ok=new Date().toISOString();
+  try{await db.doc('tasks/'+id).update({title,type:r.querySelector('[data-k=type]').value,price:Math.max(0,Math.round(+r.querySelector('[data-k=price]').value||0)),ai});
+    r.remove();askSeen.add(id);if(!quiet)toast(`Added: ${title}`);if(!$('#askList').querySelector('[data-aid]'))$('#askdlg').close();else syncAsk();return true}catch(err){fail(err);return false}}
+$('#askList').addEventListener('click',async e=>{const b=e.target.closest('[data-aok],[data-ano]');if(!b)return;
+  if(b.dataset.aok)return askOk(b.dataset.aok);
+  const id=b.dataset.ano,t=S.asks.find(x=>x.id===id);if(!t||!db)return;
+  try{await db.doc('tasks/'+id).update({ai:{...t.ai,ask:'no'}});b.closest('[data-aid]').remove();if(!$('#askList').querySelector('[data-aid]'))$('#askdlg').close();else syncAsk();
+    toast(`Not added: ${t.title}`,()=>db.doc('tasks/'+id).update({ai:{...t.ai,ask:true}}).catch(fail))}catch(err){fail(err)}});
+$('#askList').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();const r=e.target.closest('[data-aid]');if(r)askOk(r.dataset.aid)}});
+$('#askLater').onclick=()=>$('#askdlg').close();
+$('#askAll').onclick=async()=>{let n=0;for(const r of [...$('#askList').querySelectorAll('[data-aid]')]){if(!await askOk(r.dataset.aid,true))return;n++}if(n)toast(`Added ${n} job${n===1?'':'s'}`)};
 async function drawAgent(){const w=$('#agentWrap'),box=$('#agentBox');if(!window.edRpc){w.hidden=true;return}
   let s;try{const {data,error}=await edRpc('ed_agent_status');if(error)throw error;s=data}catch{w.hidden=true;return}
   if(!s||!s.admin){w.hidden=true;return}w.hidden=false;agentOn=!!s.on;if(!psOwner){psOwner=true;$('#postBtn').hidden=false}
   const log=(s.log||[]).map(l=>`<li><span>${esc(l.what)}</span><small>${esc(agoTxt(l.at))}</small></li>`).join('');
   box.innerHTML=`<div class="ag"><p class="agt"><b>${CLM}Claude on your PC</b>${s.on?'<span class="agon">Connected</span>':'<span class="agoff">Off</span>'}</p>
     <small>Claude can add your jobs and change their status, deadline, note or type. It can't delete anything, see payments or touch other accounts.${s.on?` Key made ${esc(dLbl(String(s.made||'').slice(0,10)))} · last used ${esc(agoTxt(s.used))}.`:''}</small>
+    <label class="agask"><input type="checkbox" id="agAsk"${S.set.agent&&S.set.agent.ask===false?'':' checked'}><span><b>Ask me before Claude adds a job</b><small>New jobs wait in a popup until you press Add, so you can check the name and price.</small></span></label>
     ${agentKey?`<div class="agkey"><b>Your new key is ready. It is shown only once.</b><span>Open PowerShell on your PC, paste this line and press Enter:</span><code>${esc(agentCmd(agentKey))}</code><div class="acts"><button type="button" class="pri" id="agCopy">Copy the line</button><button type="button" id="agHide">I saved it</button></div></div>`:''}
     <div class="acts"><button type="button"${s.on?'':' class="pri"'} id="agMake">${s.on?'Make a new key':'Make my Claude key'}</button>${s.on?'<button type="button" id="agOff">Turn off</button>':''}</div>
     ${log?`<details class="aglog" open><summary>Recent Claude changes</summary><ul>${log}</ul></details>`:''}</div>`}
+$('#agentBox').addEventListener('change',async e=>{if(e.target.id!=='agAsk'||!db)return;const v=e.target.checked;S.set.agent={...(S.set.agent||{}),ask:v};
+  try{await db.doc('settings/agent').set(S.set.agent);toast(v?'Claude will ask before adding a job.':'Claude adds jobs straight to your board.')}catch(err){fail(err)}});
 $('#agentBox').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!window.edRpc)return;
   try{
     if(b.id==='agMake'){if(agentOn&&!confirm('Make a new key? The old key stops working right away.'))return;
@@ -1196,9 +1235,9 @@ $('#vPost').addEventListener('change',async e=>{if(e.target.id!=='psFile'||!e.ta
     await psSave(all,n?`Imported ${n} post${n>1?'s':''}`:'Nothing new to import',n?()=>psSave(before,'Undone'):null)}catch{toast('That file is not a posting plan file.')}
   e.target.value=''});
 /* v73 Today bar: what needs you now */
-function drawToday(){const el=$('#today');if(!S.tasks.length){el.hidden=true;return}
+function drawToday(){const el=$('#today');if(!S.tasks.length&&!S.asks.length){el.hidden=true;return}
   const late=S.tasks.filter(t=>!isDone(t)&&t.due&&t.due<today).length,dt=S.tasks.filter(t=>!isDone(t)&&t.due===today).length,ow=owedAll(),mw=workIn({from:month,to:month,label:mName(month),one:true,all:false});
-  el.innerHTML=`<b class="tdl">Today</b>`+(late?`<button type="button" class="tg tlate" data-tlate>${late} late</button>`:'<span class="tg tok">Nothing late ✓</span>')+(dt?`<button type="button" class="tg tdue" data-tdue>${dt} due today</button>`:'')+(ow>0?`<a class="tg tpay" href="#payments">${esc(rs(ow))} to collect</a>`:'<span class="tg tok">All paid ✓</span>')+((()=>{const n=S.tasks.filter(t=>t.ai&&t.ai.at&&new Date(t.ai.at).toLocaleDateString('en-CA')===today).length;return n||S.aiOnly?`<button type="button" class="tg tai${S.aiOnly?' on':''}" data-tai aria-pressed="${!!S.aiOnly}">${CLM}${S.aiOnly?'<span>Claude jobs only · Show all</span>':`<span class="tlg">Claude updated ${n} job${n===1?'':'s'} today</span><span class="tsh">Claude · ${n}</span>`}</button>`:''})())+`<span class="tmw">${esc(mName(month).split(' ')[0])}: <b>${esc(rs(mw))}</b> work done</span>`;
+  el.innerHTML=`<b class="tdl">Today</b>`+(S.asks.length?`<button type="button" class="tg tai tak" data-tak>${CLM}<span class="tlg">Claude: ${S.asks.length} waiting for your OK</span><span class="tsh">Claude · ${S.asks.length} waiting</span></button>`:'')+(late?`<button type="button" class="tg tlate" data-tlate>${late} late</button>`:'<span class="tg tok">Nothing late ✓</span>')+(dt?`<button type="button" class="tg tdue" data-tdue>${dt} due today</button>`:'')+(ow>0?`<a class="tg tpay" href="#payments">${esc(rs(ow))} to collect</a>`:'<span class="tg tok">All paid ✓</span>')+((()=>{const n=S.tasks.filter(t=>t.ai&&t.ai.at&&new Date(t.ai.at).toLocaleDateString('en-CA')===today).length;return n||S.aiOnly?`<button type="button" class="tg tai${S.aiOnly?' on':''}" data-tai aria-pressed="${!!S.aiOnly}">${CLM}${S.aiOnly?'<span>Claude jobs only · Show all</span>':`<span class="tlg">Claude updated ${n} job${n===1?'':'s'} today</span><span class="tsh">Claude · ${n}</span>`}</button>`:''})())+`<span class="tmw">${esc(mName(month).split(' ')[0])}: <b>${esc(rs(mw))}</b> work done</span>`;
   el.hidden=false}
 function drawBoard(){
   $('#board').classList.toggle('selon',S.selOn);
@@ -1767,6 +1806,7 @@ $('#vWork').addEventListener('click',async e=>{
     try{const r=await db.collection('tasks').add(x);toast('Added: '+x.title,()=>r.delete().catch(fail))}catch(err){fail(err)}return}
   if('chmore' in b.dataset){S.chMore=!S.chMore;drawWork();return}
   if(b.dataset.ai){const t=S.tasks.find(x=>x.id===b.dataset.ai),a=(t&&t.ai)||{};const ls=a.last&&a.last!=='Added'?a.last:'';toast((a.by==='claude'&&!ls?'Added by Claude':'Claude: '+(ls||'changed this job'))+(a.at?' · '+agoTxt(a.at):''));return}
+  if('tak' in b.dataset){openAsk();return}
   if('tai' in b.dataset){S.aiOnly=!S.aiOnly;drawWork();if(S.aiOnly)$('#board').scrollIntoView({behavior:'smooth',block:'start'});return}
   if('tlate' in b.dataset){S.wf.late=true;S.cf='all';wfSave();drawWork();$('#board').scrollIntoView({behavior:'smooth',block:'start'});return}
   if('tdue' in b.dataset){S.cf='all';drawWork();const c=$('#board .dtoday');if(c){const cd=c.closest('.card');cd.scrollIntoView({behavior:'smooth',block:'center'});cd.classList.remove('justin');void cd.offsetWidth;cd.classList.add('justin')}return}
@@ -2150,10 +2190,12 @@ const got={clients:0,tasks:0,payments:0};
 function listen(name,key){
   db.collection(name).onSnapshot(s=>{
     S[key]=s.docs.map(d=>({id:d.id,...d.data()}));
+    if(key==='tasks'){const all=S.tasks;S.asks=all.filter(t=>t.ai&&t.ai.ask===true);S.tasks=all.filter(t=>!(t.ai&&t.ai.ask))}
     if(!s.metadata.fromCache){got[name]=1;if(got.clients&&got.tasks&&got.payments){clearTimeout(loadT);note.textContent=S.clients.length?'':'Welcome! Start on the Clients screen: add your first client and their rates.'}}
     if(key==='clients'){fillSelects();autoPrice()}
     if(key==='money'&&!s.metadata.fromCache&&!repDone){repDone=true;setTimeout(runRepeats,800)}
     if(!$('#dlg').open||key!=='tasks')drawAll();else{drawFigs();drawPay()}
+    if(key==='tasks')askCheck();
   },e=>{clearTimeout(loadT);note.textContent='Data stopped loading ('+(e&&e.code||'error')+'). Reload the page to try again.'});
 }
 (async()=>{
@@ -2162,7 +2204,7 @@ function listen(name,key){
   if(!db){clearTimeout(loadT);note.textContent='Saving needs Claude sign-in. Open this page from your Claude account.';return}
   listen('clients','clients');listen('tasks','tasks');listen('payments','pays');listen('money','money');psCheck();
   let setFirst=true;
-  db.collection('settings').onSnapshot(s=>{S.set=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));drawSet();fillMonCats();tySync();if(location.hash==='#posting')drawPost();
+  db.collection('settings').onSnapshot(s=>{S.set=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));drawSet();fillMonCats();tySync();{const a=$('#agAsk');if(a)a.checked=!(S.set.agent&&S.set.agent.ask===false)}if(location.hash==='#posting')drawPost();
     if(setFirst&&!s.metadata.fromCache){setFirst=false;setTimeout(maybeWelcome,600)}},()=>{});
 })();
 }
@@ -2230,7 +2272,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=95;window.ED_APP_V=APP_V;
+const APP_V=97;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

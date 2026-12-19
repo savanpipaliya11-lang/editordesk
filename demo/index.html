@@ -693,7 +693,7 @@ nav a svg{display:none}
   </section>
 
   <section id="vCli" hidden>
-    <div class="cxh"><h2>Clients &amp; Payments</h2><button type="button" class="pri" id="cRec">+ Record payment</button><button type="button" id="addCli">+ Add client</button></div>
+    <div class="cxh"><h2>Clients &amp; Payments</h2><button type="button" class="pri" id="addCli">+ Add client</button></div>
     <div class="cfig" id="cfig"></div>
     <div class="cdc" id="cdc"></div>
     <div class="cfl" id="cfl" hidden><div class="cfc" id="cfc" role="group" aria-label="Show clients"></div><input id="cq" type="search" placeholder="Search clients" aria-label="Search clients" autocomplete="off" hidden><select id="csort" aria-label="Sort clients" hidden><option value="pend">Most pending</option><option value="old">Oldest pending</option><option value="az">A to Z</option><option value="work">Most work</option></select></div>
@@ -1947,7 +1947,6 @@ $('#cpl').addEventListener('click',async e=>{const b=e.target.closest('button');
   if(b.dataset.pdel&&db){const p=S.pays.find(x=>x.id===b.dataset.pdel);if(!p)return;const {id,...data}=p;
     try{await db.doc('payments/'+id).delete();toast(`Payment deleted: ${rs(p.amount)} from ${cl(p.client).name}`,()=>db.doc('payments/'+id).set(data).catch(fail))}catch(err){fail(err)}}});
 $('#plq').oninput=e=>{S.plq=e.target.value;drawPay()};
-$('#cRec').onclick=()=>payOpen();
 $('#payNo').onclick=()=>$('#paydlg').close();
 $('#pClient').onchange=()=>payFill(true);
 $('#pFor').onchange=paySplit;$('#pAmt').oninput=paySplit;
@@ -2079,7 +2078,11 @@ $('#cdYes').onclick=async()=>{const id=delCid;delCid=null;$('#cdlg').close();if(
     toast(`Deleted: ${name}`,async()=>{for(const [c,x,d] of back)await db.doc(c+'/'+x).set(d).catch(fail);drawCli(true)},10000)}catch(err){fail(err)}};
 $('#addCli').onclick=()=>openCliPanel(null);
 $('#cxX').onclick=()=>$('#cxdlg').close();
-$('#cxdlg').addEventListener('click',e=>{const d=e.currentTarget;if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});
+/* tap anywhere outside an open popup closes it, the same as its Cancel / Close button. A drag that starts inside the popup does not count. */
+(()=>{const NO={dlg:'dCancel',mdlg:'eCancel',paydlg:'payNo',askdlg:'askLater',cxdlg:'cxX',tydlg:'tyNo',cdlg:'cdNo',rdlg:'rsNo',idlg:'impNo',bdlg:'bClose',sdlg:'sClose'};let down=null;
+  const out=(d,e)=>{const r=d.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom};
+  addEventListener('pointerdown',e=>{const d=e.target;down=d instanceof HTMLDialogElement&&d.open&&out(d,e)?d:null},true);
+  addEventListener('click',e=>{const d=e.target,go=d===down&&d.open&&out(d,e);down=null;if(!go)return;const b=NO[d.id]&&document.getElementById(NO[d.id]);if(b&&!b.hidden&&!b.disabled)b.click();else d.close()},true)})();
 $('#clist').addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.psec'))S.psecOpen=d.open},true);
 $('#clist').addEventListener('click',e=>{const b=e.target.closest('[data-cwork],[data-cedit],[data-crem],[data-cbill],[data-crec],[data-cmore],[data-cst]');if(!b)return;const d=b.dataset;
   if(d.cwork)showCliWork(d.cwork);else if(d.cedit)openCliPanel(d.cedit);else if(d.cbill)openBillFor(cl(d.cbill));
@@ -2345,7 +2348,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=105;window.ED_APP_V=APP_V;
+const APP_V=106;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

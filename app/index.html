@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cfR6n1prfEbYMmvm3tHVdZ+e18MJ6pXWvQtb+7W95Fs=' 'sha256-1cfPPczF1Xusx1uYT1ZU/VbfKR6rb8F89xaUvT0csWY=' 'sha256-CRVhisjmOSSdAz4SqHzCNx3EvraZ1YkJot/jBfEXjyg=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-ebLF+q8xmHzM3p8PHTlkICBgbWUWDKz+QuH25QMZue0=' 'sha256-rfoO4lbpIkRjwAoZ62z/aWjUm+27EmMoBGx+q7R/swo=' 'sha256-q/MF4LNUHa46W3bEcym+O+LVE432uXdDbQC/CFFaJFU=' 'sha256-aCW4UKfxff8zZmj+7Ly0nd64MnnbnBWsEqRAL9a2A6g=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' blob: https://ykfuwwjjxpyawyiohiiz.supabase.co wss://ykfuwwjjxpyawyiohiiz.supabase.co; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="same-origin">
+<script>/* v119: other websites cannot show this page inside a frame (stops click tricks); our own pages still can */try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){document.documentElement.style.display='none';try{top.location.replace(location.href)}catch(e){}}</script>
 <title>Editor Desk</title>
 <meta name="claude:search" content="Editor Desk app with free accounts: log in with email and password, and your work and payment data syncs between phone and PC. Editor Desk is a work and payment tracker for a freelance video editor. Add edit jobs per client, move them from To do to Done on a board, and see auto-priced monthly totals, payments received and money still pending per client. A simple kanban board plus billing ledger with copyable WhatsApp bills.">
 <link rel="manifest" href="manifest.json">
@@ -26,8 +29,8 @@ window.edReport=(msg,src)=>{try{msg=String(msg||'').replace(/\s+/g,' ').trim().s
 addEventListener('error',e=>{if(e.filename&&!/editordesk\.in|^\/|^$/.test(e.filename.replace(location.origin,'')))return;edReport(e.message||(e.error&&e.error.message),e.filename?`${e.filename}:${e.lineno}:${e.colno}`:null)});
 addEventListener('unhandledrejection',e=>{const r=e.reason;edReport('Unhandled: '+(r&&(r.message||r.code)||r),r&&r.stack?String(r.stack).split('\n').find(l=>/editordesk\.in|\/app\/|\/demo\//.test(l))||null:null)});
 }catch{}})()</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" integrity="sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -427,6 +430,8 @@ nav a svg{display:none}
 @media(max-width:560px){header .hrow{gap:6px}header h1{font-size:19px}header .mon button{width:34px}header .mon .mlbl{padding:0 4px;font-size:15px}}
 @media(max-width:380px){header .mon .mlbl::after{display:none}}
 @media(max-width:360px){header h1{font-size:19px}.mon button{width:34px}}
+@media(max-width:380px){body header .hrow{column-gap:6px}}
+@media(max-width:350px){header h1{font-size:16px}header .mon button{width:30px}header .mon .mlbl{font-size:14px;padding:0 3px}}
 .perl{display:inline-flex;align-items:center;gap:8px;font-weight:600}.perl select{width:auto;min-width:12em;font-weight:600}
 .pcus{display:inline-flex;gap:8px;flex-wrap:wrap}.pcus label,.wfd label,.srng label{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mut)}.pcus input,.wfd input,.srng input,.srng select{width:auto}
 #wfBtn[aria-expanded=true]{border-color:var(--co);color:var(--co)}#wfBtn.on{background:var(--co);border-color:var(--co);color:#fff}
@@ -539,7 +544,7 @@ nav a svg{display:none}
 @media(max-width:600px){.mhr{grid-template-columns:42px minmax(0,1fr) auto;gap:9px;padding:6px 10px 6px 6px}.mhdt{height:42px}.mhdt b{font-size:16px}}
 #mvdlg{width:min(420px,94vw)}#mvdlg .mvf{grid-template-columns:1fr;gap:10px}.mvf h3{margin:0;font-size:20px}.mvamt{margin:0;font:700 30px "Space Grotesk",sans-serif}.mvamt.in{color:var(--ok)}.mvamt.out{color:var(--due)}
 .mvkv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 18px;margin:0 0 6px;font-size:15px}.mvkv dt{color:var(--mut)}.mvkv dd{margin:0;font-weight:600;overflow-wrap:anywhere}
-.mdl{margin:12px 0 0;font-size:13.5px;color:var(--mut)}.lnk{background:none;border:0;padding:0;min-height:0;color:var(--co);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.mdl{margin:12px 0 0;font-size:13.5px;color:var(--mut)}.lnk{background:none;border:0;padding:0;min-height:0;color:var(--co);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.mdl .lnk{display:inline-block;padding:8px 2px;margin:-8px 0}
 #adlg{width:min(520px,94vw)}#adlg .monf{grid-template-columns:1fr 1fr;background:none;padding:18px;border-radius:0;align-items:end}#adlg .monf h3,#adlg .monf .segs,#adlg .monf .w,#adlg .monf .chk,#adlg .monf .foot{grid-column:1/-1}#adlg h3{margin:0;font-size:21px}@media(max-width:400px){#adlg .monf{grid-template-columns:1fr}}
 #mper{margin:0}
 .cbar{margin:10px 0 0}.cbar .row{padding:0;font-size:15px}.cbar .meter{margin:4px 0 0;height:8px}.cbar .meter i{background:var(--c)}
@@ -2385,7 +2390,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=118;window.ED_APP_V=APP_V;
+const APP_V=120;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

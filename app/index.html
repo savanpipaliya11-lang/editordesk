@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cfR6n1prfEbYMmvm3tHVdZ+e18MJ6pXWvQtb+7W95Fs=' 'sha256-1cfPPczF1Xusx1uYT1ZU/VbfKR6rb8F89xaUvT0csWY=' 'sha256-CRVhisjmOSSdAz4SqHzCNx3EvraZ1YkJot/jBfEXjyg=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-7r7M/OIUHCUy590EbDOxm7DUaI8faV345AA55gPTrlg=' 'sha256-wtlt1HaVEfZDdxeOaBetpiwIvtq9Vw3b4RhIghuqc3Q=' 'sha256-mPMjY1s+6RVl5XHX6g888Rl+DRS10RLROBVl6+Mq6Jk=' 'sha256-pDyexrfnChFsbvKZ6ZMdHp+pguQbnd+QAGDfT+yOHZE=' 'sha256-aCW4UKfxff8zZmj+7Ly0nd64MnnbnBWsEqRAL9a2A6g=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' blob: https://ykfuwwjjxpyawyiohiiz.supabase.co wss://ykfuwwjjxpyawyiohiiz.supabase.co; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cfR6n1prfEbYMmvm3tHVdZ+e18MJ6pXWvQtb+7W95Fs=' 'sha256-1cfPPczF1Xusx1uYT1ZU/VbfKR6rb8F89xaUvT0csWY=' 'sha256-CRVhisjmOSSdAz4SqHzCNx3EvraZ1YkJot/jBfEXjyg=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-7r7M/OIUHCUy590EbDOxm7DUaI8faV345AA55gPTrlg=' 'sha256-wtlt1HaVEfZDdxeOaBetpiwIvtq9Vw3b4RhIghuqc3Q=' 'sha256-BHT5fei1l4AUNgjFf2jsTKLhXavmlBBQotGxhbWuWTo=' 'sha256-mBQnhtIyW9rVAbNvrlgUiee9xWaRdYEcCENjpV30vGM=' 'sha256-aCW4UKfxff8zZmj+7Ly0nd64MnnbnBWsEqRAL9a2A6g=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' blob: https://ykfuwwjjxpyawyiohiiz.supabase.co wss://ykfuwwjjxpyawyiohiiz.supabase.co; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="same-origin">
 <script>/* v119: other websites cannot show this page inside a frame (stops click tricks); our own pages still can */try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){document.documentElement.style.display='none';try{top.location.replace(location.href)}catch(e){}}</script>
@@ -1514,6 +1514,8 @@ function drawBoard(){
     const nxt=ST[i+1],lim=S.more[k]||5;
     const gm=new Map(),ents=[];for(const t of items){const g=t.proj?t.client+'|'+t.proj.toLowerCase():'';if(g){if(!gm.has(g)){const e={g,list:[]};gm.set(g,e);ents.push(e)}gm.get(g).list.push(t)}else ents.push({t})}
     for(const e of ents)if(e.list&&e.list.length===1){e.t=e.list[0];delete e.list}
+    /* v151: project folders sit at the top of each column, so they are never hidden under Show more */
+    ents.sort((x,y)=>(y.list?1:0)-(x.list?1:0));
     const shown=ents.slice(0,lim);
     const card=t=>{const c=cl(t.client),late=!isDone(t)&&t.due&&t.due<today;
       let dl='',dc='';if(!isDone(t)&&t.due){const n=Math.round((Date.parse(t.due)-Date.parse(today))/864e5);
@@ -2872,7 +2874,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=150;window.ED_APP_V=APP_V;
+const APP_V=151;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

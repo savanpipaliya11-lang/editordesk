@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cfR6n1prfEbYMmvm3tHVdZ+e18MJ6pXWvQtb+7W95Fs=' 'sha256-1cfPPczF1Xusx1uYT1ZU/VbfKR6rb8F89xaUvT0csWY=' 'sha256-CRVhisjmOSSdAz4SqHzCNx3EvraZ1YkJot/jBfEXjyg=' 'sha256-2HqEPNH/KXq7ncyWzWf2bMO2dm7ucWpS1hkx2NTcrKQ=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-wtlt1HaVEfZDdxeOaBetpiwIvtq9Vw3b4RhIghuqc3Q=' 'sha256-PAbDiQvZYov3mtk4ULzO7qjEU2dYYMIHpKvRVzFykvE=' 'sha256-Vt/GsrS0btbSfxBWitcBkywsHMe5bkkdl03kfO/IBVw=' 'sha256-aCW4UKfxff8zZmj+7Ly0nd64MnnbnBWsEqRAL9a2A6g=' 'sha256-Puw8NPJ6GIk58a0G6FbTuIkz2+0aIgPZ9/V1k8jhtS4=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' blob: https://ykfuwwjjxpyawyiohiiz.supabase.co wss://ykfuwwjjxpyawyiohiiz.supabase.co; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cfR6n1prfEbYMmvm3tHVdZ+e18MJ6pXWvQtb+7W95Fs=' 'sha256-1cfPPczF1Xusx1uYT1ZU/VbfKR6rb8F89xaUvT0csWY=' 'sha256-CRVhisjmOSSdAz4SqHzCNx3EvraZ1YkJot/jBfEXjyg=' 'sha256-STR602Mg7QeyXhoSTEGIW8yUL2ynbOr8tImZWSQxYMI=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-wtlt1HaVEfZDdxeOaBetpiwIvtq9Vw3b4RhIghuqc3Q=' 'sha256-+0SujuYWrc5JCHYCTFR3nHbT3GOFMFzLa7NdkUJQ0+8=' 'sha256-tiUA5UKnOE8YBCnuzsh8GfLAJOWOdABmkWYr/xcVFKQ=' 'sha256-aCW4UKfxff8zZmj+7Ly0nd64MnnbnBWsEqRAL9a2A6g=' 'sha256-Puw8NPJ6GIk58a0G6FbTuIkz2+0aIgPZ9/V1k8jhtS4=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' blob: https://ykfuwwjjxpyawyiohiiz.supabase.co wss://ykfuwwjjxpyawyiohiiz.supabase.co; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="same-origin">
 <script>/* v119: other websites cannot show this page inside a frame (stops click tricks); our own pages still can */try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){document.documentElement.style.display='none';try{top.location.replace(location.href)}catch(e){}}</script>
@@ -54,6 +54,11 @@ const S={clients:{
  if(due!==undefined)x.due=rel(due);if(rev)x.rev=rev;if(st==='done'&&i%3===0)x.link='https://drive.google.com/drive/folders/sample-'+i;S.tasks['t'+i]=x});
 [['c1','Last month reels','reel',4],['c2','Last month reels','reel',3],['c3','Last month videos','long',1],['c4','Last month reels','reel',2]].forEach(([c,ti,ty,n],i)=>{
  for(let k=0;k<n;k++)S.tasks['p'+i+'_'+k]={client:c,title:`${ti} ${k+1}`,type:ty,status:'done',date:d(5+k*3,1),price:S.clients[c].rates[ty],dur:'',note:'',created:100+i*10+k}});
+/* v141: one client with two projects, shown as folders on the board */
+[['Podcast','Podcast ep 05','long','edit',9,-1],['Podcast','Podcast ep 06','long','edit',9,2],['Podcast','Podcast ep 07','long','edit',9,5],['Podcast','Podcast ep 08','long','todo',9,8],
+ ['Doctor tips','Doctor tips reel 03','reel','todo',9,4],['Doctor tips','Doctor tips reel 04','reel','todo',9,6],['Doctor tips','Doctor tips reel 05','reel','edit',9,3]
+].forEach(([pj,ti,ty,st,day,due],i)=>{S.tasks['pj'+i]={client:'c1',proj:pj,title:ti,type:ty,status:st,date:d(day),due:rel(due),price:S.clients.c1.rates[ty],dur:'',note:'',created:200+i}});
+for(const k in S.tasks){const t=S.tasks[k];if(t.client==='c1'&&/^Doctor tips reel 0[12]$/.test(t.title))t.proj='Doctor tips';if(t.client==='c1'&&t.title==='Patient story podcast')t.proj='Podcast'}
 /* one job left unfinished last month: the app moves it to this month on load */
 S.tasks.cv1={client:'c2',title:'Menu photo carousel',type:'post',status:'edit',date:d(26,1),price:S.clients.c2.rates.post,dur:'',note:'',created:99};
 S.payments={a:{client:'c1',amount:2000,date:d(3),forMonth:fm(1),note:'GPay'},b:{client:'c2',amount:1800,date:d(2),forMonth:fm(1),note:'Cash'},
@@ -189,7 +194,7 @@ main{max-width:2200px;margin:auto;padding-block:16px 70px}
 .fig .big{font-size:clamp(26px,3.4vw,38px);margin-top:6px}
 .fig small{display:block;font-size:12px;color:var(--mut);margin-top:4px;line-height:1.35}
 .due{color:var(--due)}.ok{color:var(--ok)}
-.add{position:relative;display:grid;grid-template-columns:minmax(128px,.8fr) minmax(118px,1.3fr) minmax(124px,2fr) minmax(84px,.7fr) minmax(66px,.6fr) minmax(136px,.9fr) minmax(90px,1.2fr) auto;gap:8px;align-items:end;margin-top:22px;padding:20px 14px 12px;background:var(--zone);border:2px solid var(--co);border-radius:14px}
+.add{position:relative;display:grid;grid-template-columns:minmax(128px,.8fr) minmax(118px,1.2fr) minmax(96px,.9fr) minmax(124px,1.8fr) minmax(84px,.7fr) minmax(66px,.6fr) minmax(136px,.9fr) minmax(90px,1.2fr) auto;gap:8px;align-items:end;margin-top:22px;padding:20px 14px 12px;background:var(--zone);border:2px solid var(--co);border-radius:14px}
 .add::before{content:"Add new work";position:absolute;top:-12px;left:14px;background:var(--co);color:#fff;font-size:13px;font-weight:700;padding:3px 12px;border-radius:99px}
 .add .sv{padding:0 16px;white-space:nowrap}.add input,.add select{font-size:15px;padding:0 8px}.add input[type=date]{padding:0 6px}
 .add .svw{display:flex;flex-direction:column;gap:4px;align-items:stretch;min-width:0}
@@ -725,6 +730,20 @@ nav a svg{display:none}
 .mac{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.mac svg{width:13px;height:13px;flex:0 0 13px}
 .mhg{background:var(--card);margin:0 -6px;padding:12px 12px 6px;border-bottom:1px solid var(--line)}@media(min-width:1000px){.mhg{position:sticky;top:0;z-index:1}}
 .mfa{display:inline-flex;align-items:center;gap:6px;background:var(--co)!important;border-color:var(--co)!important;color:#fff!important}.mfa svg{width:15px;height:15px}.mfa b{font-size:16px;line-height:1}
+/* v141: project folders on the board */
+.add .pj input{min-width:0}
+@media(min-width:1100px){.add{grid-template-columns:minmax(120px,.8fr) minmax(110px,1.1fr) minmax(90px,.9fr) minmax(124px,1.8fr) minmax(80px,.7fr) minmax(62px,.55fr) minmax(130px,.9fr) minmax(70px,.8fr) max-content}.add .svw{min-width:max-content}}
+.ptag{display:inline-block;margin-left:6px;font-size:11.5px;font-weight:600;color:var(--sk,var(--mut));background:color-mix(in srgb,var(--sc,var(--co)) 14%,transparent);padding:0 7px;border-radius:99px;vertical-align:1px;white-space:nowrap}
+.fold{background:var(--card);border:1px solid color-mix(in srgb,var(--sc) 30%,var(--line));border-left:4px solid var(--c);border-radius:10px;margin-bottom:6px}
+.fold.late{border-color:color-mix(in srgb,var(--due) 55%,var(--line));border-left-color:var(--c)}
+.fh{display:flex;align-items:center;gap:6px}.fh .pick{padding-left:8px}
+.fbt{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px}.fbt:hover{background:var(--zone)}.fbt:focus-visible{outline:2px solid var(--sc);outline-offset:-2px}
+.fic{display:inline-flex;width:34px;height:34px;flex:0 0 34px;border-radius:9px;align-items:center;justify-content:center;background:color-mix(in srgb,var(--sc) 16%,transparent);color:var(--sc)}
+.fnm{flex:1;min-width:0;display:grid;gap:1px}.fnm b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fnm small{font-size:12.5px;color:var(--mut)}
+.flate{color:var(--due);font-weight:700}
+.fpr{font-weight:700;font-size:13.5px;text-align:right;white-space:nowrap;display:grid}.fpr small{font-weight:500;font-size:11px;color:var(--mut)}
+.fch{color:var(--mut);font-size:14px}
+.fbody{padding:2px 8px 4px 14px;border-top:1px dashed color-mix(in srgb,var(--sc) 30%,var(--line))}.fbody .card{margin:6px 0}
 /* v140: each board column has its own colour (To do amber, Editing blue, Done green) */
 .col[class*=st-]{background:color-mix(in srgb,var(--st) 85%,var(--card));border:1.5px solid color-mix(in srgb,var(--sc) 40%,transparent);border-top:6px solid var(--sc)}
 .col[class*=st-] h3{color:var(--sk)}.col[class*=st-] h3 small{color:color-mix(in srgb,var(--sk) 75%,transparent)}
@@ -860,6 +879,7 @@ nav a svg{display:none}
     <form class="add" id="addf">
       <label>Date<input id="aDate" type="date"></label>
       <label>Client<select id="aClient"></select></label>
+      <label class="pj">Project<input id="aProj" list="projDL" placeholder="Optional" autocomplete="off" maxlength="40"></label>
       <label class="t">Work title<input id="aTitle" placeholder="e.g. 21 Testimonial reel" autocomplete="off" required></label>
       <label>Type<select id="aType"></select></label>
       <label>Price ₹<input id="aPrice" type="number" inputmode="numeric" min="0" step="1"></label>
@@ -954,10 +974,11 @@ nav a svg{display:none}
   <section id="vStudio" hidden></section>
 </main>
 
-<dialog id="dlg"><form id="dform" method="dialog">
+<datalist id="projDL"></datalist><datalist id="projDLd"></datalist><dialog id="dlg"><form id="dform" method="dialog">
   <h3>Edit work</h3>
   <label class="full">Title<input id="dTitle" required autocomplete="off"></label>
   <label>Client<select id="dClient"></select></label>
+  <label>Project<input id="dProj" list="projDLd" placeholder="e.g. Podcast" autocomplete="off" maxlength="40"></label>
   <label>Type<select id="dType"></select></label>
   <label>Status<select id="dStatus"></select></label>
   <label>Date<input id="dDate" type="date"></label>
@@ -1377,9 +1398,10 @@ function drawFigs(){hdrDraw();
 }
 
 /* ---------- work board ---------- */
-const WF0=()=>({st:[],ty:[],pay:'',late:false,dm:'m',df:'',dto:''});
+const WF0=()=>({st:[],ty:[],pj:[],pay:'',late:false,dm:'m',df:'',dto:''});
+S.fopen=new Set((()=>{try{return JSON.parse(localStorage.getItem('ed-fopen')||'[]')}catch{return []}})());
 S.wf=(()=>{try{const v=Object.assign(WF0(),JSON.parse(localStorage.getItem('ed-wf')||'{}'));if(!Array.isArray(v.st)||!Array.isArray(v.ty))return WF0();return v}catch{return WF0()}})();S.wfOpen=false;
-const wfN=()=>{const W=S.wf;return (W.st.length?1:0)+(W.ty.length?1:0)+(W.pay?1:0)+(W.late?1:0)+(W.dm!=='m'?1:0)};
+const wfN=()=>{const W=S.wf;return (W.st.length?1:0)+(W.ty.length?1:0)+((W.pj||[]).length?1:0)+(W.pay?1:0)+(W.late?1:0)+(W.dm!=='m'?1:0)};
 const wfSave=()=>{try{localStorage.setItem('ed-wf',JSON.stringify(S.wf))}catch{}};
 /* paid = that client's bill for the work's month is fully paid */
 const monthPaid=(cid,m)=>{const c=S.clients.find(x=>x.id===cid);if(!c)return false;const v=cliMonth(c,m).value;return v>0&&sum(S.pays.filter(p=>p.client===cid&&p.forMonth===m),p=>p.amount)>=v};
@@ -1393,6 +1415,7 @@ function wItems(k){const W=S.wf,q=S.q.trim().toLowerCase();
     if(S.aiOnly&&!(t.ai&&typeof t.ai==='object'))return false;
     if(q&&!String(t.title).toLowerCase().includes(q))return false;
     if(W.ty.length&&!W.ty.includes(t.type||'reel'))return false;
+    if((W.pj||[]).length&&!W.pj.includes(t.proj||''))return false;
     if(W.late&&!(!isDone(t)&&t.due&&t.due<today))return false;
     if(W.pay&&!(isDone(t)&&monthPaid(t.client,d.slice(0,7))===(W.pay==='paid')))return false;
     if(W.dm==='c'&&((W.df&&d<W.df)||(W.dto&&d>W.dto)))return false;
@@ -1401,7 +1424,7 @@ function wItems(k){const W=S.wf,q=S.q.trim().toLowerCase();
 function drawWfp(){const W=S.wf,p=$('#wfp'),sm=$('#wfSum'),n=wfN();p.hidden=!S.wfOpen;
   const ch=(a,v,on,l)=>`<button type="button" class="chip" data-${a}="${esc(v)}" aria-pressed="${on}">${esc(l)}</button>`;
   if(S.wfOpen)p.innerHTML=`<div class="wfg"><b>Status</b><div>${ST.map(([k,l])=>ch('wst',k,W.st.includes(k),l)).join('')}</div></div>
-    <div class="wfg"><b>Type</b><div>${TYPES.map(([k,l])=>ch('wty',k,W.ty.includes(k),l)).join('')}</div></div>
+    <div class="wfg"><b>Type</b><div>${TYPES.map(([k,l])=>ch('wty',k,W.ty.includes(k),l)).join('')}</div></div>${(()=>{const ps=[...new Set(S.tasks.map(t=>t.proj).filter(Boolean))].sort();return ps.length?`<div class="wfg"><b>Project</b><div>${ps.map(v=>ch('wpj',v,(W.pj||[]).includes(v),v)).join('')}</div></div>`:''})()}
     <div class="wfg"><b>Payment</b><div>${[['any','Any'],['paid','Paid'],['unpaid','Not paid yet']].map(([k,l])=>ch('wpay',k,(W.pay||'any')===k,l)).join('')}</div><small>Shows done work only. Paid means the client paid that month's bill in full.</small></div>
     <div class="wfg"><b>Deadline</b><div>${ch('wlate','1',W.late,'Late only')}</div></div>
     <div class="wfg"><b>Date</b><div>${[['m','Shown month'],['all','All dates'],['c','Pick dates']].map(([k,l])=>ch('wdm',k,W.dm===k,l)).join('')}</div>${W.dm==='c'?`<div class="wfd pcus"><label>From<input type="date" data-wd="df" value="${esc(W.df)}" aria-label="From date"></label><label>To<input type="date" data-wd="dto" value="${esc(W.dto)}" aria-label="To date"></label></div>`:''}<small>${W.dm==='m'?`Done shows ${esc(mName(month))}. To do and Editing show everything.`:W.dm==='all'?'All work, any date, in every column.':'Work dated between these days, in every column.'}</small></div>
@@ -1565,13 +1588,17 @@ function drawBoard(){
   const W=S.wf,mk=month+'|'+S.cf+'|'+S.q.trim().toLowerCase()+'|'+JSON.stringify(W);if(S.moreKey!==mk){S.moreKey=mk;S.more={}}
   const shownCols=ST.filter(([k])=>!W.st.length||W.st.includes(k)).length;$('#board').dataset.n=shownCols;
   const dnd=!S.selOn&&matchMedia('(hover:hover) and (pointer:fine) and (min-width:861px)').matches;let flashHit=false;
+  const FIC='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',FIO='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V7a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v1"/><path d="M3 19l2.6-7.2A2 2 0 0 1 7.5 10.5H21l-2.8 7.4a2 2 0 0 1-1.9 1.1z"/></svg>';
   $('#board').innerHTML=ST.map(([k,l],i)=>{
     if(W.st.length&&!W.st.includes(k))return '';
     let items=wItems(k);
     if(k==='done')items=items.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
     else items.sort((a,b)=>String(a.due||'9999').localeCompare(String(b.due||'9999'))||String(a.date).localeCompare(String(b.date)));
-    const nxt=ST[i+1],lim=S.more[k]||5,shown=items.slice(0,lim);
-    const rows=shown.map(t=>{const c=cl(t.client),late=!isDone(t)&&t.due&&t.due<today;
+    const nxt=ST[i+1],lim=S.more[k]||5;
+    const gm=new Map(),ents=[];for(const t of items){const g=t.proj?t.client+'|'+t.proj.toLowerCase():'';if(g){if(!gm.has(g)){const e={g,list:[]};gm.set(g,e);ents.push(e)}gm.get(g).list.push(t)}else ents.push({t})}
+    for(const e of ents)if(e.list&&e.list.length===1){e.t=e.list[0];delete e.list}
+    const shown=ents.slice(0,lim);
+    const card=t=>{const c=cl(t.client),late=!isDone(t)&&t.due&&t.due<today;
       let dl='',dc='';if(!isDone(t)&&t.due){const n=Math.round((Date.parse(t.due)-Date.parse(today))/864e5);
         if(n<0){dl=n===-1?'1 day late':`${-n} days late`;dc='dlate'}else if(n===0){dl='Due today';dc='dtoday'}else if(n===1){dl='Due tomorrow';dc='dsoon'}else if(n<7){dl=`Due in ${n} days`;dc='dsoon'}else{dl='Due '+dShort(t.due);dc='dsoon'}}
       const fl=S.flash&&!S.flash.used&&S.flash.id===t.id&&stOf(t)===S.flash.to&&Date.now()-S.flash.at<4000;if(fl)flashHit=true;
@@ -1579,9 +1606,15 @@ function drawBoard(){
       const tip=[t.title,c.name,TL[t.type]||t.type,'Date '+dShort(t.date),t.carry?'Moved from '+mName(t.carry):'',t.due&&!isDone(t)?'Due '+dShort(t.due):'',+t.rev?'Changes '+(+t.rev):'',t.dur,t.note].filter(Boolean).join(' · ');
       return `<div class="card${late?' late':''}${isDone(t)?' isdone':''}${S.sel.has(t.id)?' sel':''}${fl?(S.flash.to==='done'?' justdone':' justin'):''}" data-card="${esc(t.id)}" style="--c:${col(c.color)}" title="${esc(tip)}"${dnd?' draggable="true"':''}>
       <label class="pick"><input type="checkbox" data-pick="${esc(t.id)}" aria-label="Select ${esc(t.title)}"${S.sel.has(t.id)?' checked':''}></label>
-      <span class="d${dc?' dl '+dc:''}">${dc?esc(dl):esc(dShort(t.date))}</span><span class="cn">${esc(c.name)}</span><span class="tt">${esc(t.title)}${t.carry&&!isDone(t)?`<span class="ctag" title="Not finished in ${esc(mName(t.carry))}, moved to this month">From ${esc(mSh(t.carry))}</span>`:''}${t.ai&&typeof t.ai==='object'?`<button type="button" class="bot" data-ai="${esc(t.id)}" title="${t.ai.by==='claude'?'Added by Claude':'Changed by Claude'}" aria-label="${t.ai.by==='claude'?'Added by Claude':'Changed by Claude'}">${CLM}</button>`:''}</span><b class="pr">${esc(price)}</b>
-      <span class="acts">${nxt?`<button class="nx" data-nx="${esc(t.id)}" data-to="${nxt[0]}" aria-label="Move to ${esc(nxt[1])}">${nxt[0]==='done'?'<span class="nxl"><span class="nlg">Mark done</span><span class="nsh">Done</span> </span>✓':'<span class="nxl"><span class="nlg">Start editing</span><span class="nsh">Start</span> </span>→'}</button>`:`<button class="nx" data-nx="${esc(t.id)}" data-to="todo" aria-label="Reopen"><span class="nxl">Reopen</span><span class="nxi" aria-hidden="true">↺</span></button>`}<button data-ed="${esc(t.id)}" aria-label="Edit"><span class="nxl">Edit</span><span class="nxi" aria-hidden="true">✎</span></button></span></div>`}).join('');
-    const more=items.length>lim?`<button type="button" class="more" data-more="${k}">Show more (${items.length-lim} left)</button>`:'';
+      <span class="d${dc?' dl '+dc:''}">${dc?esc(dl):esc(dShort(t.date))}</span><span class="cn">${esc(c.name)}</span><span class="tt">${esc(t.title)}${t.proj&&!t._inf?`<span class="ptag">${esc(t.proj)}</span>`:''}${t.carry&&!isDone(t)?`<span class="ctag" title="Not finished in ${esc(mName(t.carry))}, moved to this month">From ${esc(mSh(t.carry))}</span>`:''}${t.ai&&typeof t.ai==='object'?`<button type="button" class="bot" data-ai="${esc(t.id)}" title="${t.ai.by==='claude'?'Added by Claude':'Changed by Claude'}" aria-label="${t.ai.by==='claude'?'Added by Claude':'Changed by Claude'}">${CLM}</button>`:''}</span><b class="pr">${esc(price)}</b>
+      <span class="acts">${nxt?`<button class="nx" data-nx="${esc(t.id)}" data-to="${nxt[0]}" aria-label="Move to ${esc(nxt[1])}">${nxt[0]==='done'?'<span class="nxl"><span class="nlg">Mark done</span><span class="nsh">Done</span> </span>✓':'<span class="nxl"><span class="nlg">Start editing</span><span class="nsh">Start</span> </span>→'}</button>`:`<button class="nx" data-nx="${esc(t.id)}" data-to="todo" aria-label="Reopen"><span class="nxl">Reopen</span><span class="nxi" aria-hidden="true">↺</span></button>`}<button data-ed="${esc(t.id)}" aria-label="Edit"><span class="nxl">Edit</span><span class="nxi" aria-hidden="true">✎</span></button></span></div>`};
+    const q=S.q.trim();
+    const rows=shown.map(e=>{if(!e.list)return card(e.t);const L=e.list,c=cl(L[0].client),fk=k+'|'+e.g,open=!!q||S.fopen.has(fk),lateN=L.filter(t=>!isDone(t)&&t.due&&t.due<today).length;
+      const dues=L.filter(t=>!isDone(t)&&t.due).map(t=>t.due).sort(),nd=dues[0],tot=sum(L.filter(t=>!inPkgT(t)),t=>+t.price||0),pk=L.some(inPkgT);
+      const sub=[esc(c.name),`${L.length} jobs`,lateN?`<span class="flate">${lateN} late</span>`:nd?'due '+esc(dShort(nd)):''].filter(Boolean).join(' · ');
+      const allSel=L.every(t=>S.sel.has(t.id));
+      return `<div class="fold${open?' open':''}${lateN?' late':''}" style="--c:${col(c.color)}"><div class="fh">${S.selOn?`<label class="pick"><input type="checkbox" data-fpick="${esc(L.map(t=>t.id).join(','))}" aria-label="Select all in ${esc(L[0].proj)}"${allSel?' checked':''}></label>`:''}<button type="button" class="fbt" data-fold="${esc(fk)}" aria-expanded="${open}"><span class="fic">${open?FIO:FIC}</span><span class="fnm"><b>${esc(L[0].proj)}</b><small>${sub}</small></span><span class="fpr">${esc(rs(tot))}${pk?'<small>+ package</small>':''}</span><span class="fch" aria-hidden="true">${open?'▴':'▾'}</span></button></div>${open?`<div class="fbody">${L.map(t=>{t._inf=1;const h=card(t);delete t._inf;return h}).join('')}</div>`:''}</div>`}).join('');
+    const more=ents.length>lim?`<button type="button" class="more" data-more="${k}">Show more (${ents.length-lim} left)</button>`:'';
     const head=k==='done'?(W.dm==='m'?`${items.length} in ${esc(mName(month).split(' ')[0])}`:`${items.length} done`):`${items.length} · ${esc(rs(sum(items,t=>inPkgT(t)?0:t.price)))}${items.some(inPkgT)?' + package':''}`;
     const empty=S.aiOnly?'No Claude jobs here.':wfN()?'Nothing matches the filters.':k==='todo'?'Nothing waiting. Add work above.':k==='edit'?'Nothing in editing. Tap Start editing on a To do item.':`Nothing delivered yet${W.dm==='m'?' in '+esc(mName(month).split(' ')[0]):''}.`;
     return `<div class="col st-${k}" data-col="${k}"><h3><span class="sic">${STI[k]}</span><span class="stt">${esc(l)}${k==='edit'&&items.length?'<i class="ldot" aria-hidden="true"></i>':''}</span><small>${head}</small></h3>${rows||`<div class="empty">${empty}</div>`}${more}</div>`;
@@ -2284,12 +2317,18 @@ $('#aPrice').oninput=()=>{touched=true};
 $('#addf').onsubmit=async e=>{
   e.preventDefault();if(!db)return toast('Sign in to Claude to save');
   const t={client:$('#aClient').value,title:$('#aTitle').value.trim(),type:$('#aType').value,price:+$('#aPrice').value||0,date:$('#aDate').value||today,due:$('#aDue').value||'',rev:0,status:'todo',dur:'',note:$('#aNote').value.trim(),created:Date.now()};
-  const lk=fixLink($('#aLink').value);if(lk)t.link=lk;
+  const lk=fixLink($('#aLink').value);if(lk)t.link=lk;const pj=pjName($('#aProj').value);if(pj)t.proj=pj;
   if(!t.client||!t.title||t.client==='__newc'||t.type==='__new')return;
-  $('#aTitle').value='';$('#aNote').value='';$('#aDue').value='';$('#aLink').value='';touched=false;autoPrice();$('#aTitle').focus();
+  $('#aTitle').value='';$('#aNote').value='';fillProj();$('#aDue').value='';$('#aLink').value='';touched=false;autoPrice();$('#aTitle').focus();
   try{await db.collection('tasks').add(t);toast('Added: '+t.title)}catch(err){fail(err)}
 };
 
+const pjName=v=>String(v||'').trim().replace(/\s+/g,' ').slice(0,40);
+function fillProj(w,cid){cid=cid||(w==='d'?$('#dClient').value:$('#aClient').value);const seen=new Map();
+  for(const t of S.tasks.slice().sort((a,b)=>(b.created||0)-(a.created||0)))if(t.client===cid&&t.proj&&!seen.has(t.proj.toLowerCase()))seen.set(t.proj.toLowerCase(),t.proj);
+  const dl=$(w==='d'?'#projDLd':'#projDL');if(dl)dl.innerHTML=[...seen.values()].map(v=>`<option value="${esc(v)}"></option>`).join('')}
+document.addEventListener('change',e=>{if(e.target.id==='aClient')fillProj();if(e.target.id==='dClient')fillProj('d')});
+document.addEventListener('focusin',e=>{if(e.target.id==='aProj')fillProj();if(e.target.id==='dProj')fillProj('d')});
 const fixLink=v=>{v=String(v||'').trim();if(!v)return '';if(!/^[a-z][a-z0-9+.-]*:/i.test(v))v='https://'+v;return /^https?:\/\//i.test(v)?v.slice(0,500):''};
 const nextTitle=t=>{const m=String(t).match(/^(.*?)(\d+)(\D*)$/);if(!m)return t;const n=String(+m[2]+1).padStart(m[2].length,'0');return m[1]+n+m[3]};
 function aMoreSet(on){$('#aExtra').hidden=!on;$('#aMore').setAttribute('aria-expanded',String(on));$('#aMore').textContent=on?'− Delivery link':'+ Delivery link'}
@@ -2298,7 +2337,9 @@ $('#aMore').onclick=()=>{const on=$('#aExtra').hidden;aMoreSet(on);try{localStor
 $('#addOpen').onclick=()=>{const open=$('#vWork').classList.toggle('shut')===false;$('#addOpen').setAttribute('aria-expanded',String(open));$('#addOpen').textContent=open?'Close':'+ Add work';if(open)$('#aTitle').focus()};
 function selSync(){$('#selBar').hidden=!S.selOn;$('#selN').textContent=`${S.sel.size} selected`;$('#selMove').disabled=$('#selDel').disabled=!S.sel.size}
 $('#selTo').innerHTML=opts(ST,'done');
-$('#vWork').addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.pick;if(!id)return;if(e.target.checked)S.sel.add(id);else S.sel.delete(id);e.target.closest('.card').classList.toggle('sel',e.target.checked);selSync()});
+$('#vWork').addEventListener('change',e=>{const f=e.target.dataset&&e.target.dataset.fpick;if(!f)return;for(const id of f.split(','))if(e.target.checked)S.sel.add(id);else S.sel.delete(id);drawBoard();selSync()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fold]');if(!b)return;const k=b.dataset.fold;if(S.fopen.has(k))S.fopen.delete(k);else S.fopen.add(k);try{localStorage.setItem('ed-fopen',JSON.stringify([...S.fopen].slice(-200)))}catch{}drawBoard()});
+document.addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.pick;if(!id)return;if(e.target.checked)S.sel.add(id);else S.sel.delete(id);e.target.closest('.card').classList.toggle('sel',e.target.checked);selSync()});
 $('#selCancel').onclick=()=>{S.selOn=false;S.sel.clear();drawWork();selSync()};
 $('#selMove').onclick=async()=>{if(!db||!S.sel.size)return;const to=$('#selTo').value,ids=[...S.sel],prev=ids.map(id=>[id,(S.tasks.find(x=>x.id===id)||{}).status||'todo']);
   S.selOn=false;S.sel.clear();selSync();
@@ -2329,7 +2370,7 @@ $('#vWork').addEventListener('click',async e=>{
   if(b.id==='selBtn'){S.selOn=!S.selOn;S.sel.clear();drawWork();selSync();return}
   if(b.dataset.lk){const t=S.tasks.find(x=>x.id===b.dataset.lk);if(t&&t.link){try{await navigator.clipboard.writeText(t.link);toast('Link copied. Paste it in WhatsApp.')}catch{prompt('Copy this link:',t.link)}}return}
   if(b.dataset.sa&&db){const t=S.tasks.find(x=>x.id===b.dataset.sa);if(!t)return;
-    const x={client:t.client,title:nextTitle(t.title),type:t.type,price:t.price,date:today,due:'',rev:0,status:'todo',dur:'',note:'',created:Date.now()};
+    const x={client:t.client,title:nextTitle(t.title),type:t.type,price:t.price,date:today,due:'',rev:0,status:'todo',dur:'',note:'',created:Date.now()};if(t.proj)x.proj=t.proj;
     try{const r=await db.collection('tasks').add(x);toast('Added: '+x.title,()=>r.delete().catch(fail))}catch(err){fail(err)}return}
   if('chmore' in b.dataset){S.chMore=!S.chMore;drawWork();return}
   if(b.dataset.ai){const t=S.tasks.find(x=>x.id===b.dataset.ai),a=(t&&t.ai)||{};const ls=a.last&&a.last!=='Added'?a.last:'';toast((a.by==='claude'&&!ls?'Added by Claude':'Claude: '+(ls||'changed this job'))+(a.at?' · '+agoTxt(a.at):''));return}
@@ -2351,6 +2392,7 @@ $('#vWork').addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.valu
 $('#vWork').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const W=S.wf,tog=(a,k)=>a.includes(k)?a.filter(x=>x!==k):[...a,k];let key=null;
   if(b.id==='wfBtn'){S.wfOpen=!S.wfOpen;key='#wfBtn'}
   else if(b.dataset.wst){W.st=tog(W.st,b.dataset.wst);if(W.st.length===ST.length)W.st=[];key=`[data-wst="${b.dataset.wst}"]`}
+  else if(b.dataset.wpj){W.pj=tog(W.pj||[],b.dataset.wpj);key=`[data-wpj="${CSS.escape(b.dataset.wpj)}"]`}
   else if(b.dataset.wty){W.ty=tog(W.ty,b.dataset.wty);if(W.ty.length===TYPES.length)W.ty=[];key=`[data-wty="${b.dataset.wty}"]`}
   else if(b.dataset.wpay){W.pay=b.dataset.wpay==='any'?'':b.dataset.wpay;key=`[data-wpay="${b.dataset.wpay}"]`}
   else if(b.dataset.wlate){W.late=!W.late;key='[data-wlate]'}
@@ -2362,8 +2404,8 @@ $('#vWork').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('#vWork').addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.wd;if(!k)return;S.wf[k]=e.target.value;wfSave();drawBoard();const d=$('[data-wdone]');if(d){const n=wItems().length;d.textContent=`Show ${n} item${n===1?'':'s'}`}});
 $('#csvW').onclick=()=>{const W=S.wf,items=wItems().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
   if(!items.length)return toast('Nothing to download. Change the filters first.');
-  const rows=items.map(t=>{const c=cl(t.client),pk=inPkgT(t);return [dLbl(t.date),c.name,t.title,TL[t.type]||t.type||'',SL[stOf(t)],pk?'':(+t.price||0),pk?'Yes':'',dLbl(t.due),isDone(t)?(monthPaid(t.client,String(t.date||'').slice(0,7))?'Paid':'Not paid yet'):'',t.note||'']});
-  const out=[['Date','Client','Work','Type','Status','Price (Rs)','In package','Deadline','Payment','Note'],...rows,[],['','','Total (not counting package work)','','',sum(rows,r=>r[5])]];
+  const rows=items.map(t=>{const c=cl(t.client),pk=inPkgT(t);return [dLbl(t.date),c.name,t.title,TL[t.type]||t.type||'',SL[stOf(t)],pk?'':(+t.price||0),pk?'Yes':'',dLbl(t.due),isDone(t)?(monthPaid(t.client,String(t.date||'').slice(0,7))?'Paid':'Not paid yet'):'',t.note||'',t.proj||'']});
+  const out=[['Date','Client','Work','Type','Status','Price (Rs)','In package','Deadline','Payment','Note','Project'],...rows,[],['','','Total (not counting package work)','','',sum(rows,r=>r[5])]];
   const cell=v=>{if(typeof v==='number')return String(v);let x=String(v??'');if(/^[=+\-@\t\r]/.test(x))x="'"+x;return /[",\n\r]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x};
   const name=`editordesk-work-${W.dm==='c'?(W.df||'start')+'-to-'+(W.dto||'today'):W.dm==='all'?'all':month}.csv`;
   const blob=new Blob(['\ufeff'+out.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
@@ -2385,18 +2427,18 @@ $('#mjNow').onclick=()=>{month=today.slice(0,7);$('#mjdlg').close();drawAll()};
 
 function openEdit(id){
   const t=S.tasks.find(x=>x.id===id);if(!t)return;editId=id;
-  $('#dTitle').value=t.title||'';$('#dClient').value=t.client;{const d=$('#dType'),v=t.type||'reel';if(![...d.options].some(o=>o.value===v))d.insertAdjacentHTML('beforeend',`<option value="${esc(v)}">${esc(TL[v]||v)}</option>`);d.value=v}$('#dStatus').value=stOf(t);$('#dCopy').hidden=!t.link;
+  $('#dTitle').value=t.title||'';$('#dClient').value=t.client;$('#dProj').value=t.proj||'';fillProj('d',t.client);{const d=$('#dType'),v=t.type||'reel';if(![...d.options].some(o=>o.value===v))d.insertAdjacentHTML('beforeend',`<option value="${esc(v)}">${esc(TL[v]||v)}</option>`);d.value=v}$('#dStatus').value=stOf(t);$('#dCopy').hidden=!t.link;
   $('#dDate').value=t.date||'';$('#dPrice').value=t.price??'';$('#dDur').value=t.dur||'';$('#dNote').value=t.note||'';$('#dLink').value=t.link||'';$('#dDue').value=t.due||'';$('#dRev').value=+t.rev||0;
   $('#dlg').showModal();
 }
 $('#dCancel').onclick=()=>$('#dlg').close();
 $('#dSame').onclick=async()=>{const t=S.tasks.find(x=>x.id===editId);$('#dlg').close();if(!t||!db)return;
-  const x={client:t.client,title:nextTitle(t.title),type:t.type,price:t.price,date:today,due:'',rev:0,status:'todo',dur:'',note:'',created:Date.now()};
+  const x={client:t.client,title:nextTitle(t.title),type:t.type,price:t.price,date:today,due:'',rev:0,status:'todo',dur:'',note:'',created:Date.now()};if(t.proj)x.proj=t.proj;
   try{const r=await db.collection('tasks').add(x);toast('Added: '+x.title,()=>r.delete().catch(fail))}catch(err){fail(err)}};
 $('#dCopy').onclick=async()=>{const t=S.tasks.find(x=>x.id===editId);if(!t||!t.link)return;try{await navigator.clipboard.writeText(t.link);toast('Link copied. Paste it in WhatsApp.')}catch{prompt('Copy this link:',t.link)}};
 $('#dform').onsubmit=async e=>{
   e.preventDefault();if(!db||!editId)return;
-  const patch={title:$('#dTitle').value.trim(),client:$('#dClient').value,type:$('#dType').value,status:$('#dStatus').value,date:$('#dDate').value,price:+$('#dPrice').value||0,dur:$('#dDur').value.trim(),note:$('#dNote').value.trim(),due:$('#dDue').value||'',rev:Math.max(0,Math.round(+$('#dRev').value||0)),link:fixLink($('#dLink').value)};
+  const patch={title:$('#dTitle').value.trim(),client:$('#dClient').value,type:$('#dType').value,status:$('#dStatus').value,date:$('#dDate').value,price:+$('#dPrice').value||0,dur:$('#dDur').value.trim(),note:$('#dNote').value.trim(),due:$('#dDue').value||'',rev:Math.max(0,Math.round(+$('#dRev').value||0)),link:fixLink($('#dLink').value),proj:pjName($('#dProj').value)};
   $('#dlg').close();
   try{await db.doc('tasks/'+editId).update(patch);toast('Saved')}catch(err){fail(err)}
 };
@@ -2906,7 +2948,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=140;window.ED_APP_V=APP_V;
+const APP_V=143;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

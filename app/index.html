@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cfR6n1prfEbYMmvm3tHVdZ+e18MJ6pXWvQtb+7W95Fs=' 'sha256-1cfPPczF1Xusx1uYT1ZU/VbfKR6rb8F89xaUvT0csWY=' 'sha256-CRVhisjmOSSdAz4SqHzCNx3EvraZ1YkJot/jBfEXjyg=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-wtlt1HaVEfZDdxeOaBetpiwIvtq9Vw3b4RhIghuqc3Q=' 'sha256-+0SujuYWrc5JCHYCTFR3nHbT3GOFMFzLa7NdkUJQ0+8=' 'sha256-wIUTcn5IKjAJ3dKjr7Pg5qSvF8PYYVNomKygc+8owNI=' 'sha256-aCW4UKfxff8zZmj+7Ly0nd64MnnbnBWsEqRAL9a2A6g=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' blob: https://ykfuwwjjxpyawyiohiiz.supabase.co wss://ykfuwwjjxpyawyiohiiz.supabase.co; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cfR6n1prfEbYMmvm3tHVdZ+e18MJ6pXWvQtb+7W95Fs=' 'sha256-1cfPPczF1Xusx1uYT1ZU/VbfKR6rb8F89xaUvT0csWY=' 'sha256-CRVhisjmOSSdAz4SqHzCNx3EvraZ1YkJot/jBfEXjyg=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-wtlt1HaVEfZDdxeOaBetpiwIvtq9Vw3b4RhIghuqc3Q=' 'sha256-IQi9wgbTbkkQs91EOqf37EyBUIYrkb2ju2QwUYGBExE=' 'sha256-S8qGUX1hkLG/EMv8xwR+QoVseom5/JiZfVu030Di45I=' 'sha256-aCW4UKfxff8zZmj+7Ly0nd64MnnbnBWsEqRAL9a2A6g=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' blob: https://ykfuwwjjxpyawyiohiiz.supabase.co wss://ykfuwwjjxpyawyiohiiz.supabase.co; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="same-origin">
 <script>/* v119: other websites cannot show this page inside a frame (stops click tricks); our own pages still can */try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){document.documentElement.style.display='none';try{top.location.replace(location.href)}catch(e){}}</script>
@@ -1471,7 +1471,7 @@ $('#vPost').addEventListener('change',async e=>{if(e.target.id!=='psFile'||!e.ta
     await psSave(all,n?`Imported ${n} post${n>1?'s':''}`:'Nothing new to import',n?()=>psSave(before,'Undone'):null)}catch{toast('That file is not a posting plan file.')}
   e.target.value=''});
 /* v73 Today bar: what needs you now */
-function drawToday(){const el=$('#today');if(!S.tasks.length&&!S.asks.length){el.hidden=true;return}
+function drawToday(){const el=$('#today');/* v144: Today bar removed; only shows when Claude has jobs waiting for OK */if(!S.asks.length){el.hidden=true;el.innerHTML='';return}el.innerHTML=`<button type="button" class="tg tai tak" data-tak>${CLM}<span class="tlg">Claude: ${S.asks.length} waiting for your OK</span><span class="tsh">Claude · ${S.asks.length} waiting</span></button>`;el.hidden=false;return;
   const late=S.tasks.filter(t=>!isDone(t)&&t.due&&t.due<today).length,dt=S.tasks.filter(t=>!isDone(t)&&t.due===today).length,ow=owedAll(),mw=workIn({from:month,to:month,label:mName(month),one:true,all:false});
   el.innerHTML=`<b class="tdl">Today</b>`+(S.asks.length?`<button type="button" class="tg tai tak" data-tak>${CLM}<span class="tlg">Claude: ${S.asks.length} waiting for your OK</span><span class="tsh">Claude · ${S.asks.length} waiting</span></button>`:'')+(late?`<button type="button" class="tg tlate" data-tlate>${late} late</button>`:'<span class="tg tok">Nothing late ✓</span>')+(dt?`<button type="button" class="tg tdue" data-tdue>${dt} due today</button>`:'')+(ow>0?`<a class="tg tpay" href="#payments">${esc(rs(ow))} to collect</a>`:'<span class="tg tok">All paid ✓</span>')+((()=>{const n=S.tasks.filter(t=>t.ai&&t.ai.at&&new Date(t.ai.at).toLocaleDateString('en-CA')===today).length;return n||S.aiOnly?`<button type="button" class="tg tai${S.aiOnly?' on':''}" data-tai aria-pressed="${!!S.aiOnly}">${CLM}${S.aiOnly?'<span>Claude jobs only · Show all</span>':`<span class="tlg">Claude updated ${n} job${n===1?'':'s'} today</span><span class="tsh">Claude · ${n}</span>`}</button>`:''})())+`<span class="tmw">${esc(mName(month).split(' ')[0])}: <b>${esc(rs(mw))}</b> work done</span>`;
   el.hidden=false}
@@ -2842,7 +2842,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=143;window.ED_APP_V=APP_V;
+const APP_V=144;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

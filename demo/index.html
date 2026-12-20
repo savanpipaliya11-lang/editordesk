@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cfR6n1prfEbYMmvm3tHVdZ+e18MJ6pXWvQtb+7W95Fs=' 'sha256-1cfPPczF1Xusx1uYT1ZU/VbfKR6rb8F89xaUvT0csWY=' 'sha256-CRVhisjmOSSdAz4SqHzCNx3EvraZ1YkJot/jBfEXjyg=' 'sha256-STR602Mg7QeyXhoSTEGIW8yUL2ynbOr8tImZWSQxYMI=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-wtlt1HaVEfZDdxeOaBetpiwIvtq9Vw3b4RhIghuqc3Q=' 'sha256-IQi9wgbTbkkQs91EOqf37EyBUIYrkb2ju2QwUYGBExE=' 'sha256-n3E40FXvGP2u9JC4BNNLm+A1GyAyuLeNJ6ry/YgdNCM=' 'sha256-aCW4UKfxff8zZmj+7Ly0nd64MnnbnBWsEqRAL9a2A6g=' 'sha256-Puw8NPJ6GIk58a0G6FbTuIkz2+0aIgPZ9/V1k8jhtS4=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' blob: https://ykfuwwjjxpyawyiohiiz.supabase.co wss://ykfuwwjjxpyawyiohiiz.supabase.co; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cfR6n1prfEbYMmvm3tHVdZ+e18MJ6pXWvQtb+7W95Fs=' 'sha256-1cfPPczF1Xusx1uYT1ZU/VbfKR6rb8F89xaUvT0csWY=' 'sha256-CRVhisjmOSSdAz4SqHzCNx3EvraZ1YkJot/jBfEXjyg=' 'sha256-STR602Mg7QeyXhoSTEGIW8yUL2ynbOr8tImZWSQxYMI=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-wtlt1HaVEfZDdxeOaBetpiwIvtq9Vw3b4RhIghuqc3Q=' 'sha256-gszajuHnUugOPasiZyH0LDpRsQh9qnAzsNlYGfY1k8E=' 'sha256-90FEPBhz1BfN45zV2aVK3Xcf5PWAYaDyZK/M1Li0CyA=' 'sha256-aCW4UKfxff8zZmj+7Ly0nd64MnnbnBWsEqRAL9a2A6g=' 'sha256-Puw8NPJ6GIk58a0G6FbTuIkz2+0aIgPZ9/V1k8jhtS4=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' blob: https://ykfuwwjjxpyawyiohiiz.supabase.co wss://ykfuwwjjxpyawyiohiiz.supabase.co; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="same-origin">
 <script>/* v119: other websites cannot show this page inside a frame (stops click tricks); our own pages still can */try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){document.documentElement.style.display='none';try{top.location.replace(location.href)}catch(e){}}</script>
@@ -169,6 +169,15 @@ textarea{padding:10px;min-height:220px;font:14px/1.5 Inter,sans-serif}
 label{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:500}
 main{max-width:2200px;margin:auto;padding-block:16px 70px}
 #note{margin:0 0 12px;color:var(--mut);font-size:14px}
+/* v146: sharp start screen with the HD icon and logo */
+#boot{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--bg,#fff);transition:opacity .25s}
+#boot svg{width:104px;height:104px;display:block;filter:drop-shadow(0 10px 24px #1240e033)}
+#boot b{font:700 30px/1 "Space Grotesk",sans-serif;color:var(--ink,#0b0b0f);letter-spacing:-.3px}
+#boot span{font-size:14px;color:var(--mut,#5a6275)}
+#boot span::after{content:"";display:inline-block;width:12px;height:12px;margin-left:8px;vertical-align:-2px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:bootSp .8s linear infinite}
+@keyframes bootSp{to{transform:rotate(360deg)}}
+#boot.out{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#boot span::after{animation:none}}
 .sync{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:0 0 12px;padding:10px 14px;border-radius:10px;background:light-dark(#eef2ff,#16204a);color:light-dark(#1e2a5a,#dfe6ff);font-size:14px;border:1px solid light-dark(#c7d2fe,#2c3a78)}
 .sync.warn{background:light-dark(#fff7e6,#3a2a07);color:light-dark(#5c3b00,#ffd58a);border-color:light-dark(#f5c26b,#7a5a14)}
 .sync button{flex:none;min-height:36px}
@@ -591,8 +600,8 @@ nav a svg{display:none}
 .acard2 input{background:#fff;color:#0b0b0f;border-color:#c9d1ea}
 .acard2 button.pri{min-height:50px;font-size:17px;margin-top:4px}
 .alogo{display:flex;align-items:center;gap:10px;font:700 22px "Space Grotesk",sans-serif;color:#1240e0}
-.alogo i{width:30px;height:30px;border-radius:8px;background:#1240e0;display:grid;place-items:center}
-.alogo i b{width:16px;height:4px;background:#ff9a5c;border-radius:2px;box-shadow:0 -6px 0 #fff,0 6px 0 #fff}
+.alogo svg{width:34px;height:34px;flex:0 0 34px;display:block}
+
 #authMsg{min-height:1.4em;margin:12px 0 0;font-size:15px}
 .alinks{display:grid;gap:8px;margin:10px 0 0}
 .gor{display:flex;align-items:center;gap:10px;color:#555c6e;font-size:13px;margin:12px 0}.gor::before,.gor::after{content:"";flex:1;height:1px;background:#d4dbf2}
@@ -856,6 +865,7 @@ nav a svg{display:none}
 </head>
 <body>
 <div id="demoBanner" style="background:#ff9a5c;color:#1a1206;padding:8px 12px;font-weight:600;font-size:14px;text-align:center"><style>.dsh{display:none}@media(max-width:560px){.dlg{display:none}.dsh{display:inline}}</style><span class="dlg">Demo with sample clients. Try anything: changes are not saved and reset when you reload. </span><span class="dsh">Demo: changes reset on reload. </span><a href="../app/#signup" style="color:#1a1206;text-decoration:underline;display:inline-block;padding:6px 0;margin:-6px 0">Create your free account</a></div>
+<div id="boot" role="status" aria-label="Editor Desk is starting"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1240E0"/><path d="M174 92H338Q362 92 362 116V384L335.5 412L309 384L282.5 412L256 384L229.5 412L203 384L176.5 412L150 384V116Q150 92 174 92Z" fill="#FFFFFF"/><path d="M230 140L310 186L230 232Z" fill="#FF9A5C" stroke="#FF9A5C" stroke-width="18" stroke-linejoin="round"/><rect x="190" y="272" width="132" height="22" rx="11" fill="#1240E0"/><rect x="190" y="316" width="88" height="22" rx="11" fill="#1240E0"/></svg><b>Editor Desk</b><span>Loading your data…</span></div>
 <header class="pad"><div class="hrow">
   <h1>Editor Desk</h1>
   <div class="mon"><button id="mPrev" aria-label="Previous month">‹</button><button type="button" id="mLbl" class="mlbl" aria-haspopup="dialog" title="Pick any month"></button><button id="mNext" aria-label="Next month">›</button></div>
@@ -1096,7 +1106,7 @@ nav a svg{display:none}
 
 <div id="auth" hidden>
   <div class="acard2">
-    <div class="alogo"><i><b></b></i>Editor Desk</div>
+    <div class="alogo"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1240E0"/><path d="M174 92H338Q362 92 362 116V384L335.5 412L309 384L282.5 412L256 384L229.5 412L203 384L176.5 412L150 384V116Q150 92 174 92Z" fill="#FFFFFF"/><path d="M230 140L310 186L230 232Z" fill="#FF9A5C" stroke="#FF9A5C" stroke-width="18" stroke-linejoin="round"/><rect x="190" y="272" width="132" height="22" rx="11" fill="#1240E0"/><rect x="190" y="316" width="88" height="22" rx="11" fill="#1240E0"/></svg>Editor Desk</div>
     <h2 id="authTitle">Log in</h2>
     <div id="gWrap" data-v="login signup" hidden><button type="button" id="gBtn" class="gbtn"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button><div class="gor"><span>or use your email</span></div></div>
     <form id="authForm">
@@ -2861,11 +2871,14 @@ $('#wNext').onclick=async()=>{
 /* ---------- data ---------- */
 route();drawAll();
 const note=$('#note');
-const loadT=setTimeout(()=>{note.textContent='Your data cannot be reached yet. Check your internet; it will load by itself.'},10000);
+function bootOff(){const b=$('#boot');if(!b||b.classList.contains('out'))return;b.classList.add('out');setTimeout(()=>b.remove(),300)}
+{const a=$('#auth');if(a)new MutationObserver(()=>{if(!a.hidden)bootOff()}).observe(a,{attributes:true,attributeFilter:['hidden']});if(a&&!a.hidden)bootOff()}
+setTimeout(bootOff,8000);
+const loadT=setTimeout(()=>{bootOff();note.textContent='Your data cannot be reached yet. Check your internet; it will load by itself.'},10000);
 const got={clients:0,tasks:0,payments:0};
 function listen(name,key){
   db.collection(name).onSnapshot(s=>{
-    S[key]=s.docs.map(d=>({id:d.id,...d.data()}));
+    S[key]=s.docs.map(d=>({id:d.id,...d.data()}));if(key==='tasks')setTimeout(bootOff,60);
     if(key==='tasks'){const all=S.tasks;S.asks=all.filter(t=>t.ai&&t.ai.ask===true);S.tasks=all.filter(t=>!(t.ai&&t.ai.ask))}
     if(!s.metadata.fromCache){got[name]=1;if(got.clients&&got.tasks&&got.payments){clearTimeout(loadT);note.textContent=S.clients.length?'':'Welcome! Start on the Clients screen: add your first client and their rates.'}}
     if(key==='clients'){fillSelects();autoPrice()}
@@ -2873,12 +2886,12 @@ function listen(name,key){
     if(key==='tasks'&&!s.metadata.fromCache&&!carryDone){carryDone=true;setTimeout(runCarry,1500)}
     if(!$('#dlg').open||key!=='tasks')drawAll();else{drawFigs();drawPay()}
     if(key==='tasks')askCheck();
-  },e=>{clearTimeout(loadT);note.textContent='Data stopped loading ('+(e&&e.code||'error')+'). Reload the page to try again.'});
+  },e=>{clearTimeout(loadT);bootOff();note.textContent='Data stopped loading ('+(e&&e.code||'error')+'). Reload the page to try again.'});
 }
 (async()=>{
   db=await window.edReady;clearTimeout(loadT);note.textContent='Loading your data…';
   if(window.edPlan)edPlan.then(p=>{plan=p||{};planAt=Date.now();drawPlan()});
-  if(!db){clearTimeout(loadT);note.textContent='Saving needs Claude sign-in. Open this page from your Claude account.';return}
+  if(!db){clearTimeout(loadT);bootOff();note.textContent='Saving needs Claude sign-in. Open this page from your Claude account.';return}
   listen('clients','clients');listen('tasks','tasks');listen('payments','pays');listen('money','money');psCheck();
   let setFirst=true;
   db.collection('settings').onSnapshot(s=>{S.set=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));drawSet();fillMonCats();fillHows();drawMoney();tySync();{const a=$('#agAsk');if(a)a.checked=!(S.set.agent&&S.set.agent.ask===false)}{const c=$('#carryOn');if(c)c.checked=!carryOff()}hdrDraw();if(location.hash==='#posting')drawPost();
@@ -2949,7 +2962,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=145;window.ED_APP_V=APP_V;
+const APP_V=146;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

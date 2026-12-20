@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cfR6n1prfEbYMmvm3tHVdZ+e18MJ6pXWvQtb+7W95Fs=' 'sha256-1cfPPczF1Xusx1uYT1ZU/VbfKR6rb8F89xaUvT0csWY=' 'sha256-CRVhisjmOSSdAz4SqHzCNx3EvraZ1YkJot/jBfEXjyg=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-7r7M/OIUHCUy590EbDOxm7DUaI8faV345AA55gPTrlg=' 'sha256-wtlt1HaVEfZDdxeOaBetpiwIvtq9Vw3b4RhIghuqc3Q=' 'sha256-gszajuHnUugOPasiZyH0LDpRsQh9qnAzsNlYGfY1k8E=' 'sha256-5D29tmLE9cHZiJDHgkCLK26LiADWdi2QQQTP7F7FgVU=' 'sha256-aCW4UKfxff8zZmj+7Ly0nd64MnnbnBWsEqRAL9a2A6g=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' blob: https://ykfuwwjjxpyawyiohiiz.supabase.co wss://ykfuwwjjxpyawyiohiiz.supabase.co; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cfR6n1prfEbYMmvm3tHVdZ+e18MJ6pXWvQtb+7W95Fs=' 'sha256-1cfPPczF1Xusx1uYT1ZU/VbfKR6rb8F89xaUvT0csWY=' 'sha256-CRVhisjmOSSdAz4SqHzCNx3EvraZ1YkJot/jBfEXjyg=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-7r7M/OIUHCUy590EbDOxm7DUaI8faV345AA55gPTrlg=' 'sha256-wtlt1HaVEfZDdxeOaBetpiwIvtq9Vw3b4RhIghuqc3Q=' 'sha256-mPMjY1s+6RVl5XHX6g888Rl+DRS10RLROBVl6+Mq6Jk=' 'sha256-pDyexrfnChFsbvKZ6ZMdHp+pguQbnd+QAGDfT+yOHZE=' 'sha256-aCW4UKfxff8zZmj+7Ly0nd64MnnbnBWsEqRAL9a2A6g=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' blob: https://ykfuwwjjxpyawyiohiiz.supabase.co wss://ykfuwwjjxpyawyiohiiz.supabase.co; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="same-origin">
 <script>/* v119: other websites cannot show this page inside a frame (stops click tricks); our own pages still can */try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){document.documentElement.style.display='none';try{top.location.replace(location.href)}catch(e){}}</script>
@@ -241,7 +241,10 @@ button.tg,a.tg{cursor:pointer}button.tg:hover,a.tg:hover{filter:brightness(.95)}
 #askdlg{width:min(620px,94vw)}.askw{padding:18px;display:grid;gap:12px}.askh{display:flex;align-items:center;gap:10px}.askh .clm{width:26px;height:26px;flex:none}#askdlg .askh h3{font-size:21px;margin:0}
 #askList{display:grid;gap:10px;max-height:min(60vh,520px);overflow:auto}.askr{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;background:var(--zone)}
 .askt{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);min-width:0}.askt b{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.askb{margin-left:auto;font-size:12.5px;padding:2px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
-.askg{display:grid;grid-template-columns:minmax(0,1fr) 140px 110px;gap:8px}.aska{display:flex;gap:8px;justify-content:flex-end}
+.askg{display:grid;grid-template-columns:minmax(0,1fr) 140px 110px;gap:8px}.askg .askpj{grid-column:1/-1}
+.askall{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}.askall[hidden]{display:none}.askall input{flex:1;max-width:260px}
+.selpj{display:inline-flex;gap:6px;align-items:center}.selpj input{width:130px;min-height:40px}
+@media(max-width:600px){#selBar{width:94vw;display:grid;grid-template-columns:1fr 1fr;gap:6px}#selBar>b{grid-column:1/-1;text-align:center}#selBar select{width:100%}.selpj{grid-column:1/-1;display:grid;grid-template-columns:1fr auto}.selpj input{width:100%}}.aska{display:flex;gap:8px;justify-content:flex-end}
 .askf{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.askf small{color:var(--mut)}.askf span{display:flex;gap:8px}
 .tg.tak{border-color:#d97757;background:light-dark(#fdf1ec,#2a1a14);font-weight:600}
 .ctag{display:inline-block;margin-left:6px;font-size:11.5px;font-weight:600;color:var(--mut);background:var(--zone);border:1px solid var(--line);padding:0 7px;border-radius:99px;vertical-align:1px;white-space:nowrap}
@@ -802,7 +805,7 @@ nav a svg{display:none}
     <div class="sync" id="pkgLine" hidden></div>
     <div class="flow" id="flow"></div>
     <div class="board" id="board"></div>
-    <div id="selBar" hidden><b id="selN">0 selected</b><select id="selTo" aria-label="Move selected to"></select><button type="button" class="pri" id="selMove">Move</button><button type="button" id="selDel">Delete</button><button type="button" id="selCancel">Cancel</button></div>
+    <div id="selBar" hidden><b id="selN">0 selected</b><select id="selTo" aria-label="Move selected to"></select><button type="button" class="pri" id="selMove">Move</button><span class="selpj"><input id="selPj" list="projDL" maxlength="40" placeholder="Project" aria-label="Project for selected" autocomplete="off"><button type="button" id="selPjGo">Set project</button></span><button type="button" id="selDel">Delete</button><button type="button" id="selCancel">Cancel</button></div>
     <section id="wsHost" hidden aria-label="Your studio"></section>
   <a id="wsLink" class="wslink" href="#studio" hidden><span class="wsi" aria-hidden="true">🤖</span><span><b>Your studio</b><small>See your clients as robots at work</small></span><span aria-hidden="true">›</span></a>
   </section>
@@ -990,7 +993,7 @@ nav a svg{display:none}
   <p class="psplit" id="pSplit" hidden></p>
   <div class="acts"><button type="button" id="payNo">Cancel</button><button type="submit" class="pri">Save payment</button></div>
 </form></dialog>
-<dialog id="askdlg" aria-labelledby="askT"><div class="askw"><div class="askh" id="askH"></div><p class="msub" style="margin:0">Check the name and price, then add. Nothing is on your board until you press Add.</p><div id="askList"></div><div class="askf"><small>Price comes from the rate card. Change it if needed.</small><span><button type="button" id="askLater">Later</button><button type="button" class="pri" id="askAll">Add all</button></span></div></div></dialog>
+<dialog id="askdlg" aria-labelledby="askT"><div class="askw"><div class="askh" id="askH"></div><p class="msub" style="margin:0">Check the name, price and project, then add. Nothing is on your board until you press Add.</p><label class="askall" id="askAllPjL">Project for all<input id="askAllPj" list="askPjDL" maxlength="40" placeholder="e.g. Podcast" autocomplete="off"></label><datalist id="askPjDL"></datalist><div id="askList"></div><div class="askf"><small>Price comes from the rate card. Change it if needed.</small><span><button type="button" id="askLater">Later</button><button type="button" class="pri" id="askAll">Add all</button></span></div></div></dialog>
 <dialog id="cxdlg" class="side" aria-labelledby="cxT"><div class="sdh"><h3 id="cxT">Edit client</h3><button type="button" class="sdx" id="cxX" aria-label="Close">✕</button></div><div id="cxBody"></div></dialog>
 <dialog id="tydlg" aria-labelledby="tyT"><form id="tyform"><h3 id="tyT">New work type</h3>
 <label class="full">Name<input id="tyName" maxlength="40" required autocomplete="off" placeholder="Thumbnail"></label>
@@ -1361,22 +1364,28 @@ let agentKey='',agentOn=false;
 const agentCmd=k=>`Set-Content -Path "$env:USERPROFILE\\.claude\\editordesk.key" -Value "${k}" -NoNewline`;
 /* jobs Claude adds wait here until you press Add (Settings > Connect Claude > Ask me before Claude adds a job) */
 const askSeen=new Set();
+/* v148: project for Claude's jobs: guessed from the title, one box for all */
+const cliProjs=cid=>{const m=new Map();for(const t of S.tasks)if(t.client===cid&&t.proj&&!m.has(t.proj.toLowerCase()))m.set(t.proj.toLowerCase(),t.proj);return [...m.values()]};
+function pjGuess(t){if(t.proj)return t.proj;const ti=String(t.title||'').trim(),lo=ti.toLowerCase();
+  const hit=cliProjs(t.client).sort((a,b)=>b.length-a.length).find(p=>lo.startsWith(p.toLowerCase()));if(hit)return hit;
+  const m=ti.match(/^([A-Za-z][A-Za-z &'-]{1,28}?)\s*[-#]?\s*\d+\s*[-:]?\s+\S/);return m?pjName(m[1].replace(/\s+(ep|episode|part|no)\.?$/i,'')):''}
 const askRow=t=>{const c=cl(t.client),k=t.type||'reel',ty=TYPES.some(([x])=>x===k)?TYPES:TYPES.concat([[k,TL[k]||k]]);
   return `<div class="askr" data-aid="${esc(t.id)}"><div class="askt"><i class="dot" style="--c:${col(c.color)}"></i><b>${esc(c.name)}</b><span class="askb">${esc(SL[stOf(t)]||'To do')}</span></div>
-  <div class="askg"><input data-k="title" value="${esc(t.title||'')}" maxlength="120" aria-label="Job name" autocomplete="off"><select data-k="type" aria-label="Type">${opts(ty,k)}</select><input data-k="price" type="number" min="0" step="1" inputmode="numeric" value="${esc(t.price??0)}" aria-label="Price in rupees"></div>
+  <div class="askg"><input data-k="title" value="${esc(t.title||'')}" maxlength="120" aria-label="Job name" autocomplete="off"><select data-k="type" aria-label="Type">${opts(ty,k)}</select><input data-k="price" type="number" min="0" step="1" inputmode="numeric" value="${esc(t.price??0)}" aria-label="Price in rupees"><input data-k="proj" class="askpj" list="askPjDL" value="${esc(pjGuess(t))}" maxlength="40" placeholder="Project (optional)" aria-label="Project" autocomplete="off"></div>
   ${t.note?`<small class="msub" style="margin:0">${esc(t.note)}</small>`:''}<div class="aska"><button type="button" data-ano="${esc(t.id)}">Don't add</button><button type="button" class="pri" data-aok="${esc(t.id)}">Add</button></div></div>`};
 function syncAsk(){const L=$('#askList'),ids=new Set(S.asks.map(t=>t.id));
   L.querySelectorAll('[data-aid]').forEach(r=>{if(!ids.has(r.dataset.aid))r.remove()});
   const have=new Set([...L.querySelectorAll('[data-aid]')].map(r=>r.dataset.aid));
   S.asks.filter(t=>!have.has(t.id)).sort((a,b)=>(a.created||0)-(b.created||0)).forEach(t=>L.insertAdjacentHTML('beforeend',askRow(t)));
   const n=L.querySelectorAll('[data-aid]').length;if(!n){if($('#askdlg').open)$('#askdlg').close();return}
-  $('#askH').innerHTML=`${CLM}<h3 id="askT">Claude wants to add ${n} job${n===1?'':'s'}</h3>`;$('#askAll').hidden=n<2}
-function openAsk(){if(!S.asks.length)return;$('#askList').innerHTML='';syncAsk();S.asks.forEach(t=>askSeen.add(t.id));if(!$('#askdlg').open)$('#askdlg').showModal()}
+  $('#askH').innerHTML=`${CLM}<h3 id="askT">Claude wants to add ${n} job${n===1?'':'s'}</h3>`;$('#askAll').hidden=n<2;$('#askAllPjL').hidden=n<2;
+  {const ps=new Set();for(const t of S.asks)cliProjs(t.client).forEach(p=>ps.add(p));L.querySelectorAll('[data-k=proj]').forEach(i=>{if(i.value)ps.add(i.value)});$('#askPjDL').innerHTML=[...ps].map(v=>`<option value="${esc(v)}"></option>`).join('')}}
+function openAsk(){if(!S.asks.length)return;$('#askList').innerHTML='';$('#askAllPj').value='';syncAsk();S.asks.forEach(t=>askSeen.add(t.id));if(!$('#askdlg').open)$('#askdlg').showModal()}
 function askCheck(){if($('#askdlg').open)return syncAsk();if(!S.asks.some(t=>!askSeen.has(t.id))||document.querySelector('dialog[open]'))return;openAsk()}
 async function askOk(id,quiet){const t=S.asks.find(x=>x.id===id),r=$('#askList').querySelector(`[data-aid="${CSS.escape(id)}"]`);if(!t||!r||!db)return false;
   const ti=r.querySelector('[data-k=title]'),title=ti.value.trim().replace(/\s+/g,' ').slice(0,120);if(!title){ti.focus();toast('Give the job a name first.');return false}
-  const ai={...t.ai};delete ai.ask;ai.ok=new Date().toISOString();
-  try{await db.doc('tasks/'+id).update({title,type:r.querySelector('[data-k=type]').value,price:Math.max(0,Math.round(+r.querySelector('[data-k=price]').value||0)),ai});
+  const ai={...t.ai};delete ai.ask;ai.ok=new Date().toISOString();const pjv=pjName((r.querySelector('[data-k=proj]')||{}).value);
+  try{await db.doc('tasks/'+id).update({title,type:r.querySelector('[data-k=type]').value,price:Math.max(0,Math.round(+r.querySelector('[data-k=price]').value||0)),ai,proj:pjv});
     r.remove();askSeen.add(id);if(!quiet)toast(`Added: ${title}`);if(!$('#askList').querySelector('[data-aid]'))$('#askdlg').close();else syncAsk();return true}catch(err){fail(err);return false}}
 $('#askList').addEventListener('click',async e=>{const b=e.target.closest('[data-aok],[data-ano]');if(!b)return;
   if(b.dataset.aok)return askOk(b.dataset.aok);
@@ -1385,6 +1394,7 @@ $('#askList').addEventListener('click',async e=>{const b=e.target.closest('[data
     toast(`Not added: ${t.title}`,()=>db.doc('tasks/'+id).update({ai:{...t.ai,ask:true}}).catch(fail))}catch(err){fail(err)}});
 $('#askList').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();const r=e.target.closest('[data-aid]');if(r)askOk(r.dataset.aid)}});
 $('#askLater').onclick=()=>$('#askdlg').close();
+$('#askAllPj').addEventListener('input',e=>{const v=e.target.value;$('#askList').querySelectorAll('[data-k=proj]').forEach(i=>i.value=v)});
 $('#askAll').onclick=async()=>{let n=0;for(const r of [...$('#askList').querySelectorAll('[data-aid]')]){if(!await askOk(r.dataset.aid,true))return;n++}if(n)toast(`Added ${n} job${n===1?'':'s'}`)};
 new MutationObserver(()=>{const n=$('#snAgent');if(n)n.hidden=$('#agentWrap').hidden}).observe($('#agentWrap'),{attributes:true,attributeFilter:['hidden']});
 async function drawAgent(){const w=$('#agentWrap'),box=$('#agentBox');if(!window.edRpc||psOwner===null){w.hidden=true;return}
@@ -2242,7 +2252,7 @@ function aMoreSet(on){$('#aExtra').hidden=!on;$('#aMore').setAttribute('aria-exp
 aMoreSet((()=>{try{return localStorage.getItem('ed-amore')==='1'}catch{return false}})());
 $('#aMore').onclick=()=>{const on=$('#aExtra').hidden;aMoreSet(on);try{localStorage.setItem('ed-amore',on?'1':'0')}catch{}if(on)$('#aLink').focus()};
 $('#addOpen').onclick=()=>{const open=$('#vWork').classList.toggle('shut')===false;$('#addOpen').setAttribute('aria-expanded',String(open));$('#addOpen').textContent=open?'Close':'+ Add work';if(open)$('#aTitle').focus()};
-function selSync(){$('#selBar').hidden=!S.selOn;$('#selN').textContent=`${S.sel.size} selected`;$('#selMove').disabled=$('#selDel').disabled=!S.sel.size}
+function selSync(){$('#selBar').hidden=!S.selOn;$('#selN').textContent=`${S.sel.size} selected`;$('#selMove').disabled=$('#selDel').disabled=$('#selPjGo').disabled=!S.sel.size;if(S.selOn){const cs=new Set([...S.sel].map(id=>(S.tasks.find(x=>x.id===id)||{}).client).filter(Boolean));const ps=new Set();cs.forEach(c=>cliProjs(c).forEach(p=>ps.add(p)));if(!cs.size)S.tasks.forEach(t=>t.proj&&ps.add(t.proj));$('#projDL').innerHTML=[...ps].map(v=>`<option value="${esc(v)}"></option>`).join('')}}
 $('#selTo').innerHTML=opts(ST,'done');
 $('#vWork').addEventListener('change',e=>{const f=e.target.dataset&&e.target.dataset.fpick;if(!f)return;for(const id of f.split(','))if(e.target.checked)S.sel.add(id);else S.sel.delete(id);drawBoard();selSync()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fold]');if(!b)return;const k=b.dataset.fold;if(S.fopen.has(k))S.fopen.delete(k);else S.fopen.add(k);try{localStorage.setItem('ed-fopen',JSON.stringify([...S.fopen].slice(-200)))}catch{}drawBoard()});
@@ -2251,6 +2261,10 @@ $('#selCancel').onclick=()=>{S.selOn=false;S.sel.clear();drawWork();selSync()};
 $('#selMove').onclick=async()=>{if(!db||!S.sel.size)return;const to=$('#selTo').value,ids=[...S.sel],prev=ids.map(id=>[id,(S.tasks.find(x=>x.id===id)||{}).status||'todo']);
   S.selOn=false;S.sel.clear();selSync();
   try{for(const id of ids)await db.doc('tasks/'+id).update({status:to});drawWork();toast(`${ids.length} moved to ${SL[to]}`,async()=>{for(const [id,st] of prev)await db.doc('tasks/'+id).update({status:st}).catch(fail)})}catch(err){fail(err)}};
+$('#selPjGo').onclick=async()=>{if(!db||!S.sel.size)return;const pj=pjName($('#selPj').value),ids=[...S.sel],prev=ids.map(id=>[id,(S.tasks.find(x=>x.id===id)||{}).proj||'']);
+  S.selOn=false;S.sel.clear();selSync();$('#selPj').value='';
+  try{for(const id of ids)await db.doc('tasks/'+id).update({proj:pj});drawWork();toast(pj?`${ids.length} moved to project ${pj}`:`Project removed from ${ids.length}`,async()=>{for(const [id,v] of prev)await db.doc('tasks/'+id).update({proj:v}).catch(fail)})}catch(err){fail(err)}};
+$('#selPj').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#selPjGo').click()}});
 $('#selDel').onclick=async()=>{if(!db||!S.sel.size)return;const ids=[...S.sel];if(!confirm(`Delete ${ids.length} work item${ids.length>1?'s':''}?`))return;
   const back=ids.map(id=>S.tasks.find(x=>x.id===id)).filter(Boolean).map(({id,...d})=>[id,d]);S.selOn=false;S.sel.clear();selSync();
   try{for(const id of ids)await db.doc('tasks/'+id).delete();drawWork();toast(`${ids.length} deleted`,async()=>{for(const [id,d] of back)await db.doc('tasks/'+id).set(d).catch(fail)})}catch(err){fail(err)}};
@@ -2858,7 +2872,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=147;window.ED_APP_V=APP_V;
+const APP_V=150;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

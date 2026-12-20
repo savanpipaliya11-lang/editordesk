@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cfR6n1prfEbYMmvm3tHVdZ+e18MJ6pXWvQtb+7W95Fs=' 'sha256-1cfPPczF1Xusx1uYT1ZU/VbfKR6rb8F89xaUvT0csWY=' 'sha256-CRVhisjmOSSdAz4SqHzCNx3EvraZ1YkJot/jBfEXjyg=' 'sha256-PhwIC+GfaIziZHm9ZdyQUVpzQPMUTo/t2xCITW4wXvs=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-wtlt1HaVEfZDdxeOaBetpiwIvtq9Vw3b4RhIghuqc3Q=' 'sha256-SesMSXi6wfqsW3WjVRaO7MtKsaKQHoygbwheGacp0tA=' 'sha256-3EfoNzJefa19xM5XQZjxwCAoVYkq7/LT5wPwJ6dRJGw=' 'sha256-aCW4UKfxff8zZmj+7Ly0nd64MnnbnBWsEqRAL9a2A6g=' 'sha256-Puw8NPJ6GIk58a0G6FbTuIkz2+0aIgPZ9/V1k8jhtS4=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' blob: https://ykfuwwjjxpyawyiohiiz.supabase.co wss://ykfuwwjjxpyawyiohiiz.supabase.co; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cfR6n1prfEbYMmvm3tHVdZ+e18MJ6pXWvQtb+7W95Fs=' 'sha256-1cfPPczF1Xusx1uYT1ZU/VbfKR6rb8F89xaUvT0csWY=' 'sha256-CRVhisjmOSSdAz4SqHzCNx3EvraZ1YkJot/jBfEXjyg=' 'sha256-2HqEPNH/KXq7ncyWzWf2bMO2dm7ucWpS1hkx2NTcrKQ=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-wtlt1HaVEfZDdxeOaBetpiwIvtq9Vw3b4RhIghuqc3Q=' 'sha256-PAbDiQvZYov3mtk4ULzO7qjEU2dYYMIHpKvRVzFykvE=' 'sha256-eNJjpLRmGGLdOb/T43nfuz/jLu701B8mgcYXwn9NJBA=' 'sha256-aCW4UKfxff8zZmj+7Ly0nd64MnnbnBWsEqRAL9a2A6g=' 'sha256-Puw8NPJ6GIk58a0G6FbTuIkz2+0aIgPZ9/V1k8jhtS4=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' blob: https://ykfuwwjjxpyawyiohiiz.supabase.co wss://ykfuwwjjxpyawyiohiiz.supabase.co; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="same-origin">
 <script>/* v119: other websites cannot show this page inside a frame (stops click tricks); our own pages still can */try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){document.documentElement.style.display='none';try{top.location.replace(location.href)}catch(e){}}</script>
@@ -54,6 +54,8 @@ const S={clients:{
  if(due!==undefined)x.due=rel(due);if(rev)x.rev=rev;if(st==='done'&&i%3===0)x.link='https://drive.google.com/drive/folders/sample-'+i;S.tasks['t'+i]=x});
 [['c1','Last month reels','reel',4],['c2','Last month reels','reel',3],['c3','Last month videos','long',1],['c4','Last month reels','reel',2]].forEach(([c,ti,ty,n],i)=>{
  for(let k=0;k<n;k++)S.tasks['p'+i+'_'+k]={client:c,title:`${ti} ${k+1}`,type:ty,status:'done',date:d(5+k*3,1),price:S.clients[c].rates[ty],dur:'',note:'',created:100+i*10+k}});
+/* one job left unfinished last month: the app moves it to this month on load */
+S.tasks.cv1={client:'c2',title:'Menu photo carousel',type:'post',status:'edit',date:d(26,1),price:S.clients.c2.rates.post,dur:'',note:'',created:99};
 S.payments={a:{client:'c1',amount:2000,date:d(3),forMonth:fm(1),note:'GPay'},b:{client:'c2',amount:1800,date:d(2),forMonth:fm(1),note:'Cash'},
  c:{client:'c3',amount:7800,date:d(4),forMonth:fm(1),note:'UPI'},d:{client:'c4',amount:1800,date:d(5),forMonth:fm(1),note:'Bank'},e:{client:'c2',amount:1000,date:d(8),forMonth:fm(0),note:'Advance'}};
 S.money={
@@ -333,6 +335,7 @@ button.tg,a.tg{cursor:pointer}button.tg:hover,a.tg:hover{filter:brightness(.95)}
 .askg{display:grid;grid-template-columns:minmax(0,1fr) 140px 110px;gap:8px}.aska{display:flex;gap:8px;justify-content:flex-end}
 .askf{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.askf small{color:var(--mut)}.askf span{display:flex;gap:8px}
 .tg.tak{border-color:#d97757;background:light-dark(#fdf1ec,#2a1a14);font-weight:600}
+.ctag{display:inline-block;margin-left:6px;font-size:11.5px;font-weight:600;color:var(--mut);background:var(--zone);border:1px solid var(--line);padding:0 7px;border-radius:99px;vertical-align:1px;white-space:nowrap}
 .agask{display:flex!important;gap:10px;align-items:flex-start;margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer}.agask input{width:20px;height:20px;margin-top:2px;flex:none}.agask b{display:block;color:var(--ink);font-size:14.5px}.agask small{display:block;font-size:13px}
 @media(max-width:560px){.askg{grid-template-columns:1fr 1fr}.askg [data-k=title]{grid-column:1/-1}#askdlg .askh h3{font-size:18px}.askw{padding:14px}}
 .nlx{white-space:nowrap}@media(max-width:1000px){.nlx{display:none}}
@@ -929,7 +932,7 @@ nav a svg{display:none}
       <label>Bill number starts with<input name="prefix" autocomplete="off" placeholder="e.g. SE"></label>
       <div class="acts"><button class="pri" type="submit">Save details</button></div>
     </form></section>
-    <section class="sxc" id="setTypes" aria-labelledby="sxTyH"><div class="sxh c-types"><span class="sxi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><div><h3 id="sxTyH">Work types</h3><p>Tap a name to rename it. Hidden types leave Add work and rate cards; old work keeps its type.</p></div></div><div class="tyset" id="tySet"></div></section>
+    <section class="sxc" id="setTypes" aria-labelledby="sxTyH"><div class="sxh c-types"><span class="sxi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><div><h3 id="sxTyH">Work types</h3><p>Tap a name to rename it. Hidden types leave Add work and rate cards; old work keeps its type.</p></div></div><div class="tyset" id="tySet"></div><label class="agask"><input type="checkbox" id="carryOn" checked><span><b>Move unfinished jobs to the new month</b><small>On the 1st, jobs still in To do, Editing or Review move to the new month, so they count there when you finish them.</small></span></label></section>
     <section class="sxc" id="setLook" aria-labelledby="sxLookH"><div class="sxh c-look"><span class="sxi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></span><div><h3 id="sxLookH">Look</h3><p>Choose light or dark, or follow your phone or PC.</p></div></div><div class="thg" role="group" aria-label="Theme"><button type="button" data-th="light"><span class="thp l" aria-hidden="true"></span>Light</button><button type="button" data-th="dark"><span class="thp d" aria-hidden="true"></span>Dark</button><button type="button" data-th="auto"><span class="thp a" aria-hidden="true"></span>Auto</button></div><div class="sxrow"><p><span id="verTxt">Editor Desk</span><small id="verMsg"></small></p><button type="button" id="verChk">Check for updates</button></div></section>
     <section class="sxc" id="setAcc" aria-labelledby="sxAccH"><div class="sxh c-acc"><span class="sxi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span><div><h3 id="sxAccH">Account and data</h3><p>Everything is saved in your account and syncs to every phone and PC where you log in.</p></div></div><div class="sxrow"><p>Logged in as <b id="who2"></b></p><button type="button" id="logout2">Exit demo</button></div><div class="sxrow"><p>Backup file<small>Keep a copy of everything on this device, or bring one back.</small></p><span class="sxbtns"><button type="button" id="bkBtn">Download backup</button><label class="sxfile">Restore backup<input id="rsFile" type="file" accept=".json,application/json"></label></span></div></section>
     <section class="sxc" id="agentWrap" aria-labelledby="sxClH" hidden><div class="sxh c-cl"><span class="sxi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg></span><div><h3 id="sxClH">Connect Claude</h3><p>Let Claude on your PC add jobs to your work list.</p></div></div><div class="agbox" id="agentBox"></div></section>
@@ -1562,10 +1565,10 @@ function drawBoard(){
         if(n<0){dl=n===-1?'1 day late':`${-n} days late`;dc='dlate'}else if(n===0){dl='Due today';dc='dtoday'}else if(n===1){dl='Due tomorrow';dc='dsoon'}else if(n<7){dl=`Due in ${n} days`;dc='dsoon'}else{dl='Due '+dShort(t.due);dc='dsoon'}}
       const fl=S.flash&&!S.flash.used&&S.flash.id===t.id&&stOf(t)===S.flash.to&&Date.now()-S.flash.at<4000;if(fl)flashHit=true;
       const p=pkgFor(c,String(t.date||'').slice(0,7)),price=p&&(p.types&&p.types.length?p.types:['reel']).includes(t.type||'reel')?'Package':rs(t.price);
-      const tip=[t.title,c.name,TL[t.type]||t.type,'Date '+dShort(t.date),t.due&&!isDone(t)?'Due '+dShort(t.due):'',+t.rev?'Changes '+(+t.rev):'',t.dur,t.note].filter(Boolean).join(' · ');
+      const tip=[t.title,c.name,TL[t.type]||t.type,'Date '+dShort(t.date),t.carry?'Moved from '+mName(t.carry):'',t.due&&!isDone(t)?'Due '+dShort(t.due):'',+t.rev?'Changes '+(+t.rev):'',t.dur,t.note].filter(Boolean).join(' · ');
       return `<div class="card${late?' late':''}${isDone(t)?' isdone':''}${S.sel.has(t.id)?' sel':''}${fl?(S.flash.to==='done'?' justdone':' justin'):''}" data-card="${esc(t.id)}" style="--c:${col(c.color)}" title="${esc(tip)}"${dnd?' draggable="true"':''}>
       <label class="pick"><input type="checkbox" data-pick="${esc(t.id)}" aria-label="Select ${esc(t.title)}"${S.sel.has(t.id)?' checked':''}></label>
-      <span class="d${dc?' dl '+dc:''}">${dc?esc(dl):esc(dShort(t.date))}</span><span class="cn">${esc(c.name)}</span><span class="tt">${esc(t.title)}${t.ai&&typeof t.ai==='object'?`<button type="button" class="bot" data-ai="${esc(t.id)}" title="${t.ai.by==='claude'?'Added by Claude':'Changed by Claude'}" aria-label="${t.ai.by==='claude'?'Added by Claude':'Changed by Claude'}">${CLM}</button>`:''}</span><b class="pr">${esc(price)}</b>
+      <span class="d${dc?' dl '+dc:''}">${dc?esc(dl):esc(dShort(t.date))}</span><span class="cn">${esc(c.name)}</span><span class="tt">${esc(t.title)}${t.carry&&!isDone(t)?`<span class="ctag" title="Not finished in ${esc(mName(t.carry))}, moved to this month">From ${esc(mSh(t.carry))}</span>`:''}${t.ai&&typeof t.ai==='object'?`<button type="button" class="bot" data-ai="${esc(t.id)}" title="${t.ai.by==='claude'?'Added by Claude':'Changed by Claude'}" aria-label="${t.ai.by==='claude'?'Added by Claude':'Changed by Claude'}">${CLM}</button>`:''}</span><b class="pr">${esc(price)}</b>
       <span class="acts">${nxt?`<button class="nx" data-nx="${esc(t.id)}" data-to="${nxt[0]}" aria-label="Move to ${esc(nxt[1])}">${nxt[0]==='done'?'<span class="nxl"><span class="nlg">Mark done</span><span class="nsh">Done</span> </span>✓':'<span class="nxl"><span class="nlg">Start editing</span><span class="nsh">Start</span> </span>→'}</button>`:`<button class="nx" data-nx="${esc(t.id)}" data-to="todo" aria-label="Reopen"><span class="nxl">Reopen</span><span class="nxi" aria-hidden="true">↺</span></button>`}<button data-ed="${esc(t.id)}" aria-label="Edit"><span class="nxl">Edit</span><span class="nxi" aria-hidden="true">✎</span></button></span></div>`}).join('');
     const more=items.length>lim?`<button type="button" class="more" data-more="${k}">Show more (${items.length-lim} left)</button>`:'';
     const head=k==='done'?(W.dm==='m'?`${items.length} in ${esc(mName(month).split(' ')[0])}`:`${items.length} done`):`${items.length} · ${esc(rs(sum(items,t=>inPkgT(t)?0:t.price)))}${items.some(inPkgT)?' + package':''}`;
@@ -1943,6 +1946,20 @@ function openTr(id){const L=wList();if(!L||L.length<2){toast('Add at least two a
   $('#trT').textContent=e?'Edit money move':'Move money between your accounts';$('#trdlg').showModal();if(!e)setTimeout(()=>$('#trAmt').focus(),30)}
 /* monthly repeats: a repeating entry is copied into each new month once its day arrives.
    The copy id is fixed (entry id + month), so two devices never make two copies. */
+/* new month: unfinished jobs from earlier months move to the 1st of this month (once a month, can be undone, off in Settings) */
+let carryDone=false;const carryOff=()=>!!(S.set&&S.set.carry&&S.set.carry.off);
+async function runCarry(tries=0){if(!db)return;
+  if(!S.set||!Object.keys(S.set).length){if(tries<12)setTimeout(()=>runCarry(tries+1),1000);return}
+  const cur=today.slice(0,7),cs=S.set.carry||{};if(cs.off||cs.done===cur)return;
+  const list=S.tasks.filter(t=>!isDone(t)&&/^\d{4}-\d\d/.test(String(t.date||''))&&String(t.date).slice(0,7)<cur);
+  try{await db.doc('settings/carry').set({...cs,done:cur,at:Date.now()})}catch(e){return}
+  if(!list.length)return;
+  const prev=list.map(t=>({id:t.id,date:t.date,carry:t.carry||''})),first=cur+'-01',ms=[...new Set(list.map(t=>String(t.date).slice(0,7)))];
+  try{for(const t of list)await db.doc('tasks/'+t.id).update({date:first,carry:t.carry||String(t.date).slice(0,7)});
+    const n=list.length,from=ms.length===1?'in '+mName(ms[0]).split(' ')[0]:'in earlier months';
+    toast(`${n} job${n>1?'s':''} not finished ${from} moved to ${mName(cur).split(' ')[0]}`,async()=>{for(const x of prev)await db.doc('tasks/'+x.id).update({date:x.date,carry:x.carry}).catch(fail);toast('Moved back')})}catch(e){fail(e)}}
+document.addEventListener('change',async e=>{if(e.target.id!=='carryOn')return;const on=e.target.checked;
+  try{await db.doc('settings/carry').set({...((S.set&&S.set.carry)||{}),off:!on,at:Date.now()});toast(on?'Unfinished jobs will move to the new month':'Unfinished jobs will stay in their month')}catch(er){fail(er)}});
 async function runRepeats(){
   if(!db)return;const cur=today.slice(0,7),dd=+today.slice(8,10);let n=0;const names=[];
   for(const t of S.money.filter(x=>x.repeat&&!x.from&&x.date)){
@@ -2799,6 +2816,7 @@ function listen(name,key){
     if(!s.metadata.fromCache){got[name]=1;if(got.clients&&got.tasks&&got.payments){clearTimeout(loadT);note.textContent=S.clients.length?'':'Welcome! Start on the Clients screen: add your first client and their rates.'}}
     if(key==='clients'){fillSelects();autoPrice()}
     if(key==='money'&&!s.metadata.fromCache&&!repDone){repDone=true;setTimeout(runRepeats,800)}
+    if(key==='tasks'&&!s.metadata.fromCache&&!carryDone){carryDone=true;setTimeout(runCarry,1500)}
     if(!$('#dlg').open||key!=='tasks')drawAll();else{drawFigs();drawPay()}
     if(key==='tasks')askCheck();
   },e=>{clearTimeout(loadT);note.textContent='Data stopped loading ('+(e&&e.code||'error')+'). Reload the page to try again.'});
@@ -2809,7 +2827,7 @@ function listen(name,key){
   if(!db){clearTimeout(loadT);note.textContent='Saving needs Claude sign-in. Open this page from your Claude account.';return}
   listen('clients','clients');listen('tasks','tasks');listen('payments','pays');listen('money','money');psCheck();
   let setFirst=true;
-  db.collection('settings').onSnapshot(s=>{S.set=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));drawSet();fillMonCats();fillHows();drawMoney();tySync();{const a=$('#agAsk');if(a)a.checked=!(S.set.agent&&S.set.agent.ask===false)}hdrDraw();if(location.hash==='#posting')drawPost();
+  db.collection('settings').onSnapshot(s=>{S.set=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));drawSet();fillMonCats();fillHows();drawMoney();tySync();{const a=$('#agAsk');if(a)a.checked=!(S.set.agent&&S.set.agent.ask===false)}{const c=$('#carryOn');if(c)c.checked=!carryOff()}hdrDraw();if(location.hash==='#posting')drawPost();
     if(setFirst&&!s.metadata.fromCache){setFirst=false;setTimeout(maybeWelcome,600)}},()=>{});
 })();
 }
@@ -2877,7 +2895,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=136;window.ED_APP_V=APP_V;
+const APP_V=138;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

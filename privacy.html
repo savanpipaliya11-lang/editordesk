@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vONAI13/CS30HHpZsQMwQ2feEFVoppNFYtLw5c2TyUo=' 'sha256-BT3E8TvR/lf9NwWw1VRmd8bT00U77mQKXvRAqPu5ceY=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; connect-src 'self' blob: https://ykfuwwjjxpyawyiohiiz.supabase.co wss://ykfuwwjjxpyawyiohiiz.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vONAI13/CS30HHpZsQMwQ2feEFVoppNFYtLw5c2TyUo=' 'sha256-tNYtrxT+QiCK4GAjT9/eCACUQmrKjThptS2Dqhr4X98=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; connect-src 'self' blob: https://ykfuwwjjxpyawyiohiiz.supabase.co wss://ykfuwwjjxpyawyiohiiz.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="How Editor Desk handles your data: what is stored, who can see it and how to delete it.">
 <link rel="canonical" href="https://editordesk.in/privacy.html">
@@ -60,11 +60,12 @@ ul{padding-left:22px}
 
 <h2>Contact</h2>
 <p>WhatsApp: <a href="https://wa.me/917698929177">+91 76989 29177</a></p>
+<p class="mut">See also: <a href="terms.html">Terms and refund policy</a></p>
 </main>
 <script>/* visitor count: page, date and the site you came from only. No cookies, no IP. */
 (()=>{try{const C=window.ED_CONFIG||{},U=C.url||'https://ykfuwwjjxpyawyiohiiz.supabase.co',K=C.key||'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlrZnV3d2pqeHB5YXd5aW9oaWl6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNTU2MjAsImV4cCI6MjExMjgzMTYyMH0.aTTdeemfJo5m5ZZolCQl10mMdBHPbYyCzbXQyGb-zUA';
 if(!/(^|\.)editordesk\.in$/.test(location.hostname)||navigator.webdriver||/[?&]shoot\b/.test(location.search)||localStorage.getItem('edNoCount'))return;
-const p=location.pathname,page=p.startsWith('/demo')?'demo':p.startsWith('/app')?'app':/privacy/.test(p)?'privacy':'home';
+const p=location.pathname,page=p.startsWith('/demo')?'demo':p.startsWith('/app')?'app':/privacy/.test(p)?'privacy':/terms/.test(p)?'terms':'home';
 const d=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}),k='edv-'+page;if(localStorage.getItem(k)===d)return;
 const q=new URLSearchParams(location.search);let r=q.get('ref')||q.get('utm_source');
 if(!r)try{const h=new URL(document.referrer).hostname.replace(/^(www|l|lm|m|mobile)\./,'');if(h&&!/editordesk\.in$/.test(h))r=h}catch{}

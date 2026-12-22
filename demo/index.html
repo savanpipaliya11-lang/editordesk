@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cfR6n1prfEbYMmvm3tHVdZ+e18MJ6pXWvQtb+7W95Fs=' 'sha256-1cfPPczF1Xusx1uYT1ZU/VbfKR6rb8F89xaUvT0csWY=' 'sha256-CRVhisjmOSSdAz4SqHzCNx3EvraZ1YkJot/jBfEXjyg=' 'sha256-STR602Mg7QeyXhoSTEGIW8yUL2ynbOr8tImZWSQxYMI=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-7r7M/OIUHCUy590EbDOxm7DUaI8faV345AA55gPTrlg=' 'sha256-wtlt1HaVEfZDdxeOaBetpiwIvtq9Vw3b4RhIghuqc3Q=' 'sha256-BHT5fei1l4AUNgjFf2jsTKLhXavmlBBQotGxhbWuWTo=' 'sha256-DrHVxxM7JFPMqvUv9K20iKHDAupEkwsFnOUHq13FdXo=' 'sha256-aCW4UKfxff8zZmj+7Ly0nd64MnnbnBWsEqRAL9a2A6g=' 'sha256-Puw8NPJ6GIk58a0G6FbTuIkz2+0aIgPZ9/V1k8jhtS4=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' blob: https://ykfuwwjjxpyawyiohiiz.supabase.co wss://ykfuwwjjxpyawyiohiiz.supabase.co; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cfR6n1prfEbYMmvm3tHVdZ+e18MJ6pXWvQtb+7W95Fs=' 'sha256-1cfPPczF1Xusx1uYT1ZU/VbfKR6rb8F89xaUvT0csWY=' 'sha256-CRVhisjmOSSdAz4SqHzCNx3EvraZ1YkJot/jBfEXjyg=' 'sha256-fOE/R4LQPTybt3nFz2WmH0pIFzCR0CYH6RNADrpGEHU=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-7r7M/OIUHCUy590EbDOxm7DUaI8faV345AA55gPTrlg=' 'sha256-4e2eS2czeE/Mf406rX6X2UEIk8P/4+2p3frkiRqYvvM=' 'sha256-uT8lRnehVfrFMqA4eImUo5HI/2bPx15KM0OOwnHk4cs=' 'sha256-vsRuhurbQ0zLozIxAacxdBRswoBfy9qHtuyv6866oa4=' 'sha256-aCW4UKfxff8zZmj+7Ly0nd64MnnbnBWsEqRAL9a2A6g=' 'sha256-Puw8NPJ6GIk58a0G6FbTuIkz2+0aIgPZ9/V1k8jhtS4=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' blob: https://ykfuwwjjxpyawyiohiiz.supabase.co wss://ykfuwwjjxpyawyiohiiz.supabase.co; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <!-- og -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Editor Desk">
@@ -95,6 +95,10 @@ S.settings.wallets={list:[{id:'biz',name:'Business bank',open:18000,since:fm(0)+
 Object.entries({m1:'biz',m2:'biz',m3:'biz',m4:'cash',m5:'per',m6:'per',m7:'cash',m8:'biz',m9:'biz'}).forEach(([k,a])=>{S.money[k].acc=a;S.money[k].how=''});
 Object.values(S.payments).forEach(p=>{p.acc=p.note==='Cash'?'cash':'biz'});
 S.money.t1={kind:'tr',acc:'biz',to:'per',amount:12000,date:d(2),note:'Salary to me',created:10};
+/* v152: sample reminders for the calendar */
+{const R0=(title,dd,time,o)=>({title,date:rel(dd),time,before:0,rep:'',client:'',note:'',done:false,created:Date.now(),...o});
+ S.rems={r1:R0('Upload Bloom Cafe reel',0,'20:00',{client:'c2'}),r2:R0('Shoot at FitLife Gym',3,'09:00',{client:'c3',before:60,note:'Bring gimbal and mic'}),
+  r3:R0('Call Sunrise Clinic about payment',3,'18:00',{client:'c1'}),r4:R0('Send weekly work report',-2,'10:00',{rep:'w'}),r5:R0('Pay Adobe bill',8,'11:00',{before:1440})};}
 S.money.t2={kind:'tr',acc:'per',to:'cash',amount:2000,date:d(5),note:'ATM withdrawal',created:11};
 /* sample posting plan: client and own posts around today */
 {const pd=n=>iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()+n));
@@ -199,6 +203,38 @@ main{max-width:2200px;margin:auto;padding-block:16px 70px}
 .sync.warn{background:light-dark(#fff7e6,#3a2a07);color:light-dark(#5c3b00,#ffd58a);border-color:light-dark(#f5c26b,#7a5a14)}
 .sync button{flex:none;min-height:36px}
 .sync[hidden]{display:none}
+/* v152: calendar + reminders */
+#calBtn{position:relative}.calbdg{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e24b4a;color:#fff;font-size:11px;line-height:18px;text-align:center;font-weight:700}.calbdg[hidden]{display:none}
+.calw{padding:14px 18px 22px;display:grid;gap:14px;position:relative}
+.calm{display:flex;align-items:center;gap:8px}.calm b{flex:1;text-align:center;font-size:18px}.calm button{min-width:40px;min-height:40px;padding:0 10px;font-size:20px;line-height:1}.calm .calt{font-size:14px}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.calg .cwh{font-size:12px;font-weight:700;color:var(--mut);text-align:center;padding:2px 0}.calg .cwh.sun{color:var(--due)}
+.calg button{position:relative;min-height:44px;padding:0;border-radius:10px;border:1px solid transparent;background:light-dark(#f4f6fc,#141b33);color:var(--ink);font-size:15px;font-weight:600}
+.calg button.out{opacity:.38}.calg button.sun{color:var(--due)}
+.calg button.td{border-color:var(--co);box-shadow:inset 0 0 0 1px var(--co)}
+.calg button.sel{outline:2px solid var(--ink);outline-offset:1px}
+.calg button.rem{background:#e24b4a;color:#fff}.calg button.rem.sun{color:#fff}
+.calg button .dd{position:absolute;bottom:5px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#378add}.calg button.rem .dd{background:#fff}
+.calg button .rn{position:absolute;top:2px;right:4px;font-size:10px;font-weight:700}
+.calleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--mut)}.calleg i{display:inline-block;vertical-align:-1px;margin-right:6px;width:11px;height:11px;border-radius:3px}.calleg .lr{background:#e24b4a}.calleg .ld{width:7px;height:7px;border-radius:50%;background:#378add;vertical-align:1px}.calleg .lt{box-shadow:inset 0 0 0 2px var(--co)}
+.calday{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}.caldh{display:flex;align-items:center;gap:10px}.caldh b{flex:1;font-size:16px}.caldh .pri{min-height:40px;white-space:nowrap}
+.calit{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.calit input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#e24b4a}.calit .ct{flex:1;min-width:0}.calit .ct b{display:block;font-size:15px;overflow-wrap:anywhere}.calit .ct span{display:block;font-size:13px;color:var(--mut)}
+.calit.dn .ct b{text-decoration:line-through;color:var(--mut)}.calit .ctm{flex:none;font-size:13px;font-weight:700;color:#c2261b}:root[data-theme=dark] .calit .ctm{color:#ff8174}
+.calit button{flex:none;min-height:34px;padding:0 10px;font-size:13px}.calit.due{border-color:light-dark(#b5d4f4,#1f3f66)}.calit.due .ct b{color:var(--ink)}.calit.due .ctm{color:#185fa5}
+.calnone{margin:0;font-size:14px;color:var(--mut)}
+.calf{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:1px solid var(--line);border-radius:12px;padding:14px}.calf h4{grid-column:1/-1;margin:0;font-size:17px}.calf .full{grid-column:1/-1}.calf .foot{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.calf .foot .del{margin-right:auto;color:var(--due)}
+.rquick{display:flex;flex-wrap:wrap;gap:6px}.rquick button{min-height:36px;font-size:13.5px;padding:0 10px}.rquick button.on{border-color:var(--co);color:var(--co);background:light-dark(#eef2ff,#16204a)}
+.calpush{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px;font-size:14px}.calpush p{margin:0;color:var(--mut);font-size:13.5px}.calpush .cpa{display:flex;gap:8px;flex-wrap:wrap}.calpush .cpon{color:var(--ok);font-weight:700}
+.caltip{position:absolute;z-index:5;width:min(280px,86vw);padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px #0003;font-size:13.5px;pointer-events:none}.caltip b{display:block;margin-bottom:4px}.caltip div{margin:2px 0}.caltip .tm{color:#c2261b;font-weight:700}.caltip .du{color:#185fa5}.caltip[hidden]{display:none}
+.rempop{position:fixed;z-index:40;right:16px;bottom:88px;width:min(380px,calc(100vw - 32px));display:flex;gap:12px;padding:14px 16px;border-radius:14px;background:var(--card);color:var(--ink);border:2px solid #e24b4a;box-shadow:0 14px 40px #0004;animation:rpin .3s ease}@keyframes rpin{from{transform:translateY(20px);opacity:0}}
+.rempop[hidden]{display:none}.rempop .rpi{color:#e24b4a;flex:none}.rempop b{display:block;font-size:16px;overflow-wrap:anywhere}.rempop span#rpB{display:block;font-size:13.5px;color:var(--mut);margin-top:2px}.rpa{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.rpa button{min-height:36px;font-size:13.5px;padding:0 10px}
+@media(max-width:600px){.rempop{bottom:150px}}
+@media(max-width:600px){.tools #calBtn span{display:none}.tools #calBtn{width:44px;padding:0;justify-content:center}.tools{flex-wrap:wrap}.tools #q{flex:1 1 100%}}
+/* v152: no internet */
+.netbar{position:fixed;z-index:60;top:8px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 16px);padding:9px 14px;border-radius:12px;background:#3a2a07;color:#ffd58a;font-size:14px;box-shadow:0 8px 24px #0005}.netbar svg{flex:none}.netbar[hidden]{display:none}
+.offcard{display:flex;gap:14px;align-items:flex-start;margin:0 0 14px;padding:18px;border-radius:14px;border:1px solid light-dark(#f5c26b,#7a5a14);background:light-dark(#fff7e6,#3a2a07);color:light-dark(#5c3b00,#ffd58a)}.offcard b{display:block;font-size:18px}.offcard p{margin:6px 0 12px;font-size:14.5px;line-height:1.45}.offcard .offi{flex:none;margin-top:2px}.offcard[hidden]{display:none}
+.authoff{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;padding:12px 14px;border-radius:10px;background:#fff7e6;color:#5c3b00;border:1px solid #f5c26b;font-size:14px;text-align:left}.authoff b{display:block}.authoff svg{flex:none}.authoff[hidden]{display:none}
 #instBar{flex-wrap:wrap}#instBar>span:first-child{flex:1 1 240px}
 #updBar{flex-wrap:wrap}#updBar>span:first-child{flex:1 1 240px}#updBar b{display:block}
 #verMsg{display:block;font-size:13px;color:var(--mut)}
@@ -885,6 +921,7 @@ nav a svg{display:none}
 </head>
 <body>
 <div id="demoBanner" style="background:#ff9a5c;color:#1a1206;padding:8px 12px;font-weight:600;font-size:14px;text-align:center"><style>.dsh{display:none}@media(max-width:560px){.dlg{display:none}.dsh{display:inline}}</style><span class="dlg">Demo with sample clients. Try anything: changes are not saved and reset when you reload. </span><span class="dsh">Demo: changes reset on reload. </span><a href="../app/#signup" style="color:#1a1206;text-decoration:underline;display:inline-block;padding:6px 0;margin:-6px 0">Create your free account</a></div>
+<div id="netBar" class="netbar" role="status" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2.1-1.6M2 9.3a15 15 0 0 1 4.4-2.6M22 9.3A15 15 0 0 0 12 5.5c-.6 0-1.2 0-1.8.1M12 20h.01"/></svg><span><b>You're offline.</b> Connect to Wi-Fi or mobile data to load and save your work.</span></div>
 <div id="boot" role="status" aria-label="Editor Desk is starting"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1240E0"/><path d="M174 92H338Q362 92 362 116V384L335.5 412L309 384L282.5 412L256 384L229.5 412L203 384L176.5 412L150 384V116Q150 92 174 92Z" fill="#FFFFFF"/><path d="M230 140L310 186L230 232Z" fill="#FF9A5C" stroke="#FF9A5C" stroke-width="18" stroke-linejoin="round"/><rect x="190" y="272" width="132" height="22" rx="11" fill="#1240E0"/><rect x="190" y="316" width="88" height="22" rx="11" fill="#1240E0"/></svg><b>Editor Desk</b><span>Loading your data…</span></div>
 <script>/* v147: the logo start screen shows only in the installed phone app, not on PC or the website */
 (()=>{const mm=q=>window.matchMedia&&matchMedia(q).matches,app=mm('(display-mode: standalone)')||mm('(display-mode: fullscreen)')||navigator.standalone===true,phone=mm('(pointer: coarse)')&&mm('(max-width: 900px)');if(!(app&&phone)){const b=document.getElementById('boot');if(b)b.remove()}})()</script>
@@ -902,6 +939,7 @@ nav a svg{display:none}
   <div id="updBar" class="sync" role="status" hidden><span><b>A new version of Editor Desk is ready</b><span id="updNote"></span></span><span style="display:flex;gap:8px;flex:none"><button type="button" class="pri" id="updGo">Update now</button><button type="button" id="updNo">Later</button></span></div>
   <div id="instBar" class="sync" hidden><span id="instMsg"></span><span style="display:flex;gap:8px;flex:none"><button type="button" class="pri" id="instGo">Install</button><button type="button" id="instNo" aria-label="Hide for now">Not now</button></span></div>
   <p id="note">Loading your data…</p>
+  <div id="offCard" class="offcard" role="alert" hidden><span class="offi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2.1-1.6M2 9.3a15 15 0 0 1 4.4-2.6M22 9.3A15 15 0 0 0 12 5.5c-.6 0-1.2 0-1.8.1M12 20h.01"/></svg></span><div><b>No internet connection</b><p>Your work can't load without the internet. Connect to Wi-Fi or mobile data. It will load by itself when you're back online.</p><button type="button" class="pri" id="offGo">Try again</button></div></div>
   
   <section class="figs" id="figs"></section>
 
@@ -921,7 +959,7 @@ nav a svg{display:none}
       <div class="aextra" id="aExtra" hidden><label class="lk">Delivery link (optional)<input id="aLink" type="text" inputmode="url" placeholder="Drive or WeTransfer link" autocomplete="off"></label></div>
     </form>
     <div class="wrow"><div class="bar" id="chips"></div>
-    <div class="tools" id="tools"><input id="q" type="search" placeholder="Search work" aria-label="Search work"><button type="button" class="chip tool" id="wfBtn" title="Filters" aria-expanded="false" aria-controls="wfp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span></button><button type="button" class="chip tool" id="selBtn" title="Select" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><span>Select</span></button><button type="button" class="chip tool" id="csvW" title="Download this list for Excel" aria-label="Download this list for Excel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Excel</span></button></div>
+    <div class="tools" id="tools"><input id="q" type="search" placeholder="Search work" aria-label="Search work"><button type="button" class="chip tool" id="calBtn" title="Calendar and reminders" aria-label="Calendar and reminders"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Calendar</span><b class="calbdg" id="calBdg" hidden></b></button><button type="button" class="chip tool" id="wfBtn" title="Filters" aria-expanded="false" aria-controls="wfp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span></button><button type="button" class="chip tool" id="selBtn" title="Select" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><span>Select</span></button><button type="button" class="chip tool" id="csvW" title="Download this list for Excel" aria-label="Download this list for Excel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Excel</span></button></div>
     </div>
     <div class="wfp" id="wfp" hidden></div>
     <div class="wfsum" id="wfSum" hidden></div>
@@ -1130,6 +1168,7 @@ nav a svg{display:none}
   <div class="acard2">
     <div class="alogo"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1240E0"/><path d="M174 92H338Q362 92 362 116V384L335.5 412L309 384L282.5 412L256 384L229.5 412L203 384L176.5 412L150 384V116Q150 92 174 92Z" fill="#FFFFFF"/><path d="M230 140L310 186L230 232Z" fill="#FF9A5C" stroke="#FF9A5C" stroke-width="18" stroke-linejoin="round"/><rect x="190" y="272" width="132" height="22" rx="11" fill="#1240E0"/><rect x="190" y="316" width="88" height="22" rx="11" fill="#1240E0"/></svg>Editor Desk</div>
     <h2 id="authTitle">Log in</h2>
+    <div id="authOff" class="authoff" role="alert" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2.1-1.6M2 9.3a15 15 0 0 1 4.4-2.6M22 9.3A15 15 0 0 0 12 5.5c-.6 0-1.2 0-1.8.1M12 20h.01"/></svg><span><b>No internet connection</b>You need the internet to log in. Connect to Wi-Fi or mobile data, then try again.</span></div>
     <div id="gWrap" data-v="login signup" hidden><button type="button" id="gBtn" class="gbtn"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button><div class="gor"><span>or use your email</span></div></div>
     <form id="authForm">
       <label data-v="login signup forgot">Email<input id="aEmail" type="email" autocomplete="email" required></label>
@@ -1175,6 +1214,29 @@ nav a svg{display:none}
   <form id="qf" autocomplete="off"><input id="qText" placeholder="e.g. 3 reels Sunrise Clinic 500" aria-label="Type your work"><button type="submit" class="pri" aria-label="Send">➤</button></form>
 </section>
 <div id="toast" hidden><span id="tMsg"></span><button id="tUndo">Undo</button></div>
+<dialog id="caldlg" class="side" aria-labelledby="calT"><div class="sdh"><h3 id="calT">Calendar</h3><button type="button" class="sdx" id="calX" aria-label="Close">✕</button></div>
+<div class="calw">
+  <div class="calm"><button type="button" id="calPrev" aria-label="Previous month">‹</button><b id="calMon"></b><button type="button" id="calNext" aria-label="Next month">›</button><button type="button" id="calToday" class="calt">Today</button></div>
+  <div class="calg" id="calG"></div>
+  <div class="calleg"><span><i class="lr"></i>Reminder</span><span><i class="ld"></i>Work deadline</span><span><i class="lt"></i>Today</span></div>
+  <div class="calday"><div class="caldh"><b id="calDT"></b><button type="button" class="pri" id="calAdd">+ Add reminder</button></div><div id="calList"></div></div>
+  <form id="calF" class="calf" hidden>
+    <h4 id="calFT">New reminder</h4>
+    <label class="full">What<input id="rTitle" required maxlength="80" autocomplete="off" placeholder="e.g. Nivam shoot"></label>
+    <label>Date<input id="rDate" type="date" required></label>
+    <label>Time<input id="rTime" type="time" value="09:00" required></label>
+    <div class="full rquick" role="group" aria-label="Quick time"><button type="button" data-rt="09:00">Morning 9:00</button><button type="button" data-rt="14:00">Afternoon 2:00</button><button type="button" data-rt="18:00">Evening 6:00</button></div>
+    <label>Remind me<select id="rBefore"><option value="0">At the time</option><option value="15">15 min before</option><option value="60">1 hour before</option><option value="1440">1 day before</option></select></label>
+    <label>Repeat<select id="rRep"><option value="">No repeat</option><option value="d">Every day</option><option value="w">Every week</option><option value="m">Every month</option></select></label>
+    <label class="full">Client (optional)<select id="rCli"></select></label>
+    <label class="full">Note (optional)<input id="rNote" maxlength="200" autocomplete="off"></label>
+    <div class="foot"><button type="button" class="del" id="rDel" hidden>Delete</button><button type="button" id="rCancel">Cancel</button><button type="submit" class="pri">Save reminder</button></div>
+  </form>
+  <div class="calpush" id="calPush"></div>
+</div>
+<div id="calTip" class="caltip" role="tooltip" hidden></div>
+</dialog>
+<div id="remPop" class="rempop" role="alert" hidden><span class="rpi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><div><b id="rpT"></b><span id="rpB"></span><div class="rpa"><button type="button" class="pri" id="rpDone">Done</button><button type="button" id="rpOpen">Open calendar</button><button type="button" id="rpX">Close</button></div></div></div>
 
 <script>
 window.edReady=new Promise(r=>{window.__edResolve=r});
@@ -1187,7 +1249,9 @@ const view=v=>{gate.dataset.view=v;if(!cfg.google)$('#gWrap').dataset.v='none';$
   $('#authTitle').textContent={login:'Log in',signup:'Create your free account',forgot:'Reset your password',reset:'Set a new password',already:'You are already logged in'}[v]};
 gate.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();view(a.dataset.go)}});
 if(!cfg.url||!cfg.key||!window.supabase){
-  gate.hidden=false;view('login');$('#authForm').hidden=true;say('Editor Desk accounts are being set up. Please try again soon.',true);
+  gate.hidden=false;view('login');$('#authForm').hidden=true;
+  if(!navigator.onLine||!window.supabase){$('#authOff').hidden=false;$('#gWrap').hidden=true;say('');const b=document.createElement('button');b.type='button';b.className='pri';b.textContent='Try again';b.style.width='100%';b.onclick=()=>location.reload();msg.after(b);addEventListener('online',()=>location.reload())}
+  else say('Editor Desk accounts are being set up. Please try again soon.',true);
 }else{
 const sb=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 window.edRpc=(f,a)=>sb.rpc(f,a||{});
@@ -1198,9 +1262,10 @@ const nice=e=>{const m=String(e&&e.message||e||'');
   if(/already registered|already exists/i.test(m))return'This email already has an account. Log in instead.';
   if(/password.*(at least|short)/i.test(m))return'Password must be at least 8 characters.';
   if(/rate limit|too many/i.test(m))return'Too many tries. Please wait a few minutes.';
+  if(!navigator.onLine||/failed to fetch|networkerror|load failed|network request failed|fetch/i.test(m))return'No internet connection. Connect to Wi-Fi or mobile data and try again.';
   return m||'Something went wrong. Please try again.'};
 function makeDb(){
-  const cache={clients:{},tasks:{},payments:{},settings:{},money:{}},subs={},loaded={};
+  const cache={clients:{},tasks:{},payments:{},settings:{},money:{},rems:{}},subs={},loaded={};
   const snap=c=>({docs:Object.entries(cache[c]).map(([id,x])=>({id,data:()=>x})),metadata:{fromCache:!loaded[c]}});
   const fire=c=>{(subs[c]||[]).forEach(f=>setTimeout(()=>f(snap(c)),0));if(typeof saveSnap==='function'&&loaded[c])saveSnap()};
   const err=e=>e&&(e.code==='quota_exceeded'||e.code==='unavailable')?e:({code:/quota|limit|too large/i.test(e&&e.message||'')?'quota_exceeded':'unavailable',message:e&&e.message||'error'});
@@ -1267,8 +1332,8 @@ function makeDb(){
     pending:()=>outbox.length,
     clearLocal:()=>{try{localStorage.removeItem(OBK);localStorage.removeItem(SNK)}catch{}},
     dump:()=>JSON.parse(JSON.stringify({app:'Editor Desk',version:1,saved:new Date().toISOString(),...cache})),
-    replaceAll:async o=>{for(const c of ['clients','tasks','payments','settings','money']){
-      if(c==='money'&&!o.money)continue; /* old backups have no money part: keep what is there */
+    replaceAll:async o=>{for(const c of ['clients','tasks','payments','settings','money','rems']){
+      if((c==='money'||c==='rems')&&!o[c])continue; /* old backups have no money part: keep what is there */
       const src=o[c]&&typeof o[c]==='object'?o[c]:{};
       const rows=Object.entries(src).map(([id,data])=>({user_id:user.id,coll:c,id:String(id),data}));
       for(let i=0;i<rows.length;i+=500){const {error}=await sb.from('ed_docs').upsert(rows.slice(i,i+500),{onConflict:'user_id,coll,id'});if(error)throw err(error)}
@@ -1307,6 +1372,7 @@ sb.auth.onAuthStateChange((ev,s)=>{
 sb.auth.getSession().then(({data})=>{if(recovering){gate.hidden=false;view('reset')}else if(data.session)start(data.session.user);else{gate.hidden=false;view(location.hash==='#signup'?'signup':'login')}});
 $('#authForm').onsubmit=async e=>{
   e.preventDefault();const v=gate.dataset.view,em=$('#aEmail').value.trim(),pw=$('#aPass').value;
+  if(!navigator.onLine){say('No internet connection. Connect to Wi-Fi or mobile data and try again.',true);return}
   const btn=$('#authGo');btn.disabled=true;say('Please wait…');
   try{
     if(v==='login'){const {error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;msg.textContent=''}
@@ -1327,7 +1393,7 @@ async function logOut(btn){const d=window.localDb,n=d&&d.pending?d.pending():0;
   if(d&&d.clearLocal)d.clearLocal();if(btn)btn.disabled=true;let r={};try{r=await sb.auth.signOut({scope:'local'})||{}}catch(e){r={error:e}}
   if(r.error&&!window.ED_DEMO){for(const k of Object.keys(localStorage))if(/^sb-.*-auth-token$/.test(k))localStorage.removeItem(k);location.reload()}}
 $('#logout').onclick=()=>logOut($('#logout'));$('#logout2').onclick=()=>logOut($('#logout2'));
-$('#gBtn').onclick=async()=>{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)say(nice(error),true)};
+$('#gBtn').onclick=async()=>{if(!navigator.onLine){say('No internet connection. Connect to Wi-Fi or mobile data and try again.',true);return}const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)say(nice(error),true)};
 $('#goMine').onclick=()=>{okGo=true;history.replaceState(null,'',location.pathname);start(held)};
 $('#outNew').onclick=()=>logOut($('#outNew'));
 }
@@ -2291,7 +2357,7 @@ function autoPrice(){
   $('#aPrice').value=r??'';
 }
 
-function drawAll(){
+function drawAll(){if(typeof calDraw==='function')setTimeout(calDraw,0);
   {const [y,mo]=month.split('-').map(Number),d=new Date(y,mo-1,1);$('#mLbl').innerHTML=`<span class="mlf">${d.toLocaleString('en-IN',{month:'long'})}</span><span class="mls">${d.toLocaleString('en-IN',{month:'short'})}</span> ${y}`;$('#mLbl').setAttribute('aria-label',`${mName(month)}. Pick any month`)}
   fillSelects();drawFigs();drawWork();drawPay();drawMoney();drawCli();drawPlan();
   if(studio)studio.refresh(studioData());
@@ -2909,7 +2975,11 @@ const note=$('#note');
 function bootOff(){const b=$('#boot');if(!b||b.classList.contains('out'))return;b.classList.add('out');setTimeout(()=>b.remove(),300)}
 {const a=$('#auth');if(a)new MutationObserver(()=>{if(!a.hidden)bootOff()}).observe(a,{attributes:true,attributeFilter:['hidden']});if(a&&!a.hidden)bootOff()}
 setTimeout(bootOff,8000);
-const loadT=setTimeout(()=>{bootOff();note.textContent='Your data cannot be reached yet. Check your internet; it will load by itself.'},10000);
+const loadT=setTimeout(()=>{bootOff();if(!navigator.onLine)offShow();else note.textContent='Your data cannot be reached yet. Check your internet; it will load by itself.'},10000);
+/* v152: nothing loaded and no internet: a clear card instead of an empty board; reload by itself when back online */
+function offShow(){note.textContent='';$('#offCard').hidden=false}
+$('#offGo').onclick=()=>location.reload();
+addEventListener('online',()=>{if(!$('#offCard').hidden)location.reload()});
 const got={clients:0,tasks:0,payments:0};
 function listen(name,key){
   db.collection(name).onSnapshot(s=>{
@@ -2921,13 +2991,138 @@ function listen(name,key){
     if(key==='tasks'&&!s.metadata.fromCache&&!carryDone){carryDone=true;setTimeout(runCarry,1500)}
     if(!$('#dlg').open||key!=='tasks')drawAll();else{drawFigs();drawPay()}
     if(key==='tasks')askCheck();
-  },e=>{clearTimeout(loadT);bootOff();note.textContent='Data stopped loading ('+(e&&e.code||'error')+'). Reload the page to try again.'});
+  },e=>{clearTimeout(loadT);bootOff();if(!navigator.onLine||/fetch|network/i.test(e&&e.message||''))offShow();else note.textContent='Data stopped loading ('+(e&&e.code||'error')+'). Reload the page to try again.'});
 }
+/* ---------- v152: calendar + reminders ---------- */
+/* rems/{id}: title, date (YYYY-MM-DD), time (HH:MM), before (minutes), rep ('' d w m), client, note, done, skip [dates done for a repeat],
+   fire (ISO time of the first alert, for the server), body (alert text), tz */
+S.rems=[];
+const cIso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const t12=hm=>{let [h,m]=String(hm||'09:00').split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return `${h}:${pad(m||0)} ${ap}`};
+const remDemo=()=>(window.ED_CONFIG||{}).url==='demo';
+function remOn(r,ds){if(!r.date||ds<r.date)return false;if(ds===r.date)return true;const a=new Date(r.date+'T12:00'),b=new Date(ds+'T12:00');
+  if(r.rep==='d')return true;if(r.rep==='w')return Math.round((b-a)/864e5)%7===0;
+  if(r.rep==='m'){const last=new Date(b.getFullYear(),b.getMonth()+1,0).getDate();return b.getDate()===Math.min(a.getDate(),last)}return false}
+const remDone=(r,ds)=>!!r.done||(Array.isArray(r.skip)&&r.skip.includes(ds));
+const remsOn=ds=>S.rems.filter(r=>remOn(r,ds)).sort((x,y)=>String(x.time).localeCompare(String(y.time)));
+const duesOn=ds=>S.tasks.filter(t=>t.due===ds&&stOf(t)!=='done');
+const cliName=id=>{const c=S.clients.find(x=>x.id===id);return c?c.name:''};
+function remBody(r){const b=+r.before||0,tm=t12(r.time),c=cliName(r.client);const w=b===1440?`Tomorrow at ${tm}`:b===60?`In 1 hour · ${tm}`:b===15?`In 15 min · ${tm}`:tm;return c?`${w} · ${c}`:w}
+const remFire=r=>new Date(new Date(`${r.date}T${r.time||'09:00'}`).getTime()-(+r.before||0)*6e4).toISOString();
+let calM=today.slice(0,7),calD=today,remEdit=null;
+const CMON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function calBadge(){const n=remsOn(today).filter(r=>!remDone(r,today)).length,b=$('#calBdg');if(!b)return;b.hidden=!n;b.textContent=n;$('#calBtn').title=n?`Calendar: ${n} reminder${n>1?'s':''} today`:'Calendar and reminders'}
+function calDraw(){calBadge();if(!$('#caldlg').open)return;
+  const [y,m]=calM.split('-').map(Number),first=new Date(y,m-1,1),start=new Date(y,m-1,1-first.getDay());
+  $('#calMon').textContent=`${CMON[m-1]} ${y}`;
+  let h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((d,i)=>`<span class="cwh${i?'':' sun'}">${d}</span>`).join('');
+  for(let i=0;i<42;i++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),ds=cIso(d);
+    if(i===35&&d.getMonth()!==m-1)break;
+    const rs=remsOn(ds).filter(r=>!remDone(r,ds)),du=duesOn(ds).length,cl=['cd'];
+    if(d.getMonth()!==m-1)cl.push('out');if(!d.getDay())cl.push('sun');if(ds===today)cl.push('td');if(ds===calD)cl.push('sel');if(rs.length)cl.push('rem');
+    const lab=`${d.getDate()} ${CMON[d.getMonth()]}${rs.length?`, ${rs.length} reminder${rs.length>1?'s':''}`:''}${du?`, ${du} deadline${du>1?'s':''}`:''}`;
+    h+=`<button type="button" class="${cl.join(' ')}" data-cd="${ds}" aria-label="${esc(lab)}" aria-pressed="${ds===calD}">${d.getDate()}${rs.length>1?`<i class="rn">${rs.length}</i>`:''}${du?'<i class="dd"></i>':''}</button>`}
+  $('#calG').innerHTML=h;calDay()}
+function calDay(){const d=new Date(calD+'T12:00');
+  $('#calDT').textContent=(calD===today?'Today, ':'')+d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+  const rs=remsOn(calD),du=duesOn(calD);
+  $('#calList').innerHTML=(rs.map(r=>{const dn=remDone(r,calD),rp={d:'every day',w:'every week',m:'every month'}[r.rep],c=cliName(r.client);
+      return `<div class="calit${dn?' dn':''}"><input type="checkbox" data-rdone="${esc(r.id)}" ${dn?'checked':''} aria-label="Done: ${esc(r.title)}"><span class="ctm">${t12(r.time)}</span><span class="ct"><b>${esc(r.title)}</b>${c||rp||r.note?`<span>${[c,rp&&('Repeats '+rp),r.note].filter(Boolean).map(esc).join(' · ')}</span>`:''}</span><button type="button" data-redit="${esc(r.id)}">Edit</button></div>`}).join('')
+    +du.map(t=>`<div class="calit due"><span class="ctm">Due</span><span class="ct"><b>${esc(t.title)}</b><span>${esc(cliName(t.client))} · ${esc(SL[stOf(t)]||'')}</span></span></div>`).join(''))
+    ||'<p class="calnone">Nothing on this day. Press + Add reminder to plan something.</p>'}
+function calTip(btn){const ds=btn.dataset.cd,rs=remsOn(ds),du=duesOn(ds),tip=$('#calTip');if(!rs.length&&!du.length){tip.hidden=true;return}
+  const d=new Date(ds+'T12:00');
+  tip.innerHTML=`<b>${esc(d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'long'}))}</b>`+rs.map(r=>`<div${remDone(r,ds)?' style="text-decoration:line-through;opacity:.6"':''}><span class="tm">${t12(r.time)}</span> · ${esc(r.title)}</div>`).join('')+du.map(t=>`<div class="du">Due: ${esc(t.title)} (${esc(cliName(t.client))})</div>`).join('');
+  const dl=$('#caldlg'),w=dl.getBoundingClientRect(),b=btn.getBoundingClientRect();tip.hidden=false;
+  let x=b.left-w.left+b.width/2-tip.offsetWidth/2;x=Math.max(8,Math.min(x,w.width-tip.offsetWidth-8));
+  tip.style.left=x+'px';tip.style.top=(b.bottom-w.top+dl.scrollTop+6)+'px'}
+function calOpen(ds){if(ds){calD=ds;calM=ds.slice(0,7)}$('#calF').hidden=true;if(!$('#caldlg').open)$('#caldlg').showModal();calDraw();pushDraw()}
+$('#calBtn').onclick=()=>calOpen(today);
+$('#calX').onclick=()=>$('#caldlg').close();
+$('#caldlg').addEventListener('click',e=>{if(e.target===$('#caldlg'))$('#caldlg').close()});
+$('#caldlg').addEventListener('close',()=>{$('#calTip').hidden=true});
+const calShift=k=>{const [y,m]=calM.split('-').map(Number),d=new Date(y,m-1+k,1);calM=`${d.getFullYear()}-${pad(d.getMonth()+1)}`;calDraw()};
+$('#calPrev').onclick=()=>calShift(-1);$('#calNext').onclick=()=>calShift(1);
+$('#calToday').onclick=()=>{calD=today;calM=today.slice(0,7);calDraw()};
+$('#calG').addEventListener('click',e=>{const b=e.target.closest('[data-cd]');if(!b)return;calD=b.dataset.cd;if(calD.slice(0,7)!==calM)calM=calD.slice(0,7);$('#calTip').hidden=true;calDraw()});
+$('#calG').addEventListener('mouseover',e=>{if(!matchMedia('(hover:hover)').matches)return;const b=e.target.closest('[data-cd]');if(b)calTip(b)});
+$('#calG').addEventListener('mouseleave',()=>{$('#calTip').hidden=true});
+$('#calList').addEventListener('change',async e=>{const c=e.target.closest('[data-rdone]');if(!c)return;const r=S.rems.find(x=>x.id===c.dataset.rdone);if(!r)return;
+  const on=c.checked,up=r.rep?{skip:on?[...new Set([...(r.skip||[]),calD])].slice(-60):(r.skip||[]).filter(x=>x!==calD)}:{done:on};
+  try{await db.doc('rems/'+r.id).update(up);if(on)toast('Done: '+r.title)}catch(err){fail(err)}});
+$('#calList').addEventListener('click',e=>{const b=e.target.closest('[data-redit]');if(b)remForm(S.rems.find(x=>x.id===b.dataset.redit))});
+$('#calAdd').onclick=()=>remForm(null);
+function remForm(r){remEdit=r?r.id:null;$('#calFT').textContent=r?'Edit reminder':'New reminder';
+  $('#rCli').innerHTML='<option value="">No client</option>'+S.clients.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+  $('#rTitle').value=r?r.title:'';$('#rDate').value=r?r.date:calD;$('#rTime').value=r?r.time:'09:00';$('#rBefore').value=String(r?+r.before||0:0);
+  $('#rRep').value=r?r.rep||'':'';$('#rCli').value=r?r.client||'':'';$('#rNote').value=r?r.note||'':'';$('#rDel').hidden=!r;
+  rqSync();$('#calF').hidden=false;$('#calF').scrollIntoView({block:'nearest',behavior:'smooth'});setTimeout(()=>$('#rTitle').focus(),50)}
+const rqSync=()=>document.querySelectorAll('[data-rt]').forEach(b=>b.classList.toggle('on',b.dataset.rt===$('#rTime').value));
+document.querySelector('.rquick').addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if(!b)return;$('#rTime').value=b.dataset.rt;rqSync()});
+$('#rTime').addEventListener('input',rqSync);
+$('#rCancel').onclick=()=>{$('#calF').hidden=true;remEdit=null};
+$('#calF').onsubmit=async e=>{e.preventDefault();const title=$('#rTitle').value.trim(),date=$('#rDate').value,time=$('#rTime').value||'09:00';
+  if(!title||!/^\d{4}-\d\d-\d\d$/.test(date)){toast('Add what and a date first.');return}
+  const prev=remEdit&&S.rems.find(x=>x.id===remEdit);
+  const r={...(prev||{}),title:title.slice(0,80),date,time,before:+$('#rBefore').value||0,rep:$('#rRep').value,client:$('#rCli').value,note:$('#rNote').value.trim().slice(0,200)};
+  delete r.id;if(!prev){r.done=false;r.created=Date.now()}else if(prev.date!==date||prev.time!==time){r.done=false;r.skip=[]}
+  r.fire=remFire(r);r.body=remBody(r);try{r.tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Kolkata'}catch{r.tz='Asia/Kolkata'}
+  try{if(prev)await db.doc('rems/'+prev.id).set(r);else await db.collection('rems').add(r);
+    $('#calF').hidden=true;remEdit=null;calD=date;calM=date.slice(0,7);calDraw();
+    toast(`Reminder saved: ${title}, ${new Date(date+'T12:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})} ${t12(time)}`)}catch(err){fail(err)}};
+$('#rDel').onclick=async()=>{const r=S.rems.find(x=>x.id===remEdit);if(!r)return;const keep={...r};delete keep.id;
+  try{await db.doc('rems/'+r.id).delete();$('#calF').hidden=true;remEdit=null;toast('Reminder deleted',()=>db.doc('rems/'+r.id).set(keep).catch(fail))}catch(err){fail(err)}};
+
+/* alert inside the app: checked every 30 s while Editor Desk is open */
+let rpCur=null;
+function remBeep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),t=a.currentTime;[0,.22,.44].forEach((d,i)=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=i===2?1046:880;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.25,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.18);o.connect(g).connect(a.destination);o.start(t+d);o.stop(t+d+.2)});setTimeout(()=>a.close(),1200)}catch{}}
+function remAlert(r,ds){rpCur={id:r.id,ds};$('#rpT').textContent=r.title;$('#rpB').textContent=remBody(r);$('#remPop').hidden=false;remBeep();
+  if(document.hidden&&localStorage.getItem('ed-push-on')!=='1'&&'Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker)
+    navigator.serviceWorker.ready.then(g=>g.showNotification(r.title,{body:remBody(r),icon:'icon-192-v2.png',tag:'rem-'+r.id})).catch(()=>{})}
+function remCheck(){if(!S.rems.length)return;let seen={};try{seen=JSON.parse(localStorage.getItem('ed-rem-seen')||'{}')||{}}catch{}
+  const now=Date.now();let ch=false;
+  for(const r of S.rems)for(const k of [-1,0,1]){const ds=cIso(new Date(now+k*864e5));if(!remOn(r,ds)||remDone(r,ds))continue;
+    const f=new Date(`${ds}T${r.time||'09:00'}`).getTime()-(+r.before||0)*6e4,key=r.id+'@'+ds;
+    if(f<=now&&f>now-15*6e4&&!seen[key]){seen[key]=now;ch=true;remAlert(r,ds)}}
+  for(const k in seen)if(now-seen[k]>4*864e5){delete seen[k];ch=true}
+  if(ch)try{localStorage.setItem('ed-rem-seen',JSON.stringify(seen))}catch{}}
+setInterval(remCheck,30000);
+$('#rpX').onclick=()=>{$('#remPop').hidden=true};
+$('#rpOpen').onclick=()=>{$('#remPop').hidden=true;calOpen(rpCur&&rpCur.ds)};
+$('#rpDone').onclick=async()=>{$('#remPop').hidden=true;const r=rpCur&&S.rems.find(x=>x.id===rpCur.id);if(!r)return;
+  try{await db.doc('rems/'+r.id).update(r.rep?{skip:[...new Set([...(r.skip||[]),rpCur.ds])].slice(-60)}:{done:true});toast('Done: '+r.title)}catch(err){fail(err)}};
+
+/* notifications on this phone or PC, also when Editor Desk is closed (Web Push, sent by the server at the right time) */
+const b64u=s=>{const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+const pushOk=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+async function pushSub(){if(!pushOk())return null;try{const g=await navigator.serviceWorker.getRegistration();return g?await g.pushManager.getSubscription():null}catch{return null}}
+async function pushDraw(){const el=$('#calPush');if(!el)return;
+  if(remDemo()){el.innerHTML='<b>Notifications on your phone and PC</b><p>In your own account you can turn on notifications, so reminders reach you even when Editor Desk is closed.</p>';return}
+  if(!pushOk()){el.innerHTML=`<b>Notifications on this device</b><p>${/iphone|ipad/i.test(navigator.userAgent)?'On iPhone, first add Editor Desk to your Home Screen (Share, then Add to Home Screen), then open it from there to turn on notifications.':'This browser can\'t show notifications. Use Chrome or Edge.'} Reminders still pop up while Editor Desk is open.</p>`;return}
+  const sub=await pushSub(),on=!!sub&&Notification.permission==='granted';
+  if(!on)localStorage.removeItem('ed-push-on');
+  el.innerHTML=on?'<b><span class="cpon">✓ Notifications are on</span> for this device</b><p>Reminders reach you here even when Editor Desk is closed. Turn them on on each phone and PC you use.</p><div class="cpa"><button type="button" id="pushTest">Send a test</button><button type="button" id="pushOff">Turn off</button></div>'
+    :Notification.permission==='denied'?'<b>Notifications are blocked</b><p>Allow notifications for editordesk.in in your browser or phone settings, then come back here.</p>'
+    :'<b>Get reminders on this device</b><p>Turn on notifications so reminders reach you even when Editor Desk is closed. Do this once on each phone and PC.</p><div class="cpa"><button type="button" class="pri" id="pushOn">Turn on notifications</button></div>'}
+$('#calPush').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='pushOn'){b.disabled=true;b.textContent='Turning on…';
+    try{const kr=await edRpc('ed_push_key'),key=kr&&kr.data;if(!key){toast('Notifications are being set up. Try again in a minute.');pushDraw();return}
+      if(await Notification.requestPermission()!=='granted')throw new Error('blocked');
+      const g=await navigator.serviceWorker.ready;let sub=await g.pushManager.getSubscription();if(!sub)sub=await g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(key)});
+      const j=sub.toJSON(),{error}=await edRpc('ed_push_save',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_ua:navigator.userAgent.slice(0,200)});if(error)throw error;
+      localStorage.setItem('ed-push-on','1');toast('Notifications are on for this device.')}
+    catch(err){toast(/blocked/.test(err&&err.message||'')?'Notifications were not allowed. You can allow them in your browser settings.':!navigator.onLine?'No internet connection. Try again when you\'re online.':'Could not turn on notifications: '+(err&&err.message||'error'))}
+    pushDraw()}
+  else if(b.id==='pushOff'){b.disabled=true;const sub=await pushSub();if(sub){try{await edRpc('ed_push_del',{p_endpoint:sub.endpoint})}catch{}try{await sub.unsubscribe()}catch{}}localStorage.removeItem('ed-push-on');toast('Notifications are off for this device.');pushDraw()}
+  else if(b.id==='pushTest'){try{const g=await navigator.serviceWorker.ready;await g.showNotification('Editor Desk test',{body:'Notifications work on this device.',icon:'icon-192-v2.png',tag:'test'})}catch(err){toast('Test failed: '+(err&&err.message||'error'))}}});
+if(location.hash==='#cal'){history.replaceState(null,'','#work');setTimeout(()=>calOpen(today),1200)}
+navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.t==='cal')calOpen(today)});
 (async()=>{
   db=await window.edReady;clearTimeout(loadT);note.textContent='Loading your data…';
   if(window.edPlan)edPlan.then(p=>{plan=p||{};planAt=Date.now();drawPlan()});
   if(!db){clearTimeout(loadT);bootOff();note.textContent='Saving needs Claude sign-in. Open this page from your Claude account.';return}
   listen('clients','clients');listen('tasks','tasks');listen('payments','pays');listen('money','money');psCheck();
+  db.collection('rems').onSnapshot(s=>{S.rems=s.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r&&r.date&&r.title);calDraw();remCheck()},()=>{});
   let setFirst=true;
   db.collection('settings').onSnapshot(s=>{S.set=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));drawSet();fillMonCats();fillHows();drawMoney();tySync();{const a=$('#agAsk');if(a)a.checked=!(S.set.agent&&S.set.agent.ask===false)}{const c=$('#carryOn');if(c)c.checked=!carryOff()}hdrDraw();if(location.hash==='#posting')drawPost();
     if(setFirst&&!s.metadata.fromCache){setFirst=false;setTimeout(maybeWelcome,600)}},()=>{});
@@ -2995,9 +3190,10 @@ $('#authDl').onclick=e=>{e.preventDefault();openDl()};
 addEventListener('appinstalled',()=>{$('#instBtn').hidden=true;$('#instBar').hidden=true;try{$('#dldlg').close()}catch{}say('Editor Desk is installed. Find it on your desktop or home screen.')});
 if(location.hash==='#download')setTimeout(openDl,300);
 
+{const nb=document.getElementById('netBar'),ao=document.getElementById('authOff'),sy=()=>{const off=!navigator.onLine;if(nb)nb.hidden=!off;if(ao&&off)ao.hidden=false;else if(ao&&window.supabase)ao.hidden=true};addEventListener('online',sy);addEventListener('offline',sy);sy()}
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=151;window.ED_APP_V=APP_V;
+const APP_V=157;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

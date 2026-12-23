@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cfR6n1prfEbYMmvm3tHVdZ+e18MJ6pXWvQtb+7W95Fs=' 'sha256-1cfPPczF1Xusx1uYT1ZU/VbfKR6rb8F89xaUvT0csWY=' 'sha256-CRVhisjmOSSdAz4SqHzCNx3EvraZ1YkJot/jBfEXjyg=' 'sha256-VLSDB81AU1Q7cMI5ijqGS/ngVv8moS97mPHIAEGpz6o=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-7r7M/OIUHCUy590EbDOxm7DUaI8faV345AA55gPTrlg=' 'sha256-4e2eS2czeE/Mf406rX6X2UEIk8P/4+2p3frkiRqYvvM=' 'sha256-C6QXSBbpFGD1ca6Gk/NVRRDnx5NF4Lw7F9u2GYVAsfw=' 'sha256-EXAWroQEEZrulrY+LbtW35WVgi1zS+LEplRhWJrm6z4=' 'sha256-aCW4UKfxff8zZmj+7Ly0nd64MnnbnBWsEqRAL9a2A6g=' 'sha256-Puw8NPJ6GIk58a0G6FbTuIkz2+0aIgPZ9/V1k8jhtS4=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' blob: https://ykfuwwjjxpyawyiohiiz.supabase.co wss://ykfuwwjjxpyawyiohiiz.supabase.co; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cfR6n1prfEbYMmvm3tHVdZ+e18MJ6pXWvQtb+7W95Fs=' 'sha256-1cfPPczF1Xusx1uYT1ZU/VbfKR6rb8F89xaUvT0csWY=' 'sha256-CRVhisjmOSSdAz4SqHzCNx3EvraZ1YkJot/jBfEXjyg=' 'sha256-VLSDB81AU1Q7cMI5ijqGS/ngVv8moS97mPHIAEGpz6o=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-7r7M/OIUHCUy590EbDOxm7DUaI8faV345AA55gPTrlg=' 'sha256-4e2eS2czeE/Mf406rX6X2UEIk8P/4+2p3frkiRqYvvM=' 'sha256-Hi216PWU9cUsOesh/Fs5zVwMkyo0a8IlF0XE/FhSxxY=' 'sha256-oDUslLheBvdK+/N+CJn11tXPvHT6THptWSOdA/NTtNI=' 'sha256-aCW4UKfxff8zZmj+7Ly0nd64MnnbnBWsEqRAL9a2A6g=' 'sha256-Puw8NPJ6GIk58a0G6FbTuIkz2+0aIgPZ9/V1k8jhtS4=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' blob: https://ykfuwwjjxpyawyiohiiz.supabase.co wss://ykfuwwjjxpyawyiohiiz.supabase.co; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <!-- og -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Editor Desk">
@@ -1445,9 +1445,11 @@ const clients=()=>S.clients.slice().sort((a,b)=>(a.order??99)-(b.order??99)||Str
 const sum=(a,f)=>a.reduce((s,x)=>s+(+f(x)||0),0);
 const isDone=t=>t.status==='done';
 /* v162: doneOn = the day a job was moved to Done (t.date is the day it was added and stays the bill date). Older jobs have no doneOn, so they use t.date */
-const dayNow=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
-const doneDay=t=>String(t.doneOn||t.date||'');
-const stPatch=(t,to)=>to==='done'&&!(t&&isDone(t))?{status:to,doneOn:dayNow()}:{status:to};
+const dayOf=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,dayNow=()=>dayOf(new Date());
+/* a job Claude moved to Done has no doneOn: its own log says when (ai.last, ai.at) */
+const aiDone=t=>{if(!t.ai||!/moved to Done/.test(t.ai.last||'')||!t.ai.at)return '';const d=new Date(t.ai.at);return isNaN(d)?'':dayOf(d)};
+const doneDay=t=>String(t.doneOn||aiDone(t)||t.date||'');
+const stPatch=(t,to)=>to==='done'&&!(t&&isDone(t))?{status:to,doneOn:dayNow()}:to==='done'?{status:to}:{status:to,doneOn:''};
 const stBack=t=>({status:(t&&t.status)||'todo',doneOn:(t&&t.doneOn)||''});
 /* monthly packages: client.pkgs = [{from:'YYYY-MM',on,amount,count,types}] - a change applies from its month on */
 const PL={reel:'reels',long:'long videos',post:'posts',other:'other items'};
@@ -2299,7 +2301,7 @@ const dayAgo=d=>{if(!d)return '—';if(d===today)return 'Today';const n=Math.rou
 /* Clients page: one card per client with this month's numbers; Edit opens the side panel */
 function drawCli(force){
   const tm=today.slice(0,7),all=clients(),q=S.cq.trim().toLowerCase(),many=all.length>=5;
-  const key=[month,S.csort,q,S.psecOpen,JSON.stringify(S.clients),S.tasks.map(t=>t.id+t.client+t.status+t.date+(t.doneOn||'')+t.price+t.type+t.title).join(),S.pays.map(p=>p.id+p.client+p.amount+p.date+p.forMonth).join(),JSON.stringify(TYPES),S.cdk,S.cdp,S.cfl,[...S.cmore].join(),today].join('|');
+  const key=[month,S.csort,q,S.psecOpen,JSON.stringify(S.clients),S.tasks.map(t=>t.id+t.client+t.status+t.date+doneDay(t)+t.price+t.type+t.title).join(),S.pays.map(p=>p.id+p.client+p.amount+p.date+p.forMonth).join(),JSON.stringify(TYPES),S.cdk,S.cdp,S.cfl,[...S.cmore].join(),today].join('|');
   if(!force&&key===cliDrawn)return;
   cliDrawn=key;
   $('#cq').hidden=$('#csort').hidden=!many;$('#csort').value=S.csort;$('#cfl').hidden=all.length<2;
@@ -2570,8 +2572,8 @@ $('#vWork').addEventListener('click',async e=>{
   if(b.dataset.nx&&db)await moveTask(b.dataset.nx,b.dataset.to);
   if(b.dataset.ed)openEdit(b.dataset.ed);
   if(b.dataset.rv&&db){
-    const id=b.dataset.rv,t=S.tasks.find(x=>x.id===id);if(!t)return;const prev={status:t.status,rev:+t.rev||0};
-    try{await db.doc('tasks/'+id).update({status:'edit',rev:prev.rev+1});toast(`${t.title}: back to Editing (changes ${prev.rev+1})`,()=>db.doc('tasks/'+id).update(prev).catch(fail))}catch(err){fail(err)}
+    const id=b.dataset.rv,t=S.tasks.find(x=>x.id===id);if(!t)return;const prev={...stBack(t),rev:+t.rev||0};
+    try{await db.doc('tasks/'+id).update({...stPatch(t,'edit'),rev:prev.rev+1});toast(`${t.title}: back to Editing (changes ${prev.rev+1})`,()=>db.doc('tasks/'+id).update(prev).catch(fail))}catch(err){fail(err)}
   }
 });
 $('#vWork').addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;drawBoard()}});
@@ -2627,7 +2629,7 @@ $('#dCopy').onclick=async()=>{const t=S.tasks.find(x=>x.id===editId);if(!t||!t.l
 $('#dform').onsubmit=async e=>{
   e.preventDefault();if(!db||!editId)return;
   const patch={title:$('#dTitle').value.trim(),client:$('#dClient').value,type:$('#dType').value,status:$('#dStatus').value,date:$('#dDate').value,price:+$('#dPrice').value||0,dur:$('#dDur').value.trim(),note:$('#dNote').value.trim(),due:$('#dDue').value||'',rev:Math.max(0,Math.round(+$('#dRev').value||0)),link:fixLink($('#dLink').value),proj:pjName($('#dProj').value)};
-  if(patch.status==='done')patch.doneOn=$('#dDone').value||dayNow();
+  patch.doneOn=patch.status==='done'?$('#dDone').value||dayNow():'';
   $('#dlg').close();
   try{await db.doc('tasks/'+editId).update(patch);toast('Saved')}catch(err){fail(err)}
 };
@@ -3270,7 +3272,7 @@ if(location.hash==='#download')setTimeout(openDl,300);
 {const nb=document.getElementById('netBar'),ao=document.getElementById('authOff'),sy=()=>{const off=!navigator.onLine;if(nb)nb.hidden=!off;if(ao&&off)ao.hidden=false;else if(ao&&window.supabase)ao.hidden=true};addEventListener('online',sy);addEventListener('offline',sy);sy()}
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=164;window.ED_APP_V=APP_V;
+const APP_V=165;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cfR6n1prfEbYMmvm3tHVdZ+e18MJ6pXWvQtb+7W95Fs=' 'sha256-1cfPPczF1Xusx1uYT1ZU/VbfKR6rb8F89xaUvT0csWY=' 'sha256-CRVhisjmOSSdAz4SqHzCNx3EvraZ1YkJot/jBfEXjyg=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-7r7M/OIUHCUy590EbDOxm7DUaI8faV345AA55gPTrlg=' 'sha256-k5teoWvcZIQtlw2nkuAPmfl4okg/Z2DWqyniZcupCDo=' 'sha256-iBlWWE79rd2Y0CqrFTeO0DSgdyv/2HzGj+NN90QO/uo=' 'sha256-LfOTS1ofHIi8W4ZDCYX+aW2cUAHdguLvOQ4Vw/T6W8s=' 'sha256-aCW4UKfxff8zZmj+7Ly0nd64MnnbnBWsEqRAL9a2A6g=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' blob: https://ykfuwwjjxpyawyiohiiz.supabase.co wss://ykfuwwjjxpyawyiohiiz.supabase.co; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cfR6n1prfEbYMmvm3tHVdZ+e18MJ6pXWvQtb+7W95Fs=' 'sha256-1cfPPczF1Xusx1uYT1ZU/VbfKR6rb8F89xaUvT0csWY=' 'sha256-CRVhisjmOSSdAz4SqHzCNx3EvraZ1YkJot/jBfEXjyg=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-7r7M/OIUHCUy590EbDOxm7DUaI8faV345AA55gPTrlg=' 'sha256-L28V/hrZiiC3nfjU7DZXIUiyyF1ObvBGR5Keqib6Ss8=' 'sha256-UjnX45+OgXi14A7bIo9v2Geu8gaMQ99FhThDZcxXgDY=' 'sha256-CKkDlGN4aWyNKk5dQft4s6QmK/TpRtisp6iDsFmrcKE=' 'sha256-aCW4UKfxff8zZmj+7Ly0nd64MnnbnBWsEqRAL9a2A6g=' https://cdn.jsdelivr.net 'wasm-unsafe-eval' https://checkout.razorpay.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.razorpay.com; connect-src 'self' blob: https://ykfuwwjjxpyawyiohiiz.supabase.co wss://ykfuwwjjxpyawyiohiiz.supabase.co https://*.razorpay.com; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <!-- og -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Editor Desk">
@@ -1155,6 +1155,10 @@ if(!cfg.url||!cfg.key||!window.supabase){
 }else{
 const sb=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 window.edRpc=(f,a)=>sb.rpc(f,a||{});
+/* v169: Pro payment (server function ed-pay). It checks every payment with Razorpay itself */
+window.edPay=async b=>{const {data}=await sb.auth.getSession(),t=data&&data.session&&data.session.access_token;if(!t)throw Error('Please log in again.');
+  const r=await fetch(cfg.url+'/functions/v1/ed-pay',{method:'POST',headers:{apikey:cfg.key,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(b)});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'Payment is not working right now. Please try again.');return j};
 let user=null,started=false,recovering=/type=recovery/.test(location.hash);
 const nice=e=>{const m=String(e&&e.message||e||'');
   if(/invalid login/i.test(m))return'Email or password is wrong.';
@@ -2855,13 +2859,34 @@ function drawPlan(){
   else bar.hidden=true;
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-pro]'))openPro('')});
+/* v169: Razorpay. PRO.rzp in config.js: '' = off, 'test' = only the admin account sees it, 'live' = everyone */
+let rzpAdmin=false;const rzpOn=()=>PRO.rzp==='live'||(PRO.rzp==='test'&&rzpAdmin);
+if(PRO.rzp==='test'&&window.edBoot)edBoot().then(s=>{rzpAdmin=!!(s&&s.admin)}).catch(()=>{});
+let rzpJs=null;const rzpLoad=()=>rzpJs||(rzpJs=new Promise((ok,no)=>{if(window.Razorpay)return ok();const j=document.createElement('script');j.src='https://checkout.razorpay.com/v1/checkout.js';j.onload=()=>window.Razorpay?ok():no(Error('x'));j.onerror=()=>no(Error('Could not open the payment window. Check your internet and try again.'));document.head.append(j)}).catch(e=>{rzpJs=null;throw e}));
+const proPaid=pu=>{plan={...plan,pro_until:pu};planAt=Date.now();drawPlan();if($('#prodlg').open)openPro('');toast(`Payment received. Pro is active until ${dLong(pu)}.`)};
+let rzpBusy=false;
+async function rzpPay(){if(rzpBusy)return;rzpBusy=true;const b=$('#rzpGo'),m=$('#rzpMsg'),say=t=>{const x=$('#rzpMsg');if(x)x.textContent=t||''};if(b){b.disabled=true;b.textContent='Opening…'}say('');
+  const end=()=>{rzpBusy=false;const x=$('#rzpGo');if(x){x.disabled=false;x.textContent=`Pay ${rs(PRO.price)}`}};
+  try{const [o]=await Promise.all([edPay({a:'order'}),rzpLoad()]);if(o.paid){end();return proPaid(o.pro_until)}
+    const em=myEmail(),again=$('#prodlg').open;if(again)$('#prodlg').close(); /* an open popup would block the payment window */
+    let got=false;
+    const check=async()=>{for(const w of [0,4000,8000]){if(w)await new Promise(r=>setTimeout(r,w));try{const r=await edPay({a:'check'});if(r.paid)return proPaid(r.pro_until)}catch{}}};
+    new window.Razorpay({key:o.key,order_id:o.order_id,amount:o.amount,currency:'INR',name:'Editor Desk',description:'Pro for 30 days',prefill:{email:/@/.test(em)?em:''},theme:{color:'#1240e0'},
+      handler:async r=>{got=true;toast('Checking your payment…',null,20000);
+        try{const v=await edPay({a:'verify',order_id:o.order_id,payment_id:r.razorpay_payment_id,signature:r.razorpay_signature});if(v.paid)proPaid(v.pro_until);else{toast('Payment received by Razorpay. Pro turns on in a few minutes.');check()}}
+        catch(e){toast('Payment is being checked. Pro turns on by itself in a few minutes.');check()}finally{end()}},
+      modal:{ondismiss:()=>{end();if(!got){toast('Payment window closed. Nothing changes until a payment is done.');check()}}}}).open();
+  }catch(e){end();say(e&&e.message||'Payment is not working right now. Please try again.')}}
+document.addEventListener('click',e=>{if(e.target.closest('#rzpGo'))rzpPay()});
 function openPro(why){
   $('#proPrice').textContent=rs(PRO.price);document.querySelectorAll('.proFree').forEach(x=>x.textContent=PRO.freeClients+' clients');
   $('#proWhy').textContent=why||'';$('#proWhy').hidden=!why;
   const msg=`Hi, I paid ${rs(PRO.price)} for Editor Desk Pro. My account email: ${myEmail()}`;
   let h='';
-  if(isPro())h+=`<p style="margin:0 0 10px">Your Pro is active until <b>${esc(dLong(plan.pro_until))}</b>. Paying now adds 30 more days.</p>`;
-  else if(promoOn())h+=`<p style="margin:0 0 10px">You don't need to pay now: everything is <b>free until ${esc(promoTxt())}</b>. You can pay early if you like; your 30 days start from the day you pay.</p>`;
+  if(isPro())h+=`<p style="margin:0 0 10px">Your Pro is active until <b>${esc(dLong(plan.pro_until))}</b>. Paying now adds 30 more days${promoOn()&&Date.parse(plan.pro_until)<Date.parse(PRO.promoEnd)?` after the free time ends on ${esc(promoTxt())}`:''}.</p>`;
+  else if(promoOn())h+=`<p style="margin:0 0 10px">You don't need to pay now: everything is <b>free until ${esc(promoTxt())}</b>. You can pay early if you like; your 30 days start ${rzpOn()?'when the free time ends':'from the day you pay'}.</p>`;
+  if(rzpOn()){h+=`<div class="rzp">${PRO.rzp==='test'?'<p style="margin:0 0 8px;color:var(--mut)"><b>Test mode:</b> only you can see this. No real money.</p>':''}<button type="button" class="pri" id="rzpGo" style="width:100%;min-height:48px;font-size:17px">Pay ${esc(rs(PRO.price))}</button><p id="rzpMsg" role="alert" style="margin:8px 0 0;color:#c0392b"></p><p style="margin:6px 0 0;color:var(--mut);font-size:14px">UPI, card or netbanking, by Razorpay. Pro turns on by itself. No auto charge. 7-day refund: <a href="../terms.html" target="_blank" rel="noopener">terms</a>.</p></div>`;
+    $('#proPay').innerHTML=h;if(!$('#prodlg').open)$('#prodlg').showModal();return}
   if(PRO.upi){const u='upi://pay?pa='+encodeURIComponent(PRO.upi)+'&pn='+encodeURIComponent(PRO.payee)+'&am='+PRO.price+'&cu=INR&tn='+encodeURIComponent('Editor Desk Pro '+myEmail());
     let qr='';if(window.qrcode){try{const q=qrcode(0,'M');q.addData(u);q.make();qr=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch{}}
     h+=`<div class="paybox">${qr}<ol class="paysteps"><li>Pay <b>${esc(rs(PRO.price))}</b> by UPI: scan the code, or <a href="${esc(u)}">open your UPI app</a>.<br><span style="color:var(--mut)">UPI ID: ${esc(PRO.upi)}</span></li><li>Send the payment screenshot on WhatsApp: <button type="button" id="proWa">Send on WhatsApp</button></li><li>We switch on Pro for your account, usually within a few hours. Reopen the app to see it.</li></ol></div>`}
@@ -3199,7 +3224,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 {const nb=document.getElementById('netBar'),ao=document.getElementById('authOff'),sy=()=>{const off=!navigator.onLine;if(nb)nb.hidden=!off;if(ao&&off)ao.hidden=false;else if(ao&&window.supabase)ao.hidden=true};addEventListener('online',sy);addEventListener('offline',sy);sy()}
 
 /* ---------- update notice: publish.py writes /app/version.json and sets APP_V below ---------- */
-const APP_V=168;window.ED_APP_V=APP_V;
+const APP_V=170;window.ED_APP_V=APP_V;
 let updLater=false,updAt=0;
 const verMsg=t=>{$('#verMsg').textContent=t};
 $('#verTxt').textContent=APP_V?`Editor Desk version ${APP_V}`:'Editor Desk (test copy)';

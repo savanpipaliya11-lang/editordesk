@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vONAI13/CS30HHpZsQMwQ2feEFVoppNFYtLw5c2TyUo=' 'sha256-QcwImLPPlrAOApHGmtde9fyPef8hKO77+pqtwZpZnGM=' 'sha256-tNYtrxT+QiCK4GAjT9/eCACUQmrKjThptS2Dqhr4X98=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; connect-src 'self' blob: https://ykfuwwjjxpyawyiohiiz.supabase.co wss://ykfuwwjjxpyawyiohiiz.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vONAI13/CS30HHpZsQMwQ2feEFVoppNFYtLw5c2TyUo=' 'sha256-2ReoJgM6Zi+ArD4FwxEJlYe3uFvptybzptZLpI4zlY4=' 'sha256-tNYtrxT+QiCK4GAjT9/eCACUQmrKjThptS2Dqhr4X98=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; connect-src 'self' blob: https://ykfuwwjjxpyawyiohiiz.supabase.co wss://ykfuwwjjxpyawyiohiiz.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <!-- og -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Editor Desk">
@@ -26,349 +26,223 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KWQMJH9Q26"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-KWQMJH9Q26',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
 <title>Editor Desk</title>
-<meta name="claude:search" content="Website for Editor Desk, a work and payment tracker for freelance video editors and designers. Explains the problem of paper lists and messy sheets, shows the work board, auto prices, pending payments and WhatsApp bills, with a live demo, free sign-up and log in, and early-access pricing. A SaaS product landing page in cobalt blue with orange highlighter accents. Also a Accounts tab for office and personal expenses, other income, monthly profit and Excel export.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="app/favicon-32-v2.png">
+<meta name="claude:search" content="Website for Editor Desk, a work and payment tracker for freelance video editors. Shows how a job goes from editing to paid, the WhatsApp bill with a UPI QR, what is included, the price and common questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&text=Editor%20Desk&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0b0f,#e9ecf5);--mut:light-dark(#4f5668,#a1a9bd);--zone:light-dark(#eef2ff,#121931);--line:light-dark(#d4dbf2,#27324f);--card:light-dark(#ffffff,#0f1426);--co:#1240e0;--hl:#ff9a5c;--paper:light-dark(#fbfbf7,#1a2038)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.05;margin:0;font-weight:700}
-h2{font-size:clamp(30px,4.2vw,48px);max-width:16em}
-h3{font-size:21px;font-weight:600}
-p{margin:0}
-a{color:inherit}
-.band{padding-block:clamp(44px,7vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.in{max-width:1240px;margin:auto}
-.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mut);max-width:36em;margin-top:16px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid transparent;font-size:17px}
-.btn:focus-visible,a:focus-visible{outline:3px solid #9db2ff;outline-offset:3px}
-.hl{background:linear-gradient(transparent 55%,color-mix(in srgb,var(--hl) 70%,transparent) 55%);padding:0 .08em}
+:root{--bg:#f4f7ff;--ink:#0b1437;--mut:#43507a;--blue:#1240e0;--line:#cfd9f7;--due:#b4460a;--ok:#0b7a45;--pad:max(20px,calc((100vw - 1120px)/2))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 "Anek Latin",system-ui,sans-serif}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+h1,h2{font-weight:700;font-stretch:88%;letter-spacing:-.02em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(42px,6.1vw,76px)}
+h2{font-size:clamp(34px,4.2vw,52px)}
+h3{font-size:22px;font-weight:700;line-height:1.25}
+a{color:var(--blue);text-underline-offset:.2em}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{padding-inline:var(--pad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:4px 30px 0;border-radius:12px;background:var(--blue);color:#fff;font:600 19px/1.2 "Anek Latin",system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#0d32b4}.btn:active{transform:translateY(1px)}
 
-/* nav */
-.top{position:sticky;top:0;z-index:5;background:var(--co);color:#fff;padding-block:10px;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.top .in{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font:700 22px "Space Grotesk",sans-serif;text-decoration:none;margin-right:auto}
-.logo .mk{flex:none;display:block}
-.top nav{display:flex;gap:4px 18px;flex-wrap:wrap}
-.top nav a{text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
-.top .btn{background:#fff;color:var(--co);min-height:44px;font-size:16px}
-@media(max-width:700px){.top nav{display:none}}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid transparent}
+header.on{border-color:var(--line)}
+header .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;font:700 21px/1 "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logo svg{width:32px;height:32px}
+header nav{display:flex;align-items:center;gap:28px}
+header nav a:not(.btn){color:var(--ink);text-decoration:none;font-weight:500;font-size:17px;padding:12px 0}
+header nav a:not(.btn):hover{color:var(--blue)}
+header .btn{min-height:44px;padding-inline:20px;font-size:17px}
 
-/* hero */
-.hero{background:var(--co);color:#fff;padding-top:clamp(28px,5vw,64px);overflow:hidden}
-.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
-@media(max-width:960px){.hero .in{grid-template-columns:minmax(0,1fr)}}
-.hero h1{font-size:clamp(40px,5.6vw,68px);letter-spacing:-.01em}
-.hero .lead{color:#dfe6ff}
-.hero .hl{background:linear-gradient(transparent 58%,#ff9a5ccc 58%)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hero .b1{background:var(--hl);color:#1a1206}
-.hero .b2{border-color:#ffffff99;color:#fff}
-.small{font-size:14px;color:#c9d4ff;margin-top:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:72px;align-items:center;padding-block:64px 104px}
+.hero p.sub{font-size:21px;line-height:1.5;color:var(--mut);max-width:30em;margin:22px 0 30px}
+.hero .go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+.hero .go a:not(.btn){font-weight:500;padding:10px 0}
+.hero .note{color:var(--mut);font-size:16px;margin-top:16px}
 
-/* app mock */
-.app{background:#f6f8ff;color:#0b0b0f;border-radius:14px;box-shadow:0 30px 60px #00103a66,0 0 0 1px #ffffff30;overflow:hidden;font-size:13px;transform:rotate(-1deg)}
-.app .bar{background:#0d2fb0;color:#fff;display:flex;align-items:center;gap:8px;padding:9px 12px;font:600 14px "Space Grotesk",sans-serif}
-.app .bar s{width:9px;height:9px;border-radius:50%;background:#ffffff55;text-decoration:none}
-.app .bar span{margin-left:8px}
-.app .bar em{margin-left:auto;font:500 12px Inter,sans-serif;font-style:normal;background:#fff;color:#0d2fb0;padding:3px 9px;border-radius:6px}
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#d4dbf2;border-bottom:1px solid #d4dbf2}
-.figs div{background:#eef2ff;padding:8px 10px}
-.figs small{display:block;color:#5a6070;font-size:11px;line-height:1.2}
-.figs b{font:700 clamp(15px,1.8vw,22px) "Space Grotesk",sans-serif}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px}
-.cols h4{margin:0 0 6px;font:600 13px "Space Grotesk",sans-serif;display:flex;justify-content:space-between}
-.cols h4 small{color:#5a6070;font:500 11px Inter,sans-serif}
-.k{background:#fff;border:1px solid #dfe4f5;border-left:4px solid var(--c);border-radius:7px;padding:6px 8px;margin-bottom:6px}
-.k b{display:block;font-weight:600;line-height:1.3}
-.k span{color:#5a6070;font-size:11px}
-@media(max-width:520px){.figs{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr 1fr}.cols>div:last-child{display:none}}
-.under{color:#c9d4ff;font-size:13px;text-align:center;margin-top:12px}
+.job{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 30px 60px -34px #1240e059}
+.job ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:28px}
+.job li{font-size:15px;font-weight:500;color:var(--mut);border-top:4px solid var(--line);padding-top:8px;transition:border-color .25s}
+.job li.past{border-color:var(--blue)}.job li.now{border-color:var(--blue);color:var(--ink);font-weight:700}
+.job .t{font-size:25px;font-weight:700;line-height:1.2}
+.job .c{color:var(--mut)}
+.job .m{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--line);margin:24px 0 20px;padding-top:20px}
+.job .lab{font-weight:600}
+.job .amt{font-size:50px;font-weight:700;font-stretch:88%;line-height:1;letter-spacing:-.02em;transition:color .25s}
+.job .btn{width:100%}
+.job .say{color:var(--mut);font-size:16px;margin-top:14px;min-height:3.1em}
 
-/* problem */
-.prob .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-@media(max-width:860px){.prob .in{grid-template-columns:minmax(0,1fr)}}
-.pains{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
-.pains li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
-.pains li i{width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--hl) 28%,transparent);color:light-dark(#9a3d00,#ffb98c);display:grid;place-items:center;font:700 17px "Space Grotesk",sans-serif;font-style:normal}
-.pains b{display:block}
-.pains span{color:var(--mut)}
-svg.paper{width:100%;height:auto;display:block}
+.how{background:#fff;padding-block:104px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin-top:52px}
+.steps h3{display:flex;gap:12px;align-items:baseline}
+.steps h3 span{color:var(--blue);font-size:30px;font-stretch:88%}
+.steps p{color:var(--mut);margin:6px 0 24px;min-height:4.7em}
+.steps img{width:104.4%;max-width:none;margin-left:-2.2%}
 
-/* steps */
-.steps{background:var(--zone)}
-.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:36px;counter-reset:s}
-@media(max-width:760px){.st{grid-template-columns:minmax(0,1fr);gap:14px}}
-.st div{background:var(--card);padding:24px;border:1px solid var(--line);position:relative}
-.st div:first-child{border-radius:14px 0 0 14px}.st div:last-child{border-radius:0 14px 14px 0}
-@media(max-width:760px){.st div,.st div:first-child,.st div:last-child{border-radius:14px}}
-.st div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--co);color:#fff;font:700 20px "Space Grotesk",sans-serif;margin-bottom:16px}
-.st p{color:var(--mut);margin-top:8px}
-.pill{display:inline-block;margin-top:14px;padding:4px 10px;border-radius:99px;font-size:14px;font-weight:600;background:var(--zone)}
+.bill{background:var(--blue);color:#fff;padding-block:104px}
+.bill .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:80px;align-items:center}
+.bill .in>div:first-child p{font-size:21px;line-height:1.5;color:#e3eaff;margin-top:22px;max-width:26em}
+.paper{background:#fff;color:var(--ink);border-radius:6px;padding:34px 34px 30px;font-size:17px;line-height:1.4}
+.paper .top{display:flex;justify-content:space-between;gap:16px;margin-bottom:22px}
+.paper .top b{font-size:25px;line-height:1.15}.paper .top small{display:block;font-size:17px;font-weight:400;color:var(--mut)}.paper .top span{text-align:right;color:var(--mut)}
+.paper table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.paper td{padding:10px 0;border-top:1px solid #dde3f5}.paper td:last-child{text-align:right}
+.paper .tot td{font-weight:700;border-top:2px solid var(--ink)}.paper .p td{font-weight:700;font-size:21px;color:var(--due)}
+.paper .pay{display:flex;gap:20px;align-items:center;border-top:2px solid var(--ink);padding-top:22px;margin-top:4px}
+.paper .pay svg{width:112px;height:112px;flex:none}
+.paper .pay b{font-size:21px}.paper .pay span{display:block;color:var(--mut)}
 
-/* features */
-.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,36px) clamp(20px,3vw,44px);margin-top:40px}
-@media(max-width:900px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.fg{grid-template-columns:minmax(0,1fr)}}
-.fg svg{width:44px;height:44px;margin-bottom:12px}
-.fg p{color:var(--mut);margin-top:8px}
+.also{padding-block:104px}
+.also dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 44px;margin:44px 0 60px}
+.also dt{font-weight:700;font-size:20px}.also dd{color:var(--mut)}
+.also img{width:100%;border-radius:20px}
+.also figcaption{color:var(--mut);font-size:16px;margin-top:12px}
 
-/* bill */
-.bill{background:#0d2fb0;color:#fff}
-.bill .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-@media(max-width:860px){.bill .in{grid-template-columns:minmax(0,1fr)}}
-.bill .lead{color:#dfe6ff}
-.phone{background:#e9e2d6;border-radius:26px;padding:18px 14px;max-width:380px;margin:auto;box-shadow:0 24px 50px #0006;border:8px solid #10131c;width:100%}
-.msg{background:#dcf8c6;color:#111;border-radius:10px 2px 10px 10px;padding:10px 12px;font-size:14px;line-height:1.5;margin-left:auto;max-width:92%}
-.msg .r{display:flex;justify-content:space-between;gap:10px}
-.msg hr{border:0;border-top:1px dashed #9bb88a;margin:6px 0}
-.msg small{display:block;text-align:right;color:#5b6b58;font-size:11px;margin-top:4px}
-.chk{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
-.chk li::before{content:"";display:inline-block;width:10px;height:10px;background:var(--hl);border-radius:2px;margin-right:12px}
+.price{background:#fff;padding-block:104px}
+.price .lead{font-size:21px;color:var(--mut);margin-top:16px;max-width:34em}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:48px;border:1px solid var(--line);border-radius:20px}
+.plans>div{padding:36px}.plans>div+div{border-left:1px solid var(--line)}
+.plans .amt{font-size:60px;font-weight:700;font-stretch:88%;line-height:1;letter-spacing:-.02em;margin:14px 0 20px}
+.plans .amt small{font-size:19px;font-weight:500;letter-spacing:0;color:var(--mut)}
+.plans ul{list-style:none}.plans li{padding:11px 0;border-top:1px solid var(--line)}
 
-/* pricing */
-.pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:36px;max-width:880px}
-@media(max-width:680px){.pr{grid-template-columns:minmax(0,1fr)}}
-.plan{border:1px solid var(--line);border-radius:16px;padding:28px;background:var(--card)}
-.plan.pro{border:2px solid var(--co);background:var(--zone)}
-.plan .amt{font:700 48px "Space Grotesk",sans-serif;margin:12px 0 2px}
-.plan .amt small{font:500 16px Inter,sans-serif;color:var(--mut)}
-.plan ul{padding-left:20px;margin:16px 0 22px;color:var(--mut)}
-.plan .btn{width:100%;background:var(--co);color:#fff}
-.plan:not(.pro) .btn{background:transparent;color:var(--ink);border-color:var(--line)}
-.note{color:var(--mut);font-size:14px;margin-top:14px}
+.faq{padding-block:104px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:60px}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-weight:600;font-size:20px;line-height:1.3}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--blue);font-size:28px;line-height:.9;font-weight:500}
+details[open] summary::after{content:"\2212"}
+details p,details ul{color:var(--mut);padding-bottom:20px;max-width:38em}
+details ul{list-style:none}details li+li{margin-top:8px}details b{color:var(--ink);font-weight:600}
+details li:last-child{padding-bottom:0}
 
-/* faq */
-.faq{background:var(--zone)}
-.qs{margin-top:30px;max-width:860px;display:grid;gap:10px}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 20px}
-summary{cursor:pointer;font-weight:600;min-height:56px;display:flex;align-items:center;list-style:none}
-summary::after{content:"+";margin-left:auto;font:600 24px "Space Grotesk",sans-serif;color:var(--co)}
-details[open] summary::after{content:"–"}
-details p{padding-bottom:18px;color:var(--mut)}
+.end{background:var(--ink);color:#fff;padding-block:92px 34px}
+.end .a{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:30px;padding-bottom:84px}
+.end h2{max-width:13em}.end .btn{background:#fff;color:var(--ink)}.end .btn:hover{background:#dfe6ff}
+.end :focus-visible,.bill :focus-visible{outline-color:#fff}
+footer{display:flex;flex-wrap:wrap;gap:4px 26px;color:#b9c4ea;font-size:16px;border-top:1px solid #2a3768;padding-top:20px}
+footer span{margin-right:auto;padding:10px 0}footer a{color:inherit;padding:10px 0}
 
-/* end */
-.end{background:var(--co);color:#fff;text-align:center}
-.end h2{margin:auto}
-.end .lead{color:#dfe6ff;margin-inline:auto}
-.end .cta{justify-content:center}
-.end .b1{background:var(--hl);color:#1a1206}
-footer{background:#08122f;color:#aeb8d6;font-size:14px;padding-block:22px;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-[hidden]{display:none!important}
-footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}footer a{display:inline-block;padding:10px 0;margin:-10px 0}
-.dl{background:var(--zone)}
-.dlg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
-@media(max-width:860px){.dlg{grid-template-columns:minmax(0,1fr)}}
-.dlc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.dlc ol{margin:0;padding-left:20px;line-height:1.6;flex:1}
-.dlc .btn{align-self:stretch;background:var(--co);color:#fff}
-.dlc:first-child .btn{background:var(--hl);color:#1a1206}
-</style>
-<link rel="icon" type="image/png" sizes="32x32" href="app/favicon-32-v2.png">
-<link rel="icon" type="image/png" sizes="192x192" href="app/icon-192-v2.png">
-<link rel="apple-touch-icon" href="app/apple-touch-icon-v2.png">
-</head>
-<body>
+@media(max-width:900px){
+ .hero{grid-template-columns:minmax(0,1fr);gap:44px;padding-block:36px 72px}
+ .how,.bill,.also,.price,.faq{padding-block:72px}
+ .steps{gap:28px;margin-top:36px}
+ .bill .in,.faq{grid-template-columns:minmax(0,1fr);gap:40px}
+ .also dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px}
+}
+@media(max-width:640px){
+ .steps{grid-template-columns:minmax(0,1fr);gap:56px}.steps p{min-height:0}
+ header nav{gap:18px}header nav .hide{display:none}
+ header .wrap{gap:14px;height:62px}.logo{font-size:19px;gap:8px}.logo svg{width:28px;height:28px}
+ header .btn{padding-inline:16px;font-size:16px}header nav a:not(.btn){font-size:16px}
+ .hero p.sub{font-size:19px;margin:18px 0 24px}
+ .hero .go .btn{width:100%}
+ .hero .note{margin-top:4px}
+ .job{padding:20px;border-radius:20px}.job ol{margin-bottom:22px}.job li{font-size:14px}.job .m{margin:18px 0 16px;padding-top:16px}
+ .bill .in>div:first-child p,.price .lead{font-size:19px}
+ .paper{padding:24px 20px}.paper .top b{font-size:21px}.paper .pay svg{width:96px;height:96px}
+ .plans{grid-template-columns:minmax(0,1fr)}.plans>div{padding:26px 22px}.plans>div+div{border-left:0;border-top:1px solid var(--line)}
+ .end .btn{width:100%}footer span{width:100%}
+}
+@media(max-width:350px){.logo span{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body>
 
-<header class="top"><div class="in">
-  <a class="logo" href="#top"><svg class="mk" width="32" height="32" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#fff"/><path d="M174 92H338Q362 92 362 116V384L335.5 412L309 384L282.5 412L256 384L229.5 412L203 384L176.5 412L150 384V116Q150 92 174 92Z" fill="#1240e0"/><path d="M230 140L310 186L230 232Z" fill="#ff9a5c" stroke="#ff9a5c" stroke-width="18" stroke-linejoin="round"/><rect x="190" y="272" width="132" height="22" rx="11" fill="#fff"/><rect x="190" y="316" width="88" height="22" rx="11" fill="#fff"/></svg>Editor Desk</a>
-  <nav><a href="#how">How it works</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#download">Download</a><a href="app/">Log in</a></nav>
-  <a class="btn" href="app/#signup">Sign up free</a>
+<header><div class="wrap">
+  <a class="logo" href="#top" aria-label="Editor Desk, top of page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1240E0"/><path d="M174 92H338Q362 92 362 116V384L335.5 412L309 384L282.5 412L256 384L229.5 412L203 384L176.5 412L150 384V116Q150 92 174 92Z" fill="#FFFFFF"/><path d="M230 140L310 186L230 232Z" fill="#FF9A5C" stroke="#FF9A5C" stroke-width="18" stroke-linejoin="round"/><rect x="190" y="272" width="132" height="22" rx="11" fill="#1240E0"/><rect x="190" y="316" width="88" height="22" rx="11" fill="#1240E0"/></svg><span>Editor Desk</span></a>
+  <nav aria-label="Main"><a class="hide" href="#how">How it works</a><a class="hide" href="#pricing">Price</a><a href="app/">Log in</a><a class="btn" href="app/#signup">Start free</a></nav>
 </div></header>
 
-<section class="hero band" id="top" style="padding-bottom:clamp(48px,6vw,88px)"><div class="in">
+<main id="top">
+<section class="hero wrap">
   <div>
-    <h1>Track every edit, every client, <span class="hl">every rupee.</span></h1>
-    <p class="lead">Editor Desk is the work and payment book for freelance video editors. Your work list, your prices and the money clients still owe you, in one place on your phone and PC.</p>
-    <div class="cta">
-      <a class="btn b1" href="demo/">Try the free demo</a>
-      <a class="btn b2 wa" href="#" hidden>Get early access on WhatsApp</a>
-      <a class="btn b2" href="app/#signup">Create free account</a>
-      <a class="btn b2" href="#download">Download for PC</a>
-    </div>
-    <p class="small">Free account in 30 seconds, on phone and PC. Or try the demo first, no sign-up.</p>
+    <h1>Know which client still owes you money.</h1>
+    <p class="sub">Your editing work, prices and client payments in one place. Made for freelance video editors.</p>
+    <div class="go"><a class="btn" href="app/#signup">Start free</a><a href="demo/">Look around the demo</a></div>
+    <p class="note">All free until 31 January 2027. No card needed.</p>
   </div>
-  <div>
-    <div class="app" role="img" aria-label="Editor Desk work board with this month's earnings, pending payments and work cards in To do, Editing and Done columns">
-      <div class="bar"><s></s><s></s><s></s><span>Editor Desk</span><em>December</em></div>
-      <div class="figs">
-        <div><small>Earned this month</small><b>₹38,600</b></div>
-        <div><small>Received</small><b style="color:#0b7a3e">₹24,000</b></div>
-        <div><small>Pending payment</small><b style="color:#c2261b">₹14,600</b></div>
-        <div><small>Work not finished</small><b>6</b></div>
-      </div>
-      <div class="cols">
-        <div><h4>To do<small>3 · ₹2,100</small></h4>
-          <div class="k" style="--c:#e88b1a"><b>New year offer reel</b><span>FitLife Gym · Reel · ₹700</span></div>
-          <div class="k" style="--c:#0f6b5c"><b>Diet myths reel</b><span>Sunrise Clinic · Reel · ₹500</span></div>
-          <div class="k" style="--c:#6b4fd6"><b>Ring close-up</b><span>Shah Jewellers · Reel · ₹900</span></div></div>
-        <div><h4>Editing<small>2 · ₹3,100</small></h4>
-          <div class="k" style="--c:#e0569b"><b>Customer review reel</b><span>Bloom Cafe · Reel · ₹600</span></div>
-          <div class="k" style="--c:#0f6b5c"><b>Patient story podcast</b><span>Sunrise Clinic · Long · ₹2,500</span></div></div>
-        <div><h4>Done<small>38 this month</small></h4>
-          <div class="k" style="--c:#6b4fd6"><b>Bridal collection reel</b><span>Shah Jewellers · ₹900</span></div>
-          <div class="k" style="--c:#e88b1a"><b>Transformation reel</b><span>FitLife Gym · ₹700</span></div>
-          <div class="k" style="--c:#e0569b"><b>Menu launch reel</b><span>Bloom Cafe · ₹600</span></div></div>
-      </div>
-    </div>
-    <p class="under">Sample clients and numbers</p>
+  <div class="job" id="job" role="group" aria-label="Try it: one job, from editing to paid">
+    <ol><li class="now" aria-current="step">Editing</li><li>Done</li><li>Bill sent</li><li>Paid</li></ol>
+    <p class="t">Menu launch reel</p><p class="c">Bloom Cafe</p>
+    <div class="m"><span class="lab">From your rate card</span><span class="amt">₹600</span></div>
+    <button class="btn" type="button">Mark as done</button>
+    <p class="say" aria-live="polite">Try it. Press the button.</p>
+  </div>
+</section>
+
+<section class="how wrap" id="how">
+  <h2>Three steps, from edit to payment.</h2>
+  <ol class="steps">
+    <li><h3><span>1</span>Add the work</h3><p>Pick the client and the type. The price fills in by itself.</p><img src="home-add.webp" width="748" height="1016" loading="lazy" alt="The Add new work form in Editor Desk: client Bloom Cafe, type Reel, price 600 rupees"></li>
+    <li><h3><span>2</span>Mark it done</h3><p>See what is due today. One tap when the edit is finished.</p><img src="home-editing.webp" width="748" height="1016" loading="lazy" alt="The Editing list in Editor Desk, with due dates, prices and a Done button on each job"></li>
+    <li><h3><span>3</span>Get paid</h3><p>Every client shows what is pending. Remind them on WhatsApp.</p><img src="home-pending.webp" width="748" height="1016" loading="lazy" alt="Client cards in Editor Desk: Shah Jewellers has 2,100 rupees pending, Bloom Cafe has 400 rupees pending"></li>
+  </ol>
+</section>
+
+<section class="bill wrap" id="bill"><div class="in">
+  <div><h2>The bill writes itself.</h2><p>Every finished job is already on it. Send it on WhatsApp or as a PDF, and your client scans the UPI code to pay you directly.</p></div>
+  <div class="paper" role="img" aria-label="Sample bill for Bloom Cafe, December 2026. Total 1,400 rupees, received 1,000, pending 400, with a UPI code to scan.">
+    <div class="top"><b>Your Studio<small>Sample bill</small></b><span>Bloom Cafe<br>December 2026</span></div>
+    <table><tr><td>New menu launch reel</td><td>₹600</td></tr><tr><td>Coffee art slow-mo</td><td>₹600</td></tr><tr><td>Weekend offer post</td><td>₹200</td></tr><tr class="tot"><td>Total</td><td>₹1,400</td></tr><tr><td>Received</td><td>₹1,000</td></tr><tr class="p"><td>Pending</td><td>₹400</td></tr></table>
+    <div class="pay"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"  preserveAspectRatio="xMinYMin meet"><rect width="100" height="100" fill="#fff"/><path d="M0,0l4,0 0,4 -4,0 0,-4z M4,0l4,0 0,4 -4,0 0,-4z M8,0l4,0 0,4 -4,0 0,-4z M12,0l4,0 0,4 -4,0 0,-4z M16,0l4,0 0,4 -4,0 0,-4z M20,0l4,0 0,4 -4,0 0,-4z M24,0l4,0 0,4 -4,0 0,-4z M40,0l4,0 0,4 -4,0 0,-4z M44,0l4,0 0,4 -4,0 0,-4z M56,0l4,0 0,4 -4,0 0,-4z M72,0l4,0 0,4 -4,0 0,-4z M76,0l4,0 0,4 -4,0 0,-4z M80,0l4,0 0,4 -4,0 0,-4z M84,0l4,0 0,4 -4,0 0,-4z M88,0l4,0 0,4 -4,0 0,-4z M92,0l4,0 0,4 -4,0 0,-4z M96,0l4,0 0,4 -4,0 0,-4z M0,4l4,0 0,4 -4,0 0,-4z M24,4l4,0 0,4 -4,0 0,-4z M32,4l4,0 0,4 -4,0 0,-4z M44,4l4,0 0,4 -4,0 0,-4z M48,4l4,0 0,4 -4,0 0,-4z M52,4l4,0 0,4 -4,0 0,-4z M64,4l4,0 0,4 -4,0 0,-4z M72,4l4,0 0,4 -4,0 0,-4z M96,4l4,0 0,4 -4,0 0,-4z M0,8l4,0 0,4 -4,0 0,-4z M8,8l4,0 0,4 -4,0 0,-4z M12,8l4,0 0,4 -4,0 0,-4z M16,8l4,0 0,4 -4,0 0,-4z M24,8l4,0 0,4 -4,0 0,-4z M32,8l4,0 0,4 -4,0 0,-4z M36,8l4,0 0,4 -4,0 0,-4z M56,8l4,0 0,4 -4,0 0,-4z M72,8l4,0 0,4 -4,0 0,-4z M80,8l4,0 0,4 -4,0 0,-4z M84,8l4,0 0,4 -4,0 0,-4z M88,8l4,0 0,4 -4,0 0,-4z M96,8l4,0 0,4 -4,0 0,-4z M0,12l4,0 0,4 -4,0 0,-4z M8,12l4,0 0,4 -4,0 0,-4z M12,12l4,0 0,4 -4,0 0,-4z M16,12l4,0 0,4 -4,0 0,-4z M24,12l4,0 0,4 -4,0 0,-4z M32,12l4,0 0,4 -4,0 0,-4z M36,12l4,0 0,4 -4,0 0,-4z M40,12l4,0 0,4 -4,0 0,-4z M44,12l4,0 0,4 -4,0 0,-4z M48,12l4,0 0,4 -4,0 0,-4z M52,12l4,0 0,4 -4,0 0,-4z M56,12l4,0 0,4 -4,0 0,-4z M72,12l4,0 0,4 -4,0 0,-4z M80,12l4,0 0,4 -4,0 0,-4z M84,12l4,0 0,4 -4,0 0,-4z M88,12l4,0 0,4 -4,0 0,-4z M96,12l4,0 0,4 -4,0 0,-4z M0,16l4,0 0,4 -4,0 0,-4z M8,16l4,0 0,4 -4,0 0,-4z M12,16l4,0 0,4 -4,0 0,-4z M16,16l4,0 0,4 -4,0 0,-4z M24,16l4,0 0,4 -4,0 0,-4z M36,16l4,0 0,4 -4,0 0,-4z M40,16l4,0 0,4 -4,0 0,-4z M44,16l4,0 0,4 -4,0 0,-4z M48,16l4,0 0,4 -4,0 0,-4z M52,16l4,0 0,4 -4,0 0,-4z M64,16l4,0 0,4 -4,0 0,-4z M72,16l4,0 0,4 -4,0 0,-4z M80,16l4,0 0,4 -4,0 0,-4z M84,16l4,0 0,4 -4,0 0,-4z M88,16l4,0 0,4 -4,0 0,-4z M96,16l4,0 0,4 -4,0 0,-4z M0,20l4,0 0,4 -4,0 0,-4z M24,20l4,0 0,4 -4,0 0,-4z M36,20l4,0 0,4 -4,0 0,-4z M40,20l4,0 0,4 -4,0 0,-4z M52,20l4,0 0,4 -4,0 0,-4z M56,20l4,0 0,4 -4,0 0,-4z M64,20l4,0 0,4 -4,0 0,-4z M72,20l4,0 0,4 -4,0 0,-4z M96,20l4,0 0,4 -4,0 0,-4z M0,24l4,0 0,4 -4,0 0,-4z M4,24l4,0 0,4 -4,0 0,-4z M8,24l4,0 0,4 -4,0 0,-4z M12,24l4,0 0,4 -4,0 0,-4z M16,24l4,0 0,4 -4,0 0,-4z M20,24l4,0 0,4 -4,0 0,-4z M24,24l4,0 0,4 -4,0 0,-4z M32,24l4,0 0,4 -4,0 0,-4z M40,24l4,0 0,4 -4,0 0,-4z M48,24l4,0 0,4 -4,0 0,-4z M56,24l4,0 0,4 -4,0 0,-4z M64,24l4,0 0,4 -4,0 0,-4z M72,24l4,0 0,4 -4,0 0,-4z M76,24l4,0 0,4 -4,0 0,-4z M80,24l4,0 0,4 -4,0 0,-4z M84,24l4,0 0,4 -4,0 0,-4z M88,24l4,0 0,4 -4,0 0,-4z M92,24l4,0 0,4 -4,0 0,-4z M96,24l4,0 0,4 -4,0 0,-4z M32,28l4,0 0,4 -4,0 0,-4z M36,28l4,0 0,4 -4,0 0,-4z M64,28l4,0 0,4 -4,0 0,-4z M0,32l4,0 0,4 -4,0 0,-4z M24,32l4,0 0,4 -4,0 0,-4z M32,32l4,0 0,4 -4,0 0,-4z M36,32l4,0 0,4 -4,0 0,-4z M44,32l4,0 0,4 -4,0 0,-4z M48,32l4,0 0,4 -4,0 0,-4z M52,32l4,0 0,4 -4,0 0,-4z M56,32l4,0 0,4 -4,0 0,-4z M60,32l4,0 0,4 -4,0 0,-4z M68,32l4,0 0,4 -4,0 0,-4z M72,32l4,0 0,4 -4,0 0,-4z M84,32l4,0 0,4 -4,0 0,-4z M88,32l4,0 0,4 -4,0 0,-4z M92,32l4,0 0,4 -4,0 0,-4z M0,36l4,0 0,4 -4,0 0,-4z M8,36l4,0 0,4 -4,0 0,-4z M20,36l4,0 0,4 -4,0 0,-4z M40,36l4,0 0,4 -4,0 0,-4z M48,36l4,0 0,4 -4,0 0,-4z M52,36l4,0 0,4 -4,0 0,-4z M56,36l4,0 0,4 -4,0 0,-4z M60,36l4,0 0,4 -4,0 0,-4z M76,36l4,0 0,4 -4,0 0,-4z M80,36l4,0 0,4 -4,0 0,-4z M84,36l4,0 0,4 -4,0 0,-4z M88,36l4,0 0,4 -4,0 0,-4z M92,36l4,0 0,4 -4,0 0,-4z M0,40l4,0 0,4 -4,0 0,-4z M4,40l4,0 0,4 -4,0 0,-4z M12,40l4,0 0,4 -4,0 0,-4z M16,40l4,0 0,4 -4,0 0,-4z M20,40l4,0 0,4 -4,0 0,-4z M24,40l4,0 0,4 -4,0 0,-4z M28,40l4,0 0,4 -4,0 0,-4z M32,40l4,0 0,4 -4,0 0,-4z M36,40l4,0 0,4 -4,0 0,-4z M40,40l4,0 0,4 -4,0 0,-4z M44,40l4,0 0,4 -4,0 0,-4z M48,40l4,0 0,4 -4,0 0,-4z M60,40l4,0 0,4 -4,0 0,-4z M68,40l4,0 0,4 -4,0 0,-4z M72,40l4,0 0,4 -4,0 0,-4z M76,40l4,0 0,4 -4,0 0,-4z M84,40l4,0 0,4 -4,0 0,-4z M92,40l4,0 0,4 -4,0 0,-4z M96,40l4,0 0,4 -4,0 0,-4z M4,44l4,0 0,4 -4,0 0,-4z M8,44l4,0 0,4 -4,0 0,-4z M12,44l4,0 0,4 -4,0 0,-4z M16,44l4,0 0,4 -4,0 0,-4z M32,44l4,0 0,4 -4,0 0,-4z M40,44l4,0 0,4 -4,0 0,-4z M56,44l4,0 0,4 -4,0 0,-4z M64,44l4,0 0,4 -4,0 0,-4z M72,44l4,0 0,4 -4,0 0,-4z M76,44l4,0 0,4 -4,0 0,-4z M84,44l4,0 0,4 -4,0 0,-4z M96,44l4,0 0,4 -4,0 0,-4z M0,48l4,0 0,4 -4,0 0,-4z M16,48l4,0 0,4 -4,0 0,-4z M20,48l4,0 0,4 -4,0 0,-4z M24,48l4,0 0,4 -4,0 0,-4z M32,48l4,0 0,4 -4,0 0,-4z M44,48l4,0 0,4 -4,0 0,-4z M60,48l4,0 0,4 -4,0 0,-4z M64,48l4,0 0,4 -4,0 0,-4z M72,48l4,0 0,4 -4,0 0,-4z M76,48l4,0 0,4 -4,0 0,-4z M96,48l4,0 0,4 -4,0 0,-4z M0,52l4,0 0,4 -4,0 0,-4z M4,52l4,0 0,4 -4,0 0,-4z M8,52l4,0 0,4 -4,0 0,-4z M12,52l4,0 0,4 -4,0 0,-4z M16,52l4,0 0,4 -4,0 0,-4z M20,52l4,0 0,4 -4,0 0,-4z M32,52l4,0 0,4 -4,0 0,-4z M36,52l4,0 0,4 -4,0 0,-4z M48,52l4,0 0,4 -4,0 0,-4z M52,52l4,0 0,4 -4,0 0,-4z M60,52l4,0 0,4 -4,0 0,-4z M64,52l4,0 0,4 -4,0 0,-4z M76,52l4,0 0,4 -4,0 0,-4z M92,52l4,0 0,4 -4,0 0,-4z M0,56l4,0 0,4 -4,0 0,-4z M16,56l4,0 0,4 -4,0 0,-4z M24,56l4,0 0,4 -4,0 0,-4z M28,56l4,0 0,4 -4,0 0,-4z M52,56l4,0 0,4 -4,0 0,-4z M56,56l4,0 0,4 -4,0 0,-4z M60,56l4,0 0,4 -4,0 0,-4z M76,56l4,0 0,4 -4,0 0,-4z M80,56l4,0 0,4 -4,0 0,-4z M84,56l4,0 0,4 -4,0 0,-4z M92,56l4,0 0,4 -4,0 0,-4z M96,56l4,0 0,4 -4,0 0,-4z M0,60l4,0 0,4 -4,0 0,-4z M8,60l4,0 0,4 -4,0 0,-4z M12,60l4,0 0,4 -4,0 0,-4z M20,60l4,0 0,4 -4,0 0,-4z M28,60l4,0 0,4 -4,0 0,-4z M32,60l4,0 0,4 -4,0 0,-4z M36,60l4,0 0,4 -4,0 0,-4z M40,60l4,0 0,4 -4,0 0,-4z M48,60l4,0 0,4 -4,0 0,-4z M56,60l4,0 0,4 -4,0 0,-4z M60,60l4,0 0,4 -4,0 0,-4z M64,60l4,0 0,4 -4,0 0,-4z M68,60l4,0 0,4 -4,0 0,-4z M72,60l4,0 0,4 -4,0 0,-4z M76,60l4,0 0,4 -4,0 0,-4z M84,60l4,0 0,4 -4,0 0,-4z M88,60l4,0 0,4 -4,0 0,-4z M96,60l4,0 0,4 -4,0 0,-4z M0,64l4,0 0,4 -4,0 0,-4z M8,64l4,0 0,4 -4,0 0,-4z M20,64l4,0 0,4 -4,0 0,-4z M24,64l4,0 0,4 -4,0 0,-4z M36,64l4,0 0,4 -4,0 0,-4z M40,64l4,0 0,4 -4,0 0,-4z M48,64l4,0 0,4 -4,0 0,-4z M52,64l4,0 0,4 -4,0 0,-4z M60,64l4,0 0,4 -4,0 0,-4z M64,64l4,0 0,4 -4,0 0,-4z M68,64l4,0 0,4 -4,0 0,-4z M72,64l4,0 0,4 -4,0 0,-4z M76,64l4,0 0,4 -4,0 0,-4z M80,64l4,0 0,4 -4,0 0,-4z M88,64l4,0 0,4 -4,0 0,-4z M32,68l4,0 0,4 -4,0 0,-4z M36,68l4,0 0,4 -4,0 0,-4z M52,68l4,0 0,4 -4,0 0,-4z M60,68l4,0 0,4 -4,0 0,-4z M64,68l4,0 0,4 -4,0 0,-4z M80,68l4,0 0,4 -4,0 0,-4z M0,72l4,0 0,4 -4,0 0,-4z M4,72l4,0 0,4 -4,0 0,-4z M8,72l4,0 0,4 -4,0 0,-4z M12,72l4,0 0,4 -4,0 0,-4z M16,72l4,0 0,4 -4,0 0,-4z M20,72l4,0 0,4 -4,0 0,-4z M24,72l4,0 0,4 -4,0 0,-4z M48,72l4,0 0,4 -4,0 0,-4z M64,72l4,0 0,4 -4,0 0,-4z M72,72l4,0 0,4 -4,0 0,-4z M80,72l4,0 0,4 -4,0 0,-4z M96,72l4,0 0,4 -4,0 0,-4z M0,76l4,0 0,4 -4,0 0,-4z M24,76l4,0 0,4 -4,0 0,-4z M44,76l4,0 0,4 -4,0 0,-4z M56,76l4,0 0,4 -4,0 0,-4z M60,76l4,0 0,4 -4,0 0,-4z M64,76l4,0 0,4 -4,0 0,-4z M80,76l4,0 0,4 -4,0 0,-4z M0,80l4,0 0,4 -4,0 0,-4z M8,80l4,0 0,4 -4,0 0,-4z M12,80l4,0 0,4 -4,0 0,-4z M16,80l4,0 0,4 -4,0 0,-4z M24,80l4,0 0,4 -4,0 0,-4z M36,80l4,0 0,4 -4,0 0,-4z M44,80l4,0 0,4 -4,0 0,-4z M60,80l4,0 0,4 -4,0 0,-4z M64,80l4,0 0,4 -4,0 0,-4z M68,80l4,0 0,4 -4,0 0,-4z M72,80l4,0 0,4 -4,0 0,-4z M76,80l4,0 0,4 -4,0 0,-4z M80,80l4,0 0,4 -4,0 0,-4z M88,80l4,0 0,4 -4,0 0,-4z M92,80l4,0 0,4 -4,0 0,-4z M96,80l4,0 0,4 -4,0 0,-4z M0,84l4,0 0,4 -4,0 0,-4z M8,84l4,0 0,4 -4,0 0,-4z M12,84l4,0 0,4 -4,0 0,-4z M16,84l4,0 0,4 -4,0 0,-4z M24,84l4,0 0,4 -4,0 0,-4z M36,84l4,0 0,4 -4,0 0,-4z M48,84l4,0 0,4 -4,0 0,-4z M52,84l4,0 0,4 -4,0 0,-4z M56,84l4,0 0,4 -4,0 0,-4z M60,84l4,0 0,4 -4,0 0,-4z M68,84l4,0 0,4 -4,0 0,-4z M72,84l4,0 0,4 -4,0 0,-4z M92,84l4,0 0,4 -4,0 0,-4z M96,84l4,0 0,4 -4,0 0,-4z M0,88l4,0 0,4 -4,0 0,-4z M8,88l4,0 0,4 -4,0 0,-4z M12,88l4,0 0,4 -4,0 0,-4z M16,88l4,0 0,4 -4,0 0,-4z M24,88l4,0 0,4 -4,0 0,-4z M52,88l4,0 0,4 -4,0 0,-4z M56,88l4,0 0,4 -4,0 0,-4z M64,88l4,0 0,4 -4,0 0,-4z M68,88l4,0 0,4 -4,0 0,-4z M84,88l4,0 0,4 -4,0 0,-4z M88,88l4,0 0,4 -4,0 0,-4z M96,88l4,0 0,4 -4,0 0,-4z M0,92l4,0 0,4 -4,0 0,-4z M24,92l4,0 0,4 -4,0 0,-4z M36,92l4,0 0,4 -4,0 0,-4z M40,92l4,0 0,4 -4,0 0,-4z M48,92l4,0 0,4 -4,0 0,-4z M52,92l4,0 0,4 -4,0 0,-4z M64,92l4,0 0,4 -4,0 0,-4z M68,92l4,0 0,4 -4,0 0,-4z M72,92l4,0 0,4 -4,0 0,-4z M76,92l4,0 0,4 -4,0 0,-4z M80,92l4,0 0,4 -4,0 0,-4z M96,92l4,0 0,4 -4,0 0,-4z M0,96l4,0 0,4 -4,0 0,-4z M4,96l4,0 0,4 -4,0 0,-4z M8,96l4,0 0,4 -4,0 0,-4z M12,96l4,0 0,4 -4,0 0,-4z M16,96l4,0 0,4 -4,0 0,-4z M20,96l4,0 0,4 -4,0 0,-4z M24,96l4,0 0,4 -4,0 0,-4z M32,96l4,0 0,4 -4,0 0,-4z M36,96l4,0 0,4 -4,0 0,-4z M44,96l4,0 0,4 -4,0 0,-4z M48,96l4,0 0,4 -4,0 0,-4z M52,96l4,0 0,4 -4,0 0,-4z M64,96l4,0 0,4 -4,0 0,-4z M68,96l4,0 0,4 -4,0 0,-4z M72,96l4,0 0,4 -4,0 0,-4z M84,96l4,0 0,4 -4,0 0,-4z M96,96l4,0 0,4 -4,0 0,-4z " stroke="transparent" fill="black"/></svg><div><b>Scan to pay ₹400</b><span>GPay, PhonePe, Paytm or any UPI app</span></div></div>
   </div>
 </div></section>
 
-<section class="prob band"><div class="in">
-  <div>
-    <h2>Is your work still on paper and in a messy sheet?</h2>
-    <p class="lead">Most editors write the task list by hand, copy it into Google Sheets, and add up totals at month end. Things get missed.</p>
-    <ul class="pains">
-      <li><i>1</i><div><b>You write everything twice</b><span>Once in the notebook, again in the sheet.</span></div></li>
-      <li><i>2</i><div><b>"Done" does not mean "paid"</b><span>You can't see at a glance which client still owes you, and how much.</span></div></li>
-      <li><i>3</i><div><b>Prices live in your head</b><span>₹150 for one client, ₹900 for another. You type them again every time.</span></div></li>
-      <li><i>4</i><div><b>Totals by hand</b><span>Long scrolling sheets, and the maths at month end.</span></div></li>
-    </ul>
-  </div>
-  <svg class="paper" viewBox="0 0 560 460" role="img" aria-label="A handwritten task list with highlighter marks and crossed-out lines, next to a crowded spreadsheet">
-    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef0f5"/></linearGradient></defs>
-    <g transform="rotate(-6 200 240)">
-      <rect x="54" y="48" width="300" height="390" rx="6" fill="#0002" transform="translate(10 12)"/>
-      <rect x="54" y="48" width="300" height="390" rx="6" fill="url(#g)" stroke="#c9cfdc"/>
-      <rect x="54" y="48" width="300" height="44" rx="6" fill="#1f5f3a"/>
-      <rect x="74" y="64" width="120" height="12" rx="3" fill="#ffffffcc"/>
-      <g stroke="#d9dde8"><line x1="54" y1="122" x2="354" y2="122"/><line x1="54" y1="156" x2="354" y2="156"/><line x1="54" y1="190" x2="354" y2="190"/><line x1="54" y1="224" x2="354" y2="224"/><line x1="54" y1="258" x2="354" y2="258"/><line x1="54" y1="292" x2="354" y2="292"/><line x1="54" y1="326" x2="354" y2="326"/><line x1="54" y1="360" x2="354" y2="360"/><line x1="54" y1="394" x2="354" y2="394"/><line x1="96" y1="92" x2="96" y2="438"/></g>
-      <g fill="#ff9a5c" opacity=".75"><rect x="104" y="98" width="190" height="20" rx="4"/><rect x="104" y="132" width="220" height="20" rx="4"/><rect x="104" y="166" width="160" height="20" rx="4"/><rect x="104" y="200" width="205" height="20" rx="4"/><rect x="104" y="268" width="180" height="20" rx="4"/><rect x="104" y="302" width="230" height="20" rx="4"/></g>
-      <g fill="none" stroke="#2a2f4a" stroke-width="3" stroke-linecap="round"><path d="M110 108c20-4 40 3 60-1s40 2 60-2 30 3 50 0"/><path d="M110 142c25-3 50 4 75-1s45 3 70-1 30 2 50 0"/><path d="M110 176c18-3 36 3 54-1s36 2 54-1 20 2 30 0"/><path d="M110 210c22-4 44 3 66-1s40 3 60-1 22 2 36 0"/><path d="M110 244c20-3 40 3 60 0s36 2 52-1"/><path d="M110 278c22-3 44 3 66 0s40 2 56-1"/><path d="M110 312c26-4 52 3 78-1s44 2 66 0 22 1 30 0"/><path d="M110 346c18-3 36 3 54 0s30 2 44-1"/><path d="M110 380c22-3 44 3 66 0"/></g>
-      <g stroke="#2a2f4a" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M104 176h170"/><path d="M104 312h200"/><path d="M66 108l6 6 10-14"/><path d="M66 142l6 6 10-14"/><path d="M66 210l6 6 10-14"/><path d="M66 278l6 6 10-14"/></g>
-    </g>
-    <g transform="translate(300 150) rotate(4)">
-      <rect x="6" y="8" width="240" height="250" rx="8" fill="#0002"/>
-      <rect width="240" height="250" rx="8" fill="#fff" stroke="#c9cfdc"/>
-      <rect width="240" height="30" rx="8" fill="#e8b830"/>
-      <g stroke="#e1e5ee">
-        <line x1="0" y1="56" x2="240" y2="56"/><line x1="0" y1="80" x2="240" y2="80"/><line x1="0" y1="104" x2="240" y2="104"/><line x1="0" y1="128" x2="240" y2="128"/><line x1="0" y1="152" x2="240" y2="152"/><line x1="0" y1="176" x2="240" y2="176"/><line x1="0" y1="200" x2="240" y2="200"/><line x1="0" y1="224" x2="240" y2="224"/>
-        <line x1="40" y1="30" x2="40" y2="250"/><line x1="150" y1="30" x2="150" y2="250"/><line x1="195" y1="30" x2="195" y2="250"/></g>
-      <g fill="#c5ccdb"><rect x="48" y="38" width="80" height="8" rx="3"/><rect x="48" y="62" width="92" height="8" rx="3"/><rect x="48" y="86" width="70" height="8" rx="3"/><rect x="48" y="110" width="88" height="8" rx="3"/><rect x="48" y="134" width="60" height="8" rx="3"/><rect x="48" y="158" width="84" height="8" rx="3"/><rect x="48" y="182" width="76" height="8" rx="3"/></g>
-      <g fill="#1f8a4c"><rect x="156" y="38" width="32" height="10" rx="5"/><rect x="156" y="62" width="32" height="10" rx="5"/><rect x="156" y="86" width="32" height="10" rx="5"/><rect x="156" y="110" width="32" height="10" rx="5"/><rect x="156" y="134" width="32" height="10" rx="5"/></g>
-      <circle cx="218" cy="236" r="26" fill="#c2261b"/>
-      <text x="218" y="246" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="30" fill="#fff">?</text>
-      <text x="120" y="244" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#5a6070">Paid or not?</text>
-    </g>
-  </svg>
-</div></section>
+<section class="also wrap" id="features">
+  <h2>Also inside.</h2>
+  <dl>
+    <div><dt>Rate cards</dt><dd>Set each client's prices once.</dd></div>
+    <div><dt>Deadlines</dt><dd>Late work shows in red.</dd></div>
+    <div><dt>Part payments</dt><dd>Record an advance or half now.</dd></div>
+    <div><dt>Packages</dt><dd>Count reels in a monthly plan.</dd></div>
+    <div><dt>Expenses</dt><dd>See your real profit each month.</dd></div>
+    <div><dt>Phone and PC</dt><dd>The same work on both.</dd></div>
+  </dl>
+  <figure><picture><source media="(max-width:640px)" srcset="home-studio-phone.webp" width="780" height="1112"><img src="home-studio.webp" width="1920" height="631" loading="lazy" alt="The Studio view: each client is a robot at a desk. Two are editing, the others are resting because their work is done."></picture><figcaption>Your studio: each client is a robot. It rests when their work is done.</figcaption></figure>
+</section>
 
-<section class="steps band" id="how"><div class="in">
-  <h2>Three steps. That's the whole system.</h2>
-  <div class="st">
-    <div><h3>Add the work</h3><p>Pick the client, type the title, choose reel, long video or post. The price fills in from that client's rate card.</p><span class="pill">5 seconds</span></div>
-    <div><h3>Move it to Done</h3><p>One tap moves it from To do to Editing and Done. Your whole day is on one board.</p><span class="pill">One tap</span></div>
-    <div><h3>Get paid</h3><p>See what each client owes this month and in total. Make a WhatsApp bill, and log the payment when it comes.</p><span class="pill">No maths</span></div>
+<section class="price wrap" id="pricing">
+  <h2>Free now. ₹199 later, only if you want Pro.</h2>
+  <p class="lead">Everything in Pro is free for everyone until 31 January 2027.</p>
+  <div class="plans">
+    <div><h3>Free</h3><p class="amt">₹0</p><ul><li>Up to 3 clients</li><li>Work, bills, payments and expenses</li><li>Phone and PC</li></ul></div>
+    <div><h3>Pro</h3><p class="amt">₹199 <small>a month</small></p><ul><li>Unlimited clients</li><li>Everything in Free</li><li>Type a list, and every job is added</li></ul></div>
   </div>
-</div></section>
+</section>
 
-<section class="band" id="features"><div class="in">
-  <h2>Everything a freelance editor tracks, nothing more.</h2>
-  <div class="fg">
-    <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="6" width="11" height="32" rx="3" fill="#1240e0"/><rect x="16.5" y="6" width="11" height="22" rx="3" fill="#1240e0" opacity=".6"/><rect x="31" y="6" width="11" height="14" rx="3" fill="#ff9a5c"/></svg><h3>Work board</h3><p>To do, Editing and Done, one line per work item, for all clients together or one at a time.</p></div>
-    <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="8" width="36" height="28" rx="4" fill="none" stroke="#1240e0" stroke-width="3"/><path d="M12 18h20M12 26h12" stroke="#1240e0" stroke-width="3" stroke-linecap="round"/><circle cx="33" cy="27" r="6" fill="#ff9a5c"/></svg><h3>Rate card per client</h3><p>Set reel, long video and post prices once for each client. New work is priced for you.</p></div>
-    <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="#1240e0" stroke-width="4" opacity=".25"/><path d="M22 4a18 18 0 0 1 17 23" fill="none" stroke="#1240e0" stroke-width="4" stroke-linecap="round"/><path d="M39 27a18 18 0 0 1-9 11" fill="none" stroke="#ff9a5c" stroke-width="4" stroke-linecap="round"/></svg><h3>Pending payments</h3><p>Work done, money received and money pending, per client, per month and across all months.</p></div>
-    <div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 8h32v22H18l-8 7v-7H6z" fill="#1240e0"/><path d="M13 16h18M13 22h11" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><h3>WhatsApp and PDF bill</h3><p>One button writes a numbered monthly bill: every item, total, received and pending. Send it on WhatsApp or download a PDF.</p></div>
-    <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" fill="#1240e0"/><rect x="25" y="5" width="14" height="14" rx="2" fill="#1240e0"/><rect x="5" y="25" width="14" height="14" rx="2" fill="#1240e0"/><rect x="26" y="26" width="5" height="5" fill="#ff9a5c"/><rect x="34" y="26" width="5" height="5" fill="#1240e0"/><rect x="26" y="34" width="5" height="5" fill="#1240e0"/><rect x="34" y="34" width="5" height="5" fill="#ff9a5c"/></svg><h3>UPI QR on every bill</h3><p>Add your UPI ID once. Every bill shows a QR code and a pay link, so clients can pay you in one scan.</p></div>
-    <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="5" y="8" width="34" height="30" rx="4" fill="none" stroke="#1240e0" stroke-width="3"/><path d="M5 17h34M14 4v8M30 4v8" stroke="#1240e0" stroke-width="3" stroke-linecap="round"/><circle cx="29" cy="28" r="5" fill="#ff9a5c"/></svg><h3>Deadlines</h3><p>Set a due date on each job. Late work turns red, and the board shows what is due first.</p></div>
-    <div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 5a12 12 0 0 1 12 12v8l4 6H6l4-6v-8A12 12 0 0 1 22 5z" fill="#1240e0"/><circle cx="22" cy="37" r="4" fill="#ff9a5c"/></svg><h3>Payment reminders</h3><p>One tap sends a polite WhatsApp reminder with the pending amount and your UPI ID.</p></div>
-    <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="8" width="28" height="20" rx="3" fill="none" stroke="#1240e0" stroke-width="3"/><path d="M10 34h12" stroke="#1240e0" stroke-width="3" stroke-linecap="round"/><rect x="28" y="14" width="14" height="24" rx="3" fill="#ff9a5c"/></svg><h3>Phone and PC</h3><p>Add work the moment a client messages you, and check totals later on your computer.</p></div>
-    <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="19" width="28" height="21" rx="4" fill="#1240e0"/><path d="M14 19v-5a8 8 0 0 1 16 0v5" fill="none" stroke="#1240e0" stroke-width="4"/><circle cx="22" cy="29" r="3.5" fill="#ff9a5c"/></svg><h3>Private to you</h3><p>Your clients, prices and payments are in your own account. Only you can see them.</p></div>
-    <div style="grid-column:1/-1;background:#13204f;border:1px solid #2b3d86;border-left:6px solid #ff9a5c;border-radius:16px;padding:clamp(18px,3vw,28px);display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap"><svg viewBox="0 0 44 44" aria-hidden="true" style="flex:none"><rect x="4" y="10" width="36" height="26" rx="4" fill="#3d63ff"/><rect x="4" y="16" width="36" height="5" fill="#1240e0"/><circle cx="31" cy="29" r="4" fill="#ff9a5c"/></svg><div style="flex:1 1 300px"><h3>New: Accounts tab, expenses and profit <span style="font:600 12px Inter,sans-serif;background:#ff9a5c;color:#1a1206;border-radius:6px;padding:2px 8px;vertical-align:middle">Free</span></h3><p>Write down office costs (Adobe, internet, gear, freelancers) and personal costs (rent, food, petrol), plus other income like YouTube or workshops. See your business profit, what you saved this month and where the money went. Rent and subscriptions repeat by themselves every month, and one button downloads the month or financial year for Excel or your CA.</p></div></div>
-    <div style="grid-column:1/-1;background:#13204f;border:1px solid #2b3d86;border-left:6px solid #5b8cff;border-radius:16px;padding:clamp(18px,3vw,28px)"><h3 style="margin:0 0 10px">Also new, free for everyone <span style="font:600 12px Inter,sans-serif;background:#5b8cff;color:#0a1233;border-radius:999px;padding:3px 9px;vertical-align:3px">Free</span></h3>
-      <ul style="margin:0;padding-left:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 24px;line-height:1.5">
-        <li><b>Monthly package clients:</b> "20 reels for ₹10,000", with "12 of 20 used" and extras billed at your rate</li>
-        <li><b>Your year:</b> a 12-month chart of work, money received and expenses, plus your best client and best month</li>
-        <li><b>Client statement:</b> every month's work, payments and balance, sent on WhatsApp or as a PDF</li>
-        <li><b>Delivery links:</b> save the Drive link on each item and copy it in one tap</li>
-        <li><b>Faster on the phone:</b> "Same again" copies an item, and you can move or delete many at once</li>
-        <li><b>Dark mode</b>, and clearer labels on every total</li>
-      </ul></div>
-  </div>
-</div></section>
-
-<section class="bill band"><div class="in">
-  <div>
-    <h2>Send a clear bill in one tap.</h2>
-    <p class="lead">At month end, open the client and press Make bill. Editor Desk lists every item with its date and price, and shows what's already paid and what's pending.</p>
-    <ul class="chk"><li>No more adding up by hand</li><li>UPI QR so clients pay in one scan</li><li>Clients see exactly what they're paying for</li><li>Fewer "how much do I owe?" calls</li></ul>
-  </div>
-  <div class="phone" role="img" aria-label="A monthly bill sent as a WhatsApp message">
-    <div class="msg">
-      <b>Bloom Cafe: December bill</b><hr>
-      <div class="r"><span>01-12 New menu launch reel</span><span>₹600</span></div>
-      <div class="r"><span>04-12 Coffee art slow-mo</span><span>₹600</span></div>
-      <div class="r"><span>06-12 Weekend offer post</span><span>₹200</span></div>
-      <div class="r"><span>09-12 Customer review reel</span><span>₹600</span></div><hr>
-      <div class="r"><b>Total</b><b>₹2,000</b></div>
-      <div class="r"><span>Received</span><span>₹1,000</span></div>
-      <div class="r"><b>Pending</b><b>₹1,000</b></div>
-      <small>Sample bill · 7:30 pm ✓✓</small>
-    </div>
-  </div>
-</div></section>
-
-<section class="band dl" id="download"><div class="in">
-  <h2>Download Editor Desk.</h2>
-  <p class="lead">Free for PC and phone. It installs like a normal app, with its own icon and window. No app store needed.</p>
-  <p class="lead" style="font-size:15px;margin-top:-6px">Opened this page from Instagram or Facebook? Tap <b>⋮</b> or <b>···</b> at the top and choose <b>Open in browser</b> first. Apps install from Chrome (Android) or Safari (iPhone).</p>
-  <div class="dlg">
-    <div class="dlc"><h3>Windows PC</h3><ol><li>Click <b>Download for PC</b> below.</li><li>Click <b>Install now</b>, or the install icon at the right end of Chrome or Edge's address bar.</li><li>Editor Desk appears on your desktop and Start menu.</li></ol><a class="btn" href="app/#download">Download for PC</a></div>
-    <div class="dlc"><h3>Android phone</h3><ol><li>Open the link below in Chrome.</li><li>Tap the menu ⋮ at the top right.</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li></ol><a class="btn" href="app/#download">Get it on Android</a></div>
-    <div class="dlc"><h3>iPhone</h3><ol><li>Open the link below in Safari.</li><li>Tap the Share button.</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol><a class="btn" href="app/#download">Get it on iPhone</a></div>
-  </div>
-  <p class="note">After installing, log in with your free account. Your data is the same on every device.</p>
-</div></section>
-
-<section class="band" id="pricing"><div class="in">
-  <h2>Simple pricing.</h2>
-  <p style="background:#fff3e6;border:1px solid #ffc999;border-radius:10px;padding:10px 14px;margin:0 0 16px;font-weight:600">🎉 Early access: every Pro feature is free for everyone until 31 Jan 2027. No card, no payment needed.</p>
-  <div class="pr">
-    <div class="plan"><h3>Starter</h3><div class="amt">Free</div><p style="color:var(--mut)">Everything you need to run your work.</p>
-      <ul><li>Up to 3 clients</li><li>Your own account: log in on phone and PC</li><li>Work board, rate cards, payments and bills</li><li>Deadlines, UPI QR on bills, WhatsApp reminders</li><li>Installs like an app, backup file any time</li><li>Accounts tab: office and personal expenses, other income, profit</li><li>Monthly packages, year chart, client statements</li><li>Delivery links, dark mode</li></ul>
-      <a class="btn" href="app/#signup">Create free account</a></div>
-    <div class="plan pro"><h3>Pro</h3><div class="amt">₹199<small> / month</small></div><p style="color:var(--mut)">For editors with many clients.</p>
-      <ul><li>Everything in Starter</li><li><b>Unlimited clients</b></li><li><b>Add by typing</b>: write "3 reels Sunrise Clinic 500, 1 long video 2500 due 20 dec" and every item is added at once</li><li>Add work straight from WhatsApp (coming soon)</li></ul>
-      <a class="btn" href="demo/">Start with the demo</a></div>
-  </div>
-  <p class="note">Pay Pro by UPI from inside the app. Early-access prices; they may change before the full launch.</p>
-</div></section>
-
-<section class="faq band" id="faq"><div class="in">
+<section class="faq wrap" id="faq">
   <h2>Questions</h2>
-  <div class="qs">
-    <details><summary>Who is Editor Desk for?</summary><p>Freelance video editors first, and anyone who does client work item by item: designers, photographers and social media managers.</p></details>
-    <details><summary>Can I try it before signing up?</summary><p>Yes. The demo is full of sample clients, and you can use every button without an account. Nothing you change in the demo is saved.</p></details>
-    <details><summary>Can I log in with Google?</summary><p>Yes. Press Continue with Google on the sign-up page. No password to remember. You can also sign up with any email and a password.</p></details>
-    <details><summary>Can I bring my old Google Sheet data?</summary><p>Message us on WhatsApp with your sheet and we will help you move your past work and prices in, so you start with your real history.</p></details>
-    <details><summary>How do I download it on my PC or phone?</summary><p>Open the Download section, click Download for PC, then Install. It works in Chrome and Edge, it is free, and it puts Editor Desk on your desktop and Start menu like any other app. On a phone, open the app link and choose Install app or Add to Home Screen.</p></details>
-<details><summary>Where is my data saved?</summary><p>In your own Editor Desk account, stored securely online. Only you can see it, and it is the same on every phone and PC where you log in. You can also download a backup file any time.</p></details>
-    <details><summary>Is it free? What does Pro cost?</summary><p>Until 31 Jan 2027 everything, including Pro, is free for everyone. After that, the Free plan has up to 3 clients, and Pro is ₹199 a month for unlimited clients and Add by typing. You pay inside the app; nobody is charged automatically, and you never lose the clients or work you already have.</p></details>
-    <details><summary>What if the internet goes off while I'm working?</summary><p>Your work is not lost. If the connection drops, Editor Desk keeps your changes on your phone or PC and shows a yellow bar saying they are not uploaded yet. When the connection is back, they upload by themselves. Just don't log out until the bar is gone.</p></details>
+  <div>
+    <details><summary>Will I be charged after 31 January?</summary><p>No. Nobody is charged automatically. You stay on Free with up to 3 clients, or choose Pro. You never lose the clients or work you already have.</p></details>
+    <details id="download"><summary>How do I install it?</summary><ul><li><b>Windows:</b> open <a href="app/#download">the app</a> in Chrome or Edge and press Install now.</li><li><b>Android:</b> open it in Chrome, tap ⋮, then Install app.</li><li><b>iPhone:</b> open it in Safari, tap Share, then Add to Home Screen.</li><li>Came from Instagram? Choose Open in browser first.</li></ul></details>
+    <details><summary>Who can see my work and money?</summary><p>Only you, in your own account. You can download a backup any time.</p></details>
+    <details><summary>What if my internet stops?</summary><p>Keep working. Your changes stay on your phone or PC and upload when you are back online. Just don't log out before that.</p></details>
+    <details><summary>Can I bring my old Google Sheet?</summary><p>Yes. <a class="wa" href="https://wa.me/917698929177?text=Hi%2C%20I%20want%20to%20move%20my%20old%20sheet%20to%20Editor%20Desk" target="_blank" rel="noopener">Send it to us on WhatsApp</a> and we will help you move your work and prices in.</p></details>
   </div>
-</div></section>
+</section>
+</main>
 
-<section class="end band"><div class="in">
-  <h2>Close the notebook. Open Editor Desk.</h2>
-  <p class="lead">Built by a working video editor who was tired of paper lists and month-end maths.</p>
-  <div class="cta"><a class="btn b1" href="demo/">Try the free demo</a><a class="btn b2 wa" href="#" hidden style="border-color:#ffffff99;color:#fff">Get early access on WhatsApp</a></div>
-</div></section>
-
-<footer><div class="in"><span>Editor Desk</span><span>Work and payment book for freelance editors · <a href="privacy.html" style="color:inherit">Privacy policy</a> · <a href="terms.html" style="color:inherit">Terms and refunds</a></span></div></footer>
+<div class="end wrap">
+  <div class="a"><h2>Add your first client today.</h2><a class="btn" href="app/#signup">Start free</a></div>
+  <footer><span>Editor Desk</span><a href="demo/">Demo</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms and refunds</a></footer>
+</div>
 
 <script>
-{
-/* Set the WhatsApp number (country code + number, digits only) to show the early-access buttons. */
-const WA='917698929177';
-if(/^\d{10,15}$/.test(WA)){
-  for(const a of document.querySelectorAll('a.wa')){a.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hi, I want early access to Editor Desk');a.hidden=false}
-}
-}
+(()=>{
+const S=[["From your rate card","#0b1437","Mark as done","Try it. Press the button."],
+["Bloom Cafe owes you","#b4460a","Send bill on WhatsApp","The work is done, so this money is now pending."],
+["Bloom Cafe owes you","#b4460a","Payment received","The bill has a UPI code. They can pay in one scan."],
+["Received","#0b7a45","Start again","Paid. Nothing to add up at month end."]];
+const j=document.getElementById('job'),q=s=>j.querySelector(s),L=[...j.querySelectorAll('li')];let i=0;
+q('button').addEventListener('click',()=>{i=(i+1)%4;const s=S[i];q('.lab').textContent=s[0];q('.lab').style.color=q('.amt').style.color=s[1];q('button').textContent=s[2];q('.say').textContent=s[3];
+L.forEach((l,n)=>{l.className=n<i?'past':n===i?'now':'';n===i?l.setAttribute('aria-current','step'):l.removeAttribute('aria-current')})});
+const h=document.querySelector('header'),f=()=>h.classList.toggle('on',scrollY>8);addEventListener('scroll',f,{passive:true});f();
+const o=()=>{const d=location.hash==='#download'&&document.getElementById('download');if(d){d.open=true;d.scrollIntoView()}};addEventListener('hashchange',o);o();
+})();
 </script>
 <script>/* visitor count: page, date and the site you came from only. No cookies, no IP. */
 (()=>{try{const C=window.ED_CONFIG||{},U=C.url||'https://ykfuwwjjxpyawyiohiiz.supabase.co',K=C.key||'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlrZnV3d2pqeHB5YXd5aW9oaWl6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNTU2MjAsImV4cCI6MjExMjgzMTYyMH0.aTTdeemfJo5m5ZZolCQl10mMdBHPbYyCzbXQyGb-zUA';

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vONAI13/CS30HHpZsQMwQ2feEFVoppNFYtLw5c2TyUo=' 'sha256-2ReoJgM6Zi+ArD4FwxEJlYe3uFvptybzptZLpI4zlY4=' 'sha256-tNYtrxT+QiCK4GAjT9/eCACUQmrKjThptS2Dqhr4X98=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; connect-src 'self' blob: https://ykfuwwjjxpyawyiohiiz.supabase.co wss://ykfuwwjjxpyawyiohiiz.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vONAI13/CS30HHpZsQMwQ2feEFVoppNFYtLw5c2TyUo=' 'sha256-szchTPxg8Pu15IYGW4yBEYk2QTl9jI2KtqsXmXIBHHA=' 'sha256-tNYtrxT+QiCK4GAjT9/eCACUQmrKjThptS2Dqhr4X98=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; connect-src 'self' blob: https://ykfuwwjjxpyawyiohiiz.supabase.co wss://ykfuwwjjxpyawyiohiiz.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <!-- og -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Editor Desk">
@@ -8,15 +8,15 @@
 <meta property="og:url" content="https://editordesk.in/">
 <meta property="og:title" content="Editor Desk · work and payment book for video editors">
 <meta property="og:description" content="Track every edit, every client, every rupee. Your work list, prices and pending payments in one place. Free on phone and PC.">
-<meta property="og:image" content="https://editordesk.in/og-image.jpg">
+<meta property="og:image" content="https://editordesk.in/og-image-2.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Editor Desk: track every edit, every client, every rupee">
+<meta property="og:image:alt" content="Editor Desk: know which client still owes you money">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Editor Desk · work and payment book for video editors">
 <meta name="twitter:description" content="Track every edit, every client, every rupee. Your work list, prices and pending payments in one place. Free on phone and PC.">
-<meta name="twitter:image" content="https://editordesk.in/og-image.jpg">
+<meta name="twitter:image" content="https://editordesk.in/og-image-2.jpg">
 <!-- /og -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Editor Desk is the work and payment book for freelance video editors: your work list, your prices and the money clients still owe you, on your phone and PC.">
@@ -27,193 +27,191 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-KWQMJH9Q26',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
 <title>Editor Desk</title>
 <link rel="icon" type="image/png" href="app/favicon-32-v2.png">
-<meta name="claude:search" content="Website for Editor Desk, a work and payment tracker for freelance video editors. Shows how a job goes from editing to paid, the WhatsApp bill with a UPI QR, what is included, the price and common questions.">
+<meta name="claude:search" content="Website for Editor Desk, a work and payment tracker for freelance video editors. Opens with an editing timeline visitors can drag to see jobs turn into payments, then shows the app, three steps, the bill with a UPI code, a 3D robot studio, prices and questions.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&text=Editor%20Desk&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f7ff;--ink:#0b1437;--mut:#43507a;--blue:#1240e0;--line:#cfd9f7;--due:#b4460a;--ok:#0b7a45;--pad:max(20px,calc((100vw - 1120px)/2))}
-*{box-sizing:border-box}
+:root{--ink:#0b1437;--mut:#43507a;--blue:#1240e0;--due:#ff9a5c;--ok:#5fe0a0;--line:#d3dcf7;--pad:max(20px,calc((100vw - 1200px)/2));
+--sh1:0 1px 2px #0b143714,0 6px 14px -4px #0b14371f,0 28px 50px -18px #0b143738;
+--sh2:0 2px 4px #0b14372e,0 18px 34px -10px #0b143752,0 60px 100px -30px #0b14378c}
+*{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 "Anek Latin",system-ui,sans-serif}
-h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
-h1,h2{font-weight:700;font-stretch:88%;letter-spacing:-.02em;line-height:1.04;text-wrap:balance}
-h1{font-size:clamp(42px,6.1vw,76px)}
-h2{font-size:clamp(34px,4.2vw,52px)}
-h3{font-size:22px;font-weight:700;line-height:1.25}
-a{color:var(--blue);text-underline-offset:.2em}
-img{display:block;max-width:100%;height:auto}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+body{margin:0;color:var(--ink);background:#fff;font:400 18px/1.55 "Anek Latin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ol,ul{list-style:none}
+h1,h2{font-weight:750;font-stretch:86%;letter-spacing:-.022em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(44px,5.7vw,84px)}h2{font-size:clamp(38px,5vw,66px)}h3{font-size:25px;font-weight:700;line-height:1.2}
+img{display:block;max-width:100%;height:auto}a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
 .wrap{padding-inline:var(--pad)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:4px 30px 0;border-radius:12px;background:var(--blue);color:#fff;font:600 19px/1.2 "Anek Latin",system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer}
-.btn:hover{background:#0d32b4}.btn:active{transform:translateY(1px)}
+.sub{font-size:clamp(19px,1.6vw,22px);line-height:1.45}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:4px 34px 0;border-radius:14px;background:linear-gradient(#2a58f5,#1038cc);color:#fff;font:600 20px/1.2 "Anek Latin",system-ui,sans-serif;text-decoration:none;box-shadow:inset 0 1px 0 #ffffff59,0 1px 2px #0b143766,0 12px 24px -8px #1240e099;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #ffffff59,0 2px 4px #0b143766,0 18px 30px -8px #1240e0b3}.btn:active{transform:none}
+.btn.w{background:linear-gradient(#fff,#e6ecff);color:var(--ink);box-shadow:inset 0 1px 0 #fff,0 1px 2px #0b143759,0 14px 28px -8px #0b143799}
 
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid transparent}
-header.on{border-color:var(--line)}
-header .wrap{display:flex;align-items:center;gap:28px;height:68px}
-.logo{display:flex;align-items:center;gap:10px;margin-right:auto;font:700 21px/1 "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}
-.logo svg{width:32px;height:32px}
+header{position:sticky;top:0;z-index:9;color:#fff;transition:background .2s,box-shadow .2s}
+header.on{background:#1a49ea;box-shadow:0 10px 30px -10px #0b143780}
+header .wrap{display:flex;align-items:center;gap:28px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;font:700 21px/1 "Space Grotesk",sans-serif;text-decoration:none;white-space:nowrap;padding:8px 0}
+.logo svg{width:34px;height:34px;border-radius:8px;box-shadow:0 0 0 1.5px #ffffff59,0 6px 12px -4px #0b143780}
 header nav{display:flex;align-items:center;gap:28px}
-header nav a:not(.btn){color:var(--ink);text-decoration:none;font-weight:500;font-size:17px;padding:12px 0}
-header nav a:not(.btn):hover{color:var(--blue)}
-header .btn{min-height:44px;padding-inline:20px;font-size:17px}
+header nav a:not(.btn){text-decoration:none;font-weight:500;font-size:17px;padding:12px 0;white-space:nowrap}
+header nav a:not(.btn):hover{text-decoration:underline}
+header .btn{min-height:44px;padding-inline:20px;font-size:17px;white-space:nowrap}
+header :focus-visible,.hero :focus-visible,.end :focus-visible{outline-color:#fff}
 
-.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:72px;align-items:center;padding-block:64px 104px}
-.hero p.sub{font-size:21px;line-height:1.5;color:var(--mut);max-width:30em;margin:22px 0 30px}
-.hero .go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
-.hero .go a:not(.btn){font-weight:500;padding:10px 0}
-.hero .note{color:var(--mut);font-size:16px;margin-top:16px}
+.hero{margin-top:-70px;color:#fff;background:radial-gradient(70% 60% at 22% 0,#3f6bff 0,#3f6bff00),linear-gradient(#1a49ea,#0c2fb4);padding-block:calc(70px + clamp(26px,5vh,64px)) 300px}
+.say{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:20px 60px;align-items:end;margin-bottom:38px}
+.say .sub{color:#e6ecff;margin-bottom:22px}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px}.go a:not(.btn){padding:10px 0;font-weight:500}
+.note{font-size:16px;color:#dbe4ff;margin-top:14px}
+.tl{background:linear-gradient(#17235a,#0b1437 45%);border-radius:24px;padding:24px 26px 34px;box-shadow:inset 0 1px 0 #ffffff33,inset 0 0 0 1px #ffffff14,0 4px 8px #06103a66,0 30px 60px -16px #050d33b3,0 80px 120px -40px #050d33}
+.bar{display:flex;flex-wrap:wrap;gap:6px 48px;margin-bottom:20px}
+.bar p{font-size:16px;color:#b9c6f3}.bar strong{display:block;font-size:clamp(30px,3.5vw,48px);line-height:1.05;font-stretch:86%;color:#fff;font-variant-numeric:tabular-nums}
+.bar .o strong{color:var(--due);text-shadow:0 0 34px #ff9a5c73}.bar .g strong{color:var(--ok);text-shadow:0 0 34px #5fe0a066}.bar .d{margin-right:auto}
+.area{position:relative}
+.rule{display:flex;justify-content:space-between;color:#9dacdf;font-size:14px;padding-bottom:6px}
+.row{position:relative;height:clamp(52px,6.8vh,66px);background:#0a1030;border-radius:10px;margin-top:8px;box-shadow:inset 0 2px 5px #00000073,0 1px 0 #ffffff12}
+.clip{position:absolute;inset-block:4px;border-radius:8px;padding:2px 12px 0;display:grid;align-content:center;font-size:17px;font-weight:650;line-height:1.2;overflow:hidden;white-space:nowrap;background:linear-gradient(#40508f,#2d3a74);color:#dbe3ff;box-shadow:inset 0 1px 0 #ffffff66,inset 0 -2px 0 #0000002e,0 5px 10px -3px #000000a6}
+.clip small{font-size:14px;font-weight:500}
+.clip.edit{background:linear-gradient(#c3d3ff,#93b0ff);color:var(--ink)}.clip.due{background:linear-gradient(#ffb482,#ff8a43);color:#2b1203}.clip.paid{background:linear-gradient(#83efba,#43cf8a);color:#04281a}
+.head{position:absolute;top:20px;bottom:-12px;width:3px;margin-left:-1.5px;background:#fff;pointer-events:none;box-shadow:0 0 16px #ffffffb3}
+.head::before{content:"";position:absolute;left:50%;top:-8px;width:26px;height:26px;border-radius:6px 6px 13px 13px;background:linear-gradient(#fff,#cfdafc);transform:translateX(-50%);box-shadow:0 4px 10px #000000a6}
+.area input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;z-index:1}
+.area input:focus-visible~.head{outline:3px solid var(--due)}
+.hint{color:#b9c6f3;font-size:16px;margin-top:24px}
 
-.job{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 30px 60px -34px #1240e059}
-.job ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:28px}
-.job li{font-size:15px;font-weight:500;color:var(--mut);border-top:4px solid var(--line);padding-top:8px;transition:border-color .25s}
-.job li.past{border-color:var(--blue)}.job li.now{border-color:var(--blue);color:var(--ink);font-weight:700}
-.job .t{font-size:25px;font-weight:700;line-height:1.2}
-.job .c{color:var(--mut)}
-.job .m{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--line);margin:24px 0 20px;padding-top:20px}
-.job .lab{font-weight:600}
-.job .amt{font-size:50px;font-weight:700;font-stretch:88%;line-height:1;letter-spacing:-.02em;transition:color .25s}
-.job .btn{width:100%}
-.job .say{color:var(--mut);font-size:16px;margin-top:14px;min-height:3.1em}
+.show{margin-top:-226px;position:relative;padding-bottom:120px}
+.dev{position:relative;max-width:1120px;margin:0 auto 74px}
+.dev .pc{border:11px solid #0a112f;border-radius:22px;overflow:hidden;box-shadow:inset 0 0 0 1px #fff3,0 0 0 1px #4a5a99,var(--sh2)}
+.dev .ph{position:absolute;right:-34px;bottom:-44px;width:23%;border:9px solid #0a112f;border-radius:36px;overflow:hidden;box-shadow:0 0 0 1px #4a5a99,0 10px 20px #0b143759,0 50px 80px -20px #0b1437b3}
+.show .t{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 60px;align-items:end}.t .sub{color:var(--mut)}
 
-.how{background:#fff;padding-block:104px}
-.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin-top:52px}
-.steps h3{display:flex;gap:12px;align-items:baseline}
-.steps h3 span{color:var(--blue);font-size:30px;font-stretch:88%}
-.steps p{color:var(--mut);margin:6px 0 24px;min-height:4.7em}
-.steps img{width:104.4%;max-width:none;margin-left:-2.2%}
+.how{background:#eaf0ff;padding-block:120px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:54px}
+.steps li{border-radius:26px;padding:30px 30px 0;overflow:hidden;color:#fff;box-shadow:inset 0 1px 0 #ffffff66,var(--sh1);display:flex;flex-direction:column}
+.steps li:nth-child(1){background:linear-gradient(160deg,#ffbe91,#ff8f4c);color:#2b1203}.steps li:nth-child(2){background:linear-gradient(160deg,#3f6bff,#0f38cc)}.steps li:nth-child(3){background:linear-gradient(160deg,#79ebb3,#39c680);color:#04281a}
+.steps p{margin:6px 0 26px}
+.steps div{margin-top:auto;height:412px;background:#fff;border-radius:16px 16px 0 0;overflow:hidden;box-shadow:0 -2px 6px #0b14371f,0 -14px 40px -8px #0b143766}
+.steps img{width:100%}
 
-.bill{background:var(--blue);color:#fff;padding-block:104px}
+.bill{padding-block:120px}
 .bill .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:80px;align-items:center}
-.bill .in>div:first-child p{font-size:21px;line-height:1.5;color:#e3eaff;margin-top:22px;max-width:26em}
-.paper{background:#fff;color:var(--ink);border-radius:6px;padding:34px 34px 30px;font-size:17px;line-height:1.4}
+.bill .sub{color:var(--mut);margin-top:22px;max-width:27em}
+.stack{position:relative}
+.stack::before,.stack::after{content:"";position:absolute;inset:0;background:#fff;border-radius:10px;box-shadow:var(--sh1);z-index:-1}
+.stack::before{transform:rotate(3.2deg);background:#dfe7ff}.stack::after{transform:rotate(-2.4deg);background:#ffd9bf}.stack{z-index:0}
+.paper{background:#fff;border-radius:10px;padding:36px;font-size:17px;line-height:1.4;box-shadow:var(--sh2);position:relative;z-index:1}
 .paper .top{display:flex;justify-content:space-between;gap:16px;margin-bottom:22px}
-.paper .top b{font-size:25px;line-height:1.15}.paper .top small{display:block;font-size:17px;font-weight:400;color:var(--mut)}.paper .top span{text-align:right;color:var(--mut)}
+.paper .top b{font-size:26px;line-height:1.15}.paper .top small{display:block;font-size:17px;font-weight:400;color:var(--mut)}.paper .top span{text-align:right;color:var(--mut)}
 .paper table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .paper td{padding:10px 0;border-top:1px solid #dde3f5}.paper td:last-child{text-align:right}
-.paper .tot td{font-weight:700;border-top:2px solid var(--ink)}.paper .p td{font-weight:700;font-size:21px;color:var(--due)}
+.paper .tot td{font-weight:700;border-top:2px solid var(--ink)}.paper .p td{font-weight:700;font-size:23px;color:#b4460a}
 .paper .pay{display:flex;gap:20px;align-items:center;border-top:2px solid var(--ink);padding-top:22px;margin-top:4px}
-.paper .pay svg{width:112px;height:112px;flex:none}
-.paper .pay b{font-size:21px}.paper .pay span{display:block;color:var(--mut)}
+.paper .pay svg{width:116px;height:116px;flex:none}.paper .pay b{font-size:21px}.paper .pay span{display:block;color:var(--mut)}
 
-.also{padding-block:104px}
-.also dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 44px;margin:44px 0 60px}
-.also dt{font-weight:700;font-size:20px}.also dd{color:var(--mut)}
-.also img{width:100%;border-radius:20px}
-.also figcaption{color:var(--mut);font-size:16px;margin-top:12px}
+.studio{background:linear-gradient(#e9e2da,#d6d0ca 330px,#e2cba9 90%);position:relative;overflow:hidden}
+.studio .t{text-align:center;display:grid;justify-items:center;gap:16px;padding:84px 20px 0;position:relative;z-index:1}
+.studio .sub{max-width:32em}
+.film{position:relative;width:max(100%,1180px);margin:-40px 0 0 50%;transform:translateX(-50%);-webkit-mask:linear-gradient(#0000,#000 13%);mask:linear-gradient(#0000,#000 13%)}
+.studio img,.studio video{display:block;width:100%}.studio video{position:absolute;inset:0;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}.studio video.on{opacity:1}
+.stick{display:none}
+.also{margin-top:-90px;position:relative;z-index:2;padding-bottom:20px}
+.also dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 44px;background:#fff;border-radius:28px;padding:44px 48px;box-shadow:inset 0 1px 0 #fff,var(--sh2)}
+.also div{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;align-items:center}
+.also svg{grid-row:span 2;width:48px;height:48px;padding:11px;border-radius:14px;color:#fff;background:linear-gradient(#3f6bff,#1038cc);box-shadow:inset 0 1px 0 #ffffff73,0 10px 18px -6px #1240e0a6;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.also dt{font-weight:700;font-size:20px;line-height:1.3;align-self:end}.also dd{color:var(--mut);font-size:17px;line-height:1.35;align-self:start}
 
-.price{background:#fff;padding-block:104px}
-.price .lead{font-size:21px;color:var(--mut);margin-top:16px;max-width:34em}
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:48px;border:1px solid var(--line);border-radius:20px}
-.plans>div{padding:36px}.plans>div+div{border-left:1px solid var(--line)}
-.plans .amt{font-size:60px;font-weight:700;font-stretch:88%;line-height:1;letter-spacing:-.02em;margin:14px 0 20px}
-.plans .amt small{font-size:19px;font-weight:500;letter-spacing:0;color:var(--mut)}
-.plans ul{list-style:none}.plans li{padding:11px 0;border-top:1px solid var(--line)}
+.price{padding-block:110px 120px}
+.price .sub{color:var(--mut);margin-top:16px}
+.plans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;margin-top:52px}
+.plans>div{padding:40px;border-radius:26px;background:#fff;box-shadow:0 0 0 1px var(--line),var(--sh1)}
+.plans>.pro{padding:52px 48px;color:#fff;background:radial-gradient(90% 80% at 10% 0,#4d77ff,#4d77ff00),linear-gradient(#1a49ea,#0c2fb4);box-shadow:inset 0 1px 0 #ffffff66,0 4px 8px #0b143740,0 50px 80px -28px #1240e0cc}
+.plans .amt{font-size:68px;font-weight:750;font-stretch:86%;line-height:1;letter-spacing:-.02em;margin:14px 0 20px}.plans small{font-size:20px;font-weight:500;letter-spacing:0}
+.plans li{padding:12px 0;border-top:1px solid var(--line)}.pro li{border-color:#ffffff40}
 
-.faq{padding-block:104px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:60px}
-details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-weight:600;font-size:20px;line-height:1.3}
+.faq{background:#eaf0ff;padding-block:110px 120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:50px 60px}
+details{background:#fff;border-radius:18px;margin-bottom:12px;padding:0 26px;box-shadow:0 1px 2px #0b143714,0 12px 24px -14px #0b14374d}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:20px 0 18px;font-weight:600;font-size:20px;line-height:1.3}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--blue);font-size:28px;line-height:.9;font-weight:500}
-details[open] summary::after{content:"\2212"}
-details p,details ul{color:var(--mut);padding-bottom:20px;max-width:38em}
-details ul{list-style:none}details li+li{margin-top:8px}details b{color:var(--ink);font-weight:600}
-details li:last-child{padding-bottom:0}
+summary::after{content:"+";color:var(--blue);font-size:30px;line-height:.85;font-weight:500}details[open] summary::after{content:"\2212"}
+details p,details ul{color:var(--mut);padding-bottom:22px;max-width:38em}details li+li{margin-top:8px}details b{color:var(--ink);font-weight:600}details a{color:var(--blue)}
 
-.end{background:var(--ink);color:#fff;padding-block:92px 34px}
-.end .a{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:30px;padding-bottom:84px}
-.end h2{max-width:13em}.end .btn{background:#fff;color:var(--ink)}.end .btn:hover{background:#dfe6ff}
-.end :focus-visible,.bill :focus-visible{outline-color:#fff}
-footer{display:flex;flex-wrap:wrap;gap:4px 26px;color:#b9c4ea;font-size:16px;border-top:1px solid #2a3768;padding-top:20px}
-footer span{margin-right:auto;padding:10px 0}footer a{color:inherit;padding:10px 0}
+.end{color:#fff;background:radial-gradient(60% 90% at 80% 0,#3f6bff,#3f6bff00),linear-gradient(#1a49ea,#0a2796);padding-block:110px 30px}
+.end .a{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:30px;padding-bottom:100px}
+footer{display:flex;flex-wrap:wrap;gap:4px 26px;color:#dbe4ff;font-size:16px;border-top:1px solid #ffffff40;padding-top:18px}
+footer span{margin-right:auto;padding:10px 0}footer a{padding:10px 0}
 
-@media(max-width:900px){
- .hero{grid-template-columns:minmax(0,1fr);gap:44px;padding-block:36px 72px}
- .how,.bill,.also,.price,.faq{padding-block:72px}
- .steps{gap:28px;margin-top:36px}
- .bill .in,.faq{grid-template-columns:minmax(0,1fr);gap:40px}
- .also dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+ .dev{perspective:1600px}.dev .pc{animation:tilt linear both;animation-timeline:view();animation-range:entry 0% cover 42%;transform-origin:50% 100%}
+ .dev .ph{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+ @keyframes tilt{from{transform:rotateX(16deg) scale(.95)}}@keyframes rise{from{transform:translateY(90px)}}
+}}
+@media(max-width:960px){
+ .say,.show .t,.bill .in,.faq{grid-template-columns:minmax(0,1fr)}.bill .in{gap:56px}
+ .steps{gap:16px}.steps li{padding:22px 18px 0}.steps div{height:auto;aspect-ratio:748/930}
+ .also dl{grid-template-columns:repeat(2,minmax(0,1fr));padding:34px;gap:28px}.dev .ph{right:-8px}
 }
-@media(max-width:640px){
- .steps{grid-template-columns:minmax(0,1fr);gap:56px}.steps p{min-height:0}
- header nav{gap:18px}header nav .hide{display:none}
- header .wrap{gap:14px;height:62px}.logo{font-size:19px;gap:8px}.logo svg{width:28px;height:28px}
- header .btn{padding-inline:16px;font-size:16px}header nav a:not(.btn){font-size:16px}
- .hero p.sub{font-size:19px;margin:18px 0 24px}
- .hero .go .btn{width:100%}
- .hero .note{margin-top:4px}
- .job{padding:20px;border-radius:20px}.job ol{margin-bottom:22px}.job li{font-size:14px}.job .m{margin:18px 0 16px;padding-top:16px}
- .bill .in>div:first-child p,.price .lead{font-size:19px}
- .paper{padding:24px 20px}.paper .top b{font-size:21px}.paper .pay svg{width:96px;height:96px}
- .plans{grid-template-columns:minmax(0,1fr)}.plans>div{padding:26px 22px}.plans>div+div{border-left:0;border-top:1px solid var(--line)}
- .end .btn{width:100%}footer span{width:100%}
+@media(max-width:680px){
+ .hide{display:none}header nav{gap:16px}header .wrap{gap:12px;height:62px}.logo{font-size:18px;gap:8px}.logo svg{width:29px;height:29px}
+ header .btn{padding-inline:15px;font-size:16px}header nav a:not(.btn){font-size:16px}
+ .hero{margin-top:-62px;padding-block:88px 210px}.say{margin-bottom:28px;gap:16px}.go .btn,.end .btn{width:100%}.note{margin-top:4px}
+ .tl{margin-inline:-10px;padding:18px 14px 26px;border-radius:20px}.bar{gap:4px 26px;margin-bottom:14px}.bar .d{width:100%}.clip{padding-inline:7px;font-size:14px}.clip small{font-size:12px}
+ .show{margin-top:-160px;padding-bottom:84px}.dev{margin-bottom:84px;padding-right:34px}.dev .pc{border-width:6px;border-radius:14px;height:350px}.dev .pc img{height:100%;width:auto;max-width:none}.dev .ph{width:52%;right:0;border-width:6px;border-radius:26px;bottom:-50px}
+ .how,.bill,.price,.faq{padding-block:80px}
+ .steps{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:34px}.steps li{padding:26px 22px 0}.steps div{aspect-ratio:748/930}
+ .paper{padding:24px 20px}.paper .pay svg{width:96px;height:96px}.stack::before{transform:rotate(2deg)}.stack::after{transform:rotate(-1.6deg)}
+ .studio .t{padding-top:64px}.film{width:100%;margin-top:-6px}
+ .also{margin-top:-22px}.also dl{grid-template-columns:minmax(0,1fr);padding:28px 24px;gap:22px;border-radius:24px}
+ .plans{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:34px}.plans>div,.plans>.pro{padding:30px 26px}
+ details{padding-inline:20px}.end{padding-top:80px}.end .a{padding-bottom:70px}footer span{width:100%}
+}
+@media(max-width:680px){
+ .stick{display:flex;position:fixed;z-index:8;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));align-items:center;gap:14px;padding:9px 9px 9px 18px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line),0 8px 16px -4px #0b143740,0 24px 50px -10px #0b143780;transform:translateY(150%);visibility:hidden;transition:transform .25s,visibility .25s}
+ .low .stick{transform:none;visibility:visible}.low header .btn{display:none}.stick p{flex:1;font-size:16px;line-height:1.25;font-weight:500}.stick .btn{min-height:50px;padding-inline:24px;font-size:18px;white-space:nowrap}
 }
 @media(max-width:350px){.logo span{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style></head><body>
-
-<header><div class="wrap">
-  <a class="logo" href="#top" aria-label="Editor Desk, top of page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1240E0"/><path d="M174 92H338Q362 92 362 116V384L335.5 412L309 384L282.5 412L256 384L229.5 412L203 384L176.5 412L150 384V116Q150 92 174 92Z" fill="#FFFFFF"/><path d="M230 140L310 186L230 232Z" fill="#FF9A5C" stroke="#FF9A5C" stroke-width="18" stroke-linejoin="round"/><rect x="190" y="272" width="132" height="22" rx="11" fill="#1240E0"/><rect x="190" y="316" width="88" height="22" rx="11" fill="#1240E0"/></svg><span>Editor Desk</span></a>
-  <nav aria-label="Main"><a class="hide" href="#how">How it works</a><a class="hide" href="#pricing">Price</a><a href="app/">Log in</a><a class="btn" href="app/#signup">Start free</a></nav>
-</div></header>
-
+<header><div class="wrap"><a class="logo" href="#top" aria-label="Editor Desk, top of page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1240E0"/><path d="M174 92H338Q362 92 362 116V384L335.5 412L309 384L282.5 412L256 384L229.5 412L203 384L176.5 412L150 384V116Q150 92 174 92Z" fill="#FFFFFF"/><path d="M230 140L310 186L230 232Z" fill="#FF9A5C" stroke="#FF9A5C" stroke-width="18" stroke-linejoin="round"/><rect x="190" y="272" width="132" height="22" rx="11" fill="#1240E0"/><rect x="190" y="316" width="88" height="22" rx="11" fill="#1240E0"/></svg><span>Editor Desk</span></a>
+<nav aria-label="Main"><a class="hide" href="#how">How it works</a><a class="hide" href="#pricing">Price</a><a href="app/">Log in</a><a class="btn w" href="app/#signup">Start free</a></nav></div></header>
 <main id="top">
 <section class="hero wrap">
-  <div>
-    <h1>Know which client still owes you money.</h1>
-    <p class="sub">Your editing work, prices and client payments in one place. Made for freelance video editors.</p>
-    <div class="go"><a class="btn" href="app/#signup">Start free</a><a href="demo/">Look around the demo</a></div>
-    <p class="note">All free until 31 January 2027. No card needed.</p>
-  </div>
-  <div class="job" id="job" role="group" aria-label="Try it: one job, from editing to paid">
-    <ol><li class="now" aria-current="step">Editing</li><li>Done</li><li>Bill sent</li><li>Paid</li></ol>
-    <p class="t">Menu launch reel</p><p class="c">Bloom Cafe</p>
-    <div class="m"><span class="lab">From your rate card</span><span class="amt">₹600</span></div>
-    <button class="btn" type="button">Mark as done</button>
-    <p class="say" aria-live="polite">Try it. Press the button.</p>
-  </div>
+ <div class="say"><h1>Know which client still owes you money.</h1><div><p class="sub">Your editing work, prices and client payments in one place. Made for freelance video editors.</p><div class="go"><a class="btn w" href="app/#signup">Start free</a><a href="demo/">Look around the demo</a></div><p class="note">All free until 31 January 2027. No card needed.</p></div></div>
+ <div class="tl"><div class="bar"><p class="d">Date<strong id="day">17 December</strong></p><p class="o">Clients owe you<strong id="owe">₹5,500</strong></p><p class="g">Received<strong id="got">₹600</strong></p></div>
+  <div class="area"><div class="rule" aria-hidden="true"><span>1</span><span>6</span><span>11</span><span>16</span><span>21</span><span>26</span><span>31</span></div><div id="rows"></div><input type="range" id="play" min="1" max="31" step="0.1" value="17" aria-label="Day of the month"><div class="head" id="head"></div></div>
+  <p class="hint">Drag the white line. Watch a month of edits turn into payments.</p></div>
 </section>
-
-<section class="how wrap" id="how">
-  <h2>Three steps, from edit to payment.</h2>
-  <ol class="steps">
-    <li><h3><span>1</span>Add the work</h3><p>Pick the client and the type. The price fills in by itself.</p><img src="home-add.webp" width="748" height="1016" loading="lazy" alt="The Add new work form in Editor Desk: client Bloom Cafe, type Reel, price 600 rupees"></li>
-    <li><h3><span>2</span>Mark it done</h3><p>See what is due today. One tap when the edit is finished.</p><img src="home-editing.webp" width="748" height="1016" loading="lazy" alt="The Editing list in Editor Desk, with due dates, prices and a Done button on each job"></li>
-    <li><h3><span>3</span>Get paid</h3><p>Every client shows what is pending. Remind them on WhatsApp.</p><img src="home-pending.webp" width="748" height="1016" loading="lazy" alt="Client cards in Editor Desk: Shah Jewellers has 2,100 rupees pending, Bloom Cafe has 400 rupees pending"></li>
-  </ol>
+<section class="show wrap">
+ <div class="dev"><div class="pc"><img src="home-pc.webp" width="1800" height="1070" alt="The Editor Desk work board on a computer: To do, Editing and Done, with a price on every job"></div><div class="ph"><img src="home-phone.webp" width="780" height="1484" loading="lazy" alt="Clients and payments on a phone: work done, received and pending"></div></div>
+ <div class="t"><h2>Your whole month on one screen.</h2><p class="sub">What to edit, what is done, and who has not paid. The same on your PC and your phone.</p></div>
 </section>
-
+<section class="how wrap" id="how"><h2>Three steps, from edit to payment.</h2>
+ <ol class="steps">
+  <li><h3>1. Add the work</h3><p>Pick the client and the type. The price fills in by itself.</p><div><img src="home-add.webp" width="748" height="1016" loading="lazy" alt="The Add new work form: client Bloom Cafe, type Reel, price 600 rupees"></div></li>
+  <li><h3>2. Mark it done</h3><p>See what is due today. One tap when the edit is finished.</p><div><img src="home-editing.webp" width="748" height="1016" loading="lazy" alt="The Editing list with due dates, prices and a Done button on each job"></div></li>
+  <li><h3>3. Get paid</h3><p>Every client shows what is pending. Remind them on WhatsApp.</p><div><img src="home-pending.webp" width="748" height="1016" loading="lazy" alt="Client cards: Shah Jewellers has 2,100 rupees pending, Bloom Cafe has 400 rupees pending"></div></li>
+ </ol></section>
 <section class="bill wrap" id="bill"><div class="in">
-  <div><h2>The bill writes itself.</h2><p>Every finished job is already on it. Send it on WhatsApp or as a PDF, and your client scans the UPI code to pay you directly.</p></div>
-  <div class="paper" role="img" aria-label="Sample bill for Bloom Cafe, December 2026. Total 1,400 rupees, received 1,000, pending 400, with a UPI code to scan.">
-    <div class="top"><b>Your Studio<small>Sample bill</small></b><span>Bloom Cafe<br>December 2026</span></div>
-    <table><tr><td>New menu launch reel</td><td>₹600</td></tr><tr><td>Coffee art slow-mo</td><td>₹600</td></tr><tr><td>Weekend offer post</td><td>₹200</td></tr><tr class="tot"><td>Total</td><td>₹1,400</td></tr><tr><td>Received</td><td>₹1,000</td></tr><tr class="p"><td>Pending</td><td>₹400</td></tr></table>
-    <div class="pay"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"  preserveAspectRatio="xMinYMin meet"><rect width="100" height="100" fill="#fff"/><path d="M0,0l4,0 0,4 -4,0 0,-4z M4,0l4,0 0,4 -4,0 0,-4z M8,0l4,0 0,4 -4,0 0,-4z M12,0l4,0 0,4 -4,0 0,-4z M16,0l4,0 0,4 -4,0 0,-4z M20,0l4,0 0,4 -4,0 0,-4z M24,0l4,0 0,4 -4,0 0,-4z M40,0l4,0 0,4 -4,0 0,-4z M44,0l4,0 0,4 -4,0 0,-4z M56,0l4,0 0,4 -4,0 0,-4z M72,0l4,0 0,4 -4,0 0,-4z M76,0l4,0 0,4 -4,0 0,-4z M80,0l4,0 0,4 -4,0 0,-4z M84,0l4,0 0,4 -4,0 0,-4z M88,0l4,0 0,4 -4,0 0,-4z M92,0l4,0 0,4 -4,0 0,-4z M96,0l4,0 0,4 -4,0 0,-4z M0,4l4,0 0,4 -4,0 0,-4z M24,4l4,0 0,4 -4,0 0,-4z M32,4l4,0 0,4 -4,0 0,-4z M44,4l4,0 0,4 -4,0 0,-4z M48,4l4,0 0,4 -4,0 0,-4z M52,4l4,0 0,4 -4,0 0,-4z M64,4l4,0 0,4 -4,0 0,-4z M72,4l4,0 0,4 -4,0 0,-4z M96,4l4,0 0,4 -4,0 0,-4z M0,8l4,0 0,4 -4,0 0,-4z M8,8l4,0 0,4 -4,0 0,-4z M12,8l4,0 0,4 -4,0 0,-4z M16,8l4,0 0,4 -4,0 0,-4z M24,8l4,0 0,4 -4,0 0,-4z M32,8l4,0 0,4 -4,0 0,-4z M36,8l4,0 0,4 -4,0 0,-4z M56,8l4,0 0,4 -4,0 0,-4z M72,8l4,0 0,4 -4,0 0,-4z M80,8l4,0 0,4 -4,0 0,-4z M84,8l4,0 0,4 -4,0 0,-4z M88,8l4,0 0,4 -4,0 0,-4z M96,8l4,0 0,4 -4,0 0,-4z M0,12l4,0 0,4 -4,0 0,-4z M8,12l4,0 0,4 -4,0 0,-4z M12,12l4,0 0,4 -4,0 0,-4z M16,12l4,0 0,4 -4,0 0,-4z M24,12l4,0 0,4 -4,0 0,-4z M32,12l4,0 0,4 -4,0 0,-4z M36,12l4,0 0,4 -4,0 0,-4z M40,12l4,0 0,4 -4,0 0,-4z M44,12l4,0 0,4 -4,0 0,-4z M48,12l4,0 0,4 -4,0 0,-4z M52,12l4,0 0,4 -4,0 0,-4z M56,12l4,0 0,4 -4,0 0,-4z M72,12l4,0 0,4 -4,0 0,-4z M80,12l4,0 0,4 -4,0 0,-4z M84,12l4,0 0,4 -4,0 0,-4z M88,12l4,0 0,4 -4,0 0,-4z M96,12l4,0 0,4 -4,0 0,-4z M0,16l4,0 0,4 -4,0 0,-4z M8,16l4,0 0,4 -4,0 0,-4z M12,16l4,0 0,4 -4,0 0,-4z M16,16l4,0 0,4 -4,0 0,-4z M24,16l4,0 0,4 -4,0 0,-4z M36,16l4,0 0,4 -4,0 0,-4z M40,16l4,0 0,4 -4,0 0,-4z M44,16l4,0 0,4 -4,0 0,-4z M48,16l4,0 0,4 -4,0 0,-4z M52,16l4,0 0,4 -4,0 0,-4z M64,16l4,0 0,4 -4,0 0,-4z M72,16l4,0 0,4 -4,0 0,-4z M80,16l4,0 0,4 -4,0 0,-4z M84,16l4,0 0,4 -4,0 0,-4z M88,16l4,0 0,4 -4,0 0,-4z M96,16l4,0 0,4 -4,0 0,-4z M0,20l4,0 0,4 -4,0 0,-4z M24,20l4,0 0,4 -4,0 0,-4z M36,20l4,0 0,4 -4,0 0,-4z M40,20l4,0 0,4 -4,0 0,-4z M52,20l4,0 0,4 -4,0 0,-4z M56,20l4,0 0,4 -4,0 0,-4z M64,20l4,0 0,4 -4,0 0,-4z M72,20l4,0 0,4 -4,0 0,-4z M96,20l4,0 0,4 -4,0 0,-4z M0,24l4,0 0,4 -4,0 0,-4z M4,24l4,0 0,4 -4,0 0,-4z M8,24l4,0 0,4 -4,0 0,-4z M12,24l4,0 0,4 -4,0 0,-4z M16,24l4,0 0,4 -4,0 0,-4z M20,24l4,0 0,4 -4,0 0,-4z M24,24l4,0 0,4 -4,0 0,-4z M32,24l4,0 0,4 -4,0 0,-4z M40,24l4,0 0,4 -4,0 0,-4z M48,24l4,0 0,4 -4,0 0,-4z M56,24l4,0 0,4 -4,0 0,-4z M64,24l4,0 0,4 -4,0 0,-4z M72,24l4,0 0,4 -4,0 0,-4z M76,24l4,0 0,4 -4,0 0,-4z M80,24l4,0 0,4 -4,0 0,-4z M84,24l4,0 0,4 -4,0 0,-4z M88,24l4,0 0,4 -4,0 0,-4z M92,24l4,0 0,4 -4,0 0,-4z M96,24l4,0 0,4 -4,0 0,-4z M32,28l4,0 0,4 -4,0 0,-4z M36,28l4,0 0,4 -4,0 0,-4z M64,28l4,0 0,4 -4,0 0,-4z M0,32l4,0 0,4 -4,0 0,-4z M24,32l4,0 0,4 -4,0 0,-4z M32,32l4,0 0,4 -4,0 0,-4z M36,32l4,0 0,4 -4,0 0,-4z M44,32l4,0 0,4 -4,0 0,-4z M48,32l4,0 0,4 -4,0 0,-4z M52,32l4,0 0,4 -4,0 0,-4z M56,32l4,0 0,4 -4,0 0,-4z M60,32l4,0 0,4 -4,0 0,-4z M68,32l4,0 0,4 -4,0 0,-4z M72,32l4,0 0,4 -4,0 0,-4z M84,32l4,0 0,4 -4,0 0,-4z M88,32l4,0 0,4 -4,0 0,-4z M92,32l4,0 0,4 -4,0 0,-4z M0,36l4,0 0,4 -4,0 0,-4z M8,36l4,0 0,4 -4,0 0,-4z M20,36l4,0 0,4 -4,0 0,-4z M40,36l4,0 0,4 -4,0 0,-4z M48,36l4,0 0,4 -4,0 0,-4z M52,36l4,0 0,4 -4,0 0,-4z M56,36l4,0 0,4 -4,0 0,-4z M60,36l4,0 0,4 -4,0 0,-4z M76,36l4,0 0,4 -4,0 0,-4z M80,36l4,0 0,4 -4,0 0,-4z M84,36l4,0 0,4 -4,0 0,-4z M88,36l4,0 0,4 -4,0 0,-4z M92,36l4,0 0,4 -4,0 0,-4z M0,40l4,0 0,4 -4,0 0,-4z M4,40l4,0 0,4 -4,0 0,-4z M12,40l4,0 0,4 -4,0 0,-4z M16,40l4,0 0,4 -4,0 0,-4z M20,40l4,0 0,4 -4,0 0,-4z M24,40l4,0 0,4 -4,0 0,-4z M28,40l4,0 0,4 -4,0 0,-4z M32,40l4,0 0,4 -4,0 0,-4z M36,40l4,0 0,4 -4,0 0,-4z M40,40l4,0 0,4 -4,0 0,-4z M44,40l4,0 0,4 -4,0 0,-4z M48,40l4,0 0,4 -4,0 0,-4z M60,40l4,0 0,4 -4,0 0,-4z M68,40l4,0 0,4 -4,0 0,-4z M72,40l4,0 0,4 -4,0 0,-4z M76,40l4,0 0,4 -4,0 0,-4z M84,40l4,0 0,4 -4,0 0,-4z M92,40l4,0 0,4 -4,0 0,-4z M96,40l4,0 0,4 -4,0 0,-4z M4,44l4,0 0,4 -4,0 0,-4z M8,44l4,0 0,4 -4,0 0,-4z M12,44l4,0 0,4 -4,0 0,-4z M16,44l4,0 0,4 -4,0 0,-4z M32,44l4,0 0,4 -4,0 0,-4z M40,44l4,0 0,4 -4,0 0,-4z M56,44l4,0 0,4 -4,0 0,-4z M64,44l4,0 0,4 -4,0 0,-4z M72,44l4,0 0,4 -4,0 0,-4z M76,44l4,0 0,4 -4,0 0,-4z M84,44l4,0 0,4 -4,0 0,-4z M96,44l4,0 0,4 -4,0 0,-4z M0,48l4,0 0,4 -4,0 0,-4z M16,48l4,0 0,4 -4,0 0,-4z M20,48l4,0 0,4 -4,0 0,-4z M24,48l4,0 0,4 -4,0 0,-4z M32,48l4,0 0,4 -4,0 0,-4z M44,48l4,0 0,4 -4,0 0,-4z M60,48l4,0 0,4 -4,0 0,-4z M64,48l4,0 0,4 -4,0 0,-4z M72,48l4,0 0,4 -4,0 0,-4z M76,48l4,0 0,4 -4,0 0,-4z M96,48l4,0 0,4 -4,0 0,-4z M0,52l4,0 0,4 -4,0 0,-4z M4,52l4,0 0,4 -4,0 0,-4z M8,52l4,0 0,4 -4,0 0,-4z M12,52l4,0 0,4 -4,0 0,-4z M16,52l4,0 0,4 -4,0 0,-4z M20,52l4,0 0,4 -4,0 0,-4z M32,52l4,0 0,4 -4,0 0,-4z M36,52l4,0 0,4 -4,0 0,-4z M48,52l4,0 0,4 -4,0 0,-4z M52,52l4,0 0,4 -4,0 0,-4z M60,52l4,0 0,4 -4,0 0,-4z M64,52l4,0 0,4 -4,0 0,-4z M76,52l4,0 0,4 -4,0 0,-4z M92,52l4,0 0,4 -4,0 0,-4z M0,56l4,0 0,4 -4,0 0,-4z M16,56l4,0 0,4 -4,0 0,-4z M24,56l4,0 0,4 -4,0 0,-4z M28,56l4,0 0,4 -4,0 0,-4z M52,56l4,0 0,4 -4,0 0,-4z M56,56l4,0 0,4 -4,0 0,-4z M60,56l4,0 0,4 -4,0 0,-4z M76,56l4,0 0,4 -4,0 0,-4z M80,56l4,0 0,4 -4,0 0,-4z M84,56l4,0 0,4 -4,0 0,-4z M92,56l4,0 0,4 -4,0 0,-4z M96,56l4,0 0,4 -4,0 0,-4z M0,60l4,0 0,4 -4,0 0,-4z M8,60l4,0 0,4 -4,0 0,-4z M12,60l4,0 0,4 -4,0 0,-4z M20,60l4,0 0,4 -4,0 0,-4z M28,60l4,0 0,4 -4,0 0,-4z M32,60l4,0 0,4 -4,0 0,-4z M36,60l4,0 0,4 -4,0 0,-4z M40,60l4,0 0,4 -4,0 0,-4z M48,60l4,0 0,4 -4,0 0,-4z M56,60l4,0 0,4 -4,0 0,-4z M60,60l4,0 0,4 -4,0 0,-4z M64,60l4,0 0,4 -4,0 0,-4z M68,60l4,0 0,4 -4,0 0,-4z M72,60l4,0 0,4 -4,0 0,-4z M76,60l4,0 0,4 -4,0 0,-4z M84,60l4,0 0,4 -4,0 0,-4z M88,60l4,0 0,4 -4,0 0,-4z M96,60l4,0 0,4 -4,0 0,-4z M0,64l4,0 0,4 -4,0 0,-4z M8,64l4,0 0,4 -4,0 0,-4z M20,64l4,0 0,4 -4,0 0,-4z M24,64l4,0 0,4 -4,0 0,-4z M36,64l4,0 0,4 -4,0 0,-4z M40,64l4,0 0,4 -4,0 0,-4z M48,64l4,0 0,4 -4,0 0,-4z M52,64l4,0 0,4 -4,0 0,-4z M60,64l4,0 0,4 -4,0 0,-4z M64,64l4,0 0,4 -4,0 0,-4z M68,64l4,0 0,4 -4,0 0,-4z M72,64l4,0 0,4 -4,0 0,-4z M76,64l4,0 0,4 -4,0 0,-4z M80,64l4,0 0,4 -4,0 0,-4z M88,64l4,0 0,4 -4,0 0,-4z M32,68l4,0 0,4 -4,0 0,-4z M36,68l4,0 0,4 -4,0 0,-4z M52,68l4,0 0,4 -4,0 0,-4z M60,68l4,0 0,4 -4,0 0,-4z M64,68l4,0 0,4 -4,0 0,-4z M80,68l4,0 0,4 -4,0 0,-4z M0,72l4,0 0,4 -4,0 0,-4z M4,72l4,0 0,4 -4,0 0,-4z M8,72l4,0 0,4 -4,0 0,-4z M12,72l4,0 0,4 -4,0 0,-4z M16,72l4,0 0,4 -4,0 0,-4z M20,72l4,0 0,4 -4,0 0,-4z M24,72l4,0 0,4 -4,0 0,-4z M48,72l4,0 0,4 -4,0 0,-4z M64,72l4,0 0,4 -4,0 0,-4z M72,72l4,0 0,4 -4,0 0,-4z M80,72l4,0 0,4 -4,0 0,-4z M96,72l4,0 0,4 -4,0 0,-4z M0,76l4,0 0,4 -4,0 0,-4z M24,76l4,0 0,4 -4,0 0,-4z M44,76l4,0 0,4 -4,0 0,-4z M56,76l4,0 0,4 -4,0 0,-4z M60,76l4,0 0,4 -4,0 0,-4z M64,76l4,0 0,4 -4,0 0,-4z M80,76l4,0 0,4 -4,0 0,-4z M0,80l4,0 0,4 -4,0 0,-4z M8,80l4,0 0,4 -4,0 0,-4z M12,80l4,0 0,4 -4,0 0,-4z M16,80l4,0 0,4 -4,0 0,-4z M24,80l4,0 0,4 -4,0 0,-4z M36,80l4,0 0,4 -4,0 0,-4z M44,80l4,0 0,4 -4,0 0,-4z M60,80l4,0 0,4 -4,0 0,-4z M64,80l4,0 0,4 -4,0 0,-4z M68,80l4,0 0,4 -4,0 0,-4z M72,80l4,0 0,4 -4,0 0,-4z M76,80l4,0 0,4 -4,0 0,-4z M80,80l4,0 0,4 -4,0 0,-4z M88,80l4,0 0,4 -4,0 0,-4z M92,80l4,0 0,4 -4,0 0,-4z M96,80l4,0 0,4 -4,0 0,-4z M0,84l4,0 0,4 -4,0 0,-4z M8,84l4,0 0,4 -4,0 0,-4z M12,84l4,0 0,4 -4,0 0,-4z M16,84l4,0 0,4 -4,0 0,-4z M24,84l4,0 0,4 -4,0 0,-4z M36,84l4,0 0,4 -4,0 0,-4z M48,84l4,0 0,4 -4,0 0,-4z M52,84l4,0 0,4 -4,0 0,-4z M56,84l4,0 0,4 -4,0 0,-4z M60,84l4,0 0,4 -4,0 0,-4z M68,84l4,0 0,4 -4,0 0,-4z M72,84l4,0 0,4 -4,0 0,-4z M92,84l4,0 0,4 -4,0 0,-4z M96,84l4,0 0,4 -4,0 0,-4z M0,88l4,0 0,4 -4,0 0,-4z M8,88l4,0 0,4 -4,0 0,-4z M12,88l4,0 0,4 -4,0 0,-4z M16,88l4,0 0,4 -4,0 0,-4z M24,88l4,0 0,4 -4,0 0,-4z M52,88l4,0 0,4 -4,0 0,-4z M56,88l4,0 0,4 -4,0 0,-4z M64,88l4,0 0,4 -4,0 0,-4z M68,88l4,0 0,4 -4,0 0,-4z M84,88l4,0 0,4 -4,0 0,-4z M88,88l4,0 0,4 -4,0 0,-4z M96,88l4,0 0,4 -4,0 0,-4z M0,92l4,0 0,4 -4,0 0,-4z M24,92l4,0 0,4 -4,0 0,-4z M36,92l4,0 0,4 -4,0 0,-4z M40,92l4,0 0,4 -4,0 0,-4z M48,92l4,0 0,4 -4,0 0,-4z M52,92l4,0 0,4 -4,0 0,-4z M64,92l4,0 0,4 -4,0 0,-4z M68,92l4,0 0,4 -4,0 0,-4z M72,92l4,0 0,4 -4,0 0,-4z M76,92l4,0 0,4 -4,0 0,-4z M80,92l4,0 0,4 -4,0 0,-4z M96,92l4,0 0,4 -4,0 0,-4z M0,96l4,0 0,4 -4,0 0,-4z M4,96l4,0 0,4 -4,0 0,-4z M8,96l4,0 0,4 -4,0 0,-4z M12,96l4,0 0,4 -4,0 0,-4z M16,96l4,0 0,4 -4,0 0,-4z M20,96l4,0 0,4 -4,0 0,-4z M24,96l4,0 0,4 -4,0 0,-4z M32,96l4,0 0,4 -4,0 0,-4z M36,96l4,0 0,4 -4,0 0,-4z M44,96l4,0 0,4 -4,0 0,-4z M48,96l4,0 0,4 -4,0 0,-4z M52,96l4,0 0,4 -4,0 0,-4z M64,96l4,0 0,4 -4,0 0,-4z M68,96l4,0 0,4 -4,0 0,-4z M72,96l4,0 0,4 -4,0 0,-4z M84,96l4,0 0,4 -4,0 0,-4z M96,96l4,0 0,4 -4,0 0,-4z " stroke="transparent" fill="black"/></svg><div><b>Scan to pay ₹400</b><span>GPay, PhonePe, Paytm or any UPI app</span></div></div>
-  </div>
+ <div><h2>The bill writes itself.</h2><p class="sub">Every finished job is already on it. Send it on WhatsApp or as a PDF, and your client scans the UPI code to pay you directly.</p></div>
+ <div class="stack"><div class="paper" role="img" aria-label="Sample bill for Bloom Cafe, December 2026. Total 1,400 rupees, received 1,000, pending 400, with a UPI code to scan.">
+  <div class="top"><b>Your Studio<small>Sample bill</small></b><span>Bloom Cafe<br>December 2026</span></div>
+  <table><tr><td>New menu launch reel</td><td>₹600</td></tr><tr><td>Coffee art slow-mo</td><td>₹600</td></tr><tr><td>Weekend offer post</td><td>₹200</td></tr><tr class="tot"><td>Total</td><td>₹1,400</td></tr><tr><td>Received</td><td>₹1,000</td></tr><tr class="p"><td>Pending</td><td>₹400</td></tr></table>
+  <div class="pay"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"  preserveAspectRatio="xMinYMin meet"><rect width="100" height="100" fill="#fff"/><path d="M0,0l4,0 0,4 -4,0 0,-4z M4,0l4,0 0,4 -4,0 0,-4z M8,0l4,0 0,4 -4,0 0,-4z M12,0l4,0 0,4 -4,0 0,-4z M16,0l4,0 0,4 -4,0 0,-4z M20,0l4,0 0,4 -4,0 0,-4z M24,0l4,0 0,4 -4,0 0,-4z M40,0l4,0 0,4 -4,0 0,-4z M44,0l4,0 0,4 -4,0 0,-4z M56,0l4,0 0,4 -4,0 0,-4z M72,0l4,0 0,4 -4,0 0,-4z M76,0l4,0 0,4 -4,0 0,-4z M80,0l4,0 0,4 -4,0 0,-4z M84,0l4,0 0,4 -4,0 0,-4z M88,0l4,0 0,4 -4,0 0,-4z M92,0l4,0 0,4 -4,0 0,-4z M96,0l4,0 0,4 -4,0 0,-4z M0,4l4,0 0,4 -4,0 0,-4z M24,4l4,0 0,4 -4,0 0,-4z M32,4l4,0 0,4 -4,0 0,-4z M44,4l4,0 0,4 -4,0 0,-4z M48,4l4,0 0,4 -4,0 0,-4z M52,4l4,0 0,4 -4,0 0,-4z M64,4l4,0 0,4 -4,0 0,-4z M72,4l4,0 0,4 -4,0 0,-4z M96,4l4,0 0,4 -4,0 0,-4z M0,8l4,0 0,4 -4,0 0,-4z M8,8l4,0 0,4 -4,0 0,-4z M12,8l4,0 0,4 -4,0 0,-4z M16,8l4,0 0,4 -4,0 0,-4z M24,8l4,0 0,4 -4,0 0,-4z M32,8l4,0 0,4 -4,0 0,-4z M36,8l4,0 0,4 -4,0 0,-4z M56,8l4,0 0,4 -4,0 0,-4z M72,8l4,0 0,4 -4,0 0,-4z M80,8l4,0 0,4 -4,0 0,-4z M84,8l4,0 0,4 -4,0 0,-4z M88,8l4,0 0,4 -4,0 0,-4z M96,8l4,0 0,4 -4,0 0,-4z M0,12l4,0 0,4 -4,0 0,-4z M8,12l4,0 0,4 -4,0 0,-4z M12,12l4,0 0,4 -4,0 0,-4z M16,12l4,0 0,4 -4,0 0,-4z M24,12l4,0 0,4 -4,0 0,-4z M32,12l4,0 0,4 -4,0 0,-4z M36,12l4,0 0,4 -4,0 0,-4z M40,12l4,0 0,4 -4,0 0,-4z M44,12l4,0 0,4 -4,0 0,-4z M48,12l4,0 0,4 -4,0 0,-4z M52,12l4,0 0,4 -4,0 0,-4z M56,12l4,0 0,4 -4,0 0,-4z M72,12l4,0 0,4 -4,0 0,-4z M80,12l4,0 0,4 -4,0 0,-4z M84,12l4,0 0,4 -4,0 0,-4z M88,12l4,0 0,4 -4,0 0,-4z M96,12l4,0 0,4 -4,0 0,-4z M0,16l4,0 0,4 -4,0 0,-4z M8,16l4,0 0,4 -4,0 0,-4z M12,16l4,0 0,4 -4,0 0,-4z M16,16l4,0 0,4 -4,0 0,-4z M24,16l4,0 0,4 -4,0 0,-4z M36,16l4,0 0,4 -4,0 0,-4z M40,16l4,0 0,4 -4,0 0,-4z M44,16l4,0 0,4 -4,0 0,-4z M48,16l4,0 0,4 -4,0 0,-4z M52,16l4,0 0,4 -4,0 0,-4z M64,16l4,0 0,4 -4,0 0,-4z M72,16l4,0 0,4 -4,0 0,-4z M80,16l4,0 0,4 -4,0 0,-4z M84,16l4,0 0,4 -4,0 0,-4z M88,16l4,0 0,4 -4,0 0,-4z M96,16l4,0 0,4 -4,0 0,-4z M0,20l4,0 0,4 -4,0 0,-4z M24,20l4,0 0,4 -4,0 0,-4z M36,20l4,0 0,4 -4,0 0,-4z M40,20l4,0 0,4 -4,0 0,-4z M52,20l4,0 0,4 -4,0 0,-4z M56,20l4,0 0,4 -4,0 0,-4z M64,20l4,0 0,4 -4,0 0,-4z M72,20l4,0 0,4 -4,0 0,-4z M96,20l4,0 0,4 -4,0 0,-4z M0,24l4,0 0,4 -4,0 0,-4z M4,24l4,0 0,4 -4,0 0,-4z M8,24l4,0 0,4 -4,0 0,-4z M12,24l4,0 0,4 -4,0 0,-4z M16,24l4,0 0,4 -4,0 0,-4z M20,24l4,0 0,4 -4,0 0,-4z M24,24l4,0 0,4 -4,0 0,-4z M32,24l4,0 0,4 -4,0 0,-4z M40,24l4,0 0,4 -4,0 0,-4z M48,24l4,0 0,4 -4,0 0,-4z M56,24l4,0 0,4 -4,0 0,-4z M64,24l4,0 0,4 -4,0 0,-4z M72,24l4,0 0,4 -4,0 0,-4z M76,24l4,0 0,4 -4,0 0,-4z M80,24l4,0 0,4 -4,0 0,-4z M84,24l4,0 0,4 -4,0 0,-4z M88,24l4,0 0,4 -4,0 0,-4z M92,24l4,0 0,4 -4,0 0,-4z M96,24l4,0 0,4 -4,0 0,-4z M32,28l4,0 0,4 -4,0 0,-4z M36,28l4,0 0,4 -4,0 0,-4z M64,28l4,0 0,4 -4,0 0,-4z M0,32l4,0 0,4 -4,0 0,-4z M24,32l4,0 0,4 -4,0 0,-4z M32,32l4,0 0,4 -4,0 0,-4z M36,32l4,0 0,4 -4,0 0,-4z M44,32l4,0 0,4 -4,0 0,-4z M48,32l4,0 0,4 -4,0 0,-4z M52,32l4,0 0,4 -4,0 0,-4z M56,32l4,0 0,4 -4,0 0,-4z M60,32l4,0 0,4 -4,0 0,-4z M68,32l4,0 0,4 -4,0 0,-4z M72,32l4,0 0,4 -4,0 0,-4z M84,32l4,0 0,4 -4,0 0,-4z M88,32l4,0 0,4 -4,0 0,-4z M92,32l4,0 0,4 -4,0 0,-4z M0,36l4,0 0,4 -4,0 0,-4z M8,36l4,0 0,4 -4,0 0,-4z M20,36l4,0 0,4 -4,0 0,-4z M40,36l4,0 0,4 -4,0 0,-4z M48,36l4,0 0,4 -4,0 0,-4z M52,36l4,0 0,4 -4,0 0,-4z M56,36l4,0 0,4 -4,0 0,-4z M60,36l4,0 0,4 -4,0 0,-4z M76,36l4,0 0,4 -4,0 0,-4z M80,36l4,0 0,4 -4,0 0,-4z M84,36l4,0 0,4 -4,0 0,-4z M88,36l4,0 0,4 -4,0 0,-4z M92,36l4,0 0,4 -4,0 0,-4z M0,40l4,0 0,4 -4,0 0,-4z M4,40l4,0 0,4 -4,0 0,-4z M12,40l4,0 0,4 -4,0 0,-4z M16,40l4,0 0,4 -4,0 0,-4z M20,40l4,0 0,4 -4,0 0,-4z M24,40l4,0 0,4 -4,0 0,-4z M28,40l4,0 0,4 -4,0 0,-4z M32,40l4,0 0,4 -4,0 0,-4z M36,40l4,0 0,4 -4,0 0,-4z M40,40l4,0 0,4 -4,0 0,-4z M44,40l4,0 0,4 -4,0 0,-4z M48,40l4,0 0,4 -4,0 0,-4z M60,40l4,0 0,4 -4,0 0,-4z M68,40l4,0 0,4 -4,0 0,-4z M72,40l4,0 0,4 -4,0 0,-4z M76,40l4,0 0,4 -4,0 0,-4z M84,40l4,0 0,4 -4,0 0,-4z M92,40l4,0 0,4 -4,0 0,-4z M96,40l4,0 0,4 -4,0 0,-4z M4,44l4,0 0,4 -4,0 0,-4z M8,44l4,0 0,4 -4,0 0,-4z M12,44l4,0 0,4 -4,0 0,-4z M16,44l4,0 0,4 -4,0 0,-4z M32,44l4,0 0,4 -4,0 0,-4z M40,44l4,0 0,4 -4,0 0,-4z M56,44l4,0 0,4 -4,0 0,-4z M64,44l4,0 0,4 -4,0 0,-4z M72,44l4,0 0,4 -4,0 0,-4z M76,44l4,0 0,4 -4,0 0,-4z M84,44l4,0 0,4 -4,0 0,-4z M96,44l4,0 0,4 -4,0 0,-4z M0,48l4,0 0,4 -4,0 0,-4z M16,48l4,0 0,4 -4,0 0,-4z M20,48l4,0 0,4 -4,0 0,-4z M24,48l4,0 0,4 -4,0 0,-4z M32,48l4,0 0,4 -4,0 0,-4z M44,48l4,0 0,4 -4,0 0,-4z M60,48l4,0 0,4 -4,0 0,-4z M64,48l4,0 0,4 -4,0 0,-4z M72,48l4,0 0,4 -4,0 0,-4z M76,48l4,0 0,4 -4,0 0,-4z M96,48l4,0 0,4 -4,0 0,-4z M0,52l4,0 0,4 -4,0 0,-4z M4,52l4,0 0,4 -4,0 0,-4z M8,52l4,0 0,4 -4,0 0,-4z M12,52l4,0 0,4 -4,0 0,-4z M16,52l4,0 0,4 -4,0 0,-4z M20,52l4,0 0,4 -4,0 0,-4z M32,52l4,0 0,4 -4,0 0,-4z M36,52l4,0 0,4 -4,0 0,-4z M48,52l4,0 0,4 -4,0 0,-4z M52,52l4,0 0,4 -4,0 0,-4z M60,52l4,0 0,4 -4,0 0,-4z M64,52l4,0 0,4 -4,0 0,-4z M76,52l4,0 0,4 -4,0 0,-4z M92,52l4,0 0,4 -4,0 0,-4z M0,56l4,0 0,4 -4,0 0,-4z M16,56l4,0 0,4 -4,0 0,-4z M24,56l4,0 0,4 -4,0 0,-4z M28,56l4,0 0,4 -4,0 0,-4z M52,56l4,0 0,4 -4,0 0,-4z M56,56l4,0 0,4 -4,0 0,-4z M60,56l4,0 0,4 -4,0 0,-4z M76,56l4,0 0,4 -4,0 0,-4z M80,56l4,0 0,4 -4,0 0,-4z M84,56l4,0 0,4 -4,0 0,-4z M92,56l4,0 0,4 -4,0 0,-4z M96,56l4,0 0,4 -4,0 0,-4z M0,60l4,0 0,4 -4,0 0,-4z M8,60l4,0 0,4 -4,0 0,-4z M12,60l4,0 0,4 -4,0 0,-4z M20,60l4,0 0,4 -4,0 0,-4z M28,60l4,0 0,4 -4,0 0,-4z M32,60l4,0 0,4 -4,0 0,-4z M36,60l4,0 0,4 -4,0 0,-4z M40,60l4,0 0,4 -4,0 0,-4z M48,60l4,0 0,4 -4,0 0,-4z M56,60l4,0 0,4 -4,0 0,-4z M60,60l4,0 0,4 -4,0 0,-4z M64,60l4,0 0,4 -4,0 0,-4z M68,60l4,0 0,4 -4,0 0,-4z M72,60l4,0 0,4 -4,0 0,-4z M76,60l4,0 0,4 -4,0 0,-4z M84,60l4,0 0,4 -4,0 0,-4z M88,60l4,0 0,4 -4,0 0,-4z M96,60l4,0 0,4 -4,0 0,-4z M0,64l4,0 0,4 -4,0 0,-4z M8,64l4,0 0,4 -4,0 0,-4z M20,64l4,0 0,4 -4,0 0,-4z M24,64l4,0 0,4 -4,0 0,-4z M36,64l4,0 0,4 -4,0 0,-4z M40,64l4,0 0,4 -4,0 0,-4z M48,64l4,0 0,4 -4,0 0,-4z M52,64l4,0 0,4 -4,0 0,-4z M60,64l4,0 0,4 -4,0 0,-4z M64,64l4,0 0,4 -4,0 0,-4z M68,64l4,0 0,4 -4,0 0,-4z M72,64l4,0 0,4 -4,0 0,-4z M76,64l4,0 0,4 -4,0 0,-4z M80,64l4,0 0,4 -4,0 0,-4z M88,64l4,0 0,4 -4,0 0,-4z M32,68l4,0 0,4 -4,0 0,-4z M36,68l4,0 0,4 -4,0 0,-4z M52,68l4,0 0,4 -4,0 0,-4z M60,68l4,0 0,4 -4,0 0,-4z M64,68l4,0 0,4 -4,0 0,-4z M80,68l4,0 0,4 -4,0 0,-4z M0,72l4,0 0,4 -4,0 0,-4z M4,72l4,0 0,4 -4,0 0,-4z M8,72l4,0 0,4 -4,0 0,-4z M12,72l4,0 0,4 -4,0 0,-4z M16,72l4,0 0,4 -4,0 0,-4z M20,72l4,0 0,4 -4,0 0,-4z M24,72l4,0 0,4 -4,0 0,-4z M48,72l4,0 0,4 -4,0 0,-4z M64,72l4,0 0,4 -4,0 0,-4z M72,72l4,0 0,4 -4,0 0,-4z M80,72l4,0 0,4 -4,0 0,-4z M96,72l4,0 0,4 -4,0 0,-4z M0,76l4,0 0,4 -4,0 0,-4z M24,76l4,0 0,4 -4,0 0,-4z M44,76l4,0 0,4 -4,0 0,-4z M56,76l4,0 0,4 -4,0 0,-4z M60,76l4,0 0,4 -4,0 0,-4z M64,76l4,0 0,4 -4,0 0,-4z M80,76l4,0 0,4 -4,0 0,-4z M0,80l4,0 0,4 -4,0 0,-4z M8,80l4,0 0,4 -4,0 0,-4z M12,80l4,0 0,4 -4,0 0,-4z M16,80l4,0 0,4 -4,0 0,-4z M24,80l4,0 0,4 -4,0 0,-4z M36,80l4,0 0,4 -4,0 0,-4z M44,80l4,0 0,4 -4,0 0,-4z M60,80l4,0 0,4 -4,0 0,-4z M64,80l4,0 0,4 -4,0 0,-4z M68,80l4,0 0,4 -4,0 0,-4z M72,80l4,0 0,4 -4,0 0,-4z M76,80l4,0 0,4 -4,0 0,-4z M80,80l4,0 0,4 -4,0 0,-4z M88,80l4,0 0,4 -4,0 0,-4z M92,80l4,0 0,4 -4,0 0,-4z M96,80l4,0 0,4 -4,0 0,-4z M0,84l4,0 0,4 -4,0 0,-4z M8,84l4,0 0,4 -4,0 0,-4z M12,84l4,0 0,4 -4,0 0,-4z M16,84l4,0 0,4 -4,0 0,-4z M24,84l4,0 0,4 -4,0 0,-4z M36,84l4,0 0,4 -4,0 0,-4z M48,84l4,0 0,4 -4,0 0,-4z M52,84l4,0 0,4 -4,0 0,-4z M56,84l4,0 0,4 -4,0 0,-4z M60,84l4,0 0,4 -4,0 0,-4z M68,84l4,0 0,4 -4,0 0,-4z M72,84l4,0 0,4 -4,0 0,-4z M92,84l4,0 0,4 -4,0 0,-4z M96,84l4,0 0,4 -4,0 0,-4z M0,88l4,0 0,4 -4,0 0,-4z M8,88l4,0 0,4 -4,0 0,-4z M12,88l4,0 0,4 -4,0 0,-4z M16,88l4,0 0,4 -4,0 0,-4z M24,88l4,0 0,4 -4,0 0,-4z M52,88l4,0 0,4 -4,0 0,-4z M56,88l4,0 0,4 -4,0 0,-4z M64,88l4,0 0,4 -4,0 0,-4z M68,88l4,0 0,4 -4,0 0,-4z M84,88l4,0 0,4 -4,0 0,-4z M88,88l4,0 0,4 -4,0 0,-4z M96,88l4,0 0,4 -4,0 0,-4z M0,92l4,0 0,4 -4,0 0,-4z M24,92l4,0 0,4 -4,0 0,-4z M36,92l4,0 0,4 -4,0 0,-4z M40,92l4,0 0,4 -4,0 0,-4z M48,92l4,0 0,4 -4,0 0,-4z M52,92l4,0 0,4 -4,0 0,-4z M64,92l4,0 0,4 -4,0 0,-4z M68,92l4,0 0,4 -4,0 0,-4z M72,92l4,0 0,4 -4,0 0,-4z M76,92l4,0 0,4 -4,0 0,-4z M80,92l4,0 0,4 -4,0 0,-4z M96,92l4,0 0,4 -4,0 0,-4z M0,96l4,0 0,4 -4,0 0,-4z M4,96l4,0 0,4 -4,0 0,-4z M8,96l4,0 0,4 -4,0 0,-4z M12,96l4,0 0,4 -4,0 0,-4z M16,96l4,0 0,4 -4,0 0,-4z M20,96l4,0 0,4 -4,0 0,-4z M24,96l4,0 0,4 -4,0 0,-4z M32,96l4,0 0,4 -4,0 0,-4z M36,96l4,0 0,4 -4,0 0,-4z M44,96l4,0 0,4 -4,0 0,-4z M48,96l4,0 0,4 -4,0 0,-4z M52,96l4,0 0,4 -4,0 0,-4z M64,96l4,0 0,4 -4,0 0,-4z M68,96l4,0 0,4 -4,0 0,-4z M72,96l4,0 0,4 -4,0 0,-4z M84,96l4,0 0,4 -4,0 0,-4z M96,96l4,0 0,4 -4,0 0,-4z " stroke="transparent" fill="black"/></svg><div><b>Scan to pay ₹400</b><span>GPay, PhonePe, Paytm or any UPI app</span></div></div></div></div>
 </div></section>
-
-<section class="also wrap" id="features">
-  <h2>Also inside.</h2>
-  <dl>
-    <div><dt>Rate cards</dt><dd>Set each client's prices once.</dd></div>
-    <div><dt>Deadlines</dt><dd>Late work shows in red.</dd></div>
-    <div><dt>Part payments</dt><dd>Record an advance or half now.</dd></div>
-    <div><dt>Packages</dt><dd>Count reels in a monthly plan.</dd></div>
-    <div><dt>Expenses</dt><dd>See your real profit each month.</dd></div>
-    <div><dt>Phone and PC</dt><dd>The same work on both.</dd></div>
-  </dl>
-  <figure><picture><source media="(max-width:640px)" srcset="home-studio-phone.webp" width="780" height="1112"><img src="home-studio.webp" width="1920" height="631" loading="lazy" alt="The Studio view: each client is a robot at a desk. Two are editing, the others are resting because their work is done."></picture><figcaption>Your studio: each client is a robot. It rests when their work is done.</figcaption></figure>
-</section>
-
-<section class="price wrap" id="pricing">
-  <h2>Free now. ₹199 later, only if you want Pro.</h2>
-  <p class="lead">Everything in Pro is free for everyone until 31 January 2027.</p>
-  <div class="plans">
-    <div><h3>Free</h3><p class="amt">₹0</p><ul><li>Up to 3 clients</li><li>Work, bills, payments and expenses</li><li>Phone and PC</li></ul></div>
-    <div><h3>Pro</h3><p class="amt">₹199 <small>a month</small></p><ul><li>Unlimited clients</li><li>Everything in Free</li><li>Type a list, and every job is added</li></ul></div>
-  </div>
-</section>
-
+<section class="studio" id="studio"><div class="t"><h2>Every client gets a robot.</h2><p class="sub">It works while you are editing and rests when the job is done.</p></div>
+ <div class="film"><picture><source media="(max-width:680px)" srcset="home-studio-phone.webp" width="780" height="1112"><img src="home-studio.webp" width="1600" height="786" loading="lazy" alt="The 3D studio in Editor Desk: six clients as robots at desks. Two are editing, the others are resting."></picture><video id="film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div></section>
+<section class="also wrap" id="features" aria-label="Also included"><dl>
+ <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><path d="M7.5 7.5h.01"/></svg><dt>Rate cards</dt><dd>Set each client's prices once.</dd></div>
+ <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><dt>Deadlines</dt><dd>Late work shows in red.</dd></div>
+ <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M16 3.5A9 9 0 0 1 20.5 8H16z"/></svg><dt>Part payments</dt><dd>Record an advance or half now.</dd></div>
+ <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 8-9-5-9 5v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg><dt>Packages</dt><dd>Count reels in a monthly plan.</dd></div>
+ <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><dt>Expenses</dt><dd>See your real profit each month.</dd></div>
+ <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="13" height="11" rx="2"/><rect x="16" y="8" width="6" height="12" rx="1.5"/><path d="M6 19h6"/></svg><dt>Phone and PC</dt><dd>The same work on both.</dd></div>
+</dl></section>
+<section class="price wrap" id="pricing"><h2>Free now. ₹199 later, only if you want Pro.</h2><p class="sub">Everything in Pro is free for everyone until 31 January 2027.</p>
+ <div class="plans"><div><h3>Free</h3><p class="amt">₹0</p><ul><li>Up to 3 clients</li><li>Work, bills, payments and expenses</li><li>Phone and PC</li></ul></div>
+ <div class="pro"><h3>Pro</h3><p class="amt">₹199 <small>a month</small></p><ul><li>Unlimited clients</li><li>Everything in Free</li><li>Type a list, and every job is added</li></ul></div></div></section>
 <section class="faq wrap" id="faq">
   <h2>Questions</h2>
   <div>
@@ -225,24 +223,33 @@ footer span{margin-right:auto;padding:10px 0}footer a{color:inherit;padding:10px
   </div>
 </section>
 </main>
-
-<div class="end wrap">
-  <div class="a"><h2>Add your first client today.</h2><a class="btn" href="app/#signup">Start free</a></div>
-  <footer><span>Editor Desk</span><a href="demo/">Demo</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms and refunds</a></footer>
-</div>
-
+<div class="end wrap"><div class="a"><h2>Add your first client today.</h2><a class="btn w" href="app/#signup">Start free</a></div>
+<footer><span>Editor Desk</span><a href="demo/">Demo</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms and refunds</a></footer></div>
+<div class="stick" id="stick"><p>Free until 31 January</p><a class="btn" href="app/#signup">Start free</a></div>
 <script>
-(()=>{
-const S=[["From your rate card","#0b1437","Mark as done","Try it. Press the button."],
-["Bloom Cafe owes you","#b4460a","Send bill on WhatsApp","The work is done, so this money is now pending."],
-["Bloom Cafe owes you","#b4460a","Payment received","The bill has a UPI code. They can pay in one scan."],
-["Received","#0b7a45","Start again","Paid. Nothing to add up at month end."]];
-const j=document.getElementById('job'),q=s=>j.querySelector(s),L=[...j.querySelectorAll('li')];let i=0;
-q('button').addEventListener('click',()=>{i=(i+1)%4;const s=S[i];q('.lab').textContent=s[0];q('.lab').style.color=q('.amt').style.color=s[1];q('button').textContent=s[2];q('.say').textContent=s[3];
-L.forEach((l,n)=>{l.className=n<i?'past':n===i?'now':'';n===i?l.setAttribute('aria-current','step'):l.removeAttribute('aria-current')})});
+{
+const $=i=>document.getElementById(i),rs=n=>'₹'+n.toLocaleString('en-IN');
+/* sample jobs: name, client, start day, done day, paid day, price, row */
+const J=[['Menu launch reel','Bloom Cafe',1,6,14,600,0],['Podcast episode','Sunrise Clinic',4,12,22,2500,1],['Trainer intro','FitLife Gym',9,16,27,3000,2],['Ring close-up','Shah Jewellers',15,20,29,900,0],['Clinic tour reel','Sunrise Clinic',19,25,31,1500,3]];
+const pos=d=>(d-1)/30*100;
+$('rows').innerHTML=[0,1,2,3].map(r=>'<div class="row">'+J.map((j,i)=>j[6]===r?`<div class="clip" data-i="${i}" style="left:${pos(j[2])}%;width:${pos(j[4])-pos(j[2])}%">${j[0]}<small></small></div>`:'').join('')+'</div>').join('');
+const P=$('play'),C=[...document.querySelectorAll('.clip')];
+const draw=()=>{const d=+P.value;let o=0,g=0;
+ for(const c of C){const j=J[c.dataset.i],s=d>=j[4]?'paid':d>=j[3]?'due':d>=j[2]?'edit':'';if(s==='paid')g+=j[5];if(s==='due')o+=j[5];c.className='clip '+s;c.lastChild.textContent=s==='paid'?rs(j[5])+' paid':s==='due'?rs(j[5])+' pending':s==='edit'?'Editing':j[1]}
+ $('head').style.left=pos(d)+'%';$('day').textContent=Math.floor(d)+' December';$('owe').textContent=rs(o);$('got').textContent=rs(g);P.setAttribute('aria-valuetext',Math.floor(d)+' December, clients owe you '+rs(o)+', received '+rs(g))};
+/* plays once when the page opens, and stops as soon as the visitor takes the line */
+let live=!matchMedia('(prefers-reduced-motion:reduce)').matches;const stop=()=>{live=false};
+P.addEventListener('pointerdown',stop);P.addEventListener('keydown',stop);P.addEventListener('input',()=>{stop();draw()});
+if(live){let t0=0;P.value=1;const step=t=>{if(!live)return;t0=t0||t;const k=Math.min(1,(t-t0)/3600);P.value=1+16*(1-(1-k)**2);draw();if(k<1)requestAnimationFrame(step)};setTimeout(()=>requestAnimationFrame(step),500)}
+draw();
 const h=document.querySelector('header'),f=()=>h.classList.toggle('on',scrollY>8);addEventListener('scroll',f,{passive:true});f();
-const o=()=>{const d=location.hash==='#download'&&document.getElementById('download');if(d){d.open=true;d.scrollIntoView()}};addEventListener('hashchange',o);o();
-})();
+/* phone: the button at the bottom shows when no other Start free button is on screen */
+const seen=new Set(),bs=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?seen.add(e.target):seen.delete(e.target);document.body.classList.toggle('low',!seen.size&&scrollY>300)});for(const b of document.querySelectorAll('.hero .btn,.end'))bs.observe(b);
+/* moving robots: loads only when the visitor gets near, stops when out of sight */
+const V=$('film'),still=matchMedia('(prefers-reduced-motion:reduce)').matches||navigator.connection?.saveData;
+if(!still){V.addEventListener('playing',()=>V.classList.add('on'));new IntersectionObserver(([e])=>{if(e.isIntersecting){if(!V.src)V.src=matchMedia('(max-width:680px)').matches?'home-studio-phone.mp4':'home-studio.mp4';V.play().catch(()=>{})}else V.pause()},{rootMargin:'300px 0px'}).observe(V)}
+const o=()=>{const d=location.hash==='#download'&&$('download');if(d){d.open=true;d.scrollIntoView()}};addEventListener('hashchange',o);o();
+}
 </script>
 <script>/* visitor count: page, date and the site you came from only. No cookies, no IP. */
 (()=>{try{const C=window.ED_CONFIG||{},U=C.url||'https://ykfuwwjjxpyawyiohiiz.supabase.co',K=C.key||'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlrZnV3d2pqeHB5YXd5aW9oaWl6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNTU2MjAsImV4cCI6MjExMjgzMTYyMH0.aTTdeemfJo5m5ZZolCQl10mMdBHPbYyCzbXQyGb-zUA';
